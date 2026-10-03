@@ -3,3 +3,6 @@
  *.db 
  data/ 
  venv/ 
+*.pem
+id_ed25519*
+gitkey*
