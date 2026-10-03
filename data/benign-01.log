@@ -1,0 +1,50 @@
+2026-10-02T20:17:01.719521+03:00 Rostelserver CRON[2790]: pam_unix(cron:session): session closed for user root
+2026-10-02T21:17:01.749198+03:00 Rostelserver CRON[2843]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-10-02T21:17:01.758339+03:00 Rostelserver CRON[2843]: pam_unix(cron:session): session closed for user root
+2026-10-03T12:43:26.433528+03:00 Rostelserver systemd-logind[925]: New seat seat0.
+2026-10-03T12:43:26.433576+03:00 Rostelserver systemd-logind[925]: Watching system buttons on /dev/input/event0 (Power Button)
+2026-10-03T12:43:26.433581+03:00 Rostelserver systemd-logind[925]: Watching system buttons on /dev/input/event1 (Sleep Button)
+2026-10-03T12:43:26.433585+03:00 Rostelserver systemd-logind[925]: Watching system buttons on /dev/input/event2 (AT Translated Set 2 keyboard)
+2026-10-03T12:45:26.378233+03:00 Rostelserver sshd[1321]: Server listening on 0.0.0.0 port 22.
+2026-10-03T12:45:26.378495+03:00 Rostelserver sshd[1321]: Server listening on :: port 22.
+2026-10-03T12:48:59.952613+03:00 Rostelserver sshd[1321]: Received signal 15; terminating.
+2026-10-03T12:49:00.138432+03:00 Rostelserver sshd[1918]: Server listening on 0.0.0.0 port 22.
+2026-10-03T12:49:00.139354+03:00 Rostelserver sshd[1918]: Server listening on :: port 22.
+2026-10-03T12:50:57.667564+03:00 Rostelserver sshd-session[2039]: Received disconnect from 192.168.56.20 port 34038:11: Bye Bye [preauth]
+2026-10-03T12:50:57.667899+03:00 Rostelserver sshd-session[2039]: Disconnected from authenticating user testuser 192.168.56.20 port 34038 [preauth]
+2026-10-03T12:50:57.976915+03:00 Rostelserver unix_chkpwd[2049]: password check failed for user (testuser)
+2026-10-03T12:50:57.979066+03:00 Rostelserver sshd-session[2041]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.20  user=testuser
+2026-10-03T12:50:58.033559+03:00 Rostelserver unix_chkpwd[2052]: password check failed for user (testuser)
+2026-10-03T12:50:58.034247+03:00 Rostelserver sshd-session[2043]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.20  user=testuser
+2026-10-03T12:50:58.042084+03:00 Rostelserver unix_chkpwd[2050]: password check failed for user (testuser)
+2026-10-03T12:50:58.046391+03:00 Rostelserver sshd-session[2042]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.20  user=testuser
+2026-10-03T12:50:58.108592+03:00 Rostelserver sshd-session[2044]: Accepted password for testuser from 192.168.56.20 port 34062 ssh2
+2026-10-03T12:50:58.111098+03:00 Rostelserver sshd-session[2044]: pam_unix(sshd:session): session opened for user testuser(uid=1002) by testuser(uid=0)
+2026-10-03T12:50:58.143039+03:00 Rostelserver systemd-logind[925]: New session '1' of user 'testuser' with class 'user' and type 'tty'.
+2026-10-03T12:50:58.186769+03:00 Rostelserver (systemd): pam_unix(systemd-user:session): session opened for user testuser(uid=1002) by testuser(uid=0)
+2026-10-03T12:50:58.188648+03:00 Rostelserver systemd-logind[925]: New session '2' of user 'testuser' with class 'manager' and type 'unspecified'.
+2026-10-03T12:50:59.482236+03:00 Rostelserver sshd-session[2157]: Connection closed by 192.168.56.20 port 34062
+2026-10-03T12:50:59.483812+03:00 Rostelserver sshd-session[2044]: pam_unix(sshd:session): session closed for user testuser
+2026-10-03T12:50:59.498169+03:00 Rostelserver systemd-logind[925]: Session 1 logged out. Waiting for processes to exit.
+2026-10-03T12:50:59.738531+03:00 Rostelserver systemd-logind[925]: Removed session 1.
+2026-10-03T12:50:59.789567+03:00 Rostelserver sshd-session[2041]: Failed password for testuser from 192.168.56.20 port 34040 ssh2
+2026-10-03T12:50:59.804404+03:00 Rostelserver sshd-session[2041]: Connection closed by authenticating user testuser 192.168.56.20 port 34040 [preauth]
+2026-10-03T12:51:00.097758+03:00 Rostelserver sshd-session[2042]: Failed password for testuser from 192.168.56.20 port 34044 ssh2
+2026-10-03T12:51:00.254999+03:00 Rostelserver sshd-session[2043]: Failed password for testuser from 192.168.56.20 port 34046 ssh2
+2026-10-03T12:51:01.694282+03:00 Rostelserver sshd-session[2042]: Connection closed by authenticating user testuser 192.168.56.20 port 34044 [preauth]
+2026-10-03T12:51:01.727470+03:00 Rostelserver sshd-session[2043]: Connection closed by authenticating user testuser 192.168.56.20 port 34046 [preauth]
+2026-10-03T12:51:09.878914+03:00 Rostelserver systemd-logind[925]: Removed session 2.
+2026-10-03T12:51:09.880874+03:00 Rostelserver (sd-pam): pam_unix(systemd-user:session): session closed for user testuser
+2026-10-03T12:54:49.764052+03:00 Rostelserver sshd-session[2178]: Accepted password for kali from 192.168.56.1 port 49918 ssh2
+2026-10-03T12:54:49.767122+03:00 Rostelserver sshd-session[2178]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-03T12:54:49.793932+03:00 Rostelserver systemd-logind[925]: New session '3' of user 'kali' with class 'user' and type 'tty'.
+2026-10-03T12:54:49.838151+03:00 Rostelserver (systemd): pam_unix(systemd-user:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-03T12:54:49.840021+03:00 Rostelserver systemd-logind[925]: New session '4' of user 'kali' with class 'manager' and type 'unspecified'.
+2026-10-03T12:56:09.126154+03:00 Rostelserver sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kali(uid=1000)
+2026-10-03T12:56:09.126420+03:00 Rostelserver sudo: kali : TTY=/dev/pts/0 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/auth.log
+2026-10-03T12:56:09.140036+03:00 Rostelserver sudo: pam_unix(sudo:session): session closed for user root
+2026-10-03T12:56:18.458036+03:00 Rostelserver sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kali(uid=1000)
+2026-10-03T12:56:18.458397+03:00 Rostelserver sudo: kali : TTY=/dev/pts/0 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/nginx/access.log
+2026-10-03T12:56:18.464374+03:00 Rostelserver sudo: pam_unix(sudo:session): session closed for user root
+2026-10-03T12:56:33.065169+03:00 Rostelserver sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kali(uid=1000)
+2026-10-03T12:56:33.065425+03:00 Rostelserver sudo: kali : TTY=/dev/pts/0 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/auth.log
