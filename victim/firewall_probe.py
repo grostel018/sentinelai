@@ -2,7 +2,7 @@
 """
 firewall_probe.py — Day 5 / Week 1 closer
 Reads iptables rules and demonstrates block/unblock via subprocess.
-Run on the VICTIM VM: sudo python3 src/firewall_probe.py
+Run on the VICTIM VM: sudo python3 victim/firewall_probe.py
 """
 
 import subprocess

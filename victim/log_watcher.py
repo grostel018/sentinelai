@@ -2,7 +2,7 @@
 """
 log_watcher.py — Week 2 foundation
 Follows /var/log/auth.log live and prints new lines as they arrive.
-Run on the VICTIM VM: sudo python3 src/log_watcher.py
+Run on the VICTIM VM: sudo python3 victim/log_watcher.py
 """
 
 import time
