@@ -1,8 +1,8 @@
-.env 
- __pycache__ 
- *.db 
- data/ 
- venv/ 
+.env
+__pycache__/
+*.db
+data/
+venv/
 *.pem
 id_ed25519*
 gitkey*
