@@ -7,6 +7,11 @@ SSH (auth.log, journald ISO8601 format):
   Invalid user <user> from <ip> port <n>                              -> ssh_invalid_user
   Accepted password|publickey for <user> from <ip> port <n> ssh2      -> ssh_login_ok
 
+nginx (access.log, combined format):
+  <ip> - - [10/Oct/2026:20:00:06 +0300] "<method> <path> <proto>" <status> <bytes> "<referer>" "<ua>"
+  -> http_request. A request line that is not "<method> <path> <proto>" (e.g. "garbage")
+  still yields an event with method/path = None, because the status and IP are still a signal.
+
 Not parsed (returns None): PAM "authentication failure" lines. Each failed attempt logs
 both a PAM line and a "Failed password" line, so counting both would double every attempt.
 
@@ -20,7 +25,9 @@ import re
 from datetime import datetime
 from typing import Optional
 
-from events import (Event, SSH, SSH_AUTH_FAIL, SSH_INVALID_USER, SSH_LOGIN_OK)
+from datetime import timezone, timedelta
+
+from events import (Event, SSH, NGINX, SSH_AUTH_FAIL, SSH_INVALID_USER, SSH_LOGIN_OK, HTTP_REQUEST)
 
 # <ts> <host> sshd[-session][pid]: <message>
 _SSH_PREFIX = re.compile(
@@ -63,6 +70,44 @@ def parse_ssh_line(line: str) -> Optional[Event]:
     return None
 
 
+_NGINX = re.compile(
+    r'^(?P<ip>\S+) \S+ \S+ \[(?P<ts>[^\]]+)\] "(?P<req>[^"]*)" (?P<status>\d{3}) (?:\d+|-) '
+    r'"[^"]*" "(?P<ua>[^"]*)"$'
+)
+_NGINX_TS = re.compile(r"^(\d{2})/([A-Za-z]{3})/(\d{4}):(\d{2}):(\d{2}):(\d{2}) ([+-])(\d{2})(\d{2})$")
+_REQUEST = re.compile(r"^(?P<method>[A-Z]+) (?P<path>\S+) HTTP/\d(?:\.\d)?$")
+_MONTHS = {m: i for i, m in enumerate(
+    ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
+
+
+def _nginx_ts(text: str) -> Optional[datetime]:
+    # Manual month map: strptime %b depends on the system locale.
+    m = _NGINX_TS.match(text)
+    if not m or m[2] not in _MONTHS:
+        return None
+    d, mon, y, hh, mm, ss, sign, oh, om = m.groups()
+    offset = timedelta(hours=int(oh), minutes=int(om)) * (1 if sign == "+" else -1)
+    try:
+        return datetime(int(y), _MONTHS[mon], int(d), int(hh), int(mm), int(ss), tzinfo=timezone(offset))
+    except ValueError:
+        return None
+
+
+def parse_nginx_line(line: str) -> Optional[Event]:
+    line = line.rstrip("\r\n")
+    m = _NGINX.match(line)
+    if not m or not _valid_ip(m["ip"]):
+        return None
+    ts = _nginx_ts(m["ts"])
+    if ts is None:
+        return None
+    req = _REQUEST.match(m["req"])
+    ua = m["ua"]
+    return Event(ts=ts, source=NGINX, event_type=HTTP_REQUEST, src_ip=m["ip"],
+                 method=req["method"] if req else None, path=req["path"] if req else None,
+                 status=int(m["status"]), user_agent=None if ua == "-" else ua, raw=line)
+
+
 def parse_line(line: str) -> Optional[Event]:
     """Parse any supported log line; None if unrecognised."""
-    return parse_ssh_line(line)
+    return parse_ssh_line(line) or parse_nginx_line(line)

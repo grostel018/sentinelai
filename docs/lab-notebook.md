@@ -28,3 +28,27 @@
 - Wrote src/firewall_probe.py: first contact with iptables via subprocess,
   demos block/unblock cycle, exposes block_ip()/unblock_ip() for Week 3
 - Set up GitHub repo (private), SSH key auth from victim VM
+
+## Week 3 Day 1 - Tailer
+- Wrote victim/tailer.py: follows a log, tracks the inode, handles rename rotation and copytruncate, only emits complete lines
+- 7 unit tests; rotation tests need Linux (Windows cannot rename an open file)
+
+## Week 3 Day 2 - Event schema
+- victim/events.py (Event dataclass) and docs/adr/ADR-001-event-schema.md
+
+## Week 3 Day 3 - SSH parser
+- victim/parser.py: Failed password -> ssh_auth_fail, Invalid user -> ssh_invalid_user, Accepted -> ssh_login_ok
+- Each failed attempt logs BOTH a PAM "authentication failure" line and a "Failed password" line, so only the second is counted
+- An attempt on a non-existent user produces ssh_invalid_user AND ssh_auth_fail; the detector must threshold on ssh_auth_fail only
+- Captured victim/logs/ssh-invalid-user-01.log from real attempts
+- Problem: benign-01.log overlaps ssh-bruteforce-01.log (44 of 50 lines) and contains the Hydra run
+- Username cannot spoof the source IP (last "from <ip>" wins); sudo line mentioning "invalid user" ignored
+
+## Week 3 Day 4 - nginx parser
+- parse_nginx_line: combined log format, +0300 offset kept, locale-independent month parsing
+- Captured nginx-other-01.log: 405 (POST, DELETE), HEAD, query string, malformed request (400), quoted user-agent
+- Set up key-based SSH from the host to the victim; ran the full suite on Linux: all tests pass, rotation included
+
+## Week 3 Day 5 - End-to-end
+- victim/tests/test_pipeline.py: saved logs and a growing file with split lines replayed through Tailer + parser give the expected events
+- benign-02.log is not clean either: it holds an invalid-user attempt and 4 human password typos (user saitama). Useful as a false-positive case for Week 4, not as a benign baseline

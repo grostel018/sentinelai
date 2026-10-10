@@ -1,0 +1,50 @@
+2026-10-10T19:43:02.182496+03:00 Rostelserver sshd-session[2727]: Invalid user test-user from 192.168.56.20 port 53844
+2026-10-10T19:43:05.607803+03:00 Rostelserver sshd-session[2727]: pam_unix(sshd:auth): check pass; user unknown
+2026-10-10T19:43:05.608089+03:00 Rostelserver sshd-session[2727]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.20 
+2026-10-10T19:43:08.135717+03:00 Rostelserver sshd-session[2727]: Failed password for invalid user test-user from 192.168.56.20 port 53844 ssh2
+2026-10-10T19:43:15.872031+03:00 Rostelserver sshd-session[2727]: Connection closed by invalid user test-user 192.168.56.20 port 53844 [preauth]
+2026-10-10T19:43:38.441929+03:00 Rostelserver sshd-session[2729]: Accepted password for saitama from 192.168.56.20 port 49316 ssh2
+2026-10-10T19:43:38.444023+03:00 Rostelserver sshd-session[2729]: pam_unix(sshd:session): session opened for user saitama(uid=1001) by saitama(uid=0)
+2026-10-10T19:43:38.485204+03:00 Rostelserver systemd-logind[994]: New session '8' of user 'saitama' with class 'user' and type 'tty'.
+2026-10-10T19:43:38.606873+03:00 Rostelserver (systemd): pam_unix(systemd-user:session): session opened for user saitama(uid=1001) by saitama(uid=0)
+2026-10-10T19:43:38.608520+03:00 Rostelserver systemd-logind[994]: New session '9' of user 'saitama' with class 'manager' and type 'unspecified'.
+2026-10-10T19:44:13.004096+03:00 Rostelserver sshd-session[2729]: syslogin_perform_logout: logout() returned an error
+2026-10-10T19:44:13.006348+03:00 Rostelserver sshd-session[2833]: Received disconnect from 192.168.56.20 port 49316:11: disconnected by user
+2026-10-10T19:44:13.006703+03:00 Rostelserver sshd-session[2833]: Disconnected from user saitama 192.168.56.20 port 49316
+2026-10-10T19:44:13.008071+03:00 Rostelserver sshd-session[2729]: pam_unix(sshd:session): session closed for user saitama
+2026-10-10T19:44:13.028155+03:00 Rostelserver systemd-logind[994]: Session 8 logged out. Waiting for processes to exit.
+2026-10-10T19:44:13.030678+03:00 Rostelserver systemd-logind[994]: Removed session 8.
+2026-10-10T19:44:23.325540+03:00 Rostelserver systemd-logind[994]: Removed session 9.
+2026-10-10T19:44:23.325994+03:00 Rostelserver (sd-pam): pam_unix(systemd-user:session): session closed for user saitama
+2026-10-10T19:44:23.495649+03:00 Rostelserver unix_chkpwd[2882]: password check failed for user (saitama)
+2026-10-10T19:44:23.496556+03:00 Rostelserver sshd-session[2864]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.20  user=saitama
+2026-10-10T19:44:25.315645+03:00 Rostelserver sshd-session[2864]: Failed password for saitama from 192.168.56.20 port 57344 ssh2
+2026-10-10T19:44:31.439158+03:00 Rostelserver unix_chkpwd[2883]: password check failed for user (saitama)
+2026-10-10T19:44:33.598851+03:00 Rostelserver sshd-session[2864]: Failed password for saitama from 192.168.56.20 port 57344 ssh2
+2026-10-10T19:44:40.310789+03:00 Rostelserver unix_chkpwd[2884]: password check failed for user (saitama)
+2026-10-10T19:44:42.044136+03:00 Rostelserver sshd-session[2864]: Failed password for saitama from 192.168.56.20 port 57344 ssh2
+2026-10-10T19:44:42.656694+03:00 Rostelserver sshd-session[2864]: Connection closed by authenticating user saitama 192.168.56.20 port 57344 [preauth]
+2026-10-10T19:44:42.657940+03:00 Rostelserver sshd-session[2864]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.20  user=saitama
+2026-10-10T19:44:51.472641+03:00 Rostelserver unix_chkpwd[2888]: password check failed for user (saitama)
+2026-10-10T19:44:51.474032+03:00 Rostelserver sshd-session[2886]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.20  user=saitama
+2026-10-10T19:44:54.034086+03:00 Rostelserver sshd-session[2886]: Failed password for saitama from 192.168.56.20 port 54172 ssh2
+2026-10-10T19:45:08.329871+03:00 Rostelserver sshd-session[2886]: Accepted password for saitama from 192.168.56.20 port 54172 ssh2
+2026-10-10T19:45:08.334030+03:00 Rostelserver sshd-session[2886]: pam_unix(sshd:session): session opened for user saitama(uid=1001) by saitama(uid=0)
+2026-10-10T19:45:08.357791+03:00 Rostelserver systemd-logind[994]: New session '10' of user 'saitama' with class 'user' and type 'tty'.
+2026-10-10T19:45:08.426240+03:00 Rostelserver (systemd): pam_unix(systemd-user:session): session opened for user saitama(uid=1001) by saitama(uid=0)
+2026-10-10T19:45:08.428165+03:00 Rostelserver systemd-logind[994]: New session '11' of user 'saitama' with class 'manager' and type 'unspecified'.
+2026-10-10T19:45:13.625953+03:00 Rostelserver sshd-session[2886]: syslogin_perform_logout: logout() returned an error
+2026-10-10T19:45:13.627926+03:00 Rostelserver sshd-session[2968]: Received disconnect from 192.168.56.20 port 54172:11: disconnected by user
+2026-10-10T19:45:13.628056+03:00 Rostelserver sshd-session[2968]: Disconnected from user saitama 192.168.56.20 port 54172
+2026-10-10T19:45:13.629130+03:00 Rostelserver sshd-session[2886]: pam_unix(sshd:session): session closed for user saitama
+2026-10-10T19:45:13.642828+03:00 Rostelserver systemd-logind[994]: Session 10 logged out. Waiting for processes to exit.
+2026-10-10T19:45:13.645097+03:00 Rostelserver systemd-logind[994]: Removed session 10.
+2026-10-10T19:45:24.504222+03:00 Rostelserver systemd-logind[994]: Removed session 11.
+2026-10-10T19:46:11.611855+03:00 Rostelserver sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kali(uid=1000)
+2026-10-10T19:46:11.614194+03:00 Rostelserver sudo: kali : TTY=/dev/pts/0 ; PWD=/home/kali/sentinelai ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh --since 5 min ago
+2026-10-10T19:46:11.642399+03:00 Rostelserver sudo: pam_unix(sudo:session): session closed for user root
+2026-10-10T19:46:53.025288+03:00 Rostelserver sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kali(uid=1000)
+2026-10-10T19:46:53.026192+03:00 Rostelserver sudo: kali : TTY=/dev/pts/0 ; PWD=/home/kali/sentinelai ; USER=root ; COMMAND=/usr/bin/grep -i invalid user /var/log/auth.log
+2026-10-10T19:46:53.032300+03:00 Rostelserver sudo: pam_unix(sudo:session): session closed for user root
+2026-10-10T19:50:50.966493+03:00 Rostelserver sudo: pam_unix(sudo:session): session opened for user root(uid=0) by kali(uid=1000)
+2026-10-10T19:50:50.972900+03:00 Rostelserver sudo: kali : TTY=/dev/pts/0 ; PWD=/home/kali/sentinelai ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/auth.log
