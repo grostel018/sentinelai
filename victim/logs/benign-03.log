@@ -1,0 +1,167 @@
+2026-10-10T19:56:51.781930+03:00 Rostelserver sshd-session[3366]: Accepted password for kali from 192.168.56.10 port 52802 ssh2
+2026-10-10T19:56:51.783893+03:00 Rostelserver sshd-session[3366]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T19:56:51.800128+03:00 Rostelserver systemd-logind[994]: New session '12' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T19:56:52.275844+03:00 Rostelserver sshd-session[3425]: Received disconnect from 192.168.56.10 port 52802:11: disconnected by user
+2026-10-10T19:56:52.281538+03:00 Rostelserver sshd-session[3425]: Disconnected from user kali 192.168.56.10 port 52802
+2026-10-10T19:56:52.281813+03:00 Rostelserver sshd-session[3366]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T19:56:52.295431+03:00 Rostelserver systemd-logind[994]: Session 12 logged out. Waiting for processes to exit.
+2026-10-10T19:56:52.298249+03:00 Rostelserver systemd-logind[994]: Removed session 12.
+2026-10-10T19:57:23.956316+03:00 Rostelserver sshd-session[3449]: Connection reset by authenticating user kali 192.168.56.1 port 56008 [preauth]
+2026-10-10T19:57:29.224994+03:00 Rostelserver sshd-session[3451]: Connection reset by authenticating user kali 192.168.56.1 port 56009 [preauth]
+2026-10-10T19:59:08.868045+03:00 Rostelserver sshd-session[3465]: Accepted password for kali from 192.168.56.1 port 56018 ssh2
+2026-10-10T19:59:08.869661+03:00 Rostelserver sshd-session[3465]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T19:59:08.883418+03:00 Rostelserver systemd-logind[994]: New session '13' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T19:59:09.322997+03:00 Rostelserver sshd-session[3524]: Received disconnect from 192.168.56.1 port 56018:11: disconnected by user
+2026-10-10T19:59:09.323907+03:00 Rostelserver sshd-session[3524]: Disconnected from user kali 192.168.56.1 port 56018
+2026-10-10T19:59:09.325592+03:00 Rostelserver sshd-session[3465]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T19:59:09.337195+03:00 Rostelserver systemd-logind[994]: Session 13 logged out. Waiting for processes to exit.
+2026-10-10T19:59:09.339690+03:00 Rostelserver systemd-logind[994]: Removed session 13.
+2026-10-10T19:59:39.515746+03:00 Rostelserver sshd-session[3530]: Accepted password for kali from 192.168.56.1 port 55465 ssh2
+2026-10-10T19:59:39.517723+03:00 Rostelserver sshd-session[3530]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T19:59:39.531849+03:00 Rostelserver systemd-logind[994]: New session '14' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T19:59:39.730462+03:00 Rostelserver sshd-session[3580]: Received disconnect from 192.168.56.1 port 55465:11: disconnected by user
+2026-10-10T19:59:39.731494+03:00 Rostelserver sshd-session[3580]: Disconnected from user kali 192.168.56.1 port 55465
+2026-10-10T19:59:39.732155+03:00 Rostelserver sshd-session[3530]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T19:59:39.744224+03:00 Rostelserver systemd-logind[994]: Session 14 logged out. Waiting for processes to exit.
+2026-10-10T19:59:39.747590+03:00 Rostelserver systemd-logind[994]: Removed session 14.
+2026-10-10T19:59:54.101530+03:00 Rostelserver sshd-session[3586]: Accepted publickey for kali from 192.168.56.1 port 54664 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T19:59:54.104928+03:00 Rostelserver sshd-session[3586]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T19:59:54.119595+03:00 Rostelserver systemd-logind[994]: New session '15' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T19:59:54.346276+03:00 Rostelserver sshd-session[3635]: Received disconnect from 192.168.56.1 port 54664:11: disconnected by user
+2026-10-10T19:59:54.347296+03:00 Rostelserver sshd-session[3635]: Disconnected from user kali 192.168.56.1 port 54664
+2026-10-10T19:59:54.347854+03:00 Rostelserver sshd-session[3586]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T19:59:54.361198+03:00 Rostelserver systemd-logind[994]: Session 15 logged out. Waiting for processes to exit.
+2026-10-10T19:59:54.363710+03:00 Rostelserver systemd-logind[994]: Removed session 15.
+2026-10-10T19:59:59.970517+03:00 Rostelserver sshd-session[3645]: Accepted publickey for kali from 192.168.56.1 port 60059 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T19:59:59.976890+03:00 Rostelserver sshd-session[3645]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T19:59:59.989909+03:00 Rostelserver systemd-logind[994]: New session '16' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:00:00.204448+03:00 Rostelserver sshd-session[3695]: Received disconnect from 192.168.56.1 port 60059:11: disconnected by user
+2026-10-10T20:00:00.206419+03:00 Rostelserver sshd-session[3695]: Disconnected from user kali 192.168.56.1 port 60059
+2026-10-10T20:00:00.206686+03:00 Rostelserver sshd-session[3645]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:00:00.222223+03:00 Rostelserver systemd-logind[994]: Session 16 logged out. Waiting for processes to exit.
+2026-10-10T20:00:00.224488+03:00 Rostelserver systemd-logind[994]: Removed session 16.
+2026-10-10T20:00:06.912740+03:00 Rostelserver sshd-session[3705]: Accepted publickey for kali from 192.168.56.1 port 60064 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:00:06.914653+03:00 Rostelserver sshd-session[3705]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:00:06.929833+03:00 Rostelserver systemd-logind[994]: New session '17' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:00:07.123208+03:00 Rostelserver sshd-session[3754]: Received disconnect from 192.168.56.1 port 60064:11: disconnected by user
+2026-10-10T20:00:07.123902+03:00 Rostelserver sshd-session[3754]: Disconnected from user kali 192.168.56.1 port 60064
+2026-10-10T20:00:07.124702+03:00 Rostelserver sshd-session[3705]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:00:07.139859+03:00 Rostelserver systemd-logind[994]: Session 17 logged out. Waiting for processes to exit.
+2026-10-10T20:00:07.142086+03:00 Rostelserver systemd-logind[994]: Removed session 17.
+2026-10-10T20:00:14.792862+03:00 Rostelserver sshd-session[3757]: Accepted publickey for kali from 192.168.56.1 port 60069 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:00:14.795261+03:00 Rostelserver sshd-session[3757]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:00:14.809502+03:00 Rostelserver systemd-logind[994]: New session '18' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:00:15.268913+03:00 Rostelserver sshd-session[3815]: Received disconnect from 192.168.56.1 port 60069:11: disconnected by user
+2026-10-10T20:00:15.270392+03:00 Rostelserver sshd-session[3815]: Disconnected from user kali 192.168.56.1 port 60069
+2026-10-10T20:00:15.270526+03:00 Rostelserver sshd-session[3757]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:00:15.288758+03:00 Rostelserver systemd-logind[994]: Session 18 logged out. Waiting for processes to exit.
+2026-10-10T20:00:15.289219+03:00 Rostelserver systemd-logind[994]: Removed session 18.
+2026-10-10T20:00:24.194903+03:00 Rostelserver sshd-session[3818]: Accepted publickey for kali from 192.168.56.1 port 60073 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:00:24.197005+03:00 Rostelserver sshd-session[3818]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:00:24.211071+03:00 Rostelserver systemd-logind[994]: New session '19' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:00:24.397001+03:00 Rostelserver sshd-session[3867]: Received disconnect from 192.168.56.1 port 60073:11: disconnected by user
+2026-10-10T20:00:24.397335+03:00 Rostelserver sshd-session[3867]: Disconnected from user kali 192.168.56.1 port 60073
+2026-10-10T20:00:24.397493+03:00 Rostelserver sshd-session[3818]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:00:24.410503+03:00 Rostelserver systemd-logind[994]: Session 19 logged out. Waiting for processes to exit.
+2026-10-10T20:00:24.414098+03:00 Rostelserver systemd-logind[994]: Removed session 19.
+2026-10-10T20:01:27.774368+03:00 Rostelserver sshd-session[3873]: Accepted publickey for kali from 192.168.56.1 port 60092 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:01:27.779863+03:00 Rostelserver sshd-session[3873]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:01:27.795533+03:00 Rostelserver systemd-logind[994]: New session '20' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:01:28.304236+03:00 Rostelserver sshd-session[3931]: Received disconnect from 192.168.56.1 port 60092:11: disconnected by user
+2026-10-10T20:01:28.309562+03:00 Rostelserver sshd-session[3931]: Disconnected from user kali 192.168.56.1 port 60092
+2026-10-10T20:01:28.309713+03:00 Rostelserver sshd-session[3873]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:01:28.322263+03:00 Rostelserver systemd-logind[994]: Session 20 logged out. Waiting for processes to exit.
+2026-10-10T20:01:28.324943+03:00 Rostelserver systemd-logind[994]: Removed session 20.
+2026-10-10T20:01:37.429286+03:00 Rostelserver sshd-session[3939]: Accepted publickey for kali from 192.168.56.1 port 60095 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:01:37.433675+03:00 Rostelserver sshd-session[3939]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:01:37.450538+03:00 Rostelserver systemd-logind[994]: New session '21' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:01:37.637150+03:00 Rostelserver sshd-session[3988]: Received disconnect from 192.168.56.1 port 60095:11: disconnected by user
+2026-10-10T20:01:37.638017+03:00 Rostelserver sshd-session[3988]: Disconnected from user kali 192.168.56.1 port 60095
+2026-10-10T20:01:37.638286+03:00 Rostelserver sshd-session[3939]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:01:37.650742+03:00 Rostelserver systemd-logind[994]: Session 21 logged out. Waiting for processes to exit.
+2026-10-10T20:01:37.652946+03:00 Rostelserver systemd-logind[994]: Removed session 21.
+2026-10-10T20:02:20.827056+03:00 Rostelserver sshd-session[3992]: Accepted publickey for kali from 192.168.56.1 port 49321 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:02:20.830728+03:00 Rostelserver sshd-session[3992]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:02:20.844689+03:00 Rostelserver systemd-logind[994]: New session '22' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:02:21.113218+03:00 Rostelserver sshd-session[4041]: Received disconnect from 192.168.56.1 port 49321:11: disconnected by user
+2026-10-10T20:02:21.114304+03:00 Rostelserver sshd-session[4041]: Disconnected from user kali 192.168.56.1 port 49321
+2026-10-10T20:02:21.115431+03:00 Rostelserver sshd-session[3992]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:02:21.128078+03:00 Rostelserver systemd-logind[994]: Session 22 logged out. Waiting for processes to exit.
+2026-10-10T20:02:21.129157+03:00 Rostelserver systemd-logind[994]: Removed session 22.
+2026-10-10T20:17:01.454778+03:00 Rostelserver CRON[4060]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-10-10T20:17:01.463779+03:00 Rostelserver CRON[4060]: pam_unix(cron:session): session closed for user root
+2026-10-10T20:31:27.230835+03:00 Rostelserver sshd-session[4089]: Accepted publickey for kali from 192.168.56.1 port 59763 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:31:27.233512+03:00 Rostelserver sshd-session[4089]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:31:27.248222+03:00 Rostelserver systemd-logind[994]: New session '24' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:31:27.792373+03:00 Rostelserver sshd-session[4147]: Received disconnect from 192.168.56.1 port 59763:11: disconnected by user
+2026-10-10T20:31:27.798993+03:00 Rostelserver sshd-session[4147]: Disconnected from user kali 192.168.56.1 port 59763
+2026-10-10T20:31:27.799248+03:00 Rostelserver sshd-session[4089]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:31:27.813046+03:00 Rostelserver systemd-logind[994]: Session 24 logged out. Waiting for processes to exit.
+2026-10-10T20:31:27.815286+03:00 Rostelserver systemd-logind[994]: Removed session 24.
+2026-10-10T20:31:46.957747+03:00 Rostelserver sshd-session[4160]: Accepted publickey for kali from 192.168.56.1 port 59766 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:31:46.962257+03:00 Rostelserver sshd-session[4160]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:31:46.978349+03:00 Rostelserver systemd-logind[994]: New session '25' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:31:47.208278+03:00 Rostelserver sshd-session[4209]: Received disconnect from 192.168.56.1 port 59766:11: disconnected by user
+2026-10-10T20:31:47.209059+03:00 Rostelserver sshd-session[4209]: Disconnected from user kali 192.168.56.1 port 59766
+2026-10-10T20:31:47.209689+03:00 Rostelserver sshd-session[4160]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:31:47.223213+03:00 Rostelserver systemd-logind[994]: Session 25 logged out. Waiting for processes to exit.
+2026-10-10T20:31:47.226804+03:00 Rostelserver systemd-logind[994]: Removed session 25.
+2026-10-10T20:31:47.366022+03:00 Rostelserver sshd-session[4218]: Accepted publickey for kali from 192.168.56.1 port 62676 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:31:47.368606+03:00 Rostelserver sshd-session[4218]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:31:47.382741+03:00 Rostelserver systemd-logind[994]: New session '26' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:31:47.594101+03:00 Rostelserver sshd-session[4267]: Received disconnect from 192.168.56.1 port 62676:11: disconnected by user
+2026-10-10T20:31:47.594760+03:00 Rostelserver sshd-session[4267]: Disconnected from user kali 192.168.56.1 port 62676
+2026-10-10T20:31:47.594933+03:00 Rostelserver sshd-session[4218]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:31:47.610707+03:00 Rostelserver systemd-logind[994]: Session 26 logged out. Waiting for processes to exit.
+2026-10-10T20:31:47.612966+03:00 Rostelserver systemd-logind[994]: Removed session 26.
+2026-10-10T20:31:49.877741+03:00 Rostelserver sshd-session[4271]: Accepted publickey for kali from 192.168.56.1 port 62677 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:31:49.881246+03:00 Rostelserver sshd-session[4271]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:31:49.896225+03:00 Rostelserver systemd-logind[994]: New session '27' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:31:50.124434+03:00 Rostelserver sshd-session[4320]: Received disconnect from 192.168.56.1 port 62677:11: disconnected by user
+2026-10-10T20:31:50.125347+03:00 Rostelserver sshd-session[4320]: Disconnected from user kali 192.168.56.1 port 62677
+2026-10-10T20:31:50.125600+03:00 Rostelserver sshd-session[4271]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:31:50.140064+03:00 Rostelserver systemd-logind[994]: Session 27 logged out. Waiting for processes to exit.
+2026-10-10T20:31:50.143276+03:00 Rostelserver systemd-logind[994]: Removed session 27.
+2026-10-10T20:31:52.420261+03:00 Rostelserver sshd-session[4325]: Accepted publickey for kali from 192.168.56.1 port 62678 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:31:52.422672+03:00 Rostelserver sshd-session[4325]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:31:52.435505+03:00 Rostelserver systemd-logind[994]: New session '28' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:31:52.630567+03:00 Rostelserver sshd-session[4374]: Received disconnect from 192.168.56.1 port 62678:11: disconnected by user
+2026-10-10T20:31:52.631137+03:00 Rostelserver sshd-session[4374]: Disconnected from user kali 192.168.56.1 port 62678
+2026-10-10T20:31:52.631737+03:00 Rostelserver sshd-session[4325]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:31:52.644119+03:00 Rostelserver systemd-logind[994]: Session 28 logged out. Waiting for processes to exit.
+2026-10-10T20:31:52.645234+03:00 Rostelserver systemd-logind[994]: Removed session 28.
+2026-10-10T20:31:54.808736+03:00 Rostelserver sshd-session[4378]: Accepted publickey for kali from 192.168.56.1 port 62679 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:31:54.811710+03:00 Rostelserver sshd-session[4378]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:31:54.825872+03:00 Rostelserver systemd-logind[994]: New session '29' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:31:55.011840+03:00 Rostelserver sshd-session[4427]: Received disconnect from 192.168.56.1 port 62679:11: disconnected by user
+2026-10-10T20:31:55.012942+03:00 Rostelserver sshd-session[4427]: Disconnected from user kali 192.168.56.1 port 62679
+2026-10-10T20:31:55.013175+03:00 Rostelserver sshd-session[4378]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:31:55.028025+03:00 Rostelserver systemd-logind[994]: Session 29 logged out. Waiting for processes to exit.
+2026-10-10T20:31:55.030400+03:00 Rostelserver systemd-logind[994]: Removed session 29.
+2026-10-10T20:31:57.201884+03:00 Rostelserver sshd-session[4431]: Accepted publickey for kali from 192.168.56.1 port 62680 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:31:57.204169+03:00 Rostelserver sshd-session[4431]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:31:57.217714+03:00 Rostelserver systemd-logind[994]: New session '30' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:31:57.429408+03:00 Rostelserver sshd-session[4480]: Received disconnect from 192.168.56.1 port 62680:11: disconnected by user
+2026-10-10T20:31:57.430460+03:00 Rostelserver sshd-session[4480]: Disconnected from user kali 192.168.56.1 port 62680
+2026-10-10T20:31:57.430944+03:00 Rostelserver sshd-session[4431]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:31:57.442882+03:00 Rostelserver systemd-logind[994]: Session 30 logged out. Waiting for processes to exit.
+2026-10-10T20:31:57.445553+03:00 Rostelserver systemd-logind[994]: Removed session 30.
+2026-10-10T20:32:08.546854+03:00 Rostelserver sshd-session[4491]: Accepted publickey for kali from 192.168.56.1 port 62683 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:32:08.550001+03:00 Rostelserver sshd-session[4491]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:32:08.564270+03:00 Rostelserver systemd-logind[994]: New session '31' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:32:08.789430+03:00 Rostelserver sshd-session[4540]: Received disconnect from 192.168.56.1 port 62683:11: disconnected by user
+2026-10-10T20:32:08.790540+03:00 Rostelserver sshd-session[4540]: Disconnected from user kali 192.168.56.1 port 62683
+2026-10-10T20:32:08.790804+03:00 Rostelserver sshd-session[4491]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:32:08.803874+03:00 Rostelserver systemd-logind[994]: Session 31 logged out. Waiting for processes to exit.
+2026-10-10T20:32:08.807266+03:00 Rostelserver systemd-logind[994]: Removed session 31.
+2026-10-10T20:32:08.947913+03:00 Rostelserver sshd-session[4547]: Accepted publickey for kali from 192.168.56.1 port 62685 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:32:08.951962+03:00 Rostelserver sshd-session[4547]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:32:08.966965+03:00 Rostelserver systemd-logind[994]: New session '32' of user 'kali' with class 'user' and type 'tty'.
+2026-10-10T20:32:09.186903+03:00 Rostelserver sshd-session[4596]: Received disconnect from 192.168.56.1 port 62685:11: disconnected by user
+2026-10-10T20:32:09.187861+03:00 Rostelserver sshd-session[4596]: Disconnected from user kali 192.168.56.1 port 62685
+2026-10-10T20:32:09.188116+03:00 Rostelserver sshd-session[4547]: pam_unix(sshd:session): session closed for user kali
+2026-10-10T20:32:09.203030+03:00 Rostelserver systemd-logind[994]: Session 32 logged out. Waiting for processes to exit.
+2026-10-10T20:32:09.206322+03:00 Rostelserver systemd-logind[994]: Removed session 32.
+2026-10-10T20:32:18.452132+03:00 Rostelserver sshd-session[4615]: Accepted publickey for kali from 192.168.56.1 port 62688 ssh2: ED25519 SHA256:4uIgRWLWzWH74yigk6b93nvCGYe5tq1qNbe0rLdjouM
+2026-10-10T20:32:18.457169+03:00 Rostelserver sshd-session[4615]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-10-10T20:32:18.471229+03:00 Rostelserver systemd-logind[994]: New session '33' of user 'kali' with class 'user' and type 'tty'.

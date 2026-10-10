@@ -52,3 +52,9 @@
 ## Week 3 Day 5 - End-to-end
 - victim/tests/test_pipeline.py: saved logs and a growing file with split lines replayed through Tailer + parser give the expected events
 - benign-02.log is not clean either: it holds an invalid-user attempt and 4 human password typos (user saitama). Useful as a false-positive case for Week 4, not as a benign baseline
+
+## Week 3 follow-ups
+- Captured victim/logs/benign-03.log (167 lines, 21 key logins, no failures) as the clean baseline
+- Added .gitattributes (LF line endings)
+- Port 80: nginx is the only listener; apache2 is installed but disabled and inactive, so no conflict
+- VM stability: victim up 4+ hours without crashes; host runs Hyper-V/VBS under VirtualBox; no host changes made

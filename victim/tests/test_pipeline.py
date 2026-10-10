@@ -49,6 +49,12 @@ class PipelineTest(unittest.TestCase):
         users = Counter(e.user for e in replay(path) if e.event_type == SSH_AUTH_FAIL)
         self.assertEqual(users, Counter({"saitama": 4, "test-user": 1}))
 
+    def test_benign_03_is_clean(self):
+        # The only truly benign sample: key-based logins by the lab user, no failures.
+        # Note: mostly rapid automated logins, so it is a failure baseline, not a model of idle human use.
+        events = replay(os.path.join(LOGS, "benign-03.log"))
+        self.assertEqual(Counter(e.event_type for e in events), Counter({SSH_LOGIN_OK: 21}))
+
     def test_events_are_in_time_order(self):
         events = replay(os.path.join(LOGS, "ssh-bruteforce-01.log"))
         self.assertEqual([e.ts for e in events], sorted(e.ts for e in events))

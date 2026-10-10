@@ -1,6 +1,6 @@
 # SentinelAI Project Guide
 
-*Last updated: 2026-10-10, end of Week 3. Updated at the end of every week; see the progress log at the bottom.*
+*Last updated: 2026-10-10, end of Week 3 (with follow-ups). Updated at the end of every week; see the progress log at the bottom.*
 
 This guide explains what the project is, how the pieces fit together, what each file does, and why certain decisions were made. It is written so you can read it cold, without having followed the code as it was written.
 
@@ -89,6 +89,7 @@ Real captured logs. They are test fixtures now and become labelled datasets for 
 | `nginx-other-01.log` | Status 405 (POST, DELETE), HEAD, a query string, a malformed request (400), a quoted User-Agent. |
 | `benign-01.log` | **Contaminated.** Meant as normal activity, but 44 of its 50 lines overlap the brute-force log. |
 | `benign-02.log` | **Contaminated.** Holds one invalid-user attempt and four human password typos (user `saitama`). Useful as a false-positive case, not as a clean baseline. |
+| `benign-03.log` | **The clean baseline.** 167 lines, 21 successful key-based logins, no failures. Mostly rapid automated logins, so it covers "no failures", not idle human behaviour. |
 
 ### Tests (`victim/tests/`)
 | File | Checks |
@@ -153,11 +154,10 @@ The VMs have no internet by default. To pull from GitHub on a VM, toggle its NAT
 
 ## 8. Known issues and open items
 
-1. No clean benign log exists. Capture one (only cron and a normal login, no failures) before the detector is tested for false positives.
-2. Git warns about LF/CRLF line endings. A `.gitattributes` would fix it.
-3. Week 1 leftovers from the plan: the port-80 conflict and VM stability (Hyper-V / Virtual Machine Platform).
-4. Open questions from the plan: the supervisor's department rules (Q1) and whether ML plus an LLM counts as the required AI (Q6).
-5. `~/sentinel-scratch` on the victim is a scratch copy used for test runs and can be deleted.
+1. Open questions that only the project owner can answer, both overdue (the plan wanted them by Week 2): Q1, the supervisor's name and the department's rules (writing guide, forms, jury, similarity threshold, report language, interim report, ethics form, IP and AI-use policy, dates); Q6, whether the supervisor accepts an ML scorer plus LLM triage plus chatbot as the required AI.
+2. VM stability. The host runs Windows virtualization (Hyper-V / virtualization-based security) underneath VirtualBox, the plan's suspected cause of earlier crashes. The victim has been stable (up more than 4 hours), so nothing was changed. If crashes return, disabling Virtual Machine Platform / WSL on the host is the plan's fix; that is a host security setting and a reboot, so it is the owner's call. Cosmetic boot messages on the victim: a graphics driver complaint (`vmwgfx`) and a `systemd-networkd-wait-online` timeout (a slower boot when the NAT adapter is down).
+3. `~/sentinel-scratch` on the victim is a scratch copy used for test runs and can be deleted.
+4. Resolved in Week 3: port 80 (nginx is the only listener; Apache is installed but disabled), the clean benign log, and line endings (`.gitattributes`).
 
 ## 9. Glossary
 
@@ -179,3 +179,4 @@ The VMs have no internet by default. To pull from GitHub on a VM, toggle its NAT
 |---|---|
 | 2026-10-03 | Week 1 complete: lab, victim services, attack scripts, labelled logs, first prototypes, GitHub repo. Repo reorganised into `attacker/` and `victim/`. |
 | 2026-10-10 | Week 3 complete: `tailer.py`, `events.py`, `parser.py` (SSH and nginx), ADR-001, 34 tests passing on Windows and the victim VM. Found that both benign samples are contaminated. |
+| 2026-10-10 | Week 3 follow-ups: clean baseline `benign-03.log` captured, `.gitattributes` added, port 80 confirmed free of conflict, VM stability assessed. |
