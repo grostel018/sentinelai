@@ -1,0 +1,7 @@
+2026-10-10T19:36:58.755021+03:00 Rostelserver sshd-session[2648]: Invalid user nosuchuser from 192.168.56.20 port 38932
+2026-10-10T19:37:11.260779+03:00 Rostelserver sshd-session[2648]: Failed password for invalid user nosuchuser from 192.168.56.20 port 38932 ssh2
+2026-10-10T19:37:25.483703+03:00 Rostelserver sshd-session[2648]: Connection closed by invalid user nosuchuser 192.168.56.20 port 38932 [preauth]
+2026-10-10T19:43:02.182496+03:00 Rostelserver sshd-session[2727]: Invalid user test-user from 192.168.56.20 port 53844
+2026-10-10T19:43:08.135717+03:00 Rostelserver sshd-session[2727]: Failed password for invalid user test-user from 192.168.56.20 port 53844 ssh2
+2026-10-10T19:43:15.872031+03:00 Rostelserver sshd-session[2727]: Connection closed by invalid user test-user 192.168.56.20 port 53844 [preauth]
+2026-10-10T19:46:53.026192+03:00 Rostelserver sudo: kali : TTY=/dev/pts/0 ; PWD=/home/kali/sentinelai ; USER=root ; COMMAND=/usr/bin/grep -i invalid user /var/log/auth.log

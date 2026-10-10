@@ -18,7 +18,7 @@
 
 ## Log format facts
 - Timestamps are ISO8601 with offset: `2026-10-03T12:50:57.979+03:00`; auth events come from `sshd-session[pid]`.
-- Failure signal is the PAM line: `pam_unix(sshd:auth): authentication failure; ... rhost=<ip>  user=<name>`.
+- Failure signal is `Failed password for [invalid user] <user> from <ip> port <n> ssh2`, one per attempt. The PAM `authentication failure` line is logged too, so the parser ignores it to avoid double counting. Non-existent users also log `Invalid user <user> from <ip> port <n>`.
 - Success: `Accepted password for <user> from <ip> port <n> ssh2`.
 - nginx: combined access-log format (see `victim/logs/recon-01.log`).
 

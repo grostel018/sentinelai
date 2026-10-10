@@ -25,7 +25,8 @@ Parsers return `None` for lines they do not recognise (cron, systemd and so on).
 - One shape lets the detector, the database and the replay tool treat both logs the same way.
 - Timezone-aware timestamps keep sliding-window math correct.
 - Keeping `raw` makes every alert traceable and lets tests compare against real lines.
-- `ssh_auth_fail` covers both the PAM line and `Failed password`. In this journald setup the PAM line is the real signal, so the detector must not key on one wording.
+- `ssh_auth_fail` is emitted only from `Failed password` lines. Each failed attempt also logs a PAM `authentication failure` line (same pid), so the parser ignores the PAM line; counting both would double every attempt.
+- An attempt on a non-existent user logs `Invalid user` and `Failed password for invalid user`. These become `ssh_invalid_user` and `ssh_auth_fail`, so the detector must count threshold hits on `ssh_auth_fail` only and treat `ssh_invalid_user` as a separate signal.
 
 ## Consequences
 - Adding a log source means adding a parser and event types, not changing the detector.
