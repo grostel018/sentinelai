@@ -19,6 +19,8 @@ import sqlite3
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import assistant as assistant_mod
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -62,6 +64,7 @@ def state(conn, now):
 
 class Handler(BaseHTTPRequestHandler):
     db_path = None
+    llm_config = {}
 
     def _send(self, code, body, ctype):
         data = body.encode() if isinstance(body, str) else body
@@ -70,6 +73,26 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+
+    def do_POST(self):
+        if self.path.split("?")[0] != "/api/ask":
+            return self._send(404, "not found", "text/plain")
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            question = json.loads(self.rfile.read(length) or b"{}").get("question", "")
+        except (ValueError, TypeError):
+            return self._send(400, json.dumps({"error": "bad request"}), "application/json")
+        if not isinstance(question, str) or not question.strip():
+            return self._send(400, json.dumps({"error": "empty question"}), "application/json")
+        try:
+            conn = open_ro(self.db_path)   # read-only: the assistant can never change anything
+            try:
+                result = assistant_mod.Assistant(conn, llm_config=self.llm_config).ask(question[:500])
+            finally:
+                conn.close()
+            self._send(200, json.dumps(result), "application/json")
+        except sqlite3.Error as e:
+            self._send(503, json.dumps({"error": str(e)}), "application/json")
 
     def do_GET(self):
         if self.path.split("?")[0] == "/api/state":
@@ -126,6 +149,15 @@ PAGE = """<!doctype html><html lang=en><meta charset=utf-8>
  <section><h2>Blocked IPs</h2><table id=blocked><tbody></tbody></table><div class=empty id=blocked-e>none</div></section>
  <section><h2>Incidents</h2><table id=incidents><tbody></tbody></table><div class=empty id=incidents-e>none yet</div></section>
  <section style=grid-column:1/-1><h2>Recent events</h2><table id=events><tbody></tbody></table></section>
+ <section style=grid-column:1/-1>
+   <h2>Ask the AI assistant</h2>
+   <div id=chat style="padding:10px;max-height:240px;overflow:auto"></div>
+   <div style="display:flex;gap:8px;padding:10px;border-top:1px solid #222733">
+     <input id=q placeholder="e.g. why was 192.168.56.20 blocked?  ·  who is the top attacker?"
+            style="flex:1;padding:8px;background:#0f1115;color:#e6e6e6;border:1px solid #2a2f3a;border-radius:6px">
+     <button id=send style="padding:8px 16px;background:#1f6feb;color:#fff;border:0;border-radius:6px;cursor:pointer">Ask</button>
+   </div>
+ </section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -146,6 +178,22 @@ async function tick(){
    cell(e.event_type),cell(e.src_ip,'mono'),cell(e.user||e.path||''),cell(e.status||'')])));
 }
 tick();setInterval(tick,2000);
+
+const chat=$('chat'),qbox=$('q'),send=$('send');
+function bubble(who,text,cls){const d=document.createElement('div');d.style.margin='6px 0';
+  const b=document.createElement('span');b.textContent=who+': ';b.style.color='#8ab4f8';b.style.fontWeight='600';
+  const t=document.createElement('span');t.textContent=text;if(cls)t.className=cls;
+  d.appendChild(b);d.appendChild(t);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return t}
+async function ask(){
+  const q=qbox.value.trim();if(!q)return;qbox.value='';bubble('You',q);
+  const pending=bubble('AI','thinking…','src');send.disabled=true;
+  try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+    const d=await r.json();pending.textContent=d.answer||d.error||'(no answer)';pending.className='';
+    if(d.source)bubble('',' ['+d.source+']','src');
+  }catch(e){pending.textContent='assistant offline';pending.className='stale'}
+  send.disabled=false;qbox.focus();
+}
+send.onclick=ask;qbox.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
 </script>
 </html>"""
 

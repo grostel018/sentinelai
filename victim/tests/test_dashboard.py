@@ -113,3 +113,52 @@ class HttpTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AskEndpointTest(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        path = os.path.join(self.tmp.name, "d.db")
+        seed(path)
+        dashboard.Handler.db_path = path
+        dashboard.Handler.llm_config = {"backend": "ollama", "ollama_host": "http://127.0.0.1:9",
+                                        "timeout_seconds": 1}  # unreachable -> fallback
+        self.srv = ThreadingHTTPServer(("127.0.0.1", 0), dashboard.Handler)
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.base = f"http://127.0.0.1:{self.srv.server_port}"
+
+    def tearDown(self):
+        self.srv.shutdown(); self.srv.server_close()
+
+    def post(self, obj):
+        import urllib.request
+        req = urllib.request.Request(self.base + "/api/ask", data=json.dumps(obj).encode(),
+                                     headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return r.status, json.loads(r.read())
+
+    def test_ask_returns_answer_via_fallback(self):
+        status, data = self.post({"question": "who is the top attacker?"})
+        self.assertEqual(status, 200)
+        self.assertEqual(data["source"], "fallback")
+        self.assertIn("192.168.56.20", data["answer"])
+
+    def test_empty_question_rejected(self):
+        import urllib.error
+        with self.assertRaises(urllib.error.HTTPError) as cm:
+            self.post({"question": "   "})
+        self.assertEqual(cm.exception.code, 400)
+
+    def test_ask_is_read_only(self):
+        # The assistant uses a read-only connection, so the DB is never modified by asking.
+        def count():
+            c = db.connect(dashboard.Handler.db_path)
+            try:
+                return c.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+            finally:
+                c.close()
+        before = count()
+        self.post({"question": "status?"})
+        self.assertEqual(before, count())
