@@ -25,7 +25,7 @@ class PipelineTest(unittest.TestCase):
         conn = db.connect()
         seen = []
         p = sentinel.Pipeline(conn, Detector(sentinel.load_config()["detector"]),
-                              on_incident=lambda inc, i: seen.append((inc.kind, i)))
+                              on_incident=lambda inc, i, ml=None: seen.append((inc.kind, i)))
         return conn, p, seen
 
     def test_replay_stores_events_and_incidents(self):
@@ -55,7 +55,7 @@ class PipelineTest(unittest.TestCase):
             dbfile = os.path.join(d, "t.db")
             out = subprocess.run(
                 [sys.executable, os.path.join(VICTIM, "sentinel.py"), "--db", dbfile,
-                 "--no-llm", "--replay", log("ssh-bruteforce-01.log")],
+                 "--no-llm", "--no-ml", "--replay", log("ssh-bruteforce-01.log")],
                 capture_output=True, text=True, timeout=30)
             self.assertEqual(out.returncode, 0, out.stderr)
             lines = [json.loads(l) for l in out.stdout.splitlines()]

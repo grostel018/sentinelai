@@ -130,3 +130,8 @@ def list_actions(conn, limit=100):
 def set_triage(conn, incident_id, result):
     conn.execute("UPDATE incidents SET llm_summary = ? WHERE id = ?", (json.dumps(result), incident_id))
     conn.commit()
+
+
+def set_ml_score(conn, incident_id, score):
+    conn.execute("UPDATE incidents SET ml_score = ? WHERE id = ?", (score, incident_id))
+    conn.commit()

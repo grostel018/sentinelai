@@ -21,7 +21,10 @@ import time
 import tomllib
 
 import db
+import ml
 from detector import Detector
+from envload import load_env
+from ml_detector import MLDetector
 from parser import parse_line
 from responder import Responder
 from reconcile import reconcile
@@ -46,20 +49,24 @@ def incident_dict(inc, incident_id=None):
 
 
 class Pipeline:
-    def __init__(self, conn, detector, on_incident=None):
+    def __init__(self, conn, detector, ml_detector=None, on_incident=None):
         self.conn = conn
         self.detector = detector
-        self.on_incident = on_incident or (lambda inc, incident_id: None)
+        self.ml_detector = ml_detector
+        self.on_incident = on_incident or (lambda inc, incident_id, ml_score: None)
         self.events = 0
         self.incidents = []
 
     def feed_event(self, event):
         db.insert_event(self.conn, event)
         self.events += 1
-        for inc in self.detector.feed(event):
+        ml_incidents, ml_score = (self.ml_detector.feed(event) if self.ml_detector else ([], None))
+        for inc in list(self.detector.feed(event)) + ml_incidents:
             incident_id = db.insert_incident(self.conn, inc)
+            if ml_score is not None:
+                db.set_ml_score(self.conn, incident_id, ml_score)
             self.incidents.append(inc)
-            self.on_incident(inc, incident_id)
+            self.on_incident(inc, incident_id, ml_score)
 
     def feed_line(self, line):
         event = parse_line(line)
@@ -73,7 +80,7 @@ def announce(inc, incident_id):
 
 def make_handler(conn, responder, triager):
     """Incident -> block decision -> LLM explanation. Blocking happens first so a slow LLM never delays it."""
-    def handle(inc, incident_id):
+    def handle(inc, incident_id, ml_score=None):
         record = responder.respond(inc)
         db.insert_action(conn, incident_id, record, time.time())
         triage = triager.triage(inc) if triager else None
@@ -81,6 +88,8 @@ def make_handler(conn, responder, triager):
             db.set_triage(conn, incident_id, triage)
         out = incident_dict(inc, incident_id)
         out["response"] = {k: record[k] for k in ("decision", "ttl", "ok", "reason", "detail")}
+        if ml_score is not None:
+            out["ml_score"] = round(ml_score, 3)
         if triage:
             out["triage"] = triage
         print(json.dumps(out), flush=True)
@@ -121,12 +130,15 @@ def main(argv=None):
     ap.add_argument("--follow", action="append", metavar="FILE", help="watch a live log (repeatable)")
     ap.add_argument("--config", help="path to config.toml")
     ap.add_argument("--db", help="database path (overrides config)")
+    ap.add_argument("--stdin", action="store_true", help="read log lines from standard input (live stream)")
     ap.add_argument("--no-block", action="store_true", help="detect and explain, never change the firewall")
     ap.add_argument("--no-llm", action="store_true", help="skip the LLM; use cached or template explanations")
+    ap.add_argument("--no-ml", action="store_true", help="skip the ML anomaly scorer")
     args = ap.parse_args(argv)
-    if bool(args.replay) == bool(args.follow):
-        ap.error("give exactly one of --replay or --follow")
+    if sum(bool(x) for x in (args.replay, args.follow, args.stdin)) != 1:
+        ap.error("give exactly one of --replay, --follow or --stdin")
 
+    load_env()
     cfg = load_config(args.config)
     conn = db.connect(args.db or cfg["paths"]["db"])
     resp_cfg = dict(cfg.get("response", {}))
@@ -137,9 +149,21 @@ def main(argv=None):
         llm_cfg["enabled"] = False
     if llm_cfg.get("cache_path") and not os.path.isabs(llm_cfg["cache_path"]):
         llm_cfg["cache_path"] = os.path.join(HERE, llm_cfg["cache_path"])
+    ml_detector = None
+    if not args.no_ml:
+        ml_cfg = dict(cfg.get("ml", {}))
+        model_path = ml_cfg.pop("model_path", "model/sentinel_iforest.joblib")
+        if not os.path.isabs(model_path):
+            model_path = os.path.join(HERE, model_path)
+        model = ml.load(model_path)
+        if model is not None:
+            ml_detector = MLDetector(model, ml_cfg)
+        else:
+            print(f"[sentinel] ML scorer off (no model/sklearn at {model_path})", file=sys.stderr)
+
     responder = Responder(resp_cfg)
     handler = make_handler(conn, responder, Triager(llm_cfg))
-    pipeline = Pipeline(conn, Detector(cfg["detector"]), on_incident=handler)
+    pipeline = Pipeline(conn, Detector(cfg["detector"]), ml_detector=ml_detector, on_incident=handler)
 
     try:
         if args.replay:
@@ -147,10 +171,15 @@ def main(argv=None):
             print(f"[sentinel] replayed {pipeline.events} events, {len(pipeline.incidents)} incidents",
                   file=sys.stderr)
         else:
-            print(f"[sentinel] following {', '.join(args.follow)}; Ctrl-C to stop", file=sys.stderr)
             summary = reconcile(conn, responder, time.time())
             print(f"[sentinel] startup check: {json.dumps(summary)}", file=sys.stderr, flush=True)
-            follow(args.follow, pipeline)
+            if args.stdin:
+                print("[sentinel] reading log lines from stdin; Ctrl-C to stop", file=sys.stderr, flush=True)
+                for line in sys.stdin:
+                    pipeline.feed_line(line.rstrip("\n"))
+            else:
+                print(f"[sentinel] following {', '.join(args.follow)}; Ctrl-C to stop", file=sys.stderr)
+                follow(args.follow, pipeline)
     except FileNotFoundError as e:
         sys.exit(f"[ERROR] log file not found: {e.filename}")
     except PermissionError as e:

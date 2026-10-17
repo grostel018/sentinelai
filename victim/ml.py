@@ -43,9 +43,12 @@ class Model:
         return [-v for v in self.forest.decision_function(x)]
 
     def score(self, events):
-        """Return (risk, is_anomaly) for one IP's events. risk rises with suspicion."""
+        """Return (risk, is_anomaly). risk is 0..1 for display (0.5 at the decision threshold),
+        rising with suspicion; is_anomaly is the raw-score decision."""
+        import math
         raw = self._raw([extract(events)])[0]
-        return float(raw), bool(raw >= self.threshold)
+        risk = 1.0 / (1.0 + math.exp(-25.0 * (raw - self.threshold)))
+        return float(risk), bool(raw >= self.threshold)
 
     def score_vectors(self, vectors):
         return self._raw(vectors)

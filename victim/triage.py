@@ -39,6 +39,9 @@ _TEMPLATES = {
                   "of the web server.", "low", "monitor"),
     "recon_and_bruteforce": ("The same address scanned the web server and then attacked SSH, which suggests a "
                              "deliberate multi-stage intrusion attempt.", "high", "block_temporarily"),
+    "ml_anomaly": ("The anomaly model flagged this source's behaviour as unusual even though no fixed rule "
+                   "threshold was crossed, which is consistent with a slow or stealthy attack.", "medium",
+                   "investigate"),
 }
 _FALLBACK = ("Unrecognised incident type; review the evidence manually.", "medium", "investigate")
 
@@ -99,13 +102,15 @@ def ollama_generate(prompt, host, model, timeout):
 
 class Triager:
     def __init__(self, cfg=None, generate=None):
+        import llm
         cfg = cfg or {}
         self.enabled = cfg.get("enabled", True)
-        self.host = cfg.get("host", "http://localhost:11434")
-        self.model = cfg.get("model", "qwen2.5-coder:7b")
-        self.timeout = cfg.get("timeout_seconds", 20)
         self.cache_path = cfg.get("cache_path")
-        self._generate = generate or (lambda prompt: ollama_generate(prompt, self.host, self.model, self.timeout))
+        backend = cfg.get("backend", "ollama")
+        self.model = cfg.get("openrouter_model" if backend == "openrouter" else "ollama_model",
+                             cfg.get("model", "local"))
+        llm_cfg = {k: v for k, v in cfg.items() if k in llm.DEFAULTS}
+        self._generate = generate or (lambda prompt: llm.generate(prompt, llm_cfg, fmt=SCHEMA))
         self._cache = self._load_cache()
 
     def _load_cache(self):

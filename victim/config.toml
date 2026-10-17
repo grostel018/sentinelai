@@ -40,7 +40,16 @@ web_recon = 120
 [llm]
 # Advisory explanation only. Order: cache -> model -> built-in template (works offline).
 enabled = true
-host = "http://localhost:11434"
-model = "qwen2.5-coder:7b"
+backend = "ollama"                 # "ollama" (local) or "openrouter" (hosted; needs OPENROUTER_API_KEY)
+ollama_host = "http://localhost:11434"
+ollama_model = "qwen2.5-coder:7b"
+openrouter_model = "meta-llama/llama-3.3-8b-instruct:free"
 timeout_seconds = 20
 cache_path = "triage_cache.json"
+
+[ml]
+# Advisory anomaly scorer. Flags slow attacks that stay under the rule thresholds.
+model_path = "model/sentinel_iforest.joblib"
+window_seconds = 120
+min_events = 3
+cooldown_seconds = 120

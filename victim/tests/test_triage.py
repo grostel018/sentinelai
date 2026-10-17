@@ -115,38 +115,31 @@ class CacheTest(unittest.TestCase):
             self.assertEqual(triage.Triager({"cache_path": path}, generate=Recorder(GOOD)).triage(incident())["source"], "llm")
 
 
-class OllamaTransportTest(unittest.TestCase):
-    def test_request_shape_and_response_parsing(self):
-        seen = {}
-
+class TransportTest(unittest.TestCase):
+    # The LLM HTTP transport itself is covered by test_llm.py; here we only check that
+    # Triager routes through the unified client and falls back when it is unreachable.
+    def test_real_llm_via_fake_ollama(self):
         class H(http.server.BaseHTTPRequestHandler):
             def do_POST(self):
-                seen["path"] = self.path
-                seen["body"] = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                self.rfile.read(int(self.headers["Content-Length"]))
                 out = json.dumps({"response": json.dumps(GOOD)}).encode()
-                self.send_response(200)
-                self.send_header("Content-Length", str(len(out)))
-                self.end_headers()
+                self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers()
                 self.wfile.write(out)
 
-            def log_message(self, *a):
-                pass
+            def log_message(self, *a): pass
 
         srv = http.server.HTTPServer(("127.0.0.1", 0), H)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         try:
-            r = triage.Triager({"host": f"http://127.0.0.1:{srv.server_port}", "model": "m"}).triage(incident())
+            r = triage.Triager({"backend": "ollama", "ollama_host": f"http://127.0.0.1:{srv.server_port}",
+                                "ollama_model": "m"}).triage(incident())
         finally:
-            srv.shutdown()
-            srv.server_close()
+            srv.shutdown(); srv.server_close()
         self.assertEqual(r["source"], "llm")
-        self.assertEqual(seen["path"], "/api/generate")
-        self.assertEqual((seen["body"]["model"], seen["body"]["stream"], seen["body"]["format"]),
-                         ("m", False, triage.SCHEMA))
-        self.assertEqual(seen["body"]["options"]["temperature"], 0)
 
     def test_connection_refused_falls_back_quickly(self):
-        r = triage.Triager({"host": "http://127.0.0.1:9", "timeout_seconds": 2}).triage(incident())
+        r = triage.Triager({"backend": "ollama", "ollama_host": "http://127.0.0.1:9",
+                            "timeout_seconds": 2}).triage(incident())
         self.assertEqual(r["source"], "template")
 
 

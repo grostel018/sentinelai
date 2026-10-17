@@ -36,7 +36,7 @@ def state(conn, now):
         return [dict(r) for r in conn.execute(sql, a)]
 
     incidents = rows("SELECT id, kind, src_ip, severity, first_ts, last_ts, count, summary,"
-                     " attack_ids, llm_summary FROM incidents ORDER BY last_epoch DESC, id DESC LIMIT 50")
+                     " attack_ids, ml_score, llm_summary FROM incidents ORDER BY last_epoch DESC, id DESC LIMIT 50")
     for i in incidents:
         i["attack_ids"] = json.loads(i["attack_ids"])
         i["triage"] = json.loads(i["llm_summary"]) if i["llm_summary"] else None
@@ -147,7 +147,7 @@ PAGE = """<!doctype html><html lang=en><meta charset=utf-8>
 </header>
 <main>
  <section><h2>Blocked IPs</h2><table id=blocked><tbody></tbody></table><div class=empty id=blocked-e>none</div></section>
- <section><h2>Incidents</h2><table id=incidents><tbody></tbody></table><div class=empty id=incidents-e>none yet</div></section>
+ <section><h2>Incidents</h2><table id=incidents><thead><tr><th>kind</th><th>source IP</th><th>count</th><th>ML risk</th><th>ATT&CK</th><th>AI explanation</th></tr></thead><tbody></tbody></table><div class=empty id=incidents-e>none yet</div></section>
  <section style=grid-column:1/-1><h2>Recent events</h2><table id=events><tbody></tbody></table></section>
  <section style=grid-column:1/-1>
    <h2>Ask the AI assistant</h2>
@@ -172,8 +172,9 @@ async function tick(){
  fill('blocked',s.blocked.map(b=>row([cell(b.ip,'mono'),cell(mmss(b.remaining),'rem')])));
  fill('incidents',s.incidents.map(i=>{
    const t=i.triage?i.triage.summary+'  ['+i.triage.source+']':'';
+   const ml=(i.ml_score==null)?'':Number(i.ml_score).toFixed(2);
    return row([cell(i.kind.replace(/_/g,' '),'sev-'+i.severity),cell(i.src_ip,'mono'),
-     cell(i.count),cell((i.attack_ids||[]).join(', '),'pill'),cell(t,'src')])}));
+     cell(i.count),cell(ml,'rem'),cell((i.attack_ids||[]).join(', '),'pill'),cell(t,'src')])}));
  fill('events',s.events.slice(0,60).map(e=>row([cell((e.ts||'').slice(11,19),'mono'),cell(e.source),
    cell(e.event_type),cell(e.src_ip,'mono'),cell(e.user||e.path||''),cell(e.status||'')])));
 }
