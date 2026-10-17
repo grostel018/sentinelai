@@ -33,7 +33,7 @@ try {
     Remove-Item $db, "$db-wal", "$db-shm" -ErrorAction SilentlyContinue
     # Dashboard (background)
     Start-Process -WindowStyle Hidden python -ArgumentList @(
-        "victim/dashboard.py", "--db", $db, "--port", "$Port")
+        "victim/dashboard.py", "--db", $db, "--port", "$Port", "--config", "deploy/demo-config.toml")
     Start-Sleep -Seconds 1
     Write-Output "Dashboard: http://127.0.0.1:$Port/   (open this and record it)"
     Write-Output "Pipeline is now following the victim's logs. Run attacks from Kali. Ctrl-C to stop the pipeline."

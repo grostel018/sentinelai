@@ -204,7 +204,17 @@ def main(argv=None):
     ap.add_argument("--db", default=os.path.join(HERE, "sentinel.db"))
     ap.add_argument("--port", type=int, default=8787)
     ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--config", help="config.toml to read the [llm] section from (for the assistant)")
     args = ap.parse_args(argv)
+    try:
+        from envload import load_env
+        load_env()
+    except Exception:
+        pass
+    if args.config:
+        import tomllib
+        with open(args.config, "rb") as f:
+            Handler.llm_config = tomllib.load(f).get("llm", {})
     Handler.db_path = args.db
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"[dashboard] http://{args.host}:{args.port}/  (db {args.db}); Ctrl-C to stop")

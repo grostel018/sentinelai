@@ -18,7 +18,7 @@ DEFAULTS = {
     "ollama_host": "http://localhost:11434",
     "ollama_model": "qwen2.5-coder:7b",
     "openrouter_url": "https://openrouter.ai/api/v1/chat/completions",
-    "openrouter_model": "meta-llama/llama-3.3-8b-instruct:free",
+    "openrouter_model": "google/gemma-4-26b-a4b-it:free",
     "timeout_seconds": 20,
     "temperature": 0.0,
     "max_tokens": 400,
@@ -64,10 +64,21 @@ def _openrouter(prompt, cfg, fmt):
 
 
 def generate(prompt, config=None, fmt=None):
-    """Return model text for the prompt, or raise LLMUnavailable. fmt requests JSON output."""
+    """Return model text for the prompt, or raise LLMUnavailable. fmt requests JSON output.
+
+    With backend "openrouter", if the hosted call fails (e.g. the free tier is rate-limited),
+    it falls back to the local Ollama model before giving up — so the caller only sees
+    LLMUnavailable when BOTH are down, and then uses its cache/template. Disable with
+    fallback_to_ollama = false.
+    """
     cfg = {**DEFAULTS, **(config or {})}
     if cfg["backend"] == "openrouter":
-        return _openrouter(prompt, cfg, fmt)
+        try:
+            return _openrouter(prompt, cfg, fmt)
+        except LLMUnavailable:
+            if cfg.get("fallback_to_ollama", True):
+                return _ollama(prompt, cfg, fmt)
+            raise
     return _ollama(prompt, cfg, fmt)
 
 

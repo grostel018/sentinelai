@@ -32,10 +32,10 @@ web_recon = 120
 
 [llm]
 enabled = true
-backend = "ollama"                 # change to "openrouter" once OPENROUTER_API_KEY is set in victim/.env
+backend = "openrouter"             # hosted model (needs OPENROUTER_API_KEY in victim/.env); falls back to cache/template on rate limits
 ollama_host = "http://localhost:11434"
 ollama_model = "qwen2.5-coder:7b"
-openrouter_model = "meta-llama/llama-3.3-8b-instruct:free"
+openrouter_model = "google/gemma-4-26b-a4b-it:free"
 timeout_seconds = 20
 cache_path = "triage_cache.json"
 

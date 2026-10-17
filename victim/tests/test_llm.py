@@ -60,7 +60,7 @@ class OpenRouterBackendTest(unittest.TestCase):
 
     def test_missing_key_raises_unavailable(self):
         with self.assertRaises(llm.LLMUnavailable):
-            llm.generate("hi", {"backend": "openrouter"})
+            llm.generate("hi", {"backend": "openrouter", "fallback_to_ollama": False})
         self.assertFalse(llm.available({"backend": "openrouter"}))
 
     def test_sends_bearer_key_and_parses_choice(self):
@@ -88,6 +88,35 @@ class OpenRouterBackendTest(unittest.TestCase):
         self.assertEqual(seen["body"]["messages"][0]["content"], "hi")
         self.assertTrue(llm.available({"backend": "openrouter"}))
 
+
+class FallbackChainTest(unittest.TestCase):
+    """openrouter failing should fall back to local ollama before giving up."""
+    def setUp(self):
+        self._saved = os.environ.pop("OPENROUTER_API_KEY", None)
+
+    def tearDown(self):
+        if self._saved is not None:
+            os.environ["OPENROUTER_API_KEY"] = self._saved
+
+    def test_openrouter_missing_key_falls_back_to_ollama(self):
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers["Content-Length"]))
+                out = json.dumps({"response": "from-ollama"}).encode()
+                self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers()
+                self.wfile.write(out)
+            def log_message(self, *a): pass
+        s = FakeServer(H)
+        try:
+            text = llm.generate("hi", {"backend": "openrouter",
+                                       "ollama_host": f"http://127.0.0.1:{s.port}"})
+        finally:
+            s.stop()
+        self.assertEqual(text, "from-ollama")   # openrouter had no key -> fell back
+
+    def test_fallback_can_be_disabled(self):
+        with self.assertRaises(llm.LLMUnavailable):
+            llm.generate("hi", {"backend": "openrouter", "fallback_to_ollama": False})
 
 if __name__ == "__main__":
     unittest.main()
