@@ -10,5 +10,5 @@ victim/triage_cache.json*
 *.db-wal
 *.db-shm
 victim/model/
-*.log
 debug.log
+!victim/logs/*.log
