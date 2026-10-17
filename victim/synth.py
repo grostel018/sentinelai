@@ -1,0 +1,128 @@
+"""
+synth.py — generate synthetic Event streams for training and evaluation.
+
+Real captured logs are limited (one Hydra run, one GoBuster run). To train and test the
+ML scorer we also need controlled variety: fast and slow brute force, enumeration, web
+scanning, and realistic benign traffic. Every generator is seeded, so datasets are
+reproducible and the report can state exactly how they were made.
+
+These are LABELLED groups: each generator returns a list of Events from one source IP,
+tagged benign or attack by the caller (see mldata.py).
+"""
+
+import random
+from datetime import datetime, timedelta, timezone
+
+from events import (Event, SSH, NGINX, SSH_AUTH_FAIL, SSH_INVALID_USER, SSH_LOGIN_OK, HTTP_REQUEST)
+
+TZ = timezone(timedelta(hours=3))
+BASE = datetime(2026, 10, 1, 12, 0, 0, tzinfo=TZ)
+COMMON_USERS = ["admin", "root", "test", "user", "oracle", "postgres", "ubuntu", "git", "ftp"]
+
+
+def _ssh(ts, etype, ip, user):
+    return Event(ts=ts, source=SSH, event_type=etype, src_ip=ip, user=user, host="victim", raw="synth")
+
+
+def _http(ts, ip, status, path="/x"):
+    return Event(ts=ts, source=NGINX, event_type=HTTP_REQUEST, src_ip=ip, method="GET",
+                 path=path, status=status, raw="synth")
+
+
+def ssh_bruteforce(rng, ip, start=BASE, n=None, gap=None, jitter=0.1):
+    """Fast automated password guessing: many failures, one user, short regular gaps."""
+    n = n or rng.randint(8, 40)
+    gap = gap if gap is not None else rng.uniform(0.2, 1.5)
+    user = rng.choice(COMMON_USERS)
+    t = start
+    out = []
+    for _ in range(n):
+        out.append(_ssh(t, SSH_AUTH_FAIL, ip, user))
+        t += timedelta(seconds=max(0.05, gap + rng.uniform(-jitter, jitter)))
+    return out
+
+
+def ssh_slow_bruteforce(rng, ip, start=BASE, n=None):
+    """Stealthier guessing: fewer attempts, longer gaps (the known hard case)."""
+    n = n or rng.randint(5, 10)
+    user = rng.choice(COMMON_USERS)
+    t = start
+    out = []
+    for _ in range(n):
+        out.append(_ssh(t, SSH_AUTH_FAIL, ip, user))
+        t += timedelta(seconds=rng.uniform(6, 13))
+    return out
+
+
+def ssh_user_enum(rng, ip, start=BASE, n=None):
+    """Trying many different non-existent usernames."""
+    n = n or rng.randint(5, 25)
+    t = start
+    out = []
+    for i in range(n):
+        out.append(_ssh(t, SSH_INVALID_USER, ip, f"{rng.choice(COMMON_USERS)}{rng.randint(1, 99)}"))
+        t += timedelta(seconds=rng.uniform(0.3, 2.0))
+    return out
+
+
+def web_recon(rng, ip, start=BASE, n=None):
+    """Directory scanning: many 404s in a burst."""
+    n = n or rng.randint(10, 60)
+    t = start
+    out = []
+    for _ in range(n):
+        status = 404 if rng.random() < 0.9 else 200
+        out.append(_http(t, ip, status, f"/{rng.randint(0, 99999):05d}"))
+        t += timedelta(seconds=rng.uniform(0.05, 0.4))
+    return out
+
+
+def benign_login(rng, ip, start=BASE):
+    """A real user: one or two successful logins, maybe a single typo, spread out."""
+    t = start
+    out = []
+    if rng.random() < 0.3:
+        out.append(_ssh(t, SSH_AUTH_FAIL, ip, "kali"))      # one mistyped password
+        t += timedelta(seconds=rng.uniform(2, 8))
+    for _ in range(rng.randint(1, 3)):
+        out.append(_ssh(t, SSH_LOGIN_OK, ip, "kali"))
+        t += timedelta(seconds=rng.uniform(5, 40))
+    return out
+
+
+def benign_web(rng, ip, start=BASE):
+    """A browser or health check: mostly 200s, the odd 404, slow."""
+    t = start
+    out = []
+    for _ in range(rng.randint(2, 8)):
+        status = 200 if rng.random() < 0.85 else 404
+        out.append(_http(t, ip, status, rng.choice(["/", "/index.html", "/about", "/favicon.ico"])))
+        t += timedelta(seconds=rng.uniform(1, 20))
+    return out
+
+
+ATTACK = {"ssh_bruteforce": ssh_bruteforce, "ssh_slow_bruteforce": ssh_slow_bruteforce,
+          "ssh_user_enum": ssh_user_enum, "web_recon": web_recon}
+BENIGN = {"benign_login": benign_login, "benign_web": benign_web}
+
+
+def labelled_dataset(seed=1, attack_each=60, benign_each=120):
+    """Return (groups, labels): groups are lists of Events, labels are 1 for attack, 0 for benign.
+    A fresh RNG and spaced-out IPs keep every run reproducible."""
+    rng = random.Random(seed)
+    groups, labels = [], []
+
+    def add(gen, count, label):
+        for i in range(count):
+            ip = f"10.{label}.{i // 256}.{i % 256}"
+            start = BASE + timedelta(minutes=rng.randint(0, 100000))
+            g = gen(rng, ip, start=start)
+            if g:
+                groups.append(g)
+                labels.append(label)
+
+    for gen in ATTACK.values():
+        add(gen, attack_each, 1)
+    for gen in BENIGN.values():
+        add(gen, benign_each, 0)
+    return groups, labels
