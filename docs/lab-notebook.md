@@ -71,3 +71,10 @@
 - Held-out eval: rules P/R 1.00/1.00; ml 0.91/0.93 (FPR 0.10); fused 0.91/1.00. Rules win on threshold-shaped synthetic attacks; ML value is stealth attacks (next step)
 - ML advisory only; sklearn on desktop (3.12), not on victim (3.14) so live scoring off there
 - Updated docs/project-guide.md for the full MVP
+
+## Stealth evaluation (2026-10-17)
+- Added ssh_stealth_bruteforce (gaps 20-45s, stays under burst+sustained thresholds) + stealth_dataset
+- evaluate.py now reports 3 scenarios: normal, synthetic stealth, real capture
+- Synthetic stealth: rules recall 0.00, ML recall 1.00 -> the case for ML
+- Real capture slow-attack-real-01.log: 8 real "Invalid user ghost*" attempts ~22s apart from host; rules 2/3, ML 0/3 (22s still fit the enum rule) -> rules and ML complementary, reported honestly
+- Demo will be recorded from the desktop (where sklearn/LLM run), not live on the Swift
