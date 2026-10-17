@@ -58,3 +58,9 @@
 - Added .gitattributes (LF line endings)
 - Port 80: nginx is the only listener; apache2 is installed but disabled and inactive, so no conflict
 - VM stability: victim up 4+ hours without crashes; host runs Hyper-V/VBS under VirtualBox; no host changes made
+
+## Week 4-5 (compressed, 2026-10-17) - first live block
+- Installed sentinel-nft on the victim; refused to block the host (whitelist); 15 s test block expired on its own
+- Live run: Hydra from Kali, incident at +0.4 s, block at ~+1 s, curl from Kali then timed out
+- LLM explanation came from the cache (victim has no model), which proves the offline path
+- deploy/sentinelctl.sh starts/stops the live pipeline on the victim
