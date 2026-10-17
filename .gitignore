@@ -12,3 +12,5 @@ victim/triage_cache.json*
 victim/model/
 debug.log
 !victim/logs/*.log
+.demo-pids
+sentinel-demo.db*
