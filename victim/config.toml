@@ -24,3 +24,23 @@ correlation_seconds = 900
 
 # After an incident fires for an (IP, kind), stay quiet for this long.
 cooldown_seconds = 60
+
+[response]
+# Rules alone decide blocking. ML and LLM output is advisory and never blocks.
+enabled = true
+dry_run = false
+block_kinds = ["ssh_bruteforce", "recon_and_bruteforce", "ssh_user_enum"]   # web_recon alone is only monitored
+
+[response.ttl_seconds]
+ssh_bruteforce = 300
+ssh_user_enum = 300
+recon_and_bruteforce = 900
+web_recon = 120
+
+[llm]
+# Advisory explanation only. Order: cache -> model -> built-in template (works offline).
+enabled = true
+host = "http://localhost:11434"
+model = "qwen2.5-coder:7b"
+timeout_seconds = 20
+cache_path = "triage_cache.json"

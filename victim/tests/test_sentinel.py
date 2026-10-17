@@ -55,7 +55,7 @@ class PipelineTest(unittest.TestCase):
             dbfile = os.path.join(d, "t.db")
             out = subprocess.run(
                 [sys.executable, os.path.join(VICTIM, "sentinel.py"), "--db", dbfile,
-                 "--replay", log("ssh-bruteforce-01.log")],
+                 "--no-llm", "--replay", log("ssh-bruteforce-01.log")],
                 capture_output=True, text=True, timeout=30)
             self.assertEqual(out.returncode, 0, out.stderr)
             lines = [json.loads(l) for l in out.stdout.splitlines()]

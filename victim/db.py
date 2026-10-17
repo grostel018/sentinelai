@@ -44,6 +44,18 @@ CREATE TABLE IF NOT EXISTS incidents (
     llm_summary TEXT               -- advisory only, filled by the LLM triage
 );
 CREATE INDEX IF NOT EXISTS idx_incidents_ip ON incidents (src_ip, last_epoch);
+
+CREATE TABLE IF NOT EXISTS actions (
+    id          INTEGER PRIMARY KEY,
+    incident_id INTEGER REFERENCES incidents(id),
+    at_epoch    REAL NOT NULL,     -- wall-clock time the action was taken
+    ip          TEXT NOT NULL,
+    decision    TEXT NOT NULL,     -- block | none | block_failed
+    ttl         INTEGER NOT NULL,
+    ok          INTEGER NOT NULL,
+    reason      TEXT NOT NULL,
+    detail      TEXT
+);
 """
 
 
@@ -98,3 +110,23 @@ def recent_events(conn, limit=100):
 
 def count_events(conn):
     return conn.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+
+
+def insert_action(conn, incident_id, record, at_epoch):
+    cur = conn.execute(
+        "INSERT INTO actions (incident_id, at_epoch, ip, decision, ttl, ok, reason, detail)"
+        " VALUES (?,?,?,?,?,?,?,?)",
+        (incident_id, at_epoch, record["ip"], record["decision"], record["ttl"], int(record["ok"]),
+         record["reason"], record["detail"]),
+    )
+    conn.commit()
+    return cur.lastrowid
+
+
+def list_actions(conn, limit=100):
+    return [dict(r) for r in conn.execute("SELECT * FROM actions ORDER BY at_epoch DESC, id DESC LIMIT ?", (limit,))]
+
+
+def set_triage(conn, incident_id, result):
+    conn.execute("UPDATE incidents SET llm_summary = ? WHERE id = ?", (json.dumps(result), incident_id))
+    conn.commit()

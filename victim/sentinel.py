@@ -8,8 +8,9 @@ Offline replay of saved logs (deterministic, no VM needed):
 Live, on the victim (the user must be in the adm group, or use sudo, to read the logs):
     python3 victim/sentinel.py --follow /var/log/auth.log --follow /var/log/nginx/access.log
 
-New incidents are stored in the database and printed as one JSON object per line.
-Response (blocking) hooks in through the on_incident callback and is added in the next stage.
+Each new incident is stored, handed to the responder (rule-based block decision, applied
+through sentinel-nft), then explained by the advisory LLM triage, and printed as JSON.
+Use --no-block to detect without touching the firewall.
 """
 
 import argparse
@@ -22,6 +23,8 @@ import tomllib
 import db
 from detector import Detector
 from parser import parse_line
+from responder import Responder
+from triage import Triager
 from tailer import Tailer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -67,6 +70,22 @@ def announce(inc, incident_id):
     print(json.dumps(incident_dict(inc, incident_id)), flush=True)
 
 
+def make_handler(conn, responder, triager):
+    """Incident -> block decision -> LLM explanation. Blocking happens first so a slow LLM never delays it."""
+    def handle(inc, incident_id):
+        record = responder.respond(inc)
+        db.insert_action(conn, incident_id, record, time.time())
+        triage = triager.triage(inc) if triager else None
+        if triage:
+            db.set_triage(conn, incident_id, triage)
+        out = incident_dict(inc, incident_id)
+        out["response"] = {k: record[k] for k in ("decision", "ttl", "ok", "reason", "detail")}
+        if triage:
+            out["triage"] = triage
+        print(json.dumps(out), flush=True)
+    return handle
+
+
 def replay(paths, pipeline):
     events = []
     for path in paths:
@@ -101,13 +120,24 @@ def main(argv=None):
     ap.add_argument("--follow", action="append", metavar="FILE", help="watch a live log (repeatable)")
     ap.add_argument("--config", help="path to config.toml")
     ap.add_argument("--db", help="database path (overrides config)")
+    ap.add_argument("--no-block", action="store_true", help="detect and explain, never change the firewall")
+    ap.add_argument("--no-llm", action="store_true", help="skip the LLM; use cached or template explanations")
     args = ap.parse_args(argv)
     if bool(args.replay) == bool(args.follow):
         ap.error("give exactly one of --replay or --follow")
 
     cfg = load_config(args.config)
     conn = db.connect(args.db or cfg["paths"]["db"])
-    pipeline = Pipeline(conn, Detector(cfg["detector"]), on_incident=announce)
+    resp_cfg = dict(cfg.get("response", {}))
+    if args.no_block or args.replay:          # replaying old logs must never block anyone
+        resp_cfg["dry_run"] = True
+    llm_cfg = dict(cfg.get("llm", {}))
+    if args.no_llm:
+        llm_cfg["enabled"] = False
+    if llm_cfg.get("cache_path") and not os.path.isabs(llm_cfg["cache_path"]):
+        llm_cfg["cache_path"] = os.path.join(HERE, llm_cfg["cache_path"])
+    handler = make_handler(conn, Responder(resp_cfg), Triager(llm_cfg))
+    pipeline = Pipeline(conn, Detector(cfg["detector"]), on_incident=handler)
 
     try:
         if args.replay:

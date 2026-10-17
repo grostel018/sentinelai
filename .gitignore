@@ -6,3 +6,6 @@ venv/
 id_ed25519*
 gitkey*
 docs/*.docx
+victim/triage_cache.json*
+*.db-wal
+*.db-shm
