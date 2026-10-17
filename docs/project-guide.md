@@ -1,6 +1,6 @@
 # SentinelAI Project Guide
 
-*Last updated: 2026-10-10, end of Week 3 (with follow-ups). Updated at the end of every week; see the progress log at the bottom.*
+*Last updated: 2026-10-17. The full attack→detect→block→expire loop, the dashboard, the LLM layer and the ML scorer all exist and are tested (the plan's MVP, Weeks 4–8, reached early). Updated at each milestone; see the progress log at the bottom.*
 
 This guide explains what the project is, how the pieces fit together, what each file does, and why certain decisions were made. It is written so you can read it cold, without having followed the code as it was written.
 
@@ -30,19 +30,22 @@ The research contribution is the **evaluation**: how well do plain rules perform
                        parser   line -> Event              [done, Week 3]
                                    |
                                    v
-                       database stores events              [Week 4]
+                       database stores events              [done]
                                    |
                                    v
-                       detector rules + correlation        [Week 4]
+                       detector rules + correlation        [done]
                                    |
-                                   v
-                       policy   decide: block or not       [Week 5]
-                                   |
-                                   v
-                       enforcer firewall block + expiry    [Week 5]
+              +--------------------+--------------------+
+              v                                         v
+   responder decide + block (rules only)   triage LLM explains  [done, advisory]
+              v                             ml scorer flags      [done, advisory]
+   enforcer (sentinel-nft) firewall block + auto-expiry [done]
+              |
+              v
+   dashboard  read-only web view of it all              [done]
 ```
 
-Each stage does one job and hands a clean result to the next. That is why the parser matters: every stage after it works on structured events and never touches raw text.
+Each stage does one job and hands a clean result to the next. That is why the parser matters: every stage after it works on structured events and never touches raw text. The LLM and ML are **advisory**: they explain and score, but a block is decided by rules alone (see section 6 and ADR-002).
 
 ## 3. One attack, step by step
 
@@ -59,7 +62,12 @@ Each stage does one job and hands a clean result to the next. That is why the pa
          src_ip="192.168.56.20", user="testuser")
    ```
    The first (PAM) line is ignored on purpose; see section 6.
-5. **Later stages (not built yet).** The detector sees five such events from one IP inside 30 seconds, raises an incident, the policy approves, the enforcer blocks the IP, and the block expires on its own.
+5. **Detector.** After enough failures from one IP in the window, `victim/detector.py` raises an incident (here, `ssh_bruteforce`, mapped to ATT&CK T1110.001).
+6. **Responder.** `victim/responder.py` applies the rule policy and, through the root helper `sentinel-nft`, adds the IP to the firewall blocklist with a time limit. The kernel removes it when the time ends.
+7. **Explain and score.** The LLM (`triage.py`) writes a one-line explanation and the ML scorer (`ml.py`) rates how unusual the IP looks. Both are advisory and recorded with the incident.
+8. **Dashboard.** `victim/dashboard.py` shows the event, the incident with its explanation, and the blocked IP counting down.
+
+This whole loop was demonstrated live on 2026-10-17: a Hydra run from Kali was blocked about one second after the third failure, and the block expired by itself.
 
 ## 4. What each file does
 
@@ -76,8 +84,20 @@ Each stage does one job and hands a clean result to the next. That is why the pa
 | `victim/tailer.py` | Follows a log file as it grows. Survives log rotation (tracked by inode) and in-place truncation. Only emits complete lines. |
 | `victim/events.py` | Defines the `Event` structure shared by the whole pipeline. |
 | `victim/parser.py` | `parse_line()` turns an SSH or nginx log line into an `Event`, or returns `None` for lines it does not care about. |
-| `victim/log_watcher.py` | **Week 1 prototype.** Prints labelled lines. Superseded by tailer + parser + detector, and will be retired when the detector exists. |
-| `victim/firewall_probe.py` | **Week 1 prototype.** Demonstrates blocking and unblocking an IP with iptables. It is the starting point for the Week 5 enforcer (which the plan wants on nftables). |
+| `victim/detector.py` | The rules. Per-IP time windows for brute force, user enumeration and web recon, plus a correlation rule (recon + brute force from one IP). Pure logic, no side effects. Thresholds live in `config.toml`. |
+| `victim/db.py` | SQLite storage for events, incidents and actions. Attacker text is always a query parameter, never spliced into SQL. |
+| `victim/responder.py` | The policy. Decides from the rules alone whether to block, and calls `sentinel-nft`. ML/LLM output never changes this decision. |
+| `victim/sentinel_nft.py` | The **only** privileged part. Installed root-owned; validates the IP, enforces the whitelist and the time limit, calls `nft`. See ADR-002. |
+| `victim/reconcile.py` | At startup, repairs any difference between the database and the live firewall (e.g. after a reboot). |
+| `victim/triage.py` | Advisory LLM explanation of an incident. Sees only structured facts, never raw log text. Order: cache → local model → built-in template, so it works offline. |
+| `victim/features.py` | Turns one IP's events into a numeric feature vector. Pure standard library, so it runs anywhere. |
+| `victim/synth.py` | Generates reproducible synthetic attack and benign traffic for training and evaluation. |
+| `victim/ml.py` | The anomaly scorer (Isolation Forest). Advisory. Needs sklearn to train or score; degrades to "no ML" where sklearn is absent. |
+| `victim/ml_train.py`, `victim/evaluate.py` | Desktop scripts: train the model, and produce the rules-vs-ML-vs-fused metrics table (`docs/evaluation.md`). |
+| `victim/sentinel.py` | The runner that wires tailer → parser → db → detector → responder → triage, live or by replay. |
+| `victim/dashboard.py` | Read-only web view (standard library only). Shows events, incidents and blocked IPs. Cannot change anything. |
+| `victim/log_watcher.py` | **Week 1 prototype.** Prints labelled lines. Superseded by the pipeline above; kept for reference, to be retired. |
+| `victim/firewall_probe.py` | **Week 1 prototype** with iptables. Superseded by `sentinel_nft.py` (nftables). Kept for reference. |
 
 ### Test data (`victim/logs/`)
 Real captured logs. They are test fixtures now and become labelled datasets for evaluation later.
@@ -98,6 +118,11 @@ Real captured logs. They are test fixtures now and become labelled datasets for 
 | `test_parser_ssh.py` | SSH events, fields, the ignored PAM line, the `sudo` false positive, IP spoofing, garbage input. |
 | `test_parser_nginx.py` | Status 200, 404 and 405, HEAD, query strings, malformed requests, escaped quotes, invalid dates and IPs. |
 | `test_pipeline.py` | End to end: saved logs and a growing file with split lines, replayed through tailer + parser. This is the Week 3 exit test. |
+| `test_detector.py`, `test_db.py`, `test_responder.py`, `test_reconcile.py` | The rules on real logs and at their boundaries; storage incl. SQL-injection safety; block decisions; startup repair. |
+| `test_sentinel.py`, `test_triage.py`, `test_dashboard.py` | The full runner; LLM safety (injected text never reaches the model) and offline fallback; the read-only web view. |
+| `test_features.py`, `test_ml.py` | Feature extraction and synthetic data; model training and scoring (skipped where sklearn is absent, e.g. the victim). |
+
+Run them all: `python -m unittest discover -s victim/tests`. As of 2026-10-17 there are 138, all passing on the desktop and the victim.
 
 ### Documents (`docs/`)
 | File | What it is |
@@ -105,6 +130,8 @@ Real captured logs. They are test fixtures now and become labelled datasets for 
 | `project-guide.md` | This guide. |
 | `lab-notebook.md` | Dated record of what was done. Source material for the final report. |
 | `adr/ADR-001-event-schema.md` | Decision record: why `Event` looks the way it does. |
+| `adr/ADR-002-enforcement.md` | Decision record: how the firewall is changed safely (the `sentinel-nft` helper). |
+| `evaluation.md` | The rules-vs-ML-vs-fused metrics table, regenerated by `evaluate.py`. |
 | `week1-report.md`, `week3-brief.md` | Week 1 daily report; Week 3 plan. |
 | `Project planning documents checklist.md` | The planning checklist. The two `.docx` plans are kept local and are not in git. |
 
@@ -112,20 +139,24 @@ Real captured logs. They are test fixtures now and become labelled datasets for 
 
 | Week | Goal | Status |
 |---|---|---|
-| 1 | Lab: VMs, network, victim services, first logs | Done |
-| 2 | Attack scripts, `tailer.py`, `db.py` | Scripts and tailer done (tailer finished in Week 3); `db.py` moved to Week 4 |
-| 3 | Parser, with real-log tests and an end-to-end replay | **Done** |
-| 4 | Rule detector: sliding window, cross-log correlation, ATT&CK mapping; prototype the nftables enforcer; `db.py` | Next |
-| 5 | Enforcer (own process, Unix socket) and policy skeleton. **Gate A:** an attack gets blocked automatically and the block expires | |
-| 6 | Incident state machine, startup reconciliation, `replay.py` | |
-| 7 | Dashboard v1. **MVP checkpoint** | |
-| 8 | ML anomaly detector. **Gate B** | |
-| 9 | LLM triage and read-only chatbot | |
-| 10 | Policy fusion, feedback loop, evaluation | |
-| 11 | Packaging, CI, full test run | |
-| 12 | Report, demo rehearsal, buffer | |
+The original plan was 12 weeks. To reach a working prototype for a presentation in ~2 weeks, Weeks 4–8 were compressed and done together on 2026-10-17.
 
-The plan's cut order if time runs short: dashboard polish first, then LLM triage and the feedback loop, then the ML scorer. Week 11 testing and Week 12 rehearsal are never cut.
+| Week | Goal | Status |
+|---|---|---|
+| 1 | Lab: VMs, network, victim services, first logs | Done |
+| 2 | Attack scripts, `tailer.py`, `db.py` | Done |
+| 3 | Parser, with real-log tests and an end-to-end replay | Done |
+| 4 | Rule detector, correlation, ATT&CK mapping | **Done** |
+| 5 | Enforcer + policy. **Gate A:** auto-block that expires | **Done** (verified live) |
+| 6 | Startup reconciliation (database ↔ firewall) | **Done** |
+| 7 | Dashboard. **MVP checkpoint** | **Done** |
+| 8 | ML anomaly detector + evaluation | **Done** (advisory) |
+| 9 | LLM triage (the read-only chatbot is not built) | **Done** (triage; chatbot optional) |
+| 10 | Policy fusion, evaluation table | **Done** (fusion = rules OR ml; feedback loop not built) |
+| 11 | Packaging, CI, full test run | Partly (deploy scripts exist; no CI yet) |
+| 12 | Report, demo rehearsal, buffer | Pending |
+
+Not built (optional / after the prototype): the read-only chatbot, the feedback-labelling loop, CI on every push, and running the enforcer as a socket daemon instead of the sudoers helper.
 
 ## 6. Design decisions worth knowing
 
@@ -140,24 +171,39 @@ The plan's cut order if time runs short: dashboard polish first, then LLM triage
 
 ## 7. Running things
 
-Run the tests (works on Windows and Linux; two rotation tests skip on Windows):
+Tests (Windows or Linux; two rotation tests skip on Windows, the ML tests skip without sklearn):
 ```
 python -m unittest discover -s victim/tests -v
 ```
-On the victim, the rotation tests run for real. From the host, with key-based SSH set up:
+One-time firewall helper install on the victim (needs sudo; see ADR-002):
 ```
-tar -cf - victim | ssh kali@192.168.56.10 "mkdir -p ~/sentinel-scratch && tar -xf - -C ~/sentinel-scratch && cd ~/sentinel-scratch && python3 -m unittest discover -s victim/tests"
+sudo bash deploy/install-enforcer.sh
 ```
-Run the attack (on Kali): `bash attacker/attack_ssh.sh`. Follow the live log (on the victim): `python3 victim/tailer.py /var/log/auth.log`.
+Run the whole thing live on the victim, then open the dashboard at `http://127.0.0.1:8787/`:
+```
+bash deploy/sentinelctl.sh start-all      # start pipeline + dashboard
+bash deploy/sentinelctl.sh stop           # stop both
+```
+Replay saved logs anywhere (no VM, nothing is blocked):
+```
+python3 victim/sentinel.py --no-llm --replay victim/logs/ssh-bruteforce-01.log
+```
+Train the ML model and produce the evaluation table (desktop, needs sklearn):
+```
+python3 victim/ml_train.py && python3 victim/evaluate.py
+```
+Run the attack (on Kali): `bash attacker/attack_ssh.sh`. Deploy code to the victim and test it there: `powershell -File deploy/deploy.ps1`.
 
 The VMs have no internet by default. To pull from GitHub on a VM, toggle its NAT adapter on (`sudo ip link set <iface> up`), pull, and toggle it off.
 
 ## 8. Known issues and open items
 
-1. Open questions that only the project owner can answer, both overdue (the plan wanted them by Week 2): Q1, the supervisor's name and the department's rules (writing guide, forms, jury, similarity threshold, report language, interim report, ethics form, IP and AI-use policy, dates); Q6, whether the supervisor accepts an ML scorer plus LLM triage plus chatbot as the required AI.
-2. VM stability. The host runs Windows virtualization (Hyper-V / virtualization-based security) underneath VirtualBox, the plan's suspected cause of earlier crashes. The victim has been stable (up more than 4 hours), so nothing was changed. If crashes return, disabling Virtual Machine Platform / WSL on the host is the plan's fix; that is a host security setting and a reboot, so it is the owner's call. Cosmetic boot messages on the victim: a graphics driver complaint (`vmwgfx`) and a `systemd-networkd-wait-online` timeout (a slower boot when the NAT adapter is down).
-3. `~/sentinel-scratch` on the victim is a scratch copy used for test runs and can be deleted.
-4. Resolved in Week 3: port 80 (nginx is the only listener; Apache is installed but disabled), the clean benign log, and line endings (`.gitattributes`).
+1. **Supervisor questions (only the owner can answer, overdue):** Q1, the department's rules; Q6, whether the required AI is satisfied. The AI is built (ML scorer + LLM triage), so Q6 is now about acceptance, not feasibility.
+2. **The ML result is honest, not flattering (see `docs/evaluation.md`).** On the current synthetic test set the rules alone already score near-perfect, because the synthetic attacks are generated around the rule thresholds. ML adds some false positives and does not beat rules *here*. ML's real value is catching attacks that stay under the thresholds (slow or stealthy), so the next evaluation step is a "stealth" test set where rules miss and ML helps. This is the argument the report should make.
+3. **Live ML needs sklearn on whatever runs the pipeline.** The victim is Python 3.14 with no sklearn, so live scoring is currently off there; the ML deliverable is the training + evaluation on the desktop. Installing sklearn on the victim (if 3.14 wheels exist) would turn live scoring on.
+4. **Kali's SSH session hangs** after login (host-only quirk), so attacks are run by hand on the Kali console. It does not affect the demo.
+5. **VM stability / scratch dir:** host virtualization (Hyper-V/VBS) under VirtualBox is the suspected cause of earlier crashes; nothing changed as the victim is stable. `~/sentinel-scratch` on the victim is a disposable test copy.
+6. **Laptop not yet tested.** The demo laptop (Acer Swift SF314-511, integrated graphics) has not run both VMs plus the dashboard yet. Do this before relying on it.
 
 ## 9. Glossary
 
@@ -172,6 +218,8 @@ The VMs have no internet by default. To pull from GitHub on a VM, toggle its NAT
 - **False positive:** the detector flags something harmless, for example a person mistyping a password.
 - **TTL:** how long a block lasts before it expires.
 - **ATT&CK:** a public catalogue of attacker techniques, used to label incidents.
+- **Isolation Forest:** an anomaly-detection model that learns what normal looks like and flags the unusual.
+- **Advisory:** a signal that is shown and recorded but is not allowed to trigger an action (here, ML and LLM output).
 
 ## 10. Progress log
 
@@ -179,4 +227,5 @@ The VMs have no internet by default. To pull from GitHub on a VM, toggle its NAT
 |---|---|
 | 2026-10-03 | Week 1 complete: lab, victim services, attack scripts, labelled logs, first prototypes, GitHub repo. Repo reorganised into `attacker/` and `victim/`. |
 | 2026-10-10 | Week 3 complete: `tailer.py`, `events.py`, `parser.py` (SSH and nginx), ADR-001, 34 tests passing on Windows and the victim VM. Found that both benign samples are contaminated. |
+| 2026-10-17 | Weeks 4–8 compressed into one session for the ~2-week prototype deadline. Detector, SQLite storage, `sentinel-nft` enforcer (ADR-002), responder, startup reconciliation, runner, read-only dashboard, advisory LLM triage, and ML scorer + evaluation. **Gate A verified live:** Hydra from Kali auto-blocked in ~1 s, block self-expired. 138 tests passing. |
 | 2026-10-10 | Week 3 follow-ups: clean baseline `benign-03.log` captured, `.gitattributes` added, port 80 confirmed free of conflict, VM stability assessed. |

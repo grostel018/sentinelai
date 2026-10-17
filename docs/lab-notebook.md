@@ -64,3 +64,10 @@
 - Live run: Hydra from Kali, incident at +0.4 s, block at ~+1 s, curl from Kali then timed out
 - LLM explanation came from the cache (victim has no model), which proves the offline path
 - deploy/sentinelctl.sh starts/stops the live pipeline on the victim
+
+## Week 8 (compressed, 2026-10-17) - ML scorer
+- features.py (stdlib per-IP features), synth.py (reproducible attack/benign generators)
+- ml.py Isolation Forest trained on benign only; ml_train.py; evaluate.py -> docs/evaluation.md
+- Held-out eval: rules P/R 1.00/1.00; ml 0.91/0.93 (FPR 0.10); fused 0.91/1.00. Rules win on threshold-shaped synthetic attacks; ML value is stealth attacks (next step)
+- ML advisory only; sklearn on desktop (3.12), not on victim (3.14) so live scoring off there
+- Updated docs/project-guide.md for the full MVP
