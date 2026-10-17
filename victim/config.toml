@@ -1,0 +1,26 @@
+# SentinelAI configuration. Every threshold lives here, never in code.
+# Read with tomllib (standard library, Python 3.11+).
+
+[paths]
+db = "sentinel.db"
+
+[detector]
+# SSH brute force: fire when EITHER rule matches (failures from one IP within the window).
+ssh_burst_failures = 3        # fast tools such as Hydra
+ssh_burst_seconds = 5
+ssh_sustained_failures = 5    # slower guessing
+ssh_sustained_seconds = 60
+
+# Username enumeration: attempts on non-existent accounts.
+ssh_enum_invalid_users = 3
+ssh_enum_seconds = 60
+
+# Web recon: many 404s from one IP (wordlist scanning).
+web_recon_404s = 5
+web_recon_seconds = 10
+
+# Recon and brute force from the same IP within this many seconds (either order) become one stronger incident.
+correlation_seconds = 900
+
+# After an incident fires for an (IP, kind), stay quiet for this long.
+cooldown_seconds = 60
