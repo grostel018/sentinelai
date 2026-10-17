@@ -116,10 +116,72 @@ def benign_web(rng, ip, start=BASE):
     return out
 
 
+def ssh_very_slow_bruteforce(rng, ip, start=BASE, n=None):
+    """Extremely slow guessing: 1-3 min between attempts. Defeats every time-window rule."""
+    n = n or rng.randint(4, 7)
+    user = rng.choice(COMMON_USERS)
+    t = start
+    out = []
+    for _ in range(n):
+        out.append(_ssh(t, SSH_AUTH_FAIL, ip, user))
+        t += timedelta(seconds=rng.uniform(60, 180))
+    return out
+
+
+def credential_stuffing(rng, ip, start=BASE, n=None):
+    """Password spray: failed logins spread across many DIFFERENT valid-looking users."""
+    n = n or rng.randint(6, 20)
+    t = start
+    out = []
+    for _ in range(n):
+        out.append(_ssh(t, SSH_AUTH_FAIL, ip, rng.choice(COMMON_USERS)))
+        t += timedelta(seconds=rng.uniform(1, 6))
+    return out
+
+
+def benign_burst(rng, ip, start=BASE):
+    """Legitimate automation/CI: several quick SUCCESSFUL logins (stresses false positives)."""
+    t = start
+    out = []
+    for _ in range(rng.randint(4, 10)):
+        out.append(_ssh(t, SSH_LOGIN_OK, ip, rng.choice(["ci", "deploy", "backup"])))
+        t += timedelta(seconds=rng.uniform(0.5, 3))
+    return out
+
+
+# Default sets — used by training and existing tests. Keep stable.
 ATTACK = {"ssh_bruteforce": ssh_bruteforce, "ssh_slow_bruteforce": ssh_slow_bruteforce,
           "ssh_user_enum": ssh_user_enum, "web_recon": web_recon}
 BENIGN = {"benign_login": benign_login, "benign_web": benign_web}
 STEALTH = {"ssh_stealth_bruteforce": ssh_stealth_bruteforce}
+
+# Richer sets — used only by the full evaluation (evaluation_dataset).
+EVAL_ATTACKS = {**ATTACK, "ssh_stealth_bruteforce": ssh_stealth_bruteforce,
+                "ssh_very_slow_bruteforce": ssh_very_slow_bruteforce,
+                "credential_stuffing": credential_stuffing}
+EVAL_BENIGN = {**BENIGN, "benign_burst": benign_burst}
+
+
+def evaluation_dataset(seed, attack_each=40, benign_each=90):
+    """Richer labelled set that also records each group's attack type (for per-type metrics).
+    Returns (groups, labels, types): types[i] is the generator name or 'benign'."""
+    rng = random.Random(seed)
+    groups, labels, types = [], [], []
+
+    def add(gen, name, count, label):
+        for i in range(count):
+            ip = f"{10 + label}.{hash(name) % 200}.{i // 256}.{i % 256}"
+            g = gen(rng, ip, start=BASE + timedelta(minutes=rng.randint(0, 100000)))
+            if g:
+                groups.append(g)
+                labels.append(label)
+                types.append(name if label else "benign")
+
+    for name, gen in EVAL_ATTACKS.items():
+        add(gen, name, attack_each, 1)
+    for name, gen in EVAL_BENIGN.items():
+        add(gen, name, benign_each, 0)
+    return groups, labels, types
 
 
 def _build(rng, attack_spec, attack_each, benign_each):

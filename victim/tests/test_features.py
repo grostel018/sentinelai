@@ -116,3 +116,36 @@ class SynthTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EvaluationDatasetTest(unittest.TestCase):
+    def test_returns_groups_labels_types_aligned(self):
+        groups, labels, types = synth.evaluation_dataset(seed=10)
+        self.assertEqual(len(groups), len(labels))
+        self.assertEqual(len(labels), len(types))
+        self.assertTrue(0 in labels and 1 in labels)
+
+    def test_covers_all_attack_and_benign_types(self):
+        _, labels, types = synth.evaluation_dataset(seed=10)
+        present = set(types)
+        for name in synth.EVAL_ATTACKS:
+            self.assertIn(name, present, name)
+        self.assertIn("benign", present)
+        # benign groups are typed 'benign', attack groups keep their generator name
+        for lab, t in zip(labels, types):
+            self.assertEqual(t == "benign", lab == 0)
+
+    def test_reproducible(self):
+        a = synth.evaluation_dataset(seed=10)
+        b = synth.evaluation_dataset(seed=10)
+        self.assertEqual(a[1], b[1])
+        self.assertEqual(a[2], b[2])
+
+    def test_very_slow_bruteforce_evades_rules(self):
+        from detector import Detector
+        import random as _r
+        rng = _r.Random(1)
+        for _ in range(10):
+            g = synth.ssh_very_slow_bruteforce(rng, "10.1.0.1")
+            d = Detector()
+            self.assertEqual([i for e in sorted(g, key=lambda e: e.ts) for i in d.feed(e)], [])

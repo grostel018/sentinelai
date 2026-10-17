@@ -98,17 +98,32 @@ This is the most important design decision. **The AI never decides to block.** B
 
 ## 5. Evaluation and results
 
-SentinelAI was evaluated by comparing three approaches — rules only, ML only, and the two fused — on labelled data (both synthetic and a real captured attack).
+SentinelAI was evaluated by comparing four approaches — a naive baseline, the rules, the ML scorer, and the two fused — on labelled data. The model is trained on benign traffic from one seed and tested on **different seeds it never saw**; results are averaged over 5 test seeds. The full methodology, per-attack-type breakdown, ROC/PR curves, and detection-delay analysis are in **[`docs/evaluation.md`](evaluation.md)**.
 
-| Scenario | rules recall | ML recall | What it shows |
-|---|---|---|---|
-| Normal bursts (fast attacks) | 1.00 | 0.93 | rules alone are enough |
-| **Slow brute force (stealth)** | **0.00** | **1.00** | the case for ML |
-| Real captured slow run | caught it | missed it | rules and ML are complementary |
+**Overall (mean ± std over 5 held-out seeds):**
 
-**The key finding:** on fast, obvious attacks the rules are near-perfect and the ML adds little. But on a *slow* attack that stays under the rule thresholds, the rules detect nothing (recall 0.00) while the ML catches everything (recall 1.00). On a real captured run of a slightly different attack type, the balance reversed — the rules caught it and the ML did not.
+| model | precision | recall | FPR | F1 |
+|-------|-----------|--------|-----|----|
+| baseline | 1.00 | 0.65 | 0.00 | 0.79 |
+| rules    | 1.00 | 0.71 | 0.00 | 0.83 |
+| ml       | 0.92 | 0.84 | 0.07 | 0.88 |
+| fused    | 0.93 | 1.00 | 0.07 | 0.97 |
 
-The honest, defensible conclusion is that **rules and ML are complementary, not redundant**: rules are strong on short bursts and enumeration, ML is strong on slow password-guessing, and running both and fusing their verdicts covers more than either alone. This is a more credible claim than "ML beats rules," and it is backed by both synthetic and real data.
+The ML scorer's threshold-independent quality is **ROC AUC = 0.955** and **PR average-precision = 0.962**.
+
+**The key finding — rules and ML are complementary, quantified by attack type:**
+
+| attack type | rules recall | ML recall |
+|---|---|---|
+| fast brute force, enumeration, credential stuffing, web recon | **1.00** | varies |
+| slow brute force | 1.00 | 0.91 |
+| **stealth (slow) brute force** | **0.00** | **1.00** |
+| **very-slow brute force** | **0.00** | **1.00** (offline) |
+| user enumeration | 1.00 | **0.00** |
+
+Neither approach dominates. The rules own fast, bursty, and enumeration attacks; the ML owns the slow brute force the rules can't see; and each misses something the other catches (the ML, for instance, does not flag user enumeration). **Fusing them (rules OR ml) reaches 1.00 recall** at an acceptable 7% false-positive rate. This is a more credible, defensible claim than "ML beats rules," and it is the project's central result.
+
+One honest nuance the evaluation surfaces: the ML *model* can distinguish very-slow attacks (its score separates them), but the *live* detector's time window is too short to accumulate enough events to react in time — a tunable limitation, documented in `docs/evaluation.md`.
 
 ## 6. Real-world applications
 
