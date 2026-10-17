@@ -13,6 +13,8 @@ SentinelAI is an automated security guard for a server. It watches the server's 
 
 The project is a working lab prototype, demonstrated end to end: a real attack from an attacker machine is detected and blocked within about a second, and the block expires by itself.
 
+> **Contribution.** The contribution is *not* the automatic blocking — that is a solved problem (e.g. Fail2ban). It is **(1) a comparative evaluation of rule-based, machine-learning, and fused detection on the same data, and (2) a safety architecture for using AI in automated response**, in which the AI detects, scores, and explains, but is never permitted to act on its own. In one line: *this project is a study of how to combine rules and AI for intrusion response safely, not just an IDS.*
+
 ---
 
 ## 1. What it is
@@ -24,6 +26,16 @@ Think of it as a security guard that never sleeps, watching one server. It runs 
 - **Decide.** Rules catch the obvious ("many failures from one IP in seconds = brute force"). The ML model catches what rules miss, such as a slow attacker who spaces attempts out to stay under the rules' radar.
 - **Act.** When confident, it blocks the attacker's IP at the firewall automatically, and the block expires on its own after a set time, so a mistake heals itself. It can never block the administrator (a protected list is enforced).
 - **Explain.** A language model writes a plain-English explanation of each incident and powers a chatbot, so a human can ask "why was this IP blocked?" and get an answer instead of reading raw logs.
+
+### 1.1 Why "agent" is the right frame
+
+SentinelAI is deliberately built as an **AI agent**: an entity that **perceives** its environment, **reasons** about it, and **acts** on it, in a continuous loop.
+
+- **Perceive** — it reads the server's logs as they are written.
+- **Reason** — it combines three signals: rules, a machine-learning anomaly score, and a language model's judgment.
+- **Act** — it changes the firewall, and it explains itself to a human.
+
+The interesting design decision is **where the boundary between "reason" and "act" is drawn**. An agent that can both decide and act is powerful but dangerous — a wrong decision in security means locking out real users or leaving an attacker in. So SentinelAI draws the line on purpose: **the AI participates fully in perceiving and reasoning, but the authority to act is held by the deterministic rules, with hard safety limits around the one component that touches the firewall.** The AI advises; it does not fire. This advisory boundary — not the blocking mechanism — is the part of the design worth defending.
 
 ## 2. The problem
 
@@ -118,6 +130,24 @@ This is a working lab prototype, not production software. Honest limitations:
 - The free hosted LLM is rate-limited; the local model and cache cover this for the demo.
 
 Future work: run it as a proper service, train the ML on real-world traffic, support multiple servers, add a feedback loop so analysts can correct the AI, and harden the enforcer (a privileged daemon rather than a sudo helper). The longer-term goal is to turn this into an installable tool.
+
+## 7.1 Honest positioning (for the defense)
+
+It helps to be clear about what in this project is strong and what is modest, rather than overclaiming.
+
+**What makes it a strong project:**
+- Real systems engineering with real-world concerns (log rotation and inode tracking, privilege separation, a self-expiring firewall, startup reconciliation between stored state and the live firewall).
+- Genuine security depth (nftables, journald/PAM log formats, ATT&CK mapping, least-privilege design, and defenses against prompt injection and SQL injection).
+- Two AI techniques integrated with judgment (unsupervised anomaly detection + an LLM agent) behind a deliberate safety boundary.
+- A real evaluation with an **honest** result — including where ML *loses* — plus engineering discipline (178 tests, offline reproducible replay, config over constants, ADRs).
+
+**What is modest, and how it is framed honestly:**
+- The automatic blocking is **not novel** — it is Fail2ban territory. The novelty is in the evaluation and the safety architecture, not the blocking.
+- The ML is deliberately simple (Isolation Forest on hand-crafted features) and trained on lab data. On the synthetic set the rules already score perfectly, and the stealth scenario is constructed to expose the rules' blind spot; this is stated plainly and is a limitation, not a hidden result.
+- The LLM layer is integration (calling a model), not new machine learning — appropriate for an agent-focused AI course, and labelled as such.
+- It protects a single server in a lab, and is not production-hardened.
+
+**The one-sentence positioning:** this is a *study of how to combine rule-based and AI-based detection for automated intrusion response safely*, evaluated honestly — not a claim to have invented intrusion prevention.
 
 ## 8. How it was built (engineering)
 

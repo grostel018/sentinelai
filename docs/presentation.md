@@ -12,6 +12,8 @@ An AI agent that detects and stops intrusions, automatically.
 
 > **Say:** "This is SentinelAI, a security tool I built for the AI course. It's an AI agent that watches a server, catches attacks, and blocks them on its own — and it explains what it did in plain English."
 
+> **Contribution (say this early, and again at the end):** "The point of the project isn't the blocking — that's a solved problem. It's two things: a fair comparison of rules vs machine learning vs both together, and a safe way to put AI in charge of *detecting* attacks while never letting it act on its own."
+
 ---
 
 ### Slide 2 — The problem
@@ -26,13 +28,15 @@ An AI agent that detects and stops intrusions, automatically.
 
 ### Slide 3 — The idea: an AI agent
 
-An agent that runs a loop:
+An agent that **perceives → reasons → acts**:
 
-**Watch → Understand → Decide → Act → Explain**
+- **Perceive** — read the logs as they're written.
+- **Reason** — rules + ML anomaly score + a language model.
+- **Act** — change the firewall, and explain it to a human.
 
-(Perceive the logs → reason about them → act on the firewall.)
+**The key design decision:** the AI reasons, but the *rules* hold the authority to act. The AI advises; it never fires.
 
-> **Say:** "The design is an AI agent — exactly the perceive-reason-act pattern. It perceives the server's logs, reasons about what it sees, and acts on the firewall. Then it explains itself."
+> **Say:** "The design is an AI agent — perceive, reason, act. It perceives the logs, reasons using rules plus two kinds of AI, and acts on the firewall. The interesting decision is the boundary: I let the AI do all the thinking, but I don't let it pull the trigger — the rules decide blocks, with hard safety limits. In security, an AI that acts on its own could lock out real users, so keeping the AI advisory is deliberate."
 
 ---
 
@@ -115,7 +119,7 @@ logs → tailer → parser → detector (rules)  ┐
 - Next: more training data, many servers, a feedback loop, hardening.
 - Longer term: turn it into an installable tool.
 
-> **Say:** "To be honest about scope: it's a working prototype, not a finished product — it watches one server and the model is trained on lab data. But the architecture is the same one real products use. Thanks — happy to take questions."
+> **Say:** "To be honest about scope: it's a working prototype, not a finished product — it watches one server and the model is trained on lab data. But the architecture is the same one real products use. To restate the contribution: it's the honest comparison of rules vs AI, and a safe way to use AI in automated response. Thanks — happy to take questions."
 
 ---
 
