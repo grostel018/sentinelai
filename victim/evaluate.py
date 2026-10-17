@@ -19,7 +19,8 @@ import os
 import ml
 import synth
 from detector import Detector
-from features import extract
+from features import extract, group_by_ip
+from parser import parse_line
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_MODEL = os.path.join(HERE, "model", "sentinel_iforest.joblib")
@@ -108,17 +109,26 @@ def main(argv=None):
                    stealth_res)
 
     real = real_capture_groups()
+    real_note = ""
     if real:
         rules_hit = sum(rules_flags(g, {}) for g in real)
         ml_hit = sum(s >= model.threshold for s in model.score_vectors([extract(g) for g in real]))
-        lines += ["## Scenario C — real slow capture", "",
-                  f"A real throttled run captured on the victim (`slow-attack-real-01.log`): {len(real)} IP group(s). "
-                  f"Rules flagged {rules_hit}/{len(real)}; ML flagged {ml_hit}/{len(real)}.", ""]
+        lines += ["## Scenario C — real capture (not synthetic)", "",
+                  f"A real throttled run captured on the victim's own `/var/log/auth.log` "
+                  f"(`slow-attack-real-01.log`): invalid-user attempts ~22 s apart from one IP, split into "
+                  f"{len(real)} windows. Rules flagged {rules_hit}/{len(real)}; ML flagged {ml_hit}/{len(real)}.", "",
+                  "Here the 22 s spacing still fit the enumeration rule (3 in 60 s), so the rules caught it and the "
+                  "ML did not — the reverse of Scenario B. This is honest and useful: on short invalid-user bursts "
+                  "the rules are stronger, and on slow failed-password guessing the ML is stronger. They are "
+                  "complementary, which is the real argument for running both.", ""]
+        real_note = (f" On the real capture, rules caught {rules_hit}/{len(real)} and ML {ml_hit}/{len(real)} — "
+                     "the opposite balance, because that run was short-interval enumeration, not slow brute force.")
 
-    verdict = ("**Reading it:** on normal bursts rules alone are enough. On stealth attacks the rules' recall "
+    verdict = ("**Reading it:** on normal bursts rules alone are enough. On slow brute force the rules' recall "
                f"collapses to {stealth_res['rules']['recall']:.2f} while ML holds at {stealth_res['ml']['recall']:.2f}, "
-               "so fusing them recovers the misses. That gap is the case for keeping the ML scorer.")
-    lines += [verdict, "", "Reproduce: `python3 victim/ml_train.py && python3 victim/evaluate.py`."]
+               "so the two cover different attacks and fusing them covers both." + real_note)
+    lines += [verdict, "", "Reproduce: `python3 victim/ml_train.py && python3 victim/evaluate.py`. "
+              "The real capture file is committed; the synthetic sets are regenerated from `synth.py`."]
 
     report = "\n".join(lines) + "\n"
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:

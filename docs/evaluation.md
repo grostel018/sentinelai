@@ -26,6 +26,12 @@ Synthetic set (seed 4): 120 slow-attack, 240 benign. Failures are spaced so no r
 | ml     | 0.87 | 1.00 | 0.07 | 0.93 | 120 | 18 | 0 | 222 |
 | fused  | 0.87 | 1.00 | 0.07 | 0.93 | 120 | 18 | 0 | 222 |
 
-**Reading it:** on normal bursts rules alone are enough. On stealth attacks the rules' recall collapses to 0.00 while ML holds at 1.00, so fusing them recovers the misses. That gap is the case for keeping the ML scorer.
+## Scenario C — real capture (not synthetic)
 
-Reproduce: `python3 victim/ml_train.py && python3 victim/evaluate.py`.
+A real throttled run captured on the victim's own `/var/log/auth.log` (`slow-attack-real-01.log`): invalid-user attempts ~22 s apart from one IP, split into 3 windows. Rules flagged 2/3; ML flagged 0/3.
+
+Here the 22 s spacing still fit the enumeration rule (3 in 60 s), so the rules caught it and the ML did not — the reverse of Scenario B. This is honest and useful: on short invalid-user bursts the rules are stronger, and on slow failed-password guessing the ML is stronger. They are complementary, which is the real argument for running both.
+
+**Reading it:** on normal bursts rules alone are enough. On slow brute force the rules' recall collapses to 0.00 while ML holds at 1.00, so the two cover different attacks and fusing them covers both. On the real capture, rules caught 2/3 and ML 0/3 — the opposite balance, because that run was short-interval enumeration, not slow brute force.
+
+Reproduce: `python3 victim/ml_train.py && python3 victim/evaluate.py`. The real capture file is committed; the synthetic sets are regenerated from `synth.py`.

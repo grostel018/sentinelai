@@ -1,0 +1,16 @@
+2026-10-17T10:06:38.183875+03:00 Rostelserver sshd-session[18196]: Invalid user ghost1 from 192.168.56.1 port 54636
+2026-10-17T10:06:38.196150+03:00 Rostelserver sshd-session[18196]: Connection closed by invalid user ghost1 192.168.56.1 port 54636 [preauth]
+2026-10-17T10:07:00.405030+03:00 Rostelserver sshd-session[18198]: Invalid user ghost2 from 192.168.56.1 port 54649
+2026-10-17T10:07:00.408899+03:00 Rostelserver sshd-session[18198]: Connection closed by invalid user ghost2 192.168.56.1 port 54649 [preauth]
+2026-10-17T10:07:22.559355+03:00 Rostelserver sshd-session[18200]: Invalid user ghost3 from 192.168.56.1 port 54666
+2026-10-17T10:07:22.564089+03:00 Rostelserver sshd-session[18200]: Connection closed by invalid user ghost3 192.168.56.1 port 54666 [preauth]
+2026-10-17T10:07:44.704431+03:00 Rostelserver sshd-session[18202]: Invalid user ghost4 from 192.168.56.1 port 51898
+2026-10-17T10:07:44.708360+03:00 Rostelserver sshd-session[18202]: Connection closed by invalid user ghost4 192.168.56.1 port 51898 [preauth]
+2026-10-17T10:08:06.852615+03:00 Rostelserver sshd-session[18205]: Invalid user ghost5 from 192.168.56.1 port 51901
+2026-10-17T10:08:06.856908+03:00 Rostelserver sshd-session[18205]: Connection closed by invalid user ghost5 192.168.56.1 port 51901 [preauth]
+2026-10-17T10:08:28.999874+03:00 Rostelserver sshd-session[18207]: Invalid user ghost6 from 192.168.56.1 port 51920
+2026-10-17T10:08:29.003334+03:00 Rostelserver sshd-session[18207]: Connection closed by invalid user ghost6 192.168.56.1 port 51920 [preauth]
+2026-10-17T10:08:51.143353+03:00 Rostelserver sshd-session[18209]: Invalid user ghost7 from 192.168.56.1 port 63457
+2026-10-17T10:08:51.147225+03:00 Rostelserver sshd-session[18209]: Connection closed by invalid user ghost7 192.168.56.1 port 63457 [preauth]
+2026-10-17T10:09:13.289535+03:00 Rostelserver sshd-session[18211]: Invalid user ghost8 from 192.168.56.1 port 53545
+2026-10-17T10:09:13.293823+03:00 Rostelserver sshd-session[18211]: Connection closed by invalid user ghost8 192.168.56.1 port 53545 [preauth]
