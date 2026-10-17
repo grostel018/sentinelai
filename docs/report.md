@@ -1,0 +1,135 @@
+# SentinelAI — Project Report
+
+*An AI agent that detects and responds to intrusions, automatically.*
+
+**Course:** Artificial Intelligence · **Type:** automated log analysis with an AI assistant
+**Status:** working prototype · **Last updated:** 2026-10-18
+
+---
+
+## Summary
+
+SentinelAI is an automated security guard for a server. It watches the server's logs in real time, decides when an IP address is attacking, and blocks that IP at the firewall on its own — then explains what happened in plain English. It combines three kinds of logic: fixed **rules** for the obvious attacks, a **machine-learning model** for the stealthy ones the rules miss, and a **language model** that explains incidents and answers questions. The rules make the blocking decisions; the AI advises and explains, and is never allowed to block on its own, for safety.
+
+The project is a working lab prototype, demonstrated end to end: a real attack from an attacker machine is detected and blocked within about a second, and the block expires by itself.
+
+---
+
+## 1. What it is
+
+Think of it as a security guard that never sleeps, watching one server. It runs a continuous loop — **watch → understand → decide → act → explain** — which is the "agent" pattern: it *perceives* its environment (the logs), *reasons* about what it sees (rules + ML + LLM), and *acts* on the world (the firewall).
+
+- **Watch.** The server constantly writes logs — every login attempt, every web request. SentinelAI tails those files live, catching each new line as it is written, and keeps working even when the server rotates its logs.
+- **Understand.** A raw log line is just text (`"Failed password for testuser from 192.168.56.20"`). The parser turns it into structured facts: who (IP), what (a failed login), when (timestamp). Only then can the system reason about it.
+- **Decide.** Rules catch the obvious ("many failures from one IP in seconds = brute force"). The ML model catches what rules miss, such as a slow attacker who spaces attempts out to stay under the rules' radar.
+- **Act.** When confident, it blocks the attacker's IP at the firewall automatically, and the block expires on its own after a set time, so a mistake heals itself. It can never block the administrator (a protected list is enforced).
+- **Explain.** A language model writes a plain-English explanation of each incident and powers a chatbot, so a human can ask "why was this IP blocked?" and get an answer instead of reading raw logs.
+
+## 2. The problem
+
+Any server exposed to the internet is attacked constantly by automated tools. Watching logs by hand does not scale, and simple tripwire tools miss anything that doesn't fit a fixed pattern — especially slow, patient attacks. SentinelAI's goal is to automate the whole watch-detect-block loop, and to use AI both to catch the subtle attacks and to make the result understandable to a non-expert.
+
+The research contribution is not the blocking itself (that is a solved problem) but **the evaluation** — measuring how rules, ML, and the two combined compare — and **the safety design** around the AI.
+
+## 3. How it works (architecture)
+
+```
+   attacker                 victim server
+   (Kali)        ─────▶   sshd / nginx write logs
+                                   │
+                                   ▼
+                          tailer   — reads new log lines live, survives rotation
+                                   ▼
+                          parser   — raw line → structured Event (who/what/when)
+                                   ▼
+                          database — stores every event and incident (SQLite)
+                                   ▼
+            ┌────────── detector (rules) ──────────┬────── ML scorer (anomaly) ──────┐
+            ▼                                       ▼                                 ▼
+      incident raised                         ml_anomaly raised                 risk score
+            │                                       │  (advisory)                     │
+            ▼                                       ▼                                 ▼
+      responder (policy) ── rules decide ──▶ enforcer (nftables) ── block IP, auto-expire
+            │
+            ▼
+      LLM triage — plain-English explanation + the chatbot (advisory)
+            │
+            ▼
+      dashboard — live events, incidents, blocked IPs, threat level, assistant
+```
+
+Each stage does one job and hands a clean result to the next. Because everything downstream works on structured events, the parser is the keystone of the whole system.
+
+## 4. The AI components
+
+SentinelAI uses two different kinds of AI, each doing a job it is suited to.
+
+### 4.1 Machine learning — the anomaly detector
+
+- **Model:** an Isolation Forest, an unsupervised anomaly-detection algorithm. It learns what *normal* traffic looks like and flags anything unlike it.
+- **Features:** each source IP's recent behaviour is turned into numbers — how many attempts, how fast, what fraction failed, how many distinct usernames, the timing between attempts. A human mistyping a password looks very different from an automated tool on these axes.
+- **Training:** trained on *benign* traffic only (on the desktop), then shipped as a small model file. A threshold is set from the benign scores.
+- **Role:** it runs as a live detector, scoring every IP. When an IP looks anomalous even though no rule fired, it raises an advisory `ml_anomaly` alert. This is how the system catches slow attacks that stay under the rule thresholds.
+
+### 4.2 The language model — triage and the assistant
+
+- **Triage:** for every incident, an LLM writes a one- or two-sentence plain-English explanation shown on the dashboard.
+- **Assistant (chatbot):** a read-only chatbot answers questions about the live security state ("why was this IP blocked?", "who is the top attacker?").
+- **Where it runs:** a local model (Ollama) or a free hosted model (OpenRouter), with a fallback chain — cache, then model, then a built-in template — so it keeps working offline and never blocks the demo if the internet drops.
+
+### 4.3 Safety — the AI is advisory
+
+This is the most important design decision. **The AI never decides to block.** Blocking is decided by the rules alone; the ML score and the LLM's recommendation are shown and recorded but cannot cause or prevent a block. Two more safeguards protect the AI layer:
+
+- The LLM only ever sees **structured facts** (counts, severities, timestamps) — never raw log text. Because usernames and paths are attacker-controlled, this prevents an attacker from hiding instructions in a username to hijack the AI (a prompt-injection attack).
+- The one component that touches the firewall validates every request, refuses to block the administrator or the server itself, and caps every block's lifetime, so a wrong decision always heals itself.
+
+## 5. Evaluation and results
+
+SentinelAI was evaluated by comparing three approaches — rules only, ML only, and the two fused — on labelled data (both synthetic and a real captured attack).
+
+| Scenario | rules recall | ML recall | What it shows |
+|---|---|---|---|
+| Normal bursts (fast attacks) | 1.00 | 0.93 | rules alone are enough |
+| **Slow brute force (stealth)** | **0.00** | **1.00** | the case for ML |
+| Real captured slow run | caught it | missed it | rules and ML are complementary |
+
+**The key finding:** on fast, obvious attacks the rules are near-perfect and the ML adds little. But on a *slow* attack that stays under the rule thresholds, the rules detect nothing (recall 0.00) while the ML catches everything (recall 1.00). On a real captured run of a slightly different attack type, the balance reversed — the rules caught it and the ML did not.
+
+The honest, defensible conclusion is that **rules and ML are complementary, not redundant**: rules are strong on short bursts and enumeration, ML is strong on slow password-guessing, and running both and fusing their verdicts covers more than either alone. This is a more credible claim than "ML beats rules," and it is backed by both synthetic and real data.
+
+## 6. Real-world applications
+
+This is a small version of what the security industry calls intrusion detection/prevention (IDS/IPS) and security automation (SOAR).
+
+- **Protecting internet-facing servers.** Any server with SSH or a website open is attacked constantly; a tool like this auto-blocks attackers so a human need not watch logs. The closest real tool is Fail2ban, which does the rule-based part; SentinelAI adds the ML and the AI explanations.
+- **Small teams with no security staff.** A startup or solo admin cannot watch logs 24/7. An agent that detects, blocks, and *explains* in plain English lets a non-expert stay in control.
+- **Reducing alert fatigue in a Security Operations Centre.** Large teams drown in alerts; AI triage that ranks incidents, explains them, and catches subtle slow attacks is exactly what "AI SOC analyst" products are being built for today.
+- **Catching stealthy attacks.** The evaluation shows the real gap: low-and-slow attacks slip past fixed rules, and the ML closes that gap.
+- **A conversational security assistant.** Asking "what's attacking us and why?" and getting a real answer is a capability companies are actively building.
+
+## 7. Limitations and future work
+
+This is a working lab prototype, not production software. Honest limitations:
+
+- It watches **one server**; a real deployment would handle many.
+- The ML is trained on limited lab data; real use would need far more varied traffic and tuning.
+- It is not yet packaged as a hardened, always-on service.
+- The free hosted LLM is rate-limited; the local model and cache cover this for the demo.
+
+Future work: run it as a proper service, train the ML on real-world traffic, support multiple servers, add a feedback loop so analysts can correct the AI, and harden the enforcer (a privileged daemon rather than a sudo helper). The longer-term goal is to turn this into an installable tool.
+
+## 8. How it was built (engineering)
+
+- Written in Python, standard library where possible (the dashboard needs no web framework and runs offline).
+- **178 automated tests**, including tests that replay real captured attack logs and tests for the safety rules (SQL-injection safety, prompt-injection resistance, the firewall whitelist).
+- **Offline replay:** any saved log can be replayed through the full pipeline deterministically, so detection is reproducible and testable without the VMs.
+- **Startup reconciliation:** on restart the system repairs any difference between its records and the live firewall.
+- Key design decisions are recorded as ADRs (the event schema; how the firewall is changed safely).
+
+## Appendix — how to run it
+
+- **Offline demo (no VMs):** `python3 victim/sentinel.py --no-llm --replay victim/logs/ssh-bruteforce-01.log`
+- **Full live demo (on the desktop):** `python deploy/demo.py`, then open `http://127.0.0.1:8787/` and run attacks from the attacker machine.
+- **Train the ML and reproduce the evaluation:** `python3 victim/ml_train.py && python3 victim/evaluate.py`
+- **Run the tests:** `python -m unittest discover -s victim/tests`
