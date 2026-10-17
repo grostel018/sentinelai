@@ -10,8 +10,9 @@
 # Demo script to narrate:
 #   1. Normal attack  (on Kali):  bash attacker/attack_ssh.sh
 #        -> rule incident "ssh_bruteforce", IP blocked automatically, LLM explains it.
-#   2. Stealth attack (on Kali):  for i in $(seq 1 6); do hydra -l admin -p wrong$i ssh://192.168.56.10; sleep 25; done
-#        -> NO rule fires, but the AI raises an "ml_anomaly" alert. This is the money shot.
+#   2. Stealth attack (on Kali):  for i in $(seq 1 6); do hydra -l testuser -p wrong$i ssh://192.168.56.10 -t 1; sleep 25; done
+#        -> NO rule fires (valid user, slow), but the AI raises an "ml_anomaly" alert. This is the money shot.
+#        (Note: use testuser, a VALID account; -l admin would trip the enumeration rule instead.)
 #   3. Ask the assistant on the dashboard: "why was <ip> blocked?", "who is the top attacker?"
 param([switch]$Stop, [string]$Victim = "kali@192.168.56.10", [int]$Port = 8787)
 
