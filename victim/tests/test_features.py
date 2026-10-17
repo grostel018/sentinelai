@@ -92,6 +92,19 @@ class SynthTest(unittest.TestCase):
         _, labels = synth.labelled_dataset(seed=1)
         self.assertTrue(0 in labels and 1 in labels)
 
+    def test_stealth_bruteforce_stays_under_rule_thresholds(self):
+        # The whole point: a stealth run must NOT trip the rules, so ML has something to add.
+        from detector import Detector
+        rng = __import__("random").Random(5)
+        for _ in range(20):
+            g = synth.ssh_stealth_bruteforce(rng, "10.1.0.1")
+            d = Detector()
+            self.assertEqual([inc for e in sorted(g, key=lambda e: e.ts) for inc in d.feed(e)], [])
+
+    def test_stealth_dataset_has_both_classes(self):
+        _, labels = synth.stealth_dataset(seed=4)
+        self.assertTrue(0 in labels and 1 in labels)
+
     def test_attacks_and_benign_separate_on_failure_ratio(self):
         import random
         rng = random.Random(3)

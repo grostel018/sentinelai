@@ -54,6 +54,21 @@ def ssh_slow_bruteforce(rng, ip, start=BASE, n=None):
     return out
 
 
+def ssh_stealth_bruteforce(rng, ip, start=BASE, n=None, gap=None):
+    """Low-and-slow guessing designed to stay UNDER the rule thresholds: gaps long enough
+    that no burst window (3 in 5s) or sustained window (5 in 60s) ever fills. This is the
+    case rules are expected to miss and the ML scorer is expected to catch."""
+    n = n or rng.randint(4, 9)
+    gap = gap if gap is not None else rng.uniform(20, 45)   # > 60s/5 and far above burst
+    user = rng.choice(COMMON_USERS)
+    t = start
+    out = []
+    for _ in range(n):
+        out.append(_ssh(t, SSH_AUTH_FAIL, ip, user))
+        t += timedelta(seconds=gap + rng.uniform(-3, 3))
+    return out
+
+
 def ssh_user_enum(rng, ip, start=BASE, n=None):
     """Trying many different non-existent usernames."""
     n = n or rng.randint(5, 25)
@@ -104,12 +119,10 @@ def benign_web(rng, ip, start=BASE):
 ATTACK = {"ssh_bruteforce": ssh_bruteforce, "ssh_slow_bruteforce": ssh_slow_bruteforce,
           "ssh_user_enum": ssh_user_enum, "web_recon": web_recon}
 BENIGN = {"benign_login": benign_login, "benign_web": benign_web}
+STEALTH = {"ssh_stealth_bruteforce": ssh_stealth_bruteforce}
 
 
-def labelled_dataset(seed=1, attack_each=60, benign_each=120):
-    """Return (groups, labels): groups are lists of Events, labels are 1 for attack, 0 for benign.
-    A fresh RNG and spaced-out IPs keep every run reproducible."""
-    rng = random.Random(seed)
+def _build(rng, attack_spec, attack_each, benign_each):
     groups, labels = [], []
 
     def add(gen, count, label):
@@ -121,8 +134,19 @@ def labelled_dataset(seed=1, attack_each=60, benign_each=120):
                 groups.append(g)
                 labels.append(label)
 
-    for gen in ATTACK.values():
+    for gen in attack_spec.values():
         add(gen, attack_each, 1)
     for gen in BENIGN.values():
         add(gen, benign_each, 0)
     return groups, labels
+
+
+def labelled_dataset(seed=1, attack_each=60, benign_each=120):
+    """Mixed dataset (all attack types + benign). 1 = attack, 0 = benign. Reproducible by seed."""
+    return _build(random.Random(seed), ATTACK, attack_each, benign_each)
+
+
+def stealth_dataset(seed=3, attack_each=120, benign_each=120):
+    """Stealth-only dataset: low-and-slow brute force vs benign. This is where rules are
+    expected to fail and the ML scorer is expected to earn its place."""
+    return _build(random.Random(seed), STEALTH, attack_each, benign_each)
