@@ -55,12 +55,18 @@ class Responder:
         if self.cfg["dry_run"]:
             record["detail"] = "dry run: firewall not changed"
             return record
-        result = self._helper("block", incident.src_ip, "--ttl", str(ttl))
+        result = self.block(incident.src_ip, ttl)
         record["ok"] = bool(result.get("ok"))
         if not record["ok"]:
             record["decision"] = "block_failed"
             record["detail"] = result.get("detail")
         return record
+
+    def setup(self):
+        return self._helper("setup")
+
+    def block(self, ip, ttl):
+        return self._helper("block", ip, "--ttl", str(ttl))
 
     def blocked(self):
         result = self._helper("list")

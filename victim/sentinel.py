@@ -24,6 +24,7 @@ import db
 from detector import Detector
 from parser import parse_line
 from responder import Responder
+from reconcile import reconcile
 from triage import Triager
 from tailer import Tailer
 
@@ -136,7 +137,8 @@ def main(argv=None):
         llm_cfg["enabled"] = False
     if llm_cfg.get("cache_path") and not os.path.isabs(llm_cfg["cache_path"]):
         llm_cfg["cache_path"] = os.path.join(HERE, llm_cfg["cache_path"])
-    handler = make_handler(conn, Responder(resp_cfg), Triager(llm_cfg))
+    responder = Responder(resp_cfg)
+    handler = make_handler(conn, responder, Triager(llm_cfg))
     pipeline = Pipeline(conn, Detector(cfg["detector"]), on_incident=handler)
 
     try:
@@ -146,6 +148,8 @@ def main(argv=None):
                   file=sys.stderr)
         else:
             print(f"[sentinel] following {', '.join(args.follow)}; Ctrl-C to stop", file=sys.stderr)
+            summary = reconcile(conn, responder, time.time())
+            print(f"[sentinel] startup check: {json.dumps(summary)}", file=sys.stderr, flush=True)
             follow(args.follow, pipeline)
     except FileNotFoundError as e:
         sys.exit(f"[ERROR] log file not found: {e.filename}")
