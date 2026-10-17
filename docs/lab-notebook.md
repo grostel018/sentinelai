@@ -78,3 +78,10 @@
 - Synthetic stealth: rules recall 0.00, ML recall 1.00 -> the case for ML
 - Real capture slow-attack-real-01.log: 8 real "Invalid user ghost*" attempts ~22s apart from host; rules 2/3, ML 0/3 (22s still fit the enum rule) -> rules and ML complementary, reported honestly
 - Demo will be recorded from the desktop (where sklearn/LLM run), not live on the Swift
+
+## SSH-to-Kali hang: root cause + fix (2026-10-17)
+- Symptom: ssh kali@192.168.56.20 authenticates then hangs in session setup; wedges after many connections
+- Root cause: on Kali, user@1000.service / user-runtime-dir@1000.service time out ("Connection timed out"), so systemd-logind cannot set up sessions and every new login hangs. Almost certainly downstream of the degraded virtualization (Hyper-V/VBS under VirtualBox -> systemd start-timeouts; same root as vmwgfx errors and VM crashes)
+- Workaround (host side, no Kali changes): SSH connection multiplexing (ControlMaster/ControlPersist) in ~/.ssh/config as Host kali-attacker, so only ONE session is created and reused. Verified: 15 commands through one master, logind stayed healthy
+- Real durable fix: disable Hyper-V/VBS on the host so VirtualBox runs natively (also fixes VM stability). Host security setting + reboot = user decision; not applied
+- To clear a wedge if it recurs: reboot Kali (systemctl restart systemd-logind may itself time out)
