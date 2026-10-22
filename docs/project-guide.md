@@ -230,3 +230,7 @@ The VMs have no internet by default. To pull from GitHub on a VM, toggle its NAT
 | 2026-10-17 | Weeks 4–8 compressed into one session for the ~2-week prototype deadline. Detector, SQLite storage, `sentinel-nft` enforcer (ADR-002), responder, startup reconciliation, runner, read-only dashboard, advisory LLM triage, and ML scorer + evaluation. **Gate A verified live:** Hydra from Kali auto-blocked in ~1 s, block self-expired. 138 tests passing. |
 | 2026-10-17 | Stealth evaluation added (3 scenarios in `docs/evaluation.md`), incl. a real captured slow run. Finding: rules and ML are complementary — ML recovers slow brute force that rules miss (recall 0.00 → 1.00). Demo decision: record it from the desktop as a video rather than run live on the laptop. Longer-term idea noted: an installable attack-catching tool (separate project, to brainstorm after the presentation). 140 tests. |
 | 2026-10-10 | Week 3 follow-ups: clean baseline `benign-03.log` captured, `.gitattributes` added, port 80 confirmed free of conflict, VM stability assessed. |
+
+## 11. Course submission requirements (MANDATORY)
+
+This is a graded AI-course project. The official requirements and a tracked mandatory checklist live in **`docs/course-requirements.md`** — report sections, the 20–30 paper literature review, the required metrics (Accuracy/Precision/Recall/F1/ROC-AUC), dataset statistics, and the Turnitin AI-detection ≤ 40% constraint (the report prose must be the student's own words). See that file before the submission.
