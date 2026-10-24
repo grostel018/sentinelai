@@ -71,9 +71,22 @@ logs → tailer → parser → detector (rules)  ┐
 
 - An LLM writes a plain-English explanation of every incident.
 - A chatbot answers questions: *"why was this IP blocked?"*, *"who's the top attacker?"*
-- **Safety:** the AI only advises. It explains and scores, but the *rules* decide blocks — the AI can never block on its own.
+- Every explanation says what happened, why it looks malicious (the ML's unusual features), and what was done.
+- **Safety:** the language model never decides. Only the ML decides, and only within limits (next slide).
 
-> **Say:** "The second AI is a language model. It explains incidents in plain English, and you can chat with it about what's happening. Importantly, the AI never pulls the trigger — blocking is decided by the rules. The AI advises; it doesn't act. That's a deliberate safety choice."
+> **Say:** "The language model is the explainer. It gets the facts and the decision, never raw log text, and tells the analyst what happened, why, and what we did about it."
+
+---
+
+### Slide 6b — The AI decides: detect → decide → explain
+
+- **Detect:** Isolation Forest flags *unusual* IPs, including attackers too slow for any rule.
+- **Decide:** Random Forest asks "is this unusual thing actually an attack?" and gives P(attack).
+- If P(attack) is above the calibrated threshold, the AI blocks for **2 minutes**. Otherwise the alert goes to a **human for review**.
+- **Show the difference:** the same real log, run three times: rules only (nothing), ML alerts only (an alert, no action), AI decides (blocked at the 4th attempt).
+- **Measured:** attacks blocked rise from 57% to 100%. 9 of 1000 normal users get a 2-minute block; the unsure ones (29%) go to a human.
+
+> **Say:** "Our first version only advised, and we found that advice alone stops nobody. But unusual isn't the same as malicious, because a long admin session is unusual too. So a second model decides, it only acts when it's confident, and its blocks expire after two minutes. When it isn't sure, a human decides."
 
 ---
 

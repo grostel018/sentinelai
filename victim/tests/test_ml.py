@@ -65,6 +65,36 @@ class TrainScoreTest(unittest.TestCase):
             joblib.dump(d2, path)
             self.assertIsNone(ml.load(path))
 
+    def test_explain_names_features_far_from_normal(self):
+        brute = max(self.attack_groups, key=lambda g: sum(e.event_type == "ssh_auth_fail" for e in g))
+        factors = self.model.explain(brute)
+        self.assertTrue(factors)
+        self.assertTrue(all(abs(f["z"]) >= 1 for f in factors))
+        self.assertEqual(factors, sorted(factors, key=lambda f: -abs(f["z"])))
+        self.assertIn("ssh_fail", [f["feature"] for f in factors])
+
+    def test_classifier_and_threshold_roundtrip(self):
+        groups, labels = synth.labelled_dataset(seed=11, attack_each=20, benign_each=40)
+        self.model.classifier = ml.train_classifier([extract(g) for g in groups], labels)
+        self.model.block_prob = 0.7
+        try:
+            p_attack = self.model.attack_probability(self.attack_groups[0])
+            self.assertGreater(p_attack, 0.5)
+            with tempfile.TemporaryDirectory() as d:
+                path = os.path.join(d, "m.joblib")
+                ml.save(self.model, path)
+                loaded = ml.load(path)
+                self.assertEqual(loaded.block_prob, 0.7)
+                self.assertAlmostEqual(loaded.attack_probability(self.attack_groups[0]), p_attack)
+        finally:
+            self.model.classifier, self.model.block_prob = None, None
+
+    def test_calibration_stays_above_worst_benign(self):
+        self.assertEqual(ml.calibrate_block_prob([0.1, 0.62, 0.3]), 0.67)
+        self.assertEqual(ml.calibrate_block_prob([0.1]), 0.5)      # floor
+        self.assertEqual(ml.calibrate_block_prob([0.99]), 0.95)    # ceiling
+        self.assertIsNone(self.model.attack_probability(self.attack_groups[0]))  # no classifier
+
     def test_score_returns_float_and_bool(self):
         risk, flag = self.model.score(self.attack_groups[0])
         self.assertIsInstance(risk, float)

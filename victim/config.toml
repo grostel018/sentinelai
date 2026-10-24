@@ -26,10 +26,15 @@ correlation_seconds = 900
 cooldown_seconds = 60
 
 [response]
-# Rules alone decide blocking. ML and LLM output is advisory and never blocks.
+# Rules decide clear-cut attacks. The AI decides grey-zone ML anomalies (ADR-003):
+# P(attack) >= ai_block_prob -> short self-expiring block; below -> human review.
+# The LLM only explains. ai_decisions = false gives advisory-only ML.
 enabled = true
 dry_run = false
 block_kinds = ["ssh_bruteforce", "recon_and_bruteforce", "ssh_user_enum"]   # web_recon alone is only monitored
+ai_decisions = true
+ai_ttl_seconds = 120          # AI blocks are always short
+# ai_block_prob = 0.6         # leave unset to use the threshold calibrated in ml_train.py
 
 [response.ttl_seconds]
 ssh_bruteforce = 300
@@ -48,8 +53,11 @@ timeout_seconds = 20
 cache_path = "triage_cache.json"
 
 [ml]
-# Advisory anomaly scorer. Flags slow attacks that stay under the rule thresholds.
+# Two-stage ML: Isolation Forest detects (flags slow attacks under the rule thresholds),
+# Random Forest decides P(attack). Train with: python3 victim/ml_train.py
 model_path = "model/sentinel_iforest.joblib"
 window_seconds = 120
 min_events = 3
+long_window_seconds = 900     # very slow attacks (SSH auth events only)
+long_min_events = 4
 cooldown_seconds = 120

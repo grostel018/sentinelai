@@ -149,10 +149,45 @@ def benign_burst(rng, ip, start=BASE):
     return out
 
 
-# Default sets — used by training and existing tests. Keep stable.
+def benign_admin_session(rng, ip, start=BASE):
+    """A legitimate admin over 10-25 minutes: repeated logins (the odd typo) and some browsing.
+    Long-horizon normal traffic, so the ML's long window learns that slow != malicious."""
+    t = start
+    out = []
+    for _ in range(rng.randint(3, 6)):
+        out += benign_login(rng, ip, start=t)
+        t = out[-1].ts + timedelta(seconds=rng.uniform(60, 300))
+        if rng.random() < 0.6:
+            out += benign_web(rng, ip, start=t)
+            t = out[-1].ts + timedelta(seconds=rng.uniform(30, 200))
+    return out
+
+
+def benign_typo_streak(rng, ip, start=BASE):
+    """A real person fumbling a password: maybe a wrong username first, then 2-4 failed
+    passwords a few seconds apart, then success. Added after the real capture benign-02.log
+    (a user who mistyped four times) was blocked by the first AI version: the synthetic users
+    above only ever made one typo, so the model had never seen this normal pattern."""
+    t = start
+    out = []
+    if rng.random() < 0.4:
+        out.append(_ssh(t, SSH_INVALID_USER, ip, "test-user"))
+        t += timedelta(seconds=rng.uniform(3, 10))
+    if rng.random() < 0.5:   # already logged in once earlier in the session
+        out.append(_ssh(t, SSH_LOGIN_OK, ip, "kali"))
+        t += timedelta(seconds=rng.uniform(20, 60))
+    for _ in range(rng.randint(2, 4)):
+        out.append(_ssh(t, SSH_AUTH_FAIL, ip, "kali"))
+        t += timedelta(seconds=rng.uniform(5, 15))
+    out.append(_ssh(t, SSH_LOGIN_OK, ip, "kali"))
+    return out
+
+
+# Default sets — used by training and existing tests.
 ATTACK = {"ssh_bruteforce": ssh_bruteforce, "ssh_slow_bruteforce": ssh_slow_bruteforce,
           "ssh_user_enum": ssh_user_enum, "web_recon": web_recon}
-BENIGN = {"benign_login": benign_login, "benign_web": benign_web}
+BENIGN = {"benign_login": benign_login, "benign_web": benign_web, "benign_admin_session": benign_admin_session,
+          "benign_typo_streak": benign_typo_streak}
 STEALTH = {"ssh_stealth_bruteforce": ssh_stealth_bruteforce}
 
 # Richer sets — used only by the full evaluation (evaluation_dataset).
@@ -162,9 +197,17 @@ EVAL_ATTACKS = {**ATTACK, "ssh_stealth_bruteforce": ssh_stealth_bruteforce,
 EVAL_BENIGN = {**BENIGN, "benign_burst": benign_burst}
 
 
-def evaluation_dataset(seed, attack_each=40, benign_each=90):
+# Normal traffic the DECIDER must learn but the DETECTOR should not: repeated failed logins are
+# exactly what slow brute force looks like, so teaching the anomaly detector they are "normal"
+# blinds it to slow guessing. The detector over-flags them; the classifier sorts them out.
+DECIDER_ONLY_BENIGN = ("benign_typo_streak",)
+
+
+def evaluation_dataset(seed, attack_each=40, benign_each=90, skip=()):
     """Richer labelled set that also records each group's attack type (for per-type metrics).
-    Returns (groups, labels, types): types[i] is the generator name or 'benign'."""
+    Returns (groups, labels, types): types[i] is the generator name or 'benign'.
+    `skip` leaves out generators by name (the same seed still gives the same other groups
+    only when skip is unchanged)."""
     rng = random.Random(seed)
     groups, labels, types = [], [], []
 
@@ -178,9 +221,11 @@ def evaluation_dataset(seed, attack_each=40, benign_each=90):
                 types.append(name if label else "benign")
 
     for name, gen in EVAL_ATTACKS.items():
-        add(gen, name, attack_each, 1)
+        if name not in skip:
+            add(gen, name, attack_each, 1)
     for name, gen in EVAL_BENIGN.items():
-        add(gen, name, benign_each, 0)
+        if name not in skip:
+            add(gen, name, benign_each, 0)
     return groups, labels, types
 
 

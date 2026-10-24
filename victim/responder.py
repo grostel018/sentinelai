@@ -1,9 +1,13 @@
 """
 responder.py — policy + enforcement: decide whether an incident gets its source IP blocked.
 
-The decision is made by RULES only (incident kind and severity, from config.toml).
-The ML score and the LLM's recommended action are advisory: they are stored and shown,
-but they can never cause or prevent a block (safety design, see docs/adr/ADR-002).
+Two deciders (docs/adr/ADR-003-ai-decisions.md):
+  * RULES decide clear-cut attacks (incident kind and severity, from config.toml).
+  * The AI decides the grey zone the rules cannot see: an `ml_anomaly` whose classifier
+    P(attack) is at or above `ai_block_prob` (calibrated in ml_train.py) is blocked for a SHORT
+    time (`ai_ttl_seconds`) so a mistake heals itself; anything less is marked `review` for a
+    human. Set `ai_decisions = false` for advisory-only ML (detect and explain, never block).
+The LLM never decides: its text explains decisions after they are made.
 
 The firewall is changed only through the root helper sentinel-nft, which enforces the
 whitelist and TTL limits again on its own side.
@@ -11,6 +15,7 @@ whitelist and TTL limits again on its own side.
 
 import json
 import subprocess
+import time
 
 DEFAULTS = {
     "enabled": True,
@@ -18,22 +23,36 @@ DEFAULTS = {
     "block_kinds": ["ssh_bruteforce", "recon_and_bruteforce", "ssh_user_enum"],
     "ttl_seconds": {"ssh_bruteforce": 300, "ssh_user_enum": 300, "recon_and_bruteforce": 900, "web_recon": 120},
     "helper": ["sudo", "-n", "/usr/local/sbin/sentinel-nft"],
+    "ai_decisions": True,
+    "ai_block_prob": 0.6,     # P(attack) at/above this -> the AI blocks on its own (model's calibrated value wins)
+    "ai_ttl_seconds": 120,    # ...but only briefly: an AI block always expires quickly
 }
 
 
 class Responder:
-    def __init__(self, cfg=None, run=subprocess.run):
+    def __init__(self, cfg=None, run=subprocess.run, clock=time.time):
         self.cfg = {**DEFAULTS, **(cfg or {})}
         self.run = run
+        self.clock = clock
+        self._until = {}   # ip -> wall-clock expiry of the longest block we issued
 
     def decide(self, incident):
-        """Return (should_block, ttl, reason)."""
+        """Return (decision, ttl, reason, decided_by). decision is block | review | none."""
         if not self.cfg["enabled"]:
-            return False, 0, "response disabled"
-        if incident.kind not in self.cfg["block_kinds"]:
-            return False, 0, f"{incident.kind} is monitored, not blocked"
-        ttl = int(self.cfg["ttl_seconds"].get(incident.kind, 300))
-        return True, ttl, f"{incident.kind} ({incident.severity}) blocks for {ttl}s"
+            return "none", 0, "response disabled", "rules"
+        if incident.kind in self.cfg["block_kinds"]:
+            ttl = int(self.cfg["ttl_seconds"].get(incident.kind, 300))
+            return "block", ttl, f"rule: {incident.kind} ({incident.severity}) blocks for {ttl}s", "rules"
+        if self.cfg["ai_decisions"] and incident.risk is not None:
+            p, need = incident.attack_prob, self.cfg["ai_block_prob"]
+            if p is None:
+                return "review", 0, "AI: anomaly but no classifier loaded, flagged for human review", "ai"
+            if p >= need:
+                ttl = int(self.cfg["ai_ttl_seconds"])
+                return ("block", ttl, f"AI: P(attack) {p:.2f} >= {need:.2f}, short block for {ttl}s "
+                        f"(expires on its own)", "ai")
+            return "review", 0, f"AI: P(attack) {p:.2f} < {need:.2f}, unusual but not clearly an attack: human review", "ai"
+        return "none", 0, f"{incident.kind} is monitored, not blocked", "rules"
 
     def _helper(self, *args):
         try:
@@ -47,11 +66,19 @@ class Responder:
 
     def respond(self, incident):
         """Apply the policy to one incident. Returns an action record (always, even when not blocking)."""
-        should, ttl, reason = self.decide(incident)
-        record = {"ip": incident.src_ip, "kind": incident.kind, "decision": "block" if should else "none",
-                  "ttl": ttl, "reason": reason, "ok": True, "detail": None}
-        if not should:
+        decision, ttl, reason, decided_by = self.decide(incident)
+        record = {"ip": incident.src_ip, "kind": incident.kind, "decision": decision, "ttl": ttl,
+                  "reason": reason, "decided_by": decided_by, "ok": True, "detail": None}
+        if decision != "block":
             return record
+        # Re-blocking resets the nftables timer, so a shorter block (e.g. a 120 s AI block after a
+        # 300 s rule block) would SHORTEN the existing one. Never do that: keep the longer block.
+        now = self.clock()
+        if self._until.get(incident.src_ip, 0) >= now + ttl:
+            left = int(self._until[incident.src_ip] - now)
+            record.update(decision="none", ttl=0, reason=f"{reason}; already blocked for {left}s more, kept")
+            return record
+        self._until[incident.src_ip] = now + ttl
         if self.cfg["dry_run"]:
             record["detail"] = "dry run: firewall not changed"
             return record

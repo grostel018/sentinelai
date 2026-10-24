@@ -21,6 +21,18 @@ class FakeModel:
         return (self.risk, len(events) >= self.flag_at)
 
 
+class TwoStageModel(FakeModel):
+    """Anomalous from flag_at events; P(attack) grows with the number of events seen."""
+    block_prob = 0.6
+
+    def attack_probability(self, events):
+        return min(1.0, 0.1 * len(events))
+
+    def explain(self, events):
+        return [{"feature": "ssh_fail", "label": "failed SSH logins", "value": float(len(events)),
+                 "typical": 0.2, "z": 9.0}]
+
+
 def fail(offset, ip="10.0.0.5"):
     return Event(ts=T0 + timedelta(seconds=offset), source=SSH, event_type=SSH_AUTH_FAIL,
                  src_ip=ip, user="u", raw=f"f{offset}")
@@ -77,6 +89,31 @@ class MLDetectorTest(unittest.TestCase):
         self.assertIsNone(det.current_score("10.0.0.5"))
         run(det, [fail(0), fail(1), fail(2)])
         self.assertEqual(det.current_score("10.0.0.5"), 0.9)
+
+    def test_long_window_catches_very_slow_attack(self):
+        # one attempt every 100 s: the 120 s window never holds 3, the 900 s SSH window does
+        det = MLDetector(FakeModel(flag_at=4), {"min_events": 3, "window_seconds": 120,
+                                                "long_window_seconds": 900, "long_min_events": 4})
+        fired = [i for incs, _ in run(det, [fail(100 * k) for k in range(5)]) for i in incs]
+        self.assertEqual(len(fired), 1)
+        self.assertEqual(fired[0].count, 4)
+
+    def test_long_window_can_be_disabled(self):
+        det = MLDetector(FakeModel(flag_at=4), {"long_window_seconds": 0})
+        self.assertEqual([i for incs, _ in run(det, [fail(100 * k) for k in range(6)]) for i in incs], [])
+
+    def test_alert_carries_probability_and_reasons(self):
+        det = MLDetector(TwoStageModel(flag_at=3), {"min_events": 3})
+        inc = run(det, [fail(0), fail(1), fail(2)])[-1][0][0]
+        self.assertAlmostEqual(inc.attack_prob, 0.3)
+        self.assertEqual(inc.factors[0]["feature"], "ssh_fail")
+        self.assertIn("failed SSH logins", inc.summary)
+
+    def test_escalates_from_review_to_block_inside_cooldown(self):
+        det = MLDetector(TwoStageModel(flag_at=3), {"min_events": 3, "cooldown_seconds": 600})
+        fired = [i for incs, _ in run(det, [fail(i) for i in range(8)]) for i in incs]
+        # first alert at 3 events (P 0.3, review); re-alert once P reaches 0.6 despite the cooldown
+        self.assertEqual([round(i.attack_prob, 1) for i in fired], [0.3, 0.6])
 
     def test_ignores_irrelevant_and_ipless_events(self):
         det = MLDetector(FakeModel(flag_at=1), {"min_events": 1})

@@ -49,6 +49,33 @@ class PromptSafetyTest(unittest.TestCase):
         self.assertEqual(facts["duration_seconds"], 4)
 
 
+class DecisionExplanationTest(unittest.TestCase):
+    def ml_incident(self):
+        return Incident(kind="ml_anomaly", src_ip="192.168.56.20", first_ts=T0, last_ts=T0 + timedelta(seconds=400),
+                        count=5, severity="medium", attack_ids=(), summary="s", evidence=("user=evil",),
+                        risk=0.9, attack_prob=0.97,
+                        factors=({"feature": "ssh_fail", "label": "failed SSH logins", "value": 5.0,
+                                  "typical": 0.2, "z": 8.0},))
+
+    def test_facts_include_decision_and_unusual_feature_names_only(self):
+        facts = triage.facts_for(self.ml_incident(), {"decision": "block", "decided_by": "ai"})
+        self.assertEqual((facts["decision"], facts["decided_by"]), ("block", "ai"))
+        self.assertEqual(facts["unusual_behaviour"], ["failed SSH logins higher than normal"])
+        self.assertNotIn("evil", json.dumps(facts))
+
+    def test_template_says_what_ai_did(self):
+        r = triage.Triager({"enabled": False}).triage(self.ml_incident(), {"decision": "block", "decided_by": "ai"})
+        self.assertEqual(r["source"], "template")
+        self.assertIn("failed SSH logins", r["summary"])
+        self.assertIn("expires on its own", r["summary"])
+
+    def test_cache_separates_decisions(self):
+        inc = self.ml_incident()
+        a = triage.cache_key(triage.facts_for(inc, {"decision": "block", "decided_by": "ai"}))
+        b = triage.cache_key(triage.facts_for(inc, {"decision": "review", "decided_by": "ai"}))
+        self.assertNotEqual(a, b)
+
+
 class ValidationTest(unittest.TestCase):
     def test_accepts_good_answer(self):
         self.assertEqual(triage.validate(GOOD), GOOD)

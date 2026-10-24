@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """
-ml_train.py — build the labelled dataset and train the anomaly scorer. Run on the desktop:
+ml_train.py — build the labelled dataset and train the two-stage ML (detector + decider). Run on the desktop:
 
     python3 victim/ml_train.py
 
 Dataset = real captured logs (victim/logs/*.log) + reproducible synthetic variations
-(synth.py). The model trains on BENIGN groups only, as anomaly detection expects. Saves
-victim/model/sentinel_iforest.joblib and prints a short summary.
+(synth.py). Two stages, saved together in victim/model/sentinel_iforest.joblib:
+
+  1. Isolation Forest (detector) trained on BENIGN vectors only, as anomaly detection expects.
+  2. Random Forest (decider) trained on LABELLED benign + attack vectors from the same seed.
+     Its block threshold is calibrated on a DIFFERENT seed (validation): validation benign
+     traffic is replayed through the live detector, and the threshold is the highest P(attack)
+     any of its alerts got, plus a margin — i.e. measured exactly where the decision is made. Test seeds (evaluate.py, ai_impact.py)
+     are never used here.
 """
 
 import argparse
@@ -15,7 +21,8 @@ import os
 
 import ml
 import synth
-from features import extract, group_by_ip
+from features import group_by_ip, training_vectors
+from ml_detector import MLDetector
 from parser import parse_line
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,10 +51,39 @@ def real_groups():
     return out
 
 
-def build_dataset(seed=1):
-    groups, labels = synth.labelled_dataset(seed=seed)
+VALIDATION_SEED = 2
+
+
+def build_dataset(seed=1, skip=()):
+    """Labelled vectors (both views of each group, as the live detector sees them)."""
+    groups, labels, _ = synth.evaluation_dataset(seed=seed, skip=skip)
     data = list(zip(groups, labels)) + real_groups()
-    return [(extract(evs), lbl) for evs, lbl in data]
+    benign = [(v, 0) for v in training_vectors([evs for evs, lbl in data if lbl == 0])]
+    attack = [(v, 1) for v in training_vectors([evs for evs, lbl in data if lbl == 1], min_ssh=3)]
+    return benign + attack
+
+
+def train_full(seed=1, percentile=95, validation_seed=VALIDATION_SEED):
+    data = build_dataset(seed)                                   # decider: all labelled traffic
+    benign = [vec for vec, lbl in build_dataset(seed, skip=synth.DECIDER_ONLY_BENIGN) if lbl == 0]
+    attack = [vec for vec, lbl in data if lbl == 1]
+    model = ml.train(benign, threshold_percentile=percentile,    # detector: normal traffic only
+                     meta={"seed": seed, "percentile": percentile, "validation_seed": validation_seed,
+                           "n_benign": len(benign), "n_attack": len(attack)})
+    model.classifier = ml.train_classifier([v for v, _ in data], [l for _, l in data], seed=0)
+    vgroups, vlabels, _ = synth.evaluation_dataset(seed=validation_seed)
+    model.block_prob = ml.calibrate_block_prob(live_alert_probs(model, [g for g, l in zip(vgroups, vlabels) if l == 0]))
+    return model, benign, attack
+
+
+def live_alert_probs(model, groups):
+    """P(attack) of every ml_anomaly the live detector raises on these groups."""
+    probs = []
+    for g in groups:
+        det = MLDetector(model, {"escalate_prob": 2.0})   # no escalation while calibrating
+        for e in sorted(g, key=lambda e: e.ts):
+            probs += [i.attack_prob for i in det.feed(e)[0] if i.attack_prob is not None]
+    return probs
 
 
 def main(argv=None):
@@ -57,16 +93,10 @@ def main(argv=None):
     ap.add_argument("--out", default=MODEL_PATH)
     args = ap.parse_args(argv)
 
-    data = build_dataset(args.seed)
-    benign = [vec for vec, lbl in data if lbl == 0]
-    attack = [vec for vec, lbl in data if lbl == 1]
-    print(f"[train] {len(benign)} benign groups, {len(attack)} attack groups")
-
-    model = ml.train(benign, threshold_percentile=args.percentile,
-                     meta={"seed": args.seed, "percentile": args.percentile,
-                           "n_benign": len(benign), "n_attack": len(attack)})
+    model, benign, attack = train_full(args.seed, args.percentile)
+    print(f"[train] {len(benign)} benign vectors, {len(attack)} attack vectors")
     ml.save(model, args.out)
-    print(f"[train] threshold={model.threshold:.4f}")
+    print(f"[train] anomaly threshold={model.threshold:.4f}; AI block threshold P(attack)>={model.block_prob}")
 
     tp = sum(s >= model.threshold for s in model.score_vectors(attack)) if attack else 0
     fp = sum(s >= model.threshold for s in model.score_vectors(benign))

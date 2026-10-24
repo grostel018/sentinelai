@@ -17,6 +17,11 @@ def inc(kind="ssh_bruteforce", severity="high", ip="192.168.56.20"):
     return Incident(kind, ip, T0, T0 + timedelta(seconds=3), 5, severity, ("T1110.001",), "s", ("x",))
 
 
+def ml_inc(prob, risk=0.8):
+    return Incident("ml_anomaly", "192.168.56.20", T0, T0 + timedelta(seconds=90), 5, "medium", (), "s", ("x",),
+                    risk=risk, attack_prob=prob)
+
+
 class FakeHelper:
     def __init__(self, reply=None, exc=None):
         self.calls, self.reply, self.exc = [], reply, exc
@@ -63,6 +68,42 @@ class ResponderTest(unittest.TestCase):
                      FakeHelper("sudo: a password is required")):
             r = Responder(run=fake).respond(inc())
             self.assertEqual(r["decision"], "block_failed")
+
+    def test_ai_blocks_confident_anomaly_briefly(self):
+        fake = FakeHelper()
+        r = Responder({"ai_block_prob": 0.6}, run=fake).respond(ml_inc(0.93))
+        self.assertEqual((r["decision"], r["decided_by"], r["ttl"]), ("block", "ai", 120))
+        self.assertTrue(r["reason"].startswith("AI:"))
+        self.assertEqual(fake.calls[0][-1], "120")
+
+    def test_ai_sends_unsure_anomaly_to_review_without_blocking(self):
+        fake = FakeHelper()
+        r = Responder({"ai_block_prob": 0.6}, run=fake).respond(ml_inc(0.4))
+        self.assertEqual((r["decision"], r["decided_by"], fake.calls), ("review", "ai", []))
+
+    def test_anomaly_without_classifier_is_only_reviewed(self):
+        fake = FakeHelper()
+        self.assertEqual(Responder(run=fake).respond(ml_inc(None))["decision"], "review")
+        self.assertEqual(fake.calls, [])
+
+    def test_ai_decisions_off_means_advisory_ml(self):
+        fake = FakeHelper()
+        r = Responder({"ai_decisions": False}, run=fake).respond(ml_inc(0.99))
+        self.assertEqual((r["decision"], fake.calls), ("none", []))
+
+    def test_rules_still_decide_rule_incidents(self):
+        r = Responder(run=FakeHelper()).respond(inc())
+        self.assertEqual((r["decided_by"], r["ttl"]), ("rules", 300))
+
+    def test_shorter_block_never_shortens_an_existing_one(self):
+        fake, now = FakeHelper(), [1000.0]
+        r = Responder({"ai_block_prob": 0.6}, run=fake, clock=lambda: now[0])
+        self.assertEqual(r.respond(inc())["decision"], "block")              # rule: 300 s
+        again = r.respond(ml_inc(0.95))                                       # AI: 120 s, inside it
+        self.assertEqual((again["decision"], len(fake.calls)), ("none", 1))
+        self.assertIn("kept", again["reason"])
+        now[0] += 250                                                         # 50 s left < 120 s
+        self.assertEqual(r.respond(ml_inc(0.95))["decision"], "block")
 
     def test_blocked_list(self):
         fake = FakeHelper({"ok": True, "blocked": [{"ip": "1.2.3.4", "expires_in": 9, "ttl": 10}]})

@@ -8,8 +8,9 @@ Offline replay of saved logs (deterministic, no VM needed):
 Live, on the victim (the user must be in the adm group, or use sudo, to read the logs):
     python3 victim/sentinel.py --follow /var/log/auth.log --follow /var/log/nginx/access.log
 
-Each new incident is stored, handed to the responder (rule-based block decision, applied
-through sentinel-nft), then explained by the advisory LLM triage, and printed as JSON.
+Each new incident is stored, handed to the responder (rules decide clear-cut attacks, the AI
+decides grey-zone ML anomalies by risk; blocks go through sentinel-nft), then explained by the
+LLM triage, and printed as JSON.
 Use --no-block to detect without touching the firewall.
 """
 
@@ -45,6 +46,7 @@ def incident_dict(inc, incident_id=None):
         "id": incident_id, "kind": inc.kind, "src_ip": inc.src_ip, "severity": inc.severity,
         "count": inc.count, "first_ts": inc.first_ts.isoformat(), "last_ts": inc.last_ts.isoformat(),
         "attack_ids": list(inc.attack_ids), "summary": inc.summary,
+        **({"ml_factors": list(inc.factors)} if inc.factors else {}),
     }
 
 
@@ -83,11 +85,11 @@ def make_handler(conn, responder, triager):
     def handle(inc, incident_id, ml_score=None):
         record = responder.respond(inc)
         db.insert_action(conn, incident_id, record, time.time())
-        triage = triager.triage(inc) if triager else None
+        triage = triager.triage(inc, record) if triager else None
         if triage:
             db.set_triage(conn, incident_id, triage)
         out = incident_dict(inc, incident_id)
-        out["response"] = {k: record[k] for k in ("decision", "ttl", "ok", "reason", "detail")}
+        out["response"] = {k: record[k] for k in ("decision", "decided_by", "ttl", "ok", "reason", "detail")}
         if ml_score is not None:
             out["ml_score"] = round(ml_score, 3)
         if triage:
@@ -133,7 +135,9 @@ def main(argv=None):
     ap.add_argument("--stdin", action="store_true", help="read log lines from standard input (live stream)")
     ap.add_argument("--no-block", action="store_true", help="detect and explain, never change the firewall")
     ap.add_argument("--no-llm", action="store_true", help="skip the LLM; use cached or template explanations")
-    ap.add_argument("--no-ml", action="store_true", help="skip the ML anomaly scorer")
+    ap.add_argument("--no-ml", action="store_true", help="skip the ML anomaly scorer (rules-only system)")
+    ap.add_argument("--no-ai-decisions", action="store_true",
+                    help="ML still detects and explains, but never blocks (advisory mode)")
     args = ap.parse_args(argv)
     if sum(bool(x) for x in (args.replay, args.follow, args.stdin)) != 1:
         ap.error("give exactly one of --replay, --follow or --stdin")
@@ -142,6 +146,8 @@ def main(argv=None):
     cfg = load_config(args.config)
     conn = db.connect(args.db or cfg["paths"]["db"])
     resp_cfg = dict(cfg.get("response", {}))
+    if args.no_ai_decisions:
+        resp_cfg["ai_decisions"] = False
     if args.no_block or args.replay:          # replaying old logs must never block anyone
         resp_cfg["dry_run"] = True
     llm_cfg = dict(cfg.get("llm", {}))
@@ -158,6 +164,8 @@ def main(argv=None):
         model = ml.load(model_path)
         if model is not None:
             ml_detector = MLDetector(model, ml_cfg)
+            if model.block_prob is not None:
+                resp_cfg.setdefault("ai_block_prob", model.block_prob)
         else:
             print(f"[sentinel] ML scorer off (no model/sklearn at {model_path})", file=sys.stderr)
 

@@ -35,11 +35,18 @@ def state(conn, now):
     def rows(sql, *a):
         return [dict(r) for r in conn.execute(sql, a)]
 
-    incidents = rows("SELECT id, kind, src_ip, severity, first_ts, last_ts, count, summary,"
-                     " attack_ids, ml_score, llm_summary FROM incidents ORDER BY last_epoch DESC, id DESC LIMIT 50")
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(incidents)")}
+    factors_col = "ml_factors" if "ml_factors" in cols else "NULL AS ml_factors"   # pre-AI databases
+    incidents = rows("SELECT i.id, kind, src_ip, severity, first_ts, last_ts, count, summary, attack_ids,"
+                     f" ml_score, llm_summary, {factors_col}, a.decision, a.ttl AS decision_ttl,"
+                     " a.reason AS decision_reason FROM incidents i LEFT JOIN actions a ON a.id ="
+                     " (SELECT MAX(id) FROM actions WHERE incident_id = i.id)"
+                     " ORDER BY last_epoch DESC, i.id DESC LIMIT 50")
     for i in incidents:
         i["attack_ids"] = json.loads(i["attack_ids"])
         i["triage"] = json.loads(i["llm_summary"]) if i["llm_summary"] else None
+        i["ml_factors"] = json.loads(i["ml_factors"]) if i["ml_factors"] else []
+        i["decided_by"] = "ai" if (i["decision_reason"] or "").startswith("AI:") else "rules"
         del i["llm_summary"]
 
     actions = rows("SELECT ip, decision, ttl, ok, reason, at_epoch FROM actions"
@@ -57,8 +64,9 @@ def state(conn, now):
                   " FROM events ORDER BY ts_epoch DESC, id DESC LIMIT 100")
     counts = {r["event_type"]: r["n"] for r in conn.execute(
         "SELECT event_type, COUNT(*) n FROM events GROUP BY event_type")}
+    ai_blocked = sum(b["reason"].startswith("AI:") for b in blocked)
     return {"now": now, "totals": {"events": conn.execute("SELECT COUNT(*) FROM events").fetchone()[0],
-                                   "incidents": len(incidents), "blocked": len(blocked),
+                                   "incidents": len(incidents), "blocked": len(blocked), "ai_blocked": ai_blocked,
                                    "by_type": counts},
             "incidents": incidents, "blocked": blocked, "events": events}
 
@@ -202,6 +210,17 @@ PAGE = """<!doctype html><html lang=en><meta charset=utf-8>
  .meter .track{flex:1;height:5px;border-radius:999px;background:var(--inset);overflow:hidden}
  .meter .fill{height:100%;border-radius:999px;transition:width .4s}
  .meter .val{font-family:var(--mono);font-size:12px;font-weight:500;width:32px;text-align:right}
+ /* decision + ML reasons */
+ .decision{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+ .who{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;border:1px solid var(--border)}
+ .who.block{color:var(--crit);background:var(--crit-bg);border-color:transparent}
+ .who.review{color:var(--med);background:var(--med-bg);border-color:transparent}
+ .who.none{color:var(--ink-3)}
+ .who .by{font-weight:500;opacity:.8}
+ .why-ml{font-size:12px;color:var(--ink-2);display:flex;flex-direction:column;gap:3px}
+ .why-ml .k{font-size:11px;color:var(--ink-3)}
+ .why-ml .f{font-family:var(--mono);font-size:12px}
+ .why-ml .f .n{color:var(--ink-3)}
 
  /* blocked */
  .blk{padding:16px 18px;border-bottom:1px solid var(--border-soft)}
@@ -259,7 +278,7 @@ PAGE = """<!doctype html><html lang=en><meta charset=utf-8>
  <div class=stats>
   <div class=tile><div class=k><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Events monitored</div><div class=v id=c-events>0</div><div class=sub>live log stream</div></div>
   <div class=tile><div class=k><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M12 9v4m0 4h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>Incidents</div><div class=v id=c-incidents>0</div><div class=sub>detected by rules + AI</div></div>
-  <div class=tile><div class=k><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=5 y=11 width=14 height=10 rx=2/><path d="M8 11V7a4 4 0 018 0v4"/></svg>IPs blocked</div><div class="v" id=c-blocked>0</div><div class=sub>auto-expiring</div></div>
+  <div class=tile><div class=k><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=5 y=11 width=14 height=10 rx=2/><path d="M8 11V7a4 4 0 018 0v4"/></svg>IPs blocked</div><div class="v" id=c-blocked>0</div><div class=sub id=c-blocked-sub>auto-expiring</div></div>
   <div class=tile><div class=k><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><circle cx=12 cy=12 r=9/><path d="M12 7v5l3 2"/></svg>Threat level<span class=threat id=threat>—</span></div><div class=v id=c-worst style=font-size:20px;margin-top:14px>Nominal</div><div class=sub id=c-worst-sub>no active threats</div></div>
  </div>
 
@@ -298,6 +317,27 @@ function meter(v){
   w.append(track,val);return w;
 }
 
+function decisionRow(i){
+  const d=el('div','decision');
+  const label={block:'Blocked',review:'Needs review',none:'Monitored',block_failed:'Block failed'}[i.decision]||i.decision;
+  const pill=el('span','who '+(i.decision==='block_failed'?'block':i.decision),label+(i.decision==='block'?' · '+i.decision_ttl+'s':''));
+  pill.appendChild(el('span','by',i.decided_by==='ai'?' by AI':' by rule'));
+  d.appendChild(pill);
+  if(i.decision_reason)d.appendChild(el('span','',i.decision_reason.replace(/^(AI|rule): /,'')));
+  return d;
+}
+
+function whyML(factors){
+  const w=el('div','why-ml');
+  w.appendChild(el('span','k','Why the AI flagged it'));
+  for(const f of factors){
+    const r=el('span','f',f.label+': '+f.value);
+    r.appendChild(el('span','n','  (normal ≈ '+f.typical+')'));
+    w.appendChild(r);
+  }
+  return w;
+}
+
 function renderIncidents(list){
   const box=$('incidents');box.replaceChildren();
   $('inc-count').textContent=list.length?list.length+' total':'';
@@ -313,6 +353,8 @@ function renderIncidents(list){
     top.appendChild(el('span','muted',i.count+' event'+(i.count==1?'':'s')));
     b.appendChild(top);
     if(i.ml_score!=null)b.appendChild(meter(Number(i.ml_score)));
+    if(i.decision)b.appendChild(decisionRow(i));
+    if(i.ml_factors&&i.ml_factors.length)b.appendChild(whyML(i.ml_factors));
     if(i.triage){
       const ex=el('div','explain',i.triage.summary);
       ex.appendChild(el('span','src',i.triage.source));
@@ -364,6 +406,7 @@ async function tick(){
   $('c-incidents').textContent=s.totals.incidents;
   $('c-blocked').textContent=s.totals.blocked;
   $('c-blocked').className='v'+(s.totals.blocked?' danger':'');
+  $('c-blocked-sub').textContent=s.totals.blocked?(s.totals.ai_blocked||0)+' by AI · auto-expiring':'auto-expiring';
   let worst=0;for(const i of s.incidents){if(SEV[i.severity]>worst)worst=SEV[i.severity]}
   const names={0:['Nominal','no active threats','b-low'],1:['Low','reconnaissance seen','b-low'],
     2:['Elevated','suspicious activity','b-medium'],3:['High','active attack detected','b-high'],

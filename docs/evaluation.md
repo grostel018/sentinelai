@@ -5,7 +5,7 @@
 ## Methodology
 
 - **Train/test split.** The ML model is trained on **benign feature vectors from seed 1 only** (its decision threshold is the 95th percentile of training-benign anomaly scores). It is evaluated on data from **different seeds (10, 11, 12, 13, 14)** it never saw. No attack data is used in training — this is unsupervised anomaly detection.
-- **Approaches.** `baseline` = a naive fixed threshold (≥5 failed SSH logins, no time window, no other signal); `rules` = the production rule detector (time windows + enumeration + recon + correlation); `ml` = the Isolation Forest anomaly scorer (advisory in production); `fused` = rules OR ml.
+- **Approaches.** `baseline` = a naive fixed threshold (≥5 failed SSH logins, no time window, no other signal); `rules` = the production rule detector (time windows + enumeration + recon + correlation); `ml` = the Isolation Forest anomaly scorer (the detection stage; decisions are measured in `ai-impact.md`); `fused` = rules OR ml.
 - **Dataset.** 6 attack types (fast / slow / very-slow / stealth brute force, user enumeration, credential stuffing, web recon) and 4 benign types (interactive login, web browsing, CI automation bursts). Attacks are synthetic and reproducible by seed; see **Limitations**.
 - **Metrics.** Precision, recall, false-positive rate (FPR), F1, reported as **mean ± std over 5 test seeds**. Plus ROC AUC and PR average-precision for the ML scorer, per-attack-type recall, and detection delay.
 
@@ -15,16 +15,16 @@
 |-------|-----------|--------|-----|----|
 | baseline | 1.00 ± 0.00 | 0.65 ± 0.02 | 0.00 ± 0.00 | 0.79 ± 0.01 |
 | rules    | 1.00 ± 0.00 | 0.71 ± 0.00 | 0.00 ± 0.00 | 0.83 ± 0.00 |
-| ml       | 0.92 ± 0.01 | 0.84 ± 0.01 | 0.07 ± 0.01 | 0.88 ± 0.00 |
-| fused    | 0.93 ± 0.01 | 1.00 ± 0.00 | 0.07 ± 0.01 | 0.97 ± 0.01 |
+| ml       | 0.75 ± 0.02 | 0.86 ± 0.00 | 0.18 ± 0.02 | 0.80 ± 0.01 |
+| fused    | 0.78 ± 0.02 | 1.00 ± 0.00 | 0.18 ± 0.02 | 0.87 ± 0.01 |
 
-*Reading it:* the naive baseline and the rules do well on obvious attacks but each miss whole categories; the ML trades a little precision for recall on the attacks the rules miss; **fused** gives the best recall at an acceptable FPR.
+*Reading it:* the naive baseline and the rules do well on obvious attacks but each miss whole categories. The ML detector catches what the rules miss, at the cost of false positives: its FPR is high by design, because it is only stage 1. It flags 58% of users fumbling a password and 25% of long admin sessions, and under 5% of other normal traffic. Stage 2, the decider, sorts these out. With the AI deciding, 9 of 1000 normal users were blocked, briefly (see `ai-impact.md`). **Fused** gives the best recall.
 
 ## 2. ML scorer — threshold-independent quality
 
 The precision/recall above are at one operating threshold. Sweeping the threshold shows the scorer's quality across all operating points:
 
-- **ROC AUC = 0.955** · **PR average-precision = 0.962**  *(1.0 = perfect; 0.5 AUC = random)*
+- **ROC AUC = 0.933** · **PR average-precision = 0.914**  *(1.0 = perfect; 0.5 AUC = random)*
 
 ![ROC curve](eval/roc.png) ![Precision-Recall curve](eval/pr.png)
 
@@ -36,7 +36,7 @@ This is where the "complementary" claim is quantified — which approach catches
 |-------------|---|--------------|-----------|--------------|
 | credential_stuffing | 200 | 1.00 | 1.00 | 1.00 |
 | ssh_bruteforce | 200 | 1.00 | 1.00 | 1.00 |
-| ssh_slow_bruteforce | 200 | 1.00 | 0.91 | 1.00 |
+| ssh_slow_bruteforce | 200 | 1.00 | 1.00 | 1.00 |
 | ssh_stealth_bruteforce | 200 | 0.00 | 1.00 | 1.00 |
 | ssh_user_enum | 200 | 1.00 | 0.00 | 1.00 |
 | ssh_very_slow_bruteforce | 200 | 0.00 | 1.00 | 1.00 |
@@ -52,13 +52,13 @@ How quickly each approach reacts, measured in events seen before it first fires 
 |-------------|-------------------------------------|---------------------------------|
 | credential_stuffing | 4.6 (40/40) | 3.0 (40/40) |
 | ssh_bruteforce | 3.0 (40/40) | 3.0 (40/40) |
-| ssh_slow_bruteforce | 5.0 (40/40) | 5.5 (36/40) |
+| ssh_slow_bruteforce | 5.0 (40/40) | 3.1 (40/40) |
 | ssh_stealth_bruteforce | — (0/40) | 3.0 (40/40) |
 | ssh_user_enum | 3.0 (40/40) | — (0/40) |
-| ssh_very_slow_bruteforce | — (0/40) | — (0/40) |
+| ssh_very_slow_bruteforce | — (0/40) | 4.0 (40/40) |
 | web_recon | 5.5 (40/40) | 3.0 (40/40) |
 
-*Note — offline quality vs live detection:* Section 3 scores each IP's **whole** group (the model's discriminative ability), while this table measures the **live** detectors, which only see a sliding window. `ssh_very_slow_bruteforce` is the instructive case: the model *can* separate it (Section 3), but neither live detector fires, because its 60–180 s gaps never fill the live ML window (120 s, ≥3 events) or any rule window. The fix is a tunable, not a redesign: a longer ML window would catch it live, at some cost in responsiveness. This gap between "the model can tell" and "the live system reacts in time" is itself a finding.
+*Note — offline quality vs live detection:* Section 3 scores each IP's **whole** group (the model's discriminative ability), while this table measures the **live** detectors, which only see a sliding window. `ssh_very_slow_bruteforce` is the instructive case: its 60–180 s gaps never fill any rule window or the 120 s ML window. In the first version the model *could* separate it offline (Section 3) but no live detector fired (0/40). A second, 900 s window over SSH logins only now catches it live, after about 4 attempts. To make the longer window safe, the model is also trained on long normal admin sessions; without them, every long admin session looked anomalous (ADR-003). The gap between "the model can tell" and "the live system reacts in time" is itself a finding.
 
 ## Limitations
 

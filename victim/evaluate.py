@@ -13,7 +13,7 @@ Methodology
 * Four approaches compared per source-IP group:
     baseline  a naive fixed threshold (>=5 failed SSH logins, no time window, no other signal)
     rules     the production rule detector (windows + enumeration + recon + correlation)
-    ml        the Isolation Forest anomaly scorer (advisory in production)
+    ml        the Isolation Forest anomaly scorer (the detection stage; see ai_impact.py for decisions)
     fused     rules OR ml
 * Metrics: precision, recall, false-positive rate, F1 — reported as mean +/- std over 5 test
   seeds. Plus ROC AUC and PR average-precision for the ML scorer, per-attack-type recall, and
@@ -34,7 +34,7 @@ import ml
 import synth
 from detector import Detector
 from events import SSH_AUTH_FAIL
-from features import extract
+from features import extract, training_vectors
 from ml_detector import MLDetector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -87,8 +87,9 @@ def main():
     os.makedirs(IMG_DIR, exist_ok=True)
 
     # ---- train on benign only, seed 1 ----
-    tr_groups, tr_labels, _ = synth.evaluation_dataset(seed=TRAIN_SEED)
-    benign = [extract(g) for g, l in zip(tr_groups, tr_labels) if l == 0]
+    # the detector learns normal traffic minus the decider-only patterns (see synth.DECIDER_ONLY_BENIGN)
+    tr_groups, tr_labels, _ = synth.evaluation_dataset(seed=TRAIN_SEED, skip=synth.DECIDER_ONLY_BENIGN)
+    benign = training_vectors([g for g, l in zip(tr_groups, tr_labels) if l == 0])
     model = ml.train(benign, threshold_percentile=95)
 
     # ---- test over held-out seeds ----
@@ -185,7 +186,7 @@ def main():
 ## Methodology
 
 - **Train/test split.** The ML model is trained on **benign feature vectors from seed {TRAIN_SEED} only** (its decision threshold is the 95th percentile of training-benign anomaly scores). It is evaluated on data from **different seeds ({', '.join(map(str, TEST_SEEDS))})** it never saw. No attack data is used in training — this is unsupervised anomaly detection.
-- **Approaches.** `baseline` = a naive fixed threshold (≥5 failed SSH logins, no time window, no other signal); `rules` = the production rule detector (time windows + enumeration + recon + correlation); `ml` = the Isolation Forest anomaly scorer (advisory in production); `fused` = rules OR ml.
+- **Approaches.** `baseline` = a naive fixed threshold (≥5 failed SSH logins, no time window, no other signal); `rules` = the production rule detector (time windows + enumeration + recon + correlation); `ml` = the Isolation Forest anomaly scorer (the detection stage; decisions are measured in `ai-impact.md`); `fused` = rules OR ml.
 - **Dataset.** 6 attack types (fast / slow / very-slow / stealth brute force, user enumeration, credential stuffing, web recon) and 4 benign types (interactive login, web browsing, CI automation bursts). Attacks are synthetic and reproducible by seed; see **Limitations**.
 - **Metrics.** Precision, recall, false-positive rate (FPR), F1, reported as **mean ± std over {len(TEST_SEEDS)} test seeds**. Plus ROC AUC and PR average-precision for the ML scorer, per-attack-type recall, and detection delay.
 
@@ -195,7 +196,7 @@ def main():
 |-------|-----------|--------|-----|----|
 {metric_rows()}
 
-*Reading it:* the naive baseline and the rules do well on obvious attacks but each miss whole categories; the ML trades a little precision for recall on the attacks the rules miss; **fused** gives the best recall at an acceptable FPR.
+*Reading it:* the naive baseline and the rules do well on obvious attacks but each miss whole categories. The ML detector catches what the rules miss, at the cost of false positives: its FPR is high by design, because it is only stage 1. It flags 58% of users fumbling a password and 25% of long admin sessions, and under 5% of other normal traffic. Stage 2, the decider, sorts these out. With the AI deciding, 9 of 1000 normal users were blocked, briefly (see `ai-impact.md`). **Fused** gives the best recall.
 
 ## 2. ML scorer — threshold-independent quality
 
@@ -223,7 +224,7 @@ How quickly each approach reacts, measured in events seen before it first fires 
 |-------------|-------------------------------------|---------------------------------|
 {delay_rows()}
 
-*Note — offline quality vs live detection:* Section 3 scores each IP's **whole** group (the model's discriminative ability), while this table measures the **live** detectors, which only see a sliding window. `ssh_very_slow_bruteforce` is the instructive case: the model *can* separate it (Section 3), but neither live detector fires, because its 60–180 s gaps never fill the live ML window (120 s, ≥3 events) or any rule window. The fix is a tunable, not a redesign: a longer ML window would catch it live, at some cost in responsiveness. This gap between "the model can tell" and "the live system reacts in time" is itself a finding.
+*Note — offline quality vs live detection:* Section 3 scores each IP's **whole** group (the model's discriminative ability), while this table measures the **live** detectors, which only see a sliding window. `ssh_very_slow_bruteforce` is the instructive case: its 60–180 s gaps never fill any rule window or the 120 s ML window. In the first version the model *could* separate it offline (Section 3) but no live detector fired (0/40). A second, 900 s window over SSH logins only now catches it live, after about 4 attempts. To make the longer window safe, the model is also trained on long normal admin sessions; without them, every long admin session looked anomalous (ADR-003). The gap between "the model can tell" and "the live system reacts in time" is itself a finding.
 
 ## Limitations
 

@@ -30,6 +30,16 @@ FEATURE_NAMES = (
     "std_gap",           # variation in the gaps (scripts are steadier than people)
 )
 
+# Plain-language names, used when the ML explains which features made an IP look abnormal.
+FEATURE_LABELS = {
+    "events": "events", "ssh_fail": "failed SSH logins", "ssh_invalid": "non-existent usernames tried",
+    "ssh_ok": "successful logins", "http_total": "HTTP requests", "http_404": "HTTP 404s",
+    "failure_ratio": "share of logins that failed", "notfound_ratio": "share of requests that were 404",
+    "unique_users": "distinct usernames", "duration": "activity span (s)", "rate": "events per second",
+    "mean_gap": "average gap between events (s)", "min_gap": "shortest gap (s)",
+    "std_gap": "variation in gaps (s)",
+}
+
 
 def _gaps(times):
     ordered = sorted(times)
@@ -71,6 +81,27 @@ def extract(events):
         "rate": rate, "mean_gap": mean_gap, "min_gap": min_gap, "std_gap": std_gap,
     }
     return [float(values[name]) for name in FEATURE_NAMES]
+
+
+SSH_AUTH_TYPES = (SSH_AUTH_FAIL, SSH_INVALID_USER, SSH_LOGIN_OK)
+
+
+def ssh_view(events):
+    """Only the SSH authentication events: what the live ML's long window looks at."""
+    return [e for e in events if e.event_type in SSH_AUTH_TYPES]
+
+
+def training_vectors(groups, min_ssh=4):
+    """Feature vectors for training: each group as a whole AND its SSH-only view (when it has
+    enough SSH events), so the model learns normal behaviour at both horizons the live detector
+    scores. Training on only one view made long, normal admin sessions look anomalous."""
+    out = []
+    for g in groups:
+        out.append(extract(g))
+        v = ssh_view(g)
+        if len(v) >= min_ssh and len(v) < len(g):
+            out.append(extract(v))
+    return out
 
 
 def group_by_ip(events, window_seconds=60):

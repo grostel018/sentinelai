@@ -35,7 +35,7 @@ SentinelAI is deliberately built as an **AI agent**: an entity that **perceives*
 - **Reason** — it combines three signals: rules, a machine-learning anomaly score, and a language model's judgment.
 - **Act** — it changes the firewall, and it explains itself to a human.
 
-The interesting design decision is **where the boundary between "reason" and "act" is drawn**. An agent that can both decide and act is powerful but dangerous — a wrong decision in security means locking out real users or leaving an attacker in. So SentinelAI draws the line on purpose: **the AI participates fully in perceiving and reasoning, but the authority to act is held by the deterministic rules, with hard safety limits around the one component that touches the firewall.** The AI advises; it does not fire. This advisory boundary — not the blocking mechanism — is the part of the design worth defending.
+The interesting design decision is **where the boundary between "reason" and "act" is drawn**. An agent that can both decide and act is powerful but dangerous — a wrong decision in security means locking out real users or leaving an attacker in. So SentinelAI draws the line on purpose. **Rules act on clear-cut attacks. The AI acts on the grey zone the rules cannot see, but only when a second model is confident it is an attack, and only with a short block that undoes itself. When the AI is unsure, a human decides.** The LLM never acts; it only explains. This graded boundary is the part of the design worth defending: the AI gets authority in proportion to its measured confidence, and every AI action is cheap to reverse.
 
 ## 2. The problem
 
@@ -56,15 +56,15 @@ The research contribution is not the blocking itself (that is a solved problem) 
                                    ▼
                           database — stores every event and incident (SQLite)
                                    ▼
-            ┌────────── detector (rules) ──────────┬────── ML scorer (anomaly) ──────┐
-            ▼                                       ▼                                 ▼
-      incident raised                         ml_anomaly raised                 risk score
-            │                                       │  (advisory)                     │
-            ▼                                       ▼                                 ▼
-      responder (policy) ── rules decide ──▶ enforcer (nftables) ── block IP, auto-expire
-            │
+            ┌────────── detector (rules) ──────────┬──── ML stage 1: DETECT (Isolation Forest) ────┐
+            ▼                                       ▼                                             
+      incident raised                         ml_anomaly raised ─▶ ML stage 2: DECIDE (Random Forest, P(attack))
+            │                                       │
+            ▼                                       ▼
+      responder (policy) ── rules block clear-cut attacks; AI blocks if P(attack) ≥ threshold (120 s),
+            │               otherwise "review" for a human ──▶ enforcer (nftables) ── block IP, auto-expire
             ▼
-      LLM triage — plain-English explanation + the chatbot (advisory)
+      EXPLAIN — ML names the unusual behaviour; LLM explains what happened, why, and what was done
             │
             ▼
       dashboard — live events, incidents, blocked IPs, threat level, assistant
@@ -81,7 +81,15 @@ SentinelAI uses two different kinds of AI, each doing a job it is suited to.
 - **Model:** an Isolation Forest, an unsupervised anomaly-detection algorithm. It learns what *normal* traffic looks like and flags anything unlike it.
 - **Features:** each source IP's recent behaviour is turned into numbers — how many attempts, how fast, what fraction failed, how many distinct usernames, the timing between attempts. A human mistyping a password looks very different from an automated tool on these axes.
 - **Training:** trained on *benign* traffic only (on the desktop), then shipped as a small model file. A threshold is set from the benign scores.
-- **Role:** it runs as a live detector, scoring every IP. When an IP looks anomalous even though no rule fired, it raises an advisory `ml_anomaly` alert. This is how the system catches slow attacks that stay under the rule thresholds.
+- **Role:** it runs as a live detector, scoring every IP over two windows: 2 minutes of all traffic, and 15 minutes of SSH logins only, which catches attackers who wait minutes between guesses. When an IP looks anomalous even though no rule fired, it raises an `ml_anomaly` alert. This is how the system catches slow attacks that stay under the rule thresholds.
+- **Explanation:** each alert lists the features furthest from normal traffic, measured in standard deviations from the normal training data. For example: "100% of logins failed (normal: 7%)".
+
+### 4.1b Machine learning — the decider
+
+- **Why it is needed:** "unusual" is not the same as "malicious". In testing, the anomaly detector also flagged most long but normal admin sessions. Blocking on the anomaly score alone would lock out real users.
+- **Model:** a Random Forest trained on labelled normal and attack windows. For every IP the detector flags, it estimates P(attack).
+- **Decision:** if P(attack) is at or above a threshold, the AI blocks the IP for 120 seconds. Otherwise the alert goes to a human for review. The threshold is calibrated on separate validation traffic, replayed through the live system, so that no normal user in that traffic would have been blocked.
+- **Measured effect:** see `docs/ai-impact.md`. It compares rules only, ML that only alerts, and ML that decides, on unseen test traffic and on the real captured logs.
 
 ### 4.2 The language model — triage and the assistant
 
@@ -89,11 +97,11 @@ SentinelAI uses two different kinds of AI, each doing a job it is suited to.
 - **Assistant (chatbot):** a read-only chatbot answers questions about the live security state ("why was this IP blocked?", "who is the top attacker?").
 - **Where it runs:** a local model (Ollama) or a free hosted model (OpenRouter), with a fallback chain — cache, then model, then a built-in template — so it keeps working offline and never blocks the demo if the internet drops.
 
-### 4.3 Safety — the AI is advisory
+### 4.3 Safety: authority in proportion to confidence
 
-This is the most important design decision. **The AI never decides to block.** Blocking is decided by the rules alone; the ML score and the LLM's recommendation are shown and recorded but cannot cause or prevent a block. Two more safeguards protect the AI layer:
+This is the most important design decision (ADR-003). **The ML may block, but only within limits.** It blocks only grey-zone attacks, only when the second model is confident, and only for 120 seconds. When it is unsure, the alert goes to a human for review. A later, shorter block never cuts an earlier, longer one short. The LLM never decides anything. Two more safeguards protect the AI layer:
 
-- The LLM only ever sees **structured facts** (counts, severities, timestamps) — never raw log text. Because usernames and paths are attacker-controlled, this prevents an attacker from hiding instructions in a username to hijack the AI (a prompt-injection attack).
+- The LLM only ever sees **structured facts** (counts, severities, timestamps, the decision taken, the names of the unusual features), never raw log text. Because usernames and paths are attacker-controlled, this prevents an attacker from hiding instructions in a username to hijack the AI (a prompt-injection attack).
 - The one component that touches the firewall validates every request, refuses to block the administrator or the server itself, and caps every block's lifetime, so a wrong decision always heals itself.
 
 ## 5. Evaluation and results

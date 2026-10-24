@@ -19,7 +19,7 @@ import bisect
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from typing import Tuple
+from typing import Optional, Tuple
 
 from events import SSH_AUTH_FAIL, SSH_INVALID_USER, HTTP_REQUEST
 
@@ -60,6 +60,9 @@ class Incident:
     attack_ids: Tuple[str, ...]
     summary: str
     evidence: Tuple[str, ...]
+    risk: Optional[float] = None      # ML anomaly risk 0..1, set on ml_anomaly incidents
+    attack_prob: Optional[float] = None   # classifier P(attack) for that IP, if a classifier is loaded
+    factors: Tuple[dict, ...] = ()    # ML explanation: features furthest from normal (ml.Model.explain)
 
 
 class Detector:

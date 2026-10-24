@@ -40,8 +40,9 @@ CREATE TABLE IF NOT EXISTS incidents (
     attack_ids  TEXT NOT NULL,     -- JSON list
     evidence    TEXT NOT NULL,     -- JSON list of raw log lines
     state       TEXT NOT NULL DEFAULT 'open',
-    ml_score    REAL,              -- advisory only, filled by the ML scorer
-    llm_summary TEXT               -- advisory only, filled by the LLM triage
+    ml_score    REAL,              -- ML risk 0..1, filled by the ML scorer
+    llm_summary TEXT,              -- explanation only, filled by the LLM triage
+    ml_factors  TEXT               -- JSON list: features that made the ML flag this IP
 );
 CREATE INDEX IF NOT EXISTS idx_incidents_ip ON incidents (src_ip, last_epoch);
 
@@ -50,7 +51,7 @@ CREATE TABLE IF NOT EXISTS actions (
     incident_id INTEGER REFERENCES incidents(id),
     at_epoch    REAL NOT NULL,     -- wall-clock time the action was taken
     ip          TEXT NOT NULL,
-    decision    TEXT NOT NULL,     -- block | none | block_failed
+    decision    TEXT NOT NULL,     -- block | review | none | block_failed
     ttl         INTEGER NOT NULL,
     ok          INTEGER NOT NULL,
     reason      TEXT NOT NULL,
@@ -66,7 +67,16 @@ def connect(path=":memory:"):
     if path != ":memory:":
         conn.execute("PRAGMA journal_mode = WAL")  # dashboard can read while the pipeline writes
     conn.executescript(SCHEMA)
+    _migrate(conn)
     return conn
+
+
+def _migrate(conn):
+    # Databases created before ml_factors existed: add the column in place.
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(incidents)")}
+    if "ml_factors" not in cols:
+        conn.execute("ALTER TABLE incidents ADD COLUMN ml_factors TEXT")
+        conn.commit()
 
 
 def insert_event(conn, e):
@@ -83,10 +93,10 @@ def insert_event(conn, e):
 def insert_incident(conn, inc):
     cur = conn.execute(
         "INSERT INTO incidents (kind, src_ip, severity, first_ts, last_ts, last_epoch, count,"
-        " summary, attack_ids, evidence) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        " summary, attack_ids, evidence, ml_factors) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
         (inc.kind, inc.src_ip, inc.severity, inc.first_ts.isoformat(), inc.last_ts.isoformat(),
          inc.last_ts.timestamp(), inc.count, inc.summary, json.dumps(list(inc.attack_ids)),
-         json.dumps(list(inc.evidence))),
+         json.dumps(list(inc.evidence)), json.dumps(list(inc.factors)) if inc.factors else None),
     )
     conn.commit()
     return cur.lastrowid
@@ -99,6 +109,7 @@ def list_incidents(conn, limit=100):
         d = dict(r)
         d["attack_ids"] = json.loads(d["attack_ids"])
         d["evidence"] = json.loads(d["evidence"])
+        d["ml_factors"] = json.loads(d["ml_factors"]) if d["ml_factors"] else []
         out.append(d)
     return out
 
