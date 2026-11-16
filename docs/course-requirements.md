@@ -13,12 +13,12 @@ Status key: ✅ done · 🟡 partial · ❌ not started
 ## A. Presentation content (8 required items)
 
 - [ ] **1. Research question & aim** — the problem, the research question, the goal. 🟡 *(have the contribution/aim; finalize wording)*
-- [ ] **2. Literature review of 20–30 academic papers** — summarize their methods and findings. ❌ **Biggest gap.**
+- [ ] **2. Literature review of 20–30 academic papers** — summarize their methods and findings. 🟡 **26 sources found and noted** in [`literature-sources.md`](literature-sources.md) (citations checked; ⚠️ numbers still to check in the PDFs). The student writes the review prose.
 - [x] **3. Algorithms used + why** — ✅ NSL-KDD study compares Random Forest, Logistic Regression, Linear SVM, Isolation Forest (`ml_study/`).
 - [x] **4. Dataset introduction** — ✅ NSL-KDD: source, 41 features, 125,973/22,544 samples, class distribution, descriptive stats (mean/median/mode), graphs (`ml_study/results.md`, `figures/`).
 - [x] **5. Model selection & parameters** — ✅ documented in `ml_study/results.md` (hyperparameters per model).
 - [x] **6. Experimental results** — ✅ Accuracy/Precision/Recall/F1/ROC-AUC for all 4 models + ROC curves, confusion matrices, comparison chart (`ml_study/`).
-- [ ] **7. Comparison with literature** — compare our results to the reviewed papers. ❌ *(depends on #2)*
+- [ ] **7. Comparison with literature** — compare our results to the reviewed papers. 🟡 Comparison tables (NSL-KDD numbers + design comparison) drafted in [`literature-sources.md`](literature-sources.md); the student writes the discussion.
 - [ ] **8. General evaluation & conclusion** — answer to the research question, key findings, strengths, limitations. ✅ *(have it)*
 
 ## B. Project report — academic structure (mandatory sections)
