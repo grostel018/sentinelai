@@ -49,9 +49,9 @@ class Responder:
                 return "review", 0, "AI: anomaly but no classifier loaded, flagged for human review", "ai"
             if p >= need:
                 ttl = int(self.cfg["ai_ttl_seconds"])
-                return ("block", ttl, f"AI: P(attack) {p:.2f} >= {need:.2f}, short block for {ttl}s "
+                return ("block", ttl, f"AI: P(attack) {p:.2f} >= {need:g}, short block for {ttl}s "
                         f"(expires on its own)", "ai")
-            return "review", 0, f"AI: P(attack) {p:.2f} < {need:.2f}, unusual but not clearly an attack: human review", "ai"
+            return "review", 0, f"AI: P(attack) {p:.2f} < {need:g}, unusual but not clearly an attack: human review", "ai"
         return "none", 0, f"{incident.kind} is monitored, not blocked", "rules"
 
     def _helper(self, *args):

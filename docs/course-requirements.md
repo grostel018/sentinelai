@@ -41,7 +41,7 @@ Status key: ✅ done · 🟡 partial · ❌ not started
 
 ## D. Presentation & defense
 
-- [ ] Present on the assigned day/time; master the methods, dataset, and results.
+- [ ] Present on the assigned day/time; master the methods, dataset, and results. Demo script, headline numbers and likely Q&A: [`defense-prep.md`](defense-prep.md).
 - [ ] Be ready for questions (possibly with İsa Hoca present).
 - [ ] Grading weighs report + experiments + results + presentation performance together.
 
