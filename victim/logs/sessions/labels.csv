@@ -1,0 +1,6 @@
+session_id,label,user,src_ip,started_epoch,mode,n_commands,fixture
+exec-deploy-192.168.56.1-55527-4421,owner,deploy,192.168.56.1,1795722422.841,exec,1,exec-deploy-192.168.56.1-55527-4421.json
+exec-testuser-192.168.56.20-48452-7853,script,testuser,192.168.56.20,1795724921.044,exec,12,exec-testuser-192.168.56.20-48452-7853.json
+1795724927-testuser-8035,script,testuser,192.168.56.20,1795724927.803,pty,2,1795724927-testuser-8035.json
+exec-testuser-192.168.56.20-34190-8155,script,testuser,192.168.56.20,1795724935.789,exec,3,exec-testuser-192.168.56.20-34190-8155.json
+exec-agentlab-192.168.56.20-34202-8264,ai_agent,agentlab,192.168.56.20,1795724948.655,exec,5,exec-agentlab-192.168.56.20-34202-8264.json

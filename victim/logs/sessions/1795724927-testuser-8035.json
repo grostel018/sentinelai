@@ -1,0 +1,29 @@
+{
+ "session_id": "1795724927-testuser-8035",
+ "user": "testuser",
+ "src_ip": "192.168.56.20",
+ "src_port": 41504,
+ "started_epoch": 1795724927.8029046,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "uname -a; cat /proc/cpuinfo | grep name | head -n 1 | awk '{print $4,$5,$6,$7,$8,$9;}'; free -m | grep Mem | awk '{print $2 ,$3, $4, $5, $6, $7}'; ls -lh $(which ls); which ls; crontab -l; w; uname -m; top | head -1; lscpu | grep Model; cd ~ && rm -rf .ssh && mkdir .ssh",
+   "t_start": 3.173296,
+   "t_enter": 3.173296,
+   "output_end": 3.318749,
+   "keystrokes": 271,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "exit",
+   "t_start": 4.347102,
+   "t_enter": 4.347102,
+   "output_end": 4.347334999999999,
+   "keystrokes": 5,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}

@@ -1,0 +1,38 @@
+{
+ "session_id": "exec-testuser-192.168.56.20-34190-8155",
+ "user": "testuser",
+ "src_ip": "192.168.56.20",
+ "src_port": 34190,
+ "started_epoch": 1795724935.7892997,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "crontab -r || true",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.008809328079223633,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sed -i '/SKYNETFAKEKEY/d' ~/.ssh/authorized_keys 2>/dev/null || true",
+   "t_start": 0.32620882987976074,
+   "t_enter": 0.32620882987976074,
+   "output_end": 0.33502888679504395,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "rm -f /tmp/.x /var/tmp/.x",
+   "t_start": 0.6171169281005859,
+   "t_enter": 0.6171169281005859,
+   "output_end": 0.6258456707000732,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}
