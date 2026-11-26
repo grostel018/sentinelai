@@ -46,6 +46,13 @@ class TestStats(unittest.TestCase):
         self.assertIn("below target", md)
         self.assertIn("4 labelled sessions", md)
 
+    def test_people_classes_without_typed_sessions_are_flagged(self):
+        # scripted owner jobs (exec) must not make the owner target look met: it is about typed admin work
+        owner_exec = [sess(f"o{i}", "owner", 1_800_000_000.0 + i, [0.0]) for i in range(35)]
+        md = render(compute(owner_exec), figure=None)
+        self.assertIn("owner has no typed (pty) sessions yet", md)
+        self.assertIn("human has no typed (pty) sessions yet", md)
+
     def test_missing_labels_csv_is_a_clean_error(self):
         tmp = tempfile.mkdtemp()
         try:
