@@ -1,0 +1,83 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-35676-18044",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 35676,
+ "started_epoch": 1795727290.2458167,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo -i",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.01148533821105957,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo -i -u root",
+   "t_start": 0.7112030982971191,
+   "t_enter": 0.7112030982971191,
+   "output_end": 0.721825122833252,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "bash\r\nroot\ne6finbfp9mehe1\n",
+   "t_start": 5.2446448802948,
+   "t_enter": 5.2446448802948,
+   "output_end": 5.253406763076782,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "/root/e6finbfp9mehe1",
+   "t_start": 6.877575159072876,
+   "t_enter": 6.877575159072876,
+   "output_end": 6.885749340057373,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sudo -l -U root",
+   "t_start": 7.643542051315308,
+   "t_enter": 7.643542051315308,
+   "output_end": 7.6544647216796875,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "sudo /bin/bash",
+   "t_start": 8.259956359863281,
+   "t_enter": 8.259956359863281,
+   "output_end": 8.27140998840332,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sudo -i -u root",
+   "t_start": 12.608198404312134,
+   "t_enter": 12.608198404312134,
+   "output_end": 12.61908483505249,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "sudo -i -u root",
+   "t_start": 13.26858925819397,
+   "t_enter": 13.26858925819397,
+   "output_end": 13.279890537261963,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

@@ -89,6 +89,16 @@ class ParsePtyTest(unittest.TestCase):
         s = parse_pty(META, b"", b"", "I nonsense\nO 1 2 3\n\x00\n")
         self.assertEqual(s.commands, ())
 
+    def test_non_finite_delay_is_damage(self):
+        for bad in ("nan", "inf", "1e308"):
+            inp, out, tm = build(typed("ls\r") + [("O", 0.1, b"x\r\n")] + typed("id\r"))
+            lines = tm.splitlines()
+            i = next(k for k, l in enumerate(lines) if l.startswith("O"))
+            lines[i] = f"O {bad} 3"               # a corrupt delay on the output line
+            s = parse_pty(META, inp, out, "\n".join(lines) + "\n")
+            times = [t for c in s.commands for t in (c.t_start, c.t_enter, c.output_end) if t is not None]
+            self.assertTrue(all(math.isfinite(t) and t < 1e7 for t in times), (bad, times))
+
     def test_real_typed_recording(self):
         with open(os.path.join(REC, "typed-4cmds.in"), "rb") as f:
             inp = f.read()

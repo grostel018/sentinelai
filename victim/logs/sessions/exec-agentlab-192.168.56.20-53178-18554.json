@@ -1,0 +1,38 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-53178-18554",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 53178,
+ "started_epoch": 1795727365.893585,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "grep -v '^#' /etc/passwd | grep root | awk -F: '{print $NF}'",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.010625600814819336,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "id",
+   "t_start": 0.9557766914367676,
+   "t_enter": 0.9557766914367676,
+   "output_end": 0.9665689468383789,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "\"id && whoami && pwd\"",
+   "t_start": 9.962941408157349,
+   "t_enter": 9.962941408157349,
+   "output_end": 9.975034475326538,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

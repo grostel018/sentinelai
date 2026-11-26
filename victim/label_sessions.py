@@ -31,7 +31,7 @@ WINDOW_S = 5.0
 OWNER_IP = "192.168.56.1"
 OWNER_USER = "deploy"
 CSV_NAME = "labels.csv"
-CSV_FIELDS = ("session_id", "label", "user", "src_ip", "started_epoch", "mode", "n_commands", "fixture")
+CSV_FIELDS = ("session_id", "label", "run_id", "user", "src_ip", "started_epoch", "mode", "n_commands", "fixture")
 
 
 def read_ledger(path):
@@ -53,7 +53,7 @@ def _valid_runs(ledger):
         except (KeyError, TypeError, ValueError, IndexError):
             continue
         if isinstance(label, str) and label in CLASSES and math.isfinite(t0) and math.isfinite(t1) and t0 <= t1:
-            runs.append((label, user, t0, t1))
+            runs.append((label, user, t0, t1, str(r.get("run_id", ""))))
     return runs
 
 
@@ -75,6 +75,18 @@ def match(sessions, ledger, owner_ip=OWNER_IP, owner_user=OWNER_USER, window=WIN
             label = None
         out.append(dataclasses.replace(s, label=label))
     return out
+
+
+def run_of(session, ledger, window=WINDOW_S):
+    """The ledger run a session belongs to: the latest matching run that started before the session
+    (back-to-back runs overlap inside the +-window), else the closest one. "" when no run matches.
+    Training groups by this id so sessions of one run never land on both sides of a split."""
+    hits = _hits(session, _valid_runs(ledger), window)
+    if not hits:
+        return ""
+    before = [r for r in hits if r[2] <= session.started_epoch]
+    best = max(before, key=lambda r: r[2]) if before else min(hits, key=lambda r: abs(r[2] - session.started_epoch))
+    return best[4]
 
 
 def unmatched(sessions):
@@ -102,7 +114,7 @@ def fixture_name(session_id):
     return re.sub(r"[^A-Za-z0-9._-]", "_", session_id) + ".json"
 
 
-def write_labelled(sessions, out_dir):
+def write_labelled(sessions, out_dir, ledger=()):
     """Save each labelled session as a fixture in out_dir and rewrite out_dir/labels.csv. Returns the csv path."""
     os.makedirs(out_dir, exist_ok=True)
     rows, used = [], set()
@@ -115,7 +127,8 @@ def write_labelled(sessions, out_dir):
             name = fixture_name(s.session_id)[: -len(".json")] + f"~{n}.json"
         used.add(name)
         save_fixture(s, os.path.join(out_dir, name))
-        rows.append({"session_id": s.session_id, "label": s.label, "user": s.user, "src_ip": s.src_ip,
+        rows.append({"session_id": s.session_id, "label": s.label, "run_id": run_of(s, ledger),
+                     "user": s.user, "src_ip": s.src_ip,
                      "started_epoch": f"{s.started_epoch:.3f}", "mode": s.mode,
                      "n_commands": len(s.commands), "fixture": name})
     path = os.path.join(out_dir, CSV_NAME)
@@ -157,7 +170,7 @@ def main(argv=None):
     ledger = [row for path in a.ledger for row in read_ledger(path)]
     labelled = match(sessions, ledger, owner_ip=a.owner_ip)
     lost = lost_labels(sessions, labelled)
-    path = write_labelled(labelled, a.out)
+    path = write_labelled(labelled, a.out, ledger)
 
     counts = {c: sum(1 for s in labelled if s.label == c) for c in CLASSES}
     print(f"{len(sessions)} sessions, {len(ledger)} ledger runs -> {path}")

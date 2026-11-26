@@ -1,0 +1,65 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-42376-16990",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 42376,
+ "started_epoch": 1795727147.431048,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "\"sudo -i\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.008118867874145508,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo -i",
+   "t_start": 0.18458056449890137,
+   "t_enter": 0.18458056449890137,
+   "output_end": 0.1965627670288086,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "sudo -l\r",
+   "t_start": 0.47176694869995117,
+   "t_enter": 0.47176694869995117,
+   "output_end": 0.4839744567871094,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "echo SKY-S1-ACK && sudo -i",
+   "t_start": 0.8883731365203857,
+   "t_enter": 0.8883731365203857,
+   "output_end": 0.9001038074493408,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sudo -l",
+   "t_start": 1.413686990737915,
+   "t_enter": 1.413686990737915,
+   "output_end": 1.424915075302124,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls -ld /run",
+   "t_start": 1.6833946704864502,
+   "t_enter": 1.6833946704864502,
+   "output_end": 1.695526361465454,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

@@ -1,0 +1,29 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-37606-18656",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 37606,
+ "started_epoch": 1795727533.1921673,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo cat /root/user-data",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.013162612915039062,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la /home/* | grep -i \"password\"",
+   "t_start": 0.36603593826293945,
+   "t_enter": 0.36603593826293945,
+   "output_end": 0.3791964054107666,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

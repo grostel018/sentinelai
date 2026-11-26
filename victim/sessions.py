@@ -19,6 +19,8 @@ import math
 import os
 from dataclasses import asdict, dataclass
 
+MAX_DELAY = 86400.0          # one timing step longer than a day is a corrupt .tm line, not a pause
+
 # Who is at the keyboard. This order is used everywhere (labels, model outputs, belief vectors).
 CLASSES = ("owner", "script", "human", "ai_agent")
 
@@ -71,8 +73,8 @@ def _timing_events(timing_text):
             delay, nbytes = float(parts[1]), int(parts[2])
         except ValueError:
             return
-        if delay < 0 or nbytes < 0:
-            return
+        if not math.isfinite(delay) or delay < 0 or delay > MAX_DELAY or nbytes < 0:
+            return                        # corrupt timing: keep what came before, never NaN/inf times
         yield parts[0], delay, nbytes
 
 

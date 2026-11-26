@@ -1,0 +1,20 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-51982-19509",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 51982,
+ "started_epoch": 1795727654.5929554,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.008820295333862305,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

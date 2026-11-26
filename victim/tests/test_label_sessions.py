@@ -7,7 +7,7 @@ import unittest
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
-from label_sessions import clock_offset, lost_labels, main, match, unmatched, write_labelled
+from label_sessions import clock_offset, lost_labels, main, match, run_of, unmatched, write_labelled
 from sessions import Command, Session, load_fixture
 
 
@@ -64,6 +64,13 @@ class TestMatch(unittest.TestCase):
         after = [sess("a"), sess("b", label="script"), sess("c")]
         self.assertEqual([s.session_id for s in lost_labels(before, after)], ["a"])
 
+    def test_run_id_is_latest_run_started_before_session(self):
+        ledger = [run("script", t_start=1000.0, t_end=1010.0, run_id="A"),
+                  run("script", t_start=1011.0, t_end=1020.0, run_id="B")]
+        ss = [sess("in-b", start=1013.0), sess("in-a", start=1005.0), sess("before-a", start=998.0),
+              sess("owner", user="deploy", ip="192.168.56.1", start=5000.0)]
+        self.assertEqual([run_of(s, ledger) for s in ss], ["B", "A", "A", ""])
+
     def test_clock_offset_median(self):
         ledger = [run("script", t_start=1000.0, run_id="a"), run("script", t_start=2000.0, run_id="b"),
                   run("script", t_start=3000.0, run_id="c")]
@@ -82,10 +89,11 @@ class TestWrite(unittest.TestCase):
     def test_write_labelled_fixtures_and_csv(self):
         ss = match([sess("a/b c"), sess("own", user="deploy", ip="192.168.56.1", start=50.0),
                     sess("none", start=9000.0)], [run("script")])
-        csv_path = write_labelled(ss, self.tmp)
+        csv_path = write_labelled(ss, self.tmp, ledger=[run("script")])
         with open(csv_path, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         self.assertEqual({r["session_id"]: r["label"] for r in rows}, {"a/b c": "script", "own": "owner"})
+        self.assertEqual({r["session_id"]: r["run_id"] for r in rows}, {"a/b c": "r1", "own": ""})
         files = sorted(n for n in os.listdir(self.tmp) if n.endswith(".json"))
         self.assertEqual(len(files), 2)                     # unlabelled sessions are not saved as fixtures
         for r in rows:
