@@ -17,6 +17,8 @@ import json
 import subprocess
 import time
 
+AI_TTL_MAX = 120    # safety rule (plan, Global Constraints): an AI-decided block never lasts longer
+
 DEFAULTS = {
     "enabled": True,
     "dry_run": False,
@@ -48,7 +50,7 @@ class Responder:
             if p is None:
                 return "review", 0, "AI: anomaly but no classifier loaded, flagged for human review", "ai"
             if p >= need:
-                ttl = int(self.cfg["ai_ttl_seconds"])
+                ttl = min(int(self.cfg["ai_ttl_seconds"]), AI_TTL_MAX)   # config may lower the cap, never raise it
                 return ("block", ttl, f"AI: P(attack) {p:.2f} >= {need:g}, short block for {ttl}s "
                         f"(expires on its own)", "ai")
             return "review", 0, f"AI: P(attack) {p:.2f} < {need:g}, unusual but not clearly an attack: human review", "ai"

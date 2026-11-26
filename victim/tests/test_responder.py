@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
 from detector import Incident
-from responder import Responder
+from responder import AI_TTL_MAX, Responder
 
 T0 = datetime(2026, 10, 17, 12, tzinfo=timezone.utc)
 
@@ -75,6 +75,14 @@ class ResponderTest(unittest.TestCase):
         self.assertEqual((r["decision"], r["decided_by"], r["ttl"]), ("block", "ai", 120))
         self.assertTrue(r["reason"].startswith("AI:"))
         self.assertEqual(fake.calls[0][-1], "120")
+
+    def test_ai_block_never_exceeds_hard_cap_whatever_the_config(self):
+        # the plan's safety rule: AI-decided blocks are 120 s at most. A config line may lower it, never raise it.
+        for cfg_ttl, want in ((3600, AI_TTL_MAX), (121, AI_TTL_MAX), (60, 60)):
+            fake = FakeHelper()
+            r = Responder({"ai_block_prob": 0.6, "ai_ttl_seconds": cfg_ttl}, run=fake).respond(ml_inc(0.99))
+            self.assertEqual((r["decision"], r["ttl"]), ("block", want), cfg_ttl)
+            self.assertEqual(fake.calls[0][-1], str(want))
 
     def test_ai_sends_unsure_anomaly_to_review_without_blocking(self):
         fake = FakeHelper()

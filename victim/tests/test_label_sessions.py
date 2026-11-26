@@ -1,4 +1,5 @@
 import csv
+import json
 import os
 import shutil
 import sys
@@ -7,7 +8,8 @@ import unittest
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
-from label_sessions import clock_offset, lost_labels, main, match, run_of, unmatched, write_labelled
+from label_sessions import (ALIGNED_WINDOW_S, SKEW_SEARCH_S, clock_offset, estimate_offset, lost_labels, main, match, run_of,
+                            shift_ledger, unmatched, write_labelled)
 from sessions import Command, Session, load_fixture
 
 
@@ -70,6 +72,64 @@ class TestMatch(unittest.TestCase):
         ss = [sess("in-b", start=1013.0), sess("in-a", start=1005.0), sess("before-a", start=998.0),
               sess("owner", user="deploy", ip="192.168.56.1", start=5000.0)]
         self.assertEqual([run_of(s, ledger) for s in ss], ["B", "A", "A", ""])
+
+    def test_skewed_attacker_clock_is_estimated_and_corrected(self):
+        # seen live: Kali's clock (no NTP) ran 4.4 s behind the victim. Back-to-back runs ~1 s apart then
+        # land each session in the NEXT run's window. Here a bot run is followed by a human run.
+        skew, ledger, ss = 4.4, [], []
+        t = 1000.0
+        for i in range(12):
+            label = "human" if i % 4 == 3 else "script"
+            ledger.append(run(label, t_start=t, t_end=t + 3.0, run_id=f"r{i}"))
+            ss.append(sess(f"s{i}", start=t + 0.3 + skew, label=None))      # session starts 0.3 s into the run
+            t += 4.0                                                         # next run starts 1 s after this ends
+        off = estimate_offset(ss, ledger)
+        # containment cannot separate clock skew from connect delay: any shift that puts each session
+        # inside its own run is right; the estimate takes the middle of that range (most margin)
+        self.assertTrue(1.5 < off < 5.0, off)
+        fixed = shift_ledger(ledger, off)
+        out = match(ss, fixed, window=ALIGNED_WINDOW_S)
+        self.assertEqual([s.label for s in out], [r["label"] for r in ledger])
+        self.assertEqual([run_of(s, fixed, ALIGNED_WINDOW_S) for s in ss], [r["run_id"] for r in ledger])
+
+    def test_skew_longer_than_the_run_spacing_needs_the_measured_skew(self):
+        # evenly spaced runs: shifting by one whole period ALSO puts every session in "a" run (the wrong one),
+        # so a wide search cannot be trusted; searching near a measured skew gets the right runs
+        skew, ledger, ss = 9.0, [], []
+        for i in range(12):
+            t = 1000.0 + 4.0 * i
+            ledger.append(run("human" if i % 3 == 0 else "script", t_start=t, t_end=t + 3.0, run_id=f"r{i}"))
+            ss.append(sess(f"s{i}", start=t + 0.3 + skew))
+        off = estimate_offset(ss, ledger, lo=skew - SKEW_SEARCH_S, hi=skew + SKEW_SEARCH_S)
+        fixed = shift_ledger(ledger, off)
+        self.assertEqual([run_of(s, fixed, ALIGNED_WINDOW_S) for s in ss], [r["run_id"] for r in ledger])
+        self.assertEqual([s.label for s in match(ss, fixed, window=ALIGNED_WINDOW_S)], [r["label"] for r in ledger])
+
+    def test_cli_takes_a_measured_skew_per_ledger(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            led = os.path.join(tmp, "kali.jsonl")
+            with open(led, "w") as f:
+                for i in range(6):
+                    t = 1000.0 + 4.0 * i
+                    f.write(json.dumps(run("human" if i % 2 else "script", t_start=t, t_end=t + 3.0, run_id=f"r{i}")) + "\n")
+            fx = os.path.join(tmp, "fx")
+            os.makedirs(fx)
+            from sessions import save_fixture
+            for i in range(6):
+                save_fixture(sess(f"s{i}", start=1000.0 + 4.0 * i + 9.3), os.path.join(fx, f"s{i}.json"))
+            main(["--fixtures", os.path.join(fx, "*.json"), "--ledger", led, "--clock-skew", f"{led}=9", "--out", fx])
+            with open(os.path.join(fx, "labels.csv"), newline="") as f:
+                got = {r["session_id"]: (r["label"], r["run_id"]) for r in csv.DictReader(f)}
+            self.assertEqual(got, {f"s{i}": ("human" if i % 2 else "script", f"r{i}") for i in range(6)})
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_offset_estimate_is_zero_when_clocks_agree(self):
+        ledger = [run("script", t_start=1000.0 + 10 * i, t_end=1005.0 + 10 * i, run_id=str(i)) for i in range(5)]
+        ss = [sess(str(i), start=1001.0 + 10 * i) for i in range(5)]
+        self.assertAlmostEqual(estimate_offset(ss, ledger), 0.0, delta=0.3)
+        self.assertEqual(estimate_offset([], ledger), 0.0)
 
     def test_clock_offset_median(self):
         ledger = [run("script", t_start=1000.0, run_id="a"), run("script", t_start=2000.0, run_id="b"),

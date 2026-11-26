@@ -27,7 +27,9 @@ import sys
 
 from sessions import CLASSES, load_dir, load_fixture, save_fixture
 
-WINDOW_S = 5.0
+WINDOW_S = 5.0                # tolerance when ledger times are used as they are
+SKEW_SEARCH_S = 1.5           # with a measured clock skew, search this far either side of it
+ALIGNED_WINDOW_S = 1.0       # tolerance after the ledger is aligned to the victim clock (estimate_offset)
 OWNER_IP = "192.168.56.1"
 OWNER_USER = "deploy"
 CSV_NAME = "labels.csv"
@@ -89,6 +91,86 @@ def run_of(session, ledger, window=WINDOW_S):
     return best[4]
 
 
+def _contained(sessions, runs, shift):
+    """How many sessions start inside exactly one run of their user once the runs are moved by shift."""
+    n = 0
+    for s in sessions:
+        k = sum(1 for r in runs if r[1] == s.user and r[2] + shift <= s.started_epoch <= r[3] + shift)
+        n += k == 1
+    return n
+
+
+def estimate_offset(sessions, ledger, lo=-30.0, hi=30.0, step=0.05, prefer=None):
+    """Alignment shift (seconds) to add to ledger times so each session starts inside exactly one run.
+
+    The ledger is written with the attacker's clock (Kali has no NTP); sessions carry the victim's.
+    Containment cannot tell clock skew from SSH connect delay, so the result is a shift, not a clock
+    reading: 0 when 0 already works (clocks agree), else the middle of the best range (most margin)."""
+    if prefer is None:
+        prefer = min(max(0.0, lo), hi)            # 0, or the measured skew in the middle of a narrow search
+    runs = _valid_runs(ledger)
+    users = {r[1] for r in runs}
+    sessions = [s for s in sessions if s.user in users]
+    if not sessions or not runs:
+        return round(prefer, 2)
+    grid = [lo + k * step for k in range(int(round((hi - lo) / step)) + 1)]
+    scores = [_contained(sessions, runs, x) for x in grid]
+    best = max(scores)
+    if best == 0 or _contained(sessions, runs, prefer) == best:
+        return round(prefer, 2)
+    # contiguous ranges of best shifts; take the one nearest the preferred value, then its middle
+    ranges, cur = [], []
+    for x, sc in zip(grid, scores):
+        if sc == best:
+            cur.append(x)
+        elif cur:
+            ranges.append(cur)
+            cur = []
+    if cur:
+        ranges.append(cur)
+    near = min(ranges, key=lambda xs: min(abs(xs[0] - prefer), abs(xs[-1] - prefer)))
+    return round((near[0] + near[-1]) / 2, 2)
+
+
+def align_ledger(sessions, ledger, gap=1800.0, skew=None):
+    """Align one ledger file batch by batch (runs more than `gap` s apart): the attacker clock drifts.
+    skew = measured (victim clock - ledger clock) in seconds; the search then stays near it, because
+    evenly spaced runs also fit a shift of one whole run period. Without it the search is wide.
+    Returns (aligned rows, [(user, batch start, n runs, shift), ...])."""
+    lo, hi = (-30.0, 30.0) if skew is None else (skew - SKEW_SEARCH_S, skew + SKEW_SEARCH_S)
+    good = sorted((r for r in ledger if _valid_runs([r])), key=lambda r: float(r["t_start"]))
+    batches = []
+    # per user too: bots (testuser) and agents (agentlab) run at the same time with different connect delays
+    for user in sorted({r["user"] for r in good}):
+        cur = []
+        for r in (x for x in good if x["user"] == user):
+            if cur and float(r["t_start"]) - float(cur[-1]["t_end"]) > gap:
+                batches.append(cur)
+                cur = []
+            cur.append(r)
+        if cur:
+            batches.append(cur)
+    out, report = [], []
+    for b in batches:
+        t0, t1 = float(b[0]["t_start"]) - 60, max(float(r["t_end"]) for r in b) + 60
+        near = [s for s in sessions if t0 - 60 <= s.started_epoch <= t1 + 60]
+        shift = estimate_offset(near, b, lo=lo, hi=hi, prefer=0.0 if skew is None else skew)
+        out += shift_ledger(b, shift)
+        report.append((b[0]["user"], float(b[0]["t_start"]), len(b), shift))
+    return out, report
+
+
+def shift_ledger(ledger, shift):
+    """Ledger rows with t_start/t_end moved by shift (rows that are not valid runs are kept as they are)."""
+    out = []
+    for r in ledger:
+        try:
+            out.append(dict(r, t_start=float(r["t_start"]) + shift, t_end=float(r["t_end"]) + shift))
+        except (KeyError, TypeError, ValueError):
+            out.append(r)
+    return out
+
+
 def unmatched(sessions):
     return [s for s in sessions if s.label is None]
 
@@ -114,7 +196,7 @@ def fixture_name(session_id):
     return re.sub(r"[^A-Za-z0-9._-]", "_", session_id) + ".json"
 
 
-def write_labelled(sessions, out_dir, ledger=()):
+def write_labelled(sessions, out_dir, ledger=(), window=WINDOW_S):
     """Save each labelled session as a fixture in out_dir and rewrite out_dir/labels.csv. Returns the csv path."""
     os.makedirs(out_dir, exist_ok=True)
     rows, used = [], set()
@@ -127,7 +209,7 @@ def write_labelled(sessions, out_dir, ledger=()):
             name = fixture_name(s.session_id)[: -len(".json")] + f"~{n}.json"
         used.add(name)
         save_fixture(s, os.path.join(out_dir, name))
-        rows.append({"session_id": s.session_id, "label": s.label, "run_id": run_of(s, ledger),
+        rows.append({"session_id": s.session_id, "label": s.label, "run_id": run_of(s, ledger, window),
                      "user": s.user, "src_ip": s.src_ip,
                      "started_epoch": f"{s.started_epoch:.3f}", "mode": s.mode,
                      "n_commands": len(s.commands), "fixture": name})
@@ -161,25 +243,39 @@ def main(argv=None):
     p.add_argument("--ledger", action="append", default=[], help="ledger.jsonl (repeatable: Kali + host)")
     p.add_argument("--out", required=True, help="where labelled fixtures and labels.csv go")
     p.add_argument("--owner-ip", default=OWNER_IP)
+    p.add_argument("--clock-skew", action="append", default=[], metavar="LEDGER=SECONDS",
+                   help="measured victim clock minus that ledger's clock (repeatable)")
     a = p.parse_args(argv)
 
     for path in a.ledger + a.rec_dir:
         if not os.path.exists(path):
             p.error(f"not found: {path}")
     sessions = _load_inputs(a.rec_dir, a.fixtures)
-    ledger = [row for path in a.ledger for row in read_ledger(path)]
-    labelled = match(sessions, ledger, owner_ip=a.owner_ip)
+    skews = {}
+    for item in a.clock_skew:
+        lpath, _, sec = item.rpartition("=")
+        try:
+            skews[os.path.normcase(os.path.abspath(lpath))] = float(sec)
+        except ValueError:
+            p.error(f"--clock-skew wants LEDGER=SECONDS, got {item!r}")
+    ledger, report = [], []
+    for path in a.ledger:                         # each ledger file has its own clock (Kali, desktop, ...)
+        skew = skews.get(os.path.normcase(os.path.abspath(path)))
+        if skew is None:
+            print(f"  note: no --clock-skew for {path}; wide search (evenly spaced runs can fit one run off)")
+        rows, rep = align_ledger(sessions, read_ledger(path), skew=skew)
+        ledger += rows
+        report += [(path, *x) for x in rep]
+    labelled = match(sessions, ledger, owner_ip=a.owner_ip, window=ALIGNED_WINDOW_S)
     lost = lost_labels(sessions, labelled)
-    path = write_labelled(labelled, a.out, ledger)
+    path = write_labelled(labelled, a.out, ledger, ALIGNED_WINDOW_S)
 
     counts = {c: sum(1 for s in labelled if s.label == c) for c in CLASSES}
     print(f"{len(sessions)} sessions, {len(ledger)} ledger runs -> {path}")
     print("  " + "  ".join(f"{c}={n}" for c, n in counts.items()) + f"  total={sum(counts.values())}")
-    off = clock_offset(labelled, ledger)
-    if off is not None:
-        # positive is normal: runs log t_start before the SSH handshake. Negative means the victim clock is behind.
-        warn = "  WARNING: victim clock behind the ledger clock, check the VM clocks" if off < -WINDOW_S / 2 else ""
-        print(f"  median start offset (victim session - ledger run, includes SSH connect time): {off:+.2f} s{warn}")
+    for lpath, user, t0, n, shift in report:
+        warn = "  (large: sync the VM clocks)" if abs(shift) > 10 else ""
+        print(f"  {os.path.basename(lpath)} {user} batch from {t0:.0f} ({n} runs): ledger shifted {shift:+.2f} s{warn}")
     if lost:
         print(f"  WARNING: {len(lost)} session(s) lost their previous label; did you pass every ledger "
               f"(Kali, host, backfill)? " + ", ".join(s.session_id for s in lost))
