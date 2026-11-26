@@ -46,7 +46,7 @@ retraining loop (idea 2's learning part), CrowdSec benchmark, Docker/CI, web-vis
 many-IPs-one-operator clustering.
 
 **Anti-goals (failure even if it "works"):**
-- The demo depends on internet or a GPU on presentation day.
+- The demo depends on a GPU on presentation day. (Internet: allowed since decision 5, with replay as fallback.)
 - New dependencies on the victim VM that break the zero-dependency runtime.
 - Numbers we cannot reproduce from a script in the repo.
 - Report prose written by Claude (Turnitin ≤ 40% AI): Claude supplies data, figures, structure; the student writes.
@@ -236,6 +236,12 @@ report is not all left to week 13.
    `bcdedit /set hypervisorlaunchtype off`, reboots, and avoids starting MuMu Player during lab work;
    Claude then re-checks the status read-only. If it cannot stay off, the plan's existing mitigations
    (snapshots, multiplexed SSH) still apply.
+
+5. **Demo setup (added 2026-11-26, changes the 'no internet' anti-goal):** the student guarantees internet on
+   presentation day. The laptop runs the victim VM and the AI agent (Windows host, no Kali VM) with free cloud
+   models through OmniRoute or OpenRouter; replay mode stays the offline fallback. Why: lighter on the 8 GB laptop,
+   and realistic (real AI attackers use cloud APIs). A desktop-as-server setup over Tailscale was considered and
+   dropped as more work and more failure points. Day 1 also found Ollama Cloud is no longer free.
 
 ## 11. Starting the build session
 

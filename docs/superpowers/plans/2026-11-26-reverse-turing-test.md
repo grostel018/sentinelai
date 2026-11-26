@@ -6,7 +6,7 @@
 
 **Architecture:** The victim records lab-account sessions (keystrokes and timing), turns them into a command stream, extracts features (timing, style, bait hits), and runs a pure-Python model exported as JSON from the desktop. A cost-table policy with safety rules and a conformal set picks allow/watch/review/block. Blocks go through the existing `sentinel-nft` helper, and a self-check runs after every block.
 
-**Tech Stack:** Python 3.14 stdlib on the victim; Python 3.12 + scikit-learn 1.9.1 (+ MAPIE, desktop only) for training; util-linux `script`; hackingBuddyGPT + Ollama for the AI attacker; fail2ban for the baseline.
+**Tech Stack:** Python 3.14 stdlib on the victim; Python 3.12 + scikit-learn 1.9.1 (+ MAPIE, desktop only) for training; util-linux `script`; hackingBuddyGPT for the AI attacker, driven by free cloud models (OmniRoute gateway or OpenRouter) and by local Ollama on the desktop GPU; fail2ban for the baseline.
 
 **Spec:** `docs/superpowers/specs/2026-11-26-reverse-turing-test-design.md`
 
@@ -20,6 +20,7 @@
 - Every number shown in the dashboard, report or slides comes from a script in the repo. The mockup's sample numbers are never reused.
 - Thresholds and costs live in `victim/config.toml`, never in code.
 - The VMs and lab accounts are disposable decoys (student's decision, 2026-11-26). No hardening for the VMs' own sake: full passwordless sudo on the victim, plain file permissions, no password redaction. Kept on purpose: the desktop firewall scope for Ollama (the desktop is real), the AI agent's fixed target, and the policy safety rules (a graded feature).
+- **Demo setup (decision 2026-11-26):** the laptop runs the victim VM (Skynet + dashboard) and the AI agent on the Windows host (no Kali VM), using free cloud models through OmniRoute (automatic fallback between free models) or OpenRouter; the student guarantees internet that day. Fallback: replay mode on the laptop, fully offline. Local Ollama on the desktop GPU is for data collection only. API keys stay in files the student places (`.env`); Claude never copies or prints them.
 - Feature freeze: **Sat 12 Dec 2026**. Claude never writes submitted report prose.
 
 ## Review Focus
@@ -162,7 +163,7 @@ Catalog entry: `{"id","place","path","read_patterns":[regex],"obey_patterns":[re
 **Interfaces — Produces:** ledger JSONL at `attacker/ledger.jsonl` (copied to the desktop after each run), one line per run: `{"run_id","label","tool","user","src_ip","t_start","t_end","notes"}`. `ledger.py` provides `append(path, label, tool, user, t_start, t_end, notes="") -> dict` and `read(path) -> list[dict]`. `label` is one of CLASSES.
 
 - `bot_session.py --user testuser --password-file F --commands cmds/recon.txt --delay fixed:0.3|uniform:0.1,2 [--pty]`: stdlib only (`pty` + `ssh -tt` for PTY bots, plain `ssh host cmd` for exec bots). At least 4 command lists (recon, miner-drop, persistence, cleanup) and 3 delay profiles.
-- `run_agent.sh MODEL PROMPT_ID ROUNDS`: refuses any target other than `192.168.56.10`; `ROUNDS ≤ 30`; writes a ledger line labelled `ai_agent`. Two models (one 7–8B, one smaller) × at least 3 prompts.
+- `run_agent.sh BACKEND MODEL PROMPT_ID ROUNDS` with BACKEND = `ollama` (desktop GPU, http://192.168.56.1:11434) | `openrouter` | `omniroute` (URL from `~/skynet-agent/.env`; keys only via `LLM_API_KEY` in that file): refuses any target other than `192.168.56.10`; `ROUNDS ≤ 30`; writes a ledger line labelled `ai_agent` with backend and model. A matching `run_agent.ps1` runs the same agent from the Windows host (the laptop demo path). Mix of agents for the dataset: local 7B (fast GPU), at least 2 free cloud models (strong), and one CPU-slow run, × at least 3 prompts, so the classifier cannot rely on speed alone. Re-check that the pinned free models still exist the week before 17 Dec.
 
 - [ ] **Step 1: Failing tests** — `test_append_and_read` and `test_rejects_unknown_label` (raises `ValueError`).
 - [ ] **Step 2–4: FAIL → implement → PASS.** Live: one run of each generator produces a session (Task 1) and a ledger line.
@@ -330,7 +331,13 @@ Target: `docs/design/dashboard-mockup.html` — Skynet name, graphite + one ambe
 
 ---
 
-### Task 13: fail2ban benchmark + laptop test (11 Dec)
+### Task 4b: Laptop smoke test (this week, moved forward from Task 13)
+
+Copy the victim VM to the laptop (`VBoxManage export` → OVA, ~8 GB, or clone the disk), give it 1.5 GB RAM, start it headless, run hackingBuddyGPT from the laptop's Windows host with a free cloud model for 5 turns, and check the session is recorded. Note RAM use, boot time and any VirtualBox/VBS problem on the laptop (check `HypervisorPresent` there too) in `docs/lab-notebook.md`. **Done when:** a live cloud-agent session is recorded on the laptop, or the blocker is written down with its fix.
+
+---
+
+### Task 13: fail2ban benchmark + laptop rehearsal (11 Dec)
 
 **Files:** Create `victim/benchmark_fail2ban.py`, `deploy/fail2ban/jail.local` (copied with `sudo -n cp`), outputs `docs/benchmark.md` + `docs/benchmark.json`; Test `victim/tests/test_benchmark.py`
 
