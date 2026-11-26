@@ -1,0 +1,68 @@
+#!/bin/bash
+# Skynet session recorder: sshd ForceCommand for the lab accounts (see deploy/install-capture.sh).
+#
+#   interactive login (no SSH_ORIGINAL_COMMAND) -> util-linux `script` records keystrokes,
+#       output and per-chunk timing:  <base>.in  <base>.out  <base>.tm  <base>.meta.json
+#   `ssh host cmd` / agents using exec channels -> each command is run, then one JSON line
+#       {"t_start","t_end","exit","cmd"} is appended to <base>.exec.jsonl
+#       All channels of one SSH connection (same client ip:port and same sshd process) share <base>.
+#
+# Recording must never break the login: if the session directory is missing or not writable,
+# the shell/command still runs, unrecorded. The client's stdin/stdout/stderr are never touched.
+
+DIR="${SKYNET_SESSION_DIR:-/var/log/skynet-sessions}"
+read -r SRC_IP SRC_PORT _ <<< "${SSH_CONNECTION:-unknown 0 x 0}"
+case "$SRC_PORT" in ''|*[!0-9]*) SRC_PORT=0 ;; esac
+WHO="$(id -un 2>/dev/null || echo unknown)"
+umask 022
+
+now() { date +%s.%N; }
+
+# $1=base $2=mode $3=started_epoch
+write_meta() {
+  [ -e "$1.meta.json" ] && return 0
+  python3 - "$1.meta.json" "$(basename "$1")" "$WHO" "$SRC_IP" "$SRC_PORT" "$3" "$2" <<'PY' 2>/dev/null
+import json, sys
+path, sid, user, ip, port, started, mode = sys.argv[1:]
+with open(path, "w") as f:
+    json.dump({"session_id": sid, "user": user, "src_ip": ip, "src_port": int(port),
+               "started_epoch": float(started), "mode": mode}, f)
+PY
+}
+
+can_record() { [ -d "$DIR" ] && [ -w "$DIR" ]; }
+
+if [ -n "${SSH_ORIGINAL_COMMAND:-}" ]; then
+  # File transfer subsystems pass straight through (not recorded as commands).
+  case "$SSH_ORIGINAL_COMMAND" in
+    internal-sftp*|/usr/lib/openssh/sftp-server*) exec /usr/lib/openssh/sftp-server ;;
+  esac
+
+  T_START="$(now)"
+  /bin/bash -c "$SSH_ORIGINAL_COMMAND"
+  RC=$?
+  T_END="$(now)"
+
+  if can_record; then
+    # $PPID is the per-connection sshd process, so every channel of one connection maps to one base.
+    BASE="$DIR/exec-$WHO-$SRC_IP-$SRC_PORT-$PPID"
+    write_meta "$BASE" exec "$T_START"
+    SKYNET_CMD="$SSH_ORIGINAL_COMMAND" python3 - "$BASE.exec.jsonl" "$T_START" "$T_END" "$RC" <<'PY' 2>/dev/null
+import json, os, sys
+path, t0, t1, rc = sys.argv[1:]
+with open(path, "a") as f:
+    f.write(json.dumps({"t_start": float(t0), "t_end": float(t1), "exit": int(rc),
+                        "cmd": os.environ["SKYNET_CMD"]}) + "\n")
+PY
+  fi
+  exit "$RC"
+fi
+
+LOGIN_SHELL="${SHELL:-/bin/bash}"
+if can_record; then
+  STARTED="$(now)"
+  BASE="$DIR/$(date +%s)-$WHO-$$"
+  write_meta "$BASE" pty "$STARTED"
+  exec script -q --log-in "$BASE.in" --log-out "$BASE.out" --log-timing "$BASE.tm" -c "$LOGIN_SHELL -l"
+fi
+exec "$LOGIN_SHELL" -l

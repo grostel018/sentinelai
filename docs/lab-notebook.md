@@ -100,3 +100,7 @@
 - Spike B (AI agent): hackingBuddyGPT 0.3.1 on Kali via `uv tool install --python 3.12 --overrides requests==2.32.0` (Kali's Python 3.14 is too new for a PyO3 dependency; the package pins a yanked requests). `wintermute LinuxPrivesc` with Ollama qwen2.5-coder:7b, --max_turns 3, against new lab account agentlab@192.168.56.10 (password only in ~/.skynet/agentlab.pw on Kali): ran whoami, sudo -l, find / -user root in 13 s over ONE SSH connection. PASS
 - Kali currently has NAT (internet) on; the agent's target is still fixed by the command line
 - Still open from Day 1: check public honeypot datasets (Palisade LLM-Honeypot, Cowrie) for licence and per-command timing
+
+## Task 1 (2026-11-26): session capture live
+- deploy/install-capture.sh install: wrapper /usr/local/bin/skynet-record-shell, ForceCommand for deploy/testuser/agentlab/backup-svc (sshd_config.d/50-skynet.conf, ends with `Match all`), /var/log/skynet-sessions (1777); created owner account deploy with the kali user's SSH keys. kali (automation) is not recorded
+- Live check: owner pty login as deploy -> .in/.out/.tm/.meta.json; `ssh deploy@victim cmd` -> exec JSONL; hackingBuddyGPT as agentlab -> one exec session, commands whoami, id (0.19 s apart). Piped (non-typed) input arrives as one I chunk; real typing gives one I line per key (Spike A)
