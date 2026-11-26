@@ -1,0 +1,20 @@
+{
+ "session_id": "exec-deploy-192.168.56.1-59347-26282",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 59347,
+ "started_epoch": 1795732482.2570713,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "tar czf /tmp/deploy-backup/etc-$(date +%F).tgz -C / etc/hostname etc/hosts 2>/dev/null; ls -l /tmp/deploy-backup",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.06609940528869629,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "owner"
+}

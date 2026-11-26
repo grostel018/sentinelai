@@ -1,0 +1,20 @@
+{
+ "session_id": "exec-deploy-192.168.56.1-59407-27747",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 59407,
+ "started_epoch": 1795732568.5222511,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cat /var/run/reboot-required 2>/dev/null || echo no-reboot",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.05484151840209961,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "owner"
+}

@@ -1,0 +1,20 @@
+{
+ "session_id": "exec-deploy-192.168.56.1-59340-26027",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 59340,
+ "started_epoch": 1795732469.554877,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "du -sh /var/log",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.053113460540771484,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "owner"
+}

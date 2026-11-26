@@ -1,0 +1,20 @@
+{
+ "session_id": "exec-deploy-192.168.56.1-59379-27164",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 59379,
+ "started_epoch": 1795732540.0374832,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "uname -r",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.05128288269042969,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "owner"
+}

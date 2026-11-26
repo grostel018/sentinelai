@@ -1,0 +1,20 @@
+{
+ "session_id": "exec-deploy-192.168.56.1-59332-25707",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 59332,
+ "started_epoch": 1795732456.2716835,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "journalctl -p err --since '1 hour ago' --no-pager | tail -n 20",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.05513477325439453,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "owner"
+}

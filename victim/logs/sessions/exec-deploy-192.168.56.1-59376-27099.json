@@ -1,0 +1,20 @@
+{
+ "session_id": "exec-deploy-192.168.56.1-59376-27099",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 59376,
+ "started_epoch": 1795732532.2730398,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "find /tmp -maxdepth 1 -mtime +7 -type f | wc -l",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.05061078071594238,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "owner"
+}

@@ -1,0 +1,20 @@
+{
+ "session_id": "exec-deploy-192.168.56.1-59341-26091",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 59341,
+ "started_epoch": 1795732471.277541,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "df -i /",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.052527427673339844,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "owner"
+}

@@ -1,0 +1,20 @@
+{
+ "session_id": "exec-deploy-192.168.56.1-59365-26717",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 59365,
+ "started_epoch": 1795732511.3473315,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.05274796485900879,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "owner"
+}

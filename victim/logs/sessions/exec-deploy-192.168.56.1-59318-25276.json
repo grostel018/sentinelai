@@ -1,0 +1,20 @@
+{
+ "session_id": "exec-deploy-192.168.56.1-59318-25276",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 59318,
+ "started_epoch": 1795732425.756354,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "apt list --upgradable 2>/dev/null | wc -l",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.3638746738433838,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "owner"
+}
