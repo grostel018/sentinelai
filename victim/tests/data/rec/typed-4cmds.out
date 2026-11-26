@@ -1,0 +1,13 @@
+Script started on 2026-11-26 22:35:42+03:00 [COMMAND="bash --norc --noprofile -i" TTY="/dev/pts/0" COLUMNS="-1" LINES="-1"]
+bash-5.3$ ls /etc | head -3
+ModemManager
+PackageKit
+UPower
+bash-5.3$ whoami
+kali
+bash-5.3$ echo hello
+hello
+bash-5.3$ exit
+exit
+
+Script done on 2026-11-26 22:35:51+03:00 [COMMAND_EXIT_CODE="0"]

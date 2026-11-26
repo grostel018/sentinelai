@@ -1,0 +1,29 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-50608-2935",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 50608,
+ "started_epoch": 1795721672.5134494,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.006322622299194336,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "id",
+   "t_start": 0.19451546669006348,
+   "t_enter": 0.19451546669006348,
+   "output_end": 0.2010359764099121,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": null
+}

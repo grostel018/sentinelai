@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.docx binary
+# Raw session recordings: keep bytes exactly (they contain \r and terminal control codes)
+victim/tests/data/rec/** binary
