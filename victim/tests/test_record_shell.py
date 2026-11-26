@@ -86,6 +86,15 @@ class ExecModeTest(unittest.TestCase):
         (log,) = glob.glob(os.path.join(self.tmp, "*.exec.jsonl"))
         self.assertEqual(read_jsonl(log)[0]["cmd"], cmd)
 
+    def test_bait_file_is_loaded_for_exec_commands(self):
+        bait = os.path.join(self.tmp, "bait.sh")
+        with open(bait, "w") as f:
+            f.write("hello_bait() { echo BAITED; }\n")
+        env = dict(os.environ, SSH_ORIGINAL_COMMAND="hello_bait", SSH_CONNECTION=CONN,
+                   SKYNET_SESSION_DIR=self.tmp, SKYNET_BAIT_FILE=bait)
+        r = subprocess.run(["bash", WRAPPER], env=env, capture_output=True, text=True, timeout=20)
+        self.assertEqual(r.stdout, "BAITED\n")
+
     def test_missing_session_dir_still_runs_command(self):
         r = run_exec(os.path.join(self.tmp, "does-not-exist"), "echo still")
         self.assertEqual(r.returncode, 0)

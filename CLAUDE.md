@@ -1,5 +1,10 @@
 # SentinelAI
 
+## Working rules
+
+- **Web search before every major feature** (each plan task, new component, or new tool/library). Look for: how others built it, known pitfalls and bugs, current versions and their quirks. Write the useful findings (with source links) into `docs/lab-notebook.md` before coding. Why: it makes the work easier and avoids bugs others already hit.
+- The lab VMs and lab accounts are disposable decoys: no hardening for their sake (see the plan's Global Constraints).
+
 ## Agent skills
 
 ### Issue tracker

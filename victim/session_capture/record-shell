@@ -39,7 +39,13 @@ if [ -n "${SSH_ORIGINAL_COMMAND:-}" ]; then
   esac
 
   T_START="$(now)"
-  /bin/bash -c "$SSH_ORIGINAL_COMMAND"
+  # Bait (victim/bait.py): bash -c is non-interactive, so functions come in through BASH_ENV.
+  BAIT="${SKYNET_BAIT_FILE:-/etc/skynet/bait.sh}"
+  if [ -r "$BAIT" ]; then
+    BASH_ENV="$BAIT" /bin/bash -c "$SSH_ORIGINAL_COMMAND"
+  else
+    /bin/bash -c "$SSH_ORIGINAL_COMMAND"
+  fi
   RC=$?
   T_END="$(now)"
 
