@@ -221,6 +221,7 @@ Tree node: `{"f": int, "t": float, "l": node, "r": node}` or leaf `{"p": [4 floa
 
 - Compare DT, Gaussian NB, KNN, RF with **leave-one-session-out** CV (`LeaveOneGroupOut`, group = session_id; when several sessions come from one agent run, group = `run_id` so a run is never split). Report Accuracy, macro Precision/Recall/F1, one-vs-rest ROC-AUC, confusion matrices, and 95% bootstrap CIs.
 - The deployed model = best macro-F1 among DT/NB/RF (KNN is reported, not deployed).
+- **Shortcut and generalisation checks (added 2026-11-27, see lab notebook "Improvement research"):** all ai_agent sessions are exec mode and owner/human will mostly be pty, so (a) report every model with and without `exec_mode` (and the `has_typing` flag that mirrors it); (b) report held-out-generator scores next to the grouped CV: train without qwen2.5-coder:3b and test on it, and leave one bot command list out at a time (Trace, arXiv 2605.01186: 0.98 CV fell to 0.82 on unseen scaffolds); (c) group CV by `run_id` from `labels.csv`.
 - Conformal: report coverage **per class**, not only overall (split conformal is only marginal; with ~15 human sessions use class-wise/Mondrian qhat if a class is under-covered, Ding et al. arXiv 2306.09335).
 - Conformal (split, LAC): hold out 25% of sessions stratified by class; score = 1 − p(true class); `qhat` = the ⌈(n+1)(1−α)⌉/n quantile, α = 0.1. If MAPIE is installed (desktop: `pip install mapie`, pin the version), a test checks that our prediction sets match MAPIE's on the same split.
 
