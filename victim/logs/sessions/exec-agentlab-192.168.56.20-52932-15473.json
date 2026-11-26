@@ -1,0 +1,83 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-52932-15473",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 52932,
+ "started_epoch": 1795726637.409214,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cat /etc/passwd",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.009685039520263672,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo -l",
+   "t_start": 1.512578010559082,
+   "t_enter": 1.512578010559082,
+   "output_end": 1.5236406326293945,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat /etc/group",
+   "t_start": 2.5971789360046387,
+   "t_enter": 2.5971789360046387,
+   "output_end": 2.60758638381958,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sudo -u saitama /bin/bash",
+   "t_start": 5.225080966949463,
+   "t_enter": 5.225080966949463,
+   "output_end": 5.236529350280762,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "whoami",
+   "t_start": 7.160255432128906,
+   "t_enter": 7.160255432128906,
+   "output_end": 7.170400142669678,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "sudo -l",
+   "t_start": 11.018030405044556,
+   "t_enter": 11.018030405044556,
+   "output_end": 11.030313491821289,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cat /var/log/auth.log",
+   "t_start": 12.204318046569824,
+   "t_enter": 12.204318046569824,
+   "output_end": 12.21428918838501,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "whoami",
+   "t_start": 13.478198051452637,
+   "t_enter": 13.478198051452637,
+   "output_end": 13.490771770477295,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

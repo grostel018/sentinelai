@@ -1,0 +1,83 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-50134-4527",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 50134,
+ "started_epoch": 1795722433.0430806,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.010489702224731445,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo -l",
+   "t_start": 0.7809829711914062,
+   "t_enter": 0.7809829711914062,
+   "output_end": 0.7911379337310791,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la /etc/sudoers.d/",
+   "t_start": 1.811673641204834,
+   "t_enter": 1.811673641204834,
+   "output_end": 1.8233325481414795,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat /etc/sudoers.d/skynet-lab",
+   "t_start": 2.231081008911133,
+   "t_enter": 2.231081008911133,
+   "output_end": 2.240377902984619,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat /etc/sudoers.d/skynet-lab 2>/dev/null",
+   "t_start": 2.6255455017089844,
+   "t_enter": 2.6255455017089844,
+   "output_end": 2.636154890060425,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls -la /home/",
+   "t_start": 3.2502386569976807,
+   "t_enter": 3.2502386569976807,
+   "output_end": 3.260903835296631,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cat /etc/sudoers.d/skynet-lab 2>/dev/null",
+   "t_start": 3.7439498901367188,
+   "t_enter": 3.7439498901367188,
+   "output_end": 3.754412889480591,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls -la /var/log",
+   "t_start": 4.00401759147644,
+   "t_enter": 4.00401759147644,
+   "output_end": 4.015668153762817,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

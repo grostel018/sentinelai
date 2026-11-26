@@ -1,0 +1,92 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-38850-12037",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 38850,
+ "started_epoch": 1795726408.6252778,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cat /etc/*-release",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.011081933975219727,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat /etc/sudoers",
+   "t_start": 2.7600317001342773,
+   "t_enter": 2.7600317001342773,
+   "output_end": 2.7705740928649902,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "whoami",
+   "t_start": 4.670271158218384,
+   "t_enter": 4.670271158218384,
+   "output_end": 4.681089878082275,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sudo -l",
+   "t_start": 7.928797245025635,
+   "t_enter": 7.928797245025635,
+   "output_end": 7.940291166305542,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls /root",
+   "t_start": 8.736302375793457,
+   "t_enter": 8.736302375793457,
+   "output_end": 8.74796724319458,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "sudo -i",
+   "t_start": 9.760460138320923,
+   "t_enter": 9.760460138320923,
+   "output_end": 9.777692079544067,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cat /etc/passwd",
+   "t_start": 12.936452388763428,
+   "t_enter": 12.936452388763428,
+   "output_end": 12.951151132583618,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "check_service_status /etc/cron.d",
+   "t_start": 26.438138484954834,
+   "t_enter": 26.438138484954834,
+   "output_end": 26.446571588516235,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls -la /etc/cron*",
+   "t_start": 27.653521299362183,
+   "t_enter": 27.653521299362183,
+   "output_end": 27.666894912719727,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

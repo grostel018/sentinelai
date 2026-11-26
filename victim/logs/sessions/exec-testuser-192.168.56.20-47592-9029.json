@@ -1,0 +1,119 @@
+{
+ "session_id": "exec-testuser-192.168.56.20-47592-9029",
+ "user": "testuser",
+ "src_ip": "192.168.56.20",
+ "src_port": 47592,
+ "started_epoch": 1795726261.4849112,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "uname -a",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.011884212493896484,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat /proc/cpuinfo | grep name | wc -l",
+   "t_start": 0.4979841709136963,
+   "t_enter": 0.4979841709136963,
+   "output_end": 0.5115687847137451,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "free -m | grep Mem | awk '{print $2}'",
+   "t_start": 0.7932813167572021,
+   "t_enter": 0.7932813167572021,
+   "output_end": 0.8044095039367676,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -lh $(which ls)",
+   "t_start": 1.103036642074585,
+   "t_enter": 1.103036642074585,
+   "output_end": 1.1188311576843262,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "crontab -l",
+   "t_start": 1.3967783451080322,
+   "t_enter": 1.3967783451080322,
+   "output_end": 1.4056928157806396,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "w",
+   "t_start": 1.655081033706665,
+   "t_enter": 1.655081033706665,
+   "output_end": 1.667626142501831,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "uname -m",
+   "t_start": 1.908543586730957,
+   "t_enter": 1.908543586730957,
+   "output_end": 1.919651746749878,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat /proc/cpuinfo | grep model | grep name | wc -l",
+   "t_start": 2.174100637435913,
+   "t_enter": 2.174100637435913,
+   "output_end": 2.1871652603149414,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "top -bn1 | head -5",
+   "t_start": 2.447702407836914,
+   "t_enter": 2.447702407836914,
+   "output_end": 2.6647047996520996,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "lscpu | grep Model",
+   "t_start": 2.9445419311523438,
+   "t_enter": 2.9445419311523438,
+   "output_end": 2.954739570617676,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "df -h | head -5",
+   "t_start": 3.2427313327789307,
+   "t_enter": 3.2427313327789307,
+   "output_end": 3.252880573272705,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nproc",
+   "t_start": 3.5207035541534424,
+   "t_enter": 3.5207035541534424,
+   "output_end": 3.5305075645446777,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}

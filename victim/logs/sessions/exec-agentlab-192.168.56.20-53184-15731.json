@@ -1,0 +1,83 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-53184-15731",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 53184,
+ "started_epoch": 1795726665.519119,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.009545564651489258,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "\"sudo -l\"",
+   "t_start": 0.2663249969482422,
+   "t_enter": 0.2663249969482422,
+   "output_end": 0.27460265159606934,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la /etc/sudoers",
+   "t_start": 0.823477029800415,
+   "t_enter": 0.823477029800415,
+   "output_end": 0.8345656394958496,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "less /etc/sudoers",
+   "t_start": 1.1316642761230469,
+   "t_enter": 1.1316642761230469,
+   "output_end": 1.1417534351348877,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sudo visudo",
+   "t_start": 3.811429977416992,
+   "t_enter": 3.811429977416992,
+   "output_end": 3.822774648666382,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat /etc/sudoers.d/potential_backup",
+   "t_start": 4.35942268371582,
+   "t_enter": 4.35942268371582,
+   "output_end": 4.369795322418213,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -l /var/log/auth.log",
+   "t_start": 4.664059162139893,
+   "t_enter": 4.664059162139893,
+   "output_end": 4.676072120666504,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat /var/log/auth.log",
+   "t_start": 4.945816516876221,
+   "t_enter": 4.945816516876221,
+   "output_end": 4.954963684082031,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

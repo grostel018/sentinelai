@@ -6,7 +6,7 @@ import unittest
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
-from dataset_stats import compute, load_labelled, render
+from dataset_stats import compute, load_labelled, main, render
 from label_sessions import write_labelled
 from sessions import Command, Session
 
@@ -45,6 +45,15 @@ class TestStats(unittest.TestCase):
         self.assertIn("| script | 2 | 40+ |", md)
         self.assertIn("below target", md)
         self.assertIn("4 labelled sessions", md)
+
+    def test_missing_labels_csv_is_a_clean_error(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            with self.assertRaises(SystemExit) as cm:
+                main(["--sessions", tmp, "--out", os.path.join(tmp, "d.md")])
+            self.assertEqual(cm.exception.code, 2)
+        finally:
+            shutil.rmtree(tmp)
 
     def test_load_labelled_reads_csv_dir(self):
         tmp = tempfile.mkdtemp()

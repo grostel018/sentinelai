@@ -19,6 +19,7 @@ import csv
 import dataclasses
 import glob
 import json
+import math
 import os
 import re
 import statistics
@@ -48,10 +49,11 @@ def _valid_runs(ledger):
     runs = []
     for r in ledger:
         try:
-            if r["label"] in CLASSES:
-                runs.append((r["label"], r["user"], float(r["t_start"]), float(r["t_end"])))
-        except (KeyError, TypeError, ValueError):
+            label, user, t0, t1 = r["label"], r["user"], float(r["t_start"]), float(r["t_end"])
+        except (KeyError, TypeError, ValueError, IndexError):
             continue
+        if isinstance(label, str) and label in CLASSES and math.isfinite(t0) and math.isfinite(t1) and t0 <= t1:
+            runs.append((label, user, t0, t1))
     return runs
 
 
@@ -79,6 +81,12 @@ def unmatched(sessions):
     return [s for s in sessions if s.label is None]
 
 
+def lost_labels(before, after):
+    """Sessions that had a label (e.g. in an old fixture) and have none now: usually a ledger left out."""
+    had = {s.session_id: s.label for s in before if s.label is not None}
+    return [s for s in after if s.label is None and s.session_id in had]
+
+
 def clock_offset(sessions, ledger, window=WINDOW_S):
     """Median of (session start - nearest matching run start) over ledger-matched sessions, or None."""
     runs = _valid_runs(ledger)
@@ -97,18 +105,22 @@ def fixture_name(session_id):
 def write_labelled(sessions, out_dir):
     """Save each labelled session as a fixture in out_dir and rewrite out_dir/labels.csv. Returns the csv path."""
     os.makedirs(out_dir, exist_ok=True)
-    rows = []
+    rows, used = [], set()
     for s in sorted(sessions, key=lambda x: x.started_epoch):
         if s.label is None:
             continue
-        name = fixture_name(s.session_id)
+        name, n = fixture_name(s.session_id), 1
+        while name in used:                       # two ids that sanitise to the same file name
+            n += 1
+            name = fixture_name(s.session_id)[: -len(".json")] + f"~{n}.json"
+        used.add(name)
         save_fixture(s, os.path.join(out_dir, name))
         rows.append({"session_id": s.session_id, "label": s.label, "user": s.user, "src_ip": s.src_ip,
                      "started_epoch": f"{s.started_epoch:.3f}", "mode": s.mode,
                      "n_commands": len(s.commands), "fixture": name})
     path = os.path.join(out_dir, CSV_NAME)
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=CSV_FIELDS)
+        w = csv.DictWriter(f, fieldnames=CSV_FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     return path
@@ -138,9 +150,13 @@ def main(argv=None):
     p.add_argument("--owner-ip", default=OWNER_IP)
     a = p.parse_args(argv)
 
+    for path in a.ledger + a.rec_dir:
+        if not os.path.exists(path):
+            p.error(f"not found: {path}")
     sessions = _load_inputs(a.rec_dir, a.fixtures)
     ledger = [row for path in a.ledger for row in read_ledger(path)]
     labelled = match(sessions, ledger, owner_ip=a.owner_ip)
+    lost = lost_labels(sessions, labelled)
     path = write_labelled(labelled, a.out)
 
     counts = {c: sum(1 for s in labelled if s.label == c) for c in CLASSES}
@@ -151,6 +167,9 @@ def main(argv=None):
         # positive is normal: runs log t_start before the SSH handshake. Negative means the victim clock is behind.
         warn = "  WARNING: victim clock behind the ledger clock, check the VM clocks" if off < -WINDOW_S / 2 else ""
         print(f"  median start offset (victim session - ledger run, includes SSH connect time): {off:+.2f} s{warn}")
+    if lost:
+        print(f"  WARNING: {len(lost)} session(s) lost their previous label; did you pass every ledger "
+              f"(Kali, host, backfill)? " + ", ".join(s.session_id for s in lost))
     left = unmatched(labelled)
     if left:
         print(f"  {len(left)} unlabelled (not saved):")

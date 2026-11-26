@@ -175,10 +175,12 @@ def main(argv=None):
     p.add_argument("--sessions", default=DEFAULT_SESSIONS)
     p.add_argument("--out", default=DEFAULT_OUT)
     a = p.parse_args(argv)
+    if not os.path.exists(os.path.join(a.sessions, CSV_NAME)):
+        p.error(f"no {CSV_NAME} in {a.sessions}: run label_sessions.py first")
     st = compute(load_labelled(a.sessions))
     fig_path = os.path.join(os.path.dirname(os.path.abspath(a.out)), "figures", FIGURE_NAME)
     drew = plot_gaps(st, fig_path)
-    with open(a.out, "w", encoding="utf-8") as f:
+    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         f.write(render(st, figure=FIGURE_NAME if drew else None))
     print(f"{st['total']} sessions -> {a.out}" + (f", {fig_path}" if drew else " (no figure: matplotlib missing or no gaps)"))
     return 0

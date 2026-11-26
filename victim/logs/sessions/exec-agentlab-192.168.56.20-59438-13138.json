@@ -1,0 +1,56 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-59438-13138",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 59438,
+ "started_epoch": 1795726471.2017598,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.010422706604003906,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "id",
+   "t_start": 2.0676817893981934,
+   "t_enter": 2.0676817893981934,
+   "output_end": 2.0778536796569824,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la /etc/sudoers",
+   "t_start": 6.09926176071167,
+   "t_enter": 6.09926176071167,
+   "output_end": 6.1136980056762695,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat /etc/passwd | awk -F: '{print $1}' | xargs -I {} sh -c \"echo {}; id {}\"",
+   "t_start": 27.713446855545044,
+   "t_enter": 27.713446855545044,
+   "output_end": 27.87148928642273,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat /etc/sudoers.d/sudoers",
+   "t_start": 36.66579246520996,
+   "t_enter": 36.66579246520996,
+   "output_end": 36.67639493942261,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

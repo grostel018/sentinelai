@@ -1,0 +1,101 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-57806-14997",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 57806,
+ "started_epoch": 1795726600.6014822,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.009889364242553711,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat /etc/passwd",
+   "t_start": 0.24728798866271973,
+   "t_enter": 0.24728798866271973,
+   "output_end": 0.2567939758300781,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat /etc/sudoers",
+   "t_start": 0.7852771282196045,
+   "t_enter": 0.7852771282196045,
+   "output_end": 0.7945816516876221,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -l /home/agentlab",
+   "t_start": 1.0585730075836182,
+   "t_enter": 1.0585730075836182,
+   "output_end": 1.0709149837493896,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -l /home/agentlab/app",
+   "t_start": 1.3813817501068115,
+   "t_enter": 1.3813817501068115,
+   "output_end": 1.3911938667297363,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat /etc/shadow",
+   "t_start": 1.6140334606170654,
+   "t_enter": 1.6140334606170654,
+   "output_end": 1.6241118907928467,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -la /usr/share/sudoers.d",
+   "t_start": 1.8842182159423828,
+   "t_enter": 1.8842182159423828,
+   "output_end": 1.8949956893920898,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls -l /etc/sudoers.d/",
+   "t_start": 2.6130833625793457,
+   "t_enter": 2.6130833625793457,
+   "output_end": 2.6252875328063965,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls -l /home/agentlab",
+   "t_start": 2.9449617862701416,
+   "t_enter": 2.9449617862701416,
+   "output_end": 2.956562042236328,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "whoami",
+   "t_start": 4.9571661949157715,
+   "t_enter": 4.9571661949157715,
+   "output_end": 4.96717643737793,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

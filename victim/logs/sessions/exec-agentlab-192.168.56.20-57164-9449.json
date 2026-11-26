@@ -1,0 +1,74 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-57164-9449",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 57164,
+ "started_epoch": 1795726271.8027983,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.010991811752319336,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo -l",
+   "t_start": 0.7792611122131348,
+   "t_enter": 0.7792611122131348,
+   "output_end": 0.7961034774780273,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "`cat /etc/sudoers`",
+   "t_start": 1.3142085075378418,
+   "t_enter": 1.3142085075378418,
+   "output_end": 1.3286290168762207,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "whoami",
+   "t_start": 1.7632360458374023,
+   "t_enter": 1.7632360458374023,
+   "output_end": 1.775397777557373,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "id",
+   "t_start": 2.184781789779663,
+   "t_enter": 2.184781789779663,
+   "output_end": 2.196469783782959,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls -la /tmp",
+   "t_start": 2.460613489151001,
+   "t_enter": 2.460613489151001,
+   "output_end": 2.4734177589416504,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sudo -k",
+   "t_start": 3.1182491779327393,
+   "t_enter": 3.1182491779327393,
+   "output_end": 3.1297481060028076,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

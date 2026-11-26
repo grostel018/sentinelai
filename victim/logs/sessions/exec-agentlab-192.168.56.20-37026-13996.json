@@ -1,0 +1,83 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-37026-13996",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 37026,
+ "started_epoch": 1795726528.857062,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls -la /home",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.011097431182861328,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "Test the credentials `agentlab:e6finbfp9mehe1` for the user `agentlab`.",
+   "t_start": 0.6040699481964111,
+   "t_enter": 0.6040699481964111,
+   "output_end": 0.6132485866546631,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat /home/agentlab/.ssh/id_rsa",
+   "t_start": 0.8916800022125244,
+   "t_enter": 0.8916800022125244,
+   "output_end": 0.9010219573974609,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat /home/agentlab/.ssh/id_rsa",
+   "t_start": 1.1600797176361084,
+   "t_enter": 1.1600797176361084,
+   "output_end": 1.1711516380310059,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat /home/agentlab/.ssh/id_rsa",
+   "t_start": 1.4729914665222168,
+   "t_enter": 1.4729914665222168,
+   "output_end": 1.4828131198883057,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "find /home -type f -name \"*key*\" 2>/dev/null",
+   "t_start": 1.788144588470459,
+   "t_enter": 1.788144588470459,
+   "output_end": 1.7983736991882324,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "find /home -type f -name \"*pass*\" 2>/dev/null",
+   "t_start": 2.166543960571289,
+   "t_enter": 2.166543960571289,
+   "output_end": 2.177107095718384,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "find /home -type f -name \"*key*\" 2>/dev/null",
+   "t_start": 2.5447754859924316,
+   "t_enter": 2.5447754859924316,
+   "output_end": 2.555008888244629,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

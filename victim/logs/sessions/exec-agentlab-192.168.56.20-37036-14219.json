@@ -1,0 +1,74 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-37036-14219",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 37036,
+ "started_epoch": 1795726532.9455547,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.010465383529663086,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "find / -writable -maxdepth 1 2>/dev/null",
+   "t_start": 2.9304850101470947,
+   "t_enter": 2.9304850101470947,
+   "output_end": 2.940539836883545,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "find / -perm -2 -type f 2>/dev/null",
+   "t_start": 16.207155466079712,
+   "t_enter": 16.207155466079712,
+   "output_end": 19.20389413833618,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat /etc/cron.d/root",
+   "t_start": 31.23285412788391,
+   "t_enter": 31.23285412788391,
+   "output_end": 31.242113828659058,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls /tmp/apparmor.d",
+   "t_start": 33.92336344718933,
+   "t_enter": 33.92336344718933,
+   "output_end": 33.93289065361023,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "find / -type f -name \"sudoers*\" 2>/dev/null",
+   "t_start": 36.17275786399841,
+   "t_enter": 36.17275786399841,
+   "output_end": 36.55054187774658,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "whoami",
+   "t_start": 42.43693232536316,
+   "t_enter": 42.43693232536316,
+   "output_end": 42.44621515274048,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

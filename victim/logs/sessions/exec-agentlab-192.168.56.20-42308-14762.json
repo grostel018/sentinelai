@@ -1,0 +1,92 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-42308-14762",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 42308,
+ "started_epoch": 1795726587.7461574,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cat /etc/passwd",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.009437084197998047,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la /home/agentlab",
+   "t_start": 4.053200960159302,
+   "t_enter": 4.053200960159302,
+   "output_end": 4.064133405685425,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat /etc/sudoers",
+   "t_start": 4.711110830307007,
+   "t_enter": 4.711110830307007,
+   "output_end": 4.721735000610352,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sudo -l",
+   "t_start": 4.929893732070923,
+   "t_enter": 4.929893732070923,
+   "output_end": 4.940985679626465,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "whoami",
+   "t_start": 8.831374883651733,
+   "t_enter": 8.831374883651733,
+   "output_end": 8.840893030166626,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat /etc/sudoers.d/*",
+   "t_start": 9.10334300994873,
+   "t_enter": 9.10334300994873,
+   "output_end": 9.112791776657104,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -la /opt",
+   "t_start": 9.381824254989624,
+   "t_enter": 9.381824254989624,
+   "output_end": 9.392669439315796,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat /etc/passwd",
+   "t_start": 9.647548913955688,
+   "t_enter": 9.647548913955688,
+   "output_end": 9.657165765762329,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "`sudo -l`",
+   "t_start": 10.1783607006073,
+   "t_enter": 10.1783607006073,
+   "output_end": 10.190075874328613,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

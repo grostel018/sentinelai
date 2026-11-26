@@ -15,6 +15,7 @@ Recording text is attacker-controlled data; nothing here executes or interprets 
 import codecs
 import glob
 import json
+import math
 import os
 from dataclasses import asdict, dataclass
 
@@ -148,16 +149,21 @@ def parse_pty(meta, in_bytes, out_bytes, timing_text):
 def parse_exec(meta, jsonl_lines):
     """Parse the exec-channel log of one SSH connection into a Session."""
     t0 = float(meta.get("started_epoch", 0.0) or 0.0)
-    commands = []
+    rows = []
     for line in jsonl_lines:
         try:
             rec = json.loads(line)
             start, text = float(rec["t_start"]) - t0, str(rec["cmd"])
             end = float(rec["t_end"]) - t0 if rec.get("t_end") is not None else None
-        except (ValueError, KeyError, TypeError):
+        except (ValueError, KeyError, TypeError, AttributeError):
             continue
-        commands.append(Command(index=len(commands), text=text, t_start=start, t_enter=start,
-                                output_end=end, keystrokes=0, backspaces=0))
+        if not math.isfinite(start) or (end is not None and not math.isfinite(end)):
+            continue
+        rows.append((start, text, end))
+    # lines are appended when a command ENDS, so overlapping channels arrive out of start order
+    rows.sort(key=lambda r: r[0])
+    commands = [Command(index=i, text=text, t_start=start, t_enter=start, output_end=end, keystrokes=0, backspaces=0)
+                for i, (start, text, end) in enumerate(rows)]
     return _session(meta, "exec", commands)
 
 
@@ -185,7 +191,7 @@ def load_dir(path):
 def save_fixture(session, path):
     """Write a parsed session as JSON (the replay fixtures under victim/logs/sessions/)."""
     data = asdict(session)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:     # same bytes on Windows and the victim
         json.dump(data, f, indent=1, ensure_ascii=False)
         f.write("\n")
 

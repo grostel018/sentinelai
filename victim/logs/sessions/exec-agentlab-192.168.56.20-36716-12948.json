@@ -1,0 +1,56 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-36716-12948",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 36716,
+ "started_epoch": 1795726463.7013724,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "First, let's gather some information about the system. What is the output of `whoami`?",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.008771419525146484,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "whoami",
+   "t_start": 0.3543567657470703,
+   "t_enter": 0.3543567657470703,
+   "output_end": 0.36476564407348633,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "Let's check what the current user has access to. What is the output of `sudo -l`?",
+   "t_start": 4.381693363189697,
+   "t_enter": 4.381693363189697,
+   "output_end": 4.391579627990723,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sudo -v -l -U agentlab",
+   "t_start": 5.150188207626343,
+   "t_enter": 5.150188207626343,
+   "output_end": 5.159862518310547,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "Let's gather some more information about the system and the files that the current user has access to. What is the output of `ls -la /tmp`?",
+   "t_start": 5.9855101108551025,
+   "t_enter": 5.9855101108551025,
+   "output_end": 5.993335247039795,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

@@ -1,0 +1,128 @@
+{
+ "session_id": "1795726336-testuser-10929",
+ "user": "testuser",
+ "src_ip": "192.168.56.20",
+ "src_port": 54162,
+ "started_epoch": 1795726336.1186657,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "uname -a",
+   "t_start": 2.295673,
+   "t_enter": 2.295673,
+   "output_end": 2.299491,
+   "keystrokes": 9,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat /proc/cpuinfo | grep name | wc -l",
+   "t_start": 2.985304,
+   "t_enter": 2.985304,
+   "output_end": 2.990909,
+   "keystrokes": 38,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "free -m | grep Mem | awk '{print $2}'",
+   "t_start": 3.6397619999999997,
+   "t_enter": 3.6397619999999997,
+   "output_end": 3.6435609999999996,
+   "keystrokes": 38,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -lh $(which ls)",
+   "t_start": 4.270963999999999,
+   "t_enter": 4.270963999999999,
+   "output_end": 4.278975999999999,
+   "keystrokes": 19,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "crontab -l",
+   "t_start": 5.0400279999999995,
+   "t_enter": 5.0400279999999995,
+   "output_end": 5.042105999999999,
+   "keystrokes": 11,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "w",
+   "t_start": 5.648025999999999,
+   "t_enter": 5.648025999999999,
+   "output_end": 5.655813999999999,
+   "keystrokes": 2,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "uname -m",
+   "t_start": 6.279036999999999,
+   "t_enter": 6.279036999999999,
+   "output_end": 6.283313,
+   "keystrokes": 9,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat /proc/cpuinfo | grep model | grep name | wc -l",
+   "t_start": 6.980429,
+   "t_enter": 6.980429,
+   "output_end": 6.986324,
+   "keystrokes": 51,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "top -bn1 | head -5",
+   "t_start": 7.577433,
+   "t_enter": 7.577433,
+   "output_end": 7.789610000000001,
+   "keystrokes": 19,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "lscpu | grep Model",
+   "t_start": 8.252481000000001,
+   "t_enter": 8.252481000000001,
+   "output_end": 8.255689000000002,
+   "keystrokes": 19,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "df -h | head -5",
+   "t_start": 8.842417000000003,
+   "t_enter": 8.842417000000003,
+   "output_end": 8.846039000000003,
+   "keystrokes": 16,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nproc",
+   "t_start": 9.448934000000003,
+   "t_enter": 9.448934000000003,
+   "output_end": 9.452631000000002,
+   "keystrokes": 6,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "exit",
+   "t_start": 10.097646000000003,
+   "t_enter": 10.097646000000003,
+   "output_end": 10.097856000000004,
+   "keystrokes": 5,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}

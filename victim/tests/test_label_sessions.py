@@ -7,7 +7,7 @@ import unittest
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
-from label_sessions import clock_offset, match, unmatched, write_labelled
+from label_sessions import clock_offset, lost_labels, main, match, unmatched, write_labelled
 from sessions import Command, Session, load_fixture
 
 
@@ -55,8 +55,14 @@ class TestMatch(unittest.TestCase):
         self.assertEqual(match([sess("x", start=1022.0)], ledger)[0].label, "script")
 
     def test_bad_ledger_rows_ignored(self):
-        ledger = [{"label": "script"}, run("hacker"), run("script", t_start="x"), run("ai_agent")]
+        ledger = [{"label": "script"}, run("hacker"), run("script", t_start="x"), run("ai_agent"),
+                  ["not", "a", "dict"], None, run("human", t_start="-inf", t_end="inf"), run("owner", t_end="nan")]
         self.assertEqual(match([sess("x")], ledger)[0].label, "ai_agent")
+
+    def test_lost_labels_reported(self):
+        before = [sess("a", label="human"), sess("b", label="script"), sess("c")]
+        after = [sess("a"), sess("b", label="script"), sess("c")]
+        self.assertEqual([s.session_id for s in lost_labels(before, after)], ["a"])
 
     def test_clock_offset_median(self):
         ledger = [run("script", t_start=1000.0, run_id="a"), run("script", t_start=2000.0, run_id="b"),
@@ -84,6 +90,22 @@ class TestWrite(unittest.TestCase):
         self.assertEqual(len(files), 2)                     # unlabelled sessions are not saved as fixtures
         for r in rows:
             self.assertEqual(load_fixture(os.path.join(self.tmp, r["fixture"])).label, r["label"])
+        with open(csv_path, "rb") as f:
+            self.assertNotIn(b"\r\n", f.read())             # same bytes on Windows and the victim
+
+    def test_fixture_names_never_collide(self):
+        ss = [sess("a/b", label="script"), sess("a_b", start=1001.0, label="owner")]
+        csv_path = write_labelled(ss, self.tmp)
+        with open(csv_path, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len({r["fixture"] for r in rows}), 2)
+        for r in rows:
+            self.assertEqual(load_fixture(os.path.join(self.tmp, r["fixture"])).session_id, r["session_id"])
+
+    def test_missing_ledger_is_a_clean_error(self):
+        with self.assertRaises(SystemExit) as cm:
+            main(["--ledger", os.path.join(self.tmp, "nope.jsonl"), "--out", self.tmp])
+        self.assertEqual(cm.exception.code, 2)
 
 
 if __name__ == "__main__":

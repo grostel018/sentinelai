@@ -129,6 +129,15 @@ class ParseExecTest(unittest.TestCase):
         self.assertEqual([c.text for c in s.commands], ["ls", "id"])
         self.assertIsNone(s.commands[-1].output_end)
 
+    def test_overlapping_channels_sorted_by_start(self):
+        # the wrapper appends a line when a command ENDS, so a long command started first is logged last
+        lines = [json.dumps({"t_start": 2001.0, "t_end": 2001.2, "exit": 0, "cmd": "id"}),
+                 json.dumps({"t_start": 2000.0, "t_end": 2003.0, "exit": 0, "cmd": "sleep 3"}),
+                 json.dumps({"t_start": "nan", "t_end": 2003.0, "exit": 0, "cmd": "bad"})]
+        s = parse_exec(self.META, lines)
+        self.assertEqual([c.text for c in s.commands], ["sleep 3", "id"])
+        self.assertEqual([c.index for c in s.commands], [0, 1])
+
 
 class FixtureAndDirTest(unittest.TestCase):
     def setUp(self):

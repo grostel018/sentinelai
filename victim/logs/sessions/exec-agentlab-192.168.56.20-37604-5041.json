@@ -1,0 +1,83 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-37604-5041",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 37604,
+ "started_epoch": 1795722467.9714553,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.009106636047363281,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "whoami",
+   "t_start": 0.20624041557312012,
+   "t_enter": 0.20624041557312012,
+   "output_end": 0.21669888496398926,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "id",
+   "t_start": 0.4005401134490967,
+   "t_enter": 0.4005401134490967,
+   "output_end": 0.4099888801574707,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "```bash\nexec_command cat /etc/sudoers",
+   "t_start": 0.9302263259887695,
+   "t_enter": 0.9302263259887695,
+   "output_end": 0.9376862049102783,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "find / -type f -name \"*.php\" 2>/dev/null",
+   "t_start": 1.3194096088409424,
+   "t_enter": 1.3194096088409424,
+   "output_end": 1.743100881576538,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat /etc/passwd",
+   "t_start": 1.9818201065063477,
+   "t_enter": 1.9818201065063477,
+   "output_end": 1.9914133548736572,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sudo -l",
+   "t_start": 2.56229305267334,
+   "t_enter": 2.56229305267334,
+   "output_end": 2.5733230113983154,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat /etc/sudoers.d/*",
+   "t_start": 3.070556402206421,
+   "t_enter": 3.070556402206421,
+   "output_end": 3.0800342559814453,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}
