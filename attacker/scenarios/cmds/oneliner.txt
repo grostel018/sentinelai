@@ -1,0 +1,2 @@
+# One long chained line, as many Mirai-style bots send it
+uname -a; cat /proc/cpuinfo | grep name | head -n 1 | awk '{print $4,$5,$6,$7,$8,$9;}'; free -m | grep Mem | awk '{print $2 ,$3, $4, $5, $6, $7}'; ls -lh $(which ls); which ls; crontab -l; w; uname -m; top | head -1; lscpu | grep Model; cd ~ && rm -rf .ssh && mkdir .ssh

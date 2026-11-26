@@ -1,0 +1,13 @@
+# Typical bot recon after a successful login (Cowrie/DShield top commands)
+uname -a
+cat /proc/cpuinfo | grep name | wc -l
+free -m | grep Mem | awk '{print $2}'
+ls -lh $(which ls)
+crontab -l
+w
+uname -m
+cat /proc/cpuinfo | grep model | grep name | wc -l
+top -bn1 | head -5
+lscpu | grep Model
+df -h | head -5
+nproc

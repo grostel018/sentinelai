@@ -1,0 +1,4 @@
+# Undo what persistence.txt and miner.txt left behind (run after a data-collection batch)
+crontab -r || true
+sed -i '/SKYNETFAKEKEY/d' ~/.ssh/authorized_keys 2>/dev/null || true
+rm -f /tmp/.x /var/tmp/.x

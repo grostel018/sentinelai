@@ -18,6 +18,9 @@ import json
 import os
 from dataclasses import asdict, dataclass
 
+# Who is at the keyboard. This order is used everywhere (labels, model outputs, belief vectors).
+CLASSES = ("owner", "script", "human", "ai_agent")
+
 
 @dataclass(frozen=True)
 class Command:
