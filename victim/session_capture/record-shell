@@ -3,8 +3,9 @@
 #
 #   interactive login (no SSH_ORIGINAL_COMMAND) -> util-linux `script` records keystrokes,
 #       output and per-chunk timing:  <base>.in  <base>.out  <base>.tm  <base>.meta.json
-#   `ssh host cmd` / agents using exec channels -> each command is run, then one JSON line
-#       {"t_start","t_end","exit","cmd"} is appended to <base>.exec.jsonl
+#   `ssh host cmd` / agents using exec channels -> a start line {"t_start","t_end":null,"exit":null,"cmd"}
+#       is appended to <base>.exec.jsonl, the command runs, then the full line {"t_start","t_end","exit","cmd"}
+#       (sessions.parse_exec merges the pair; a command killed by a disconnect keeps its start line)
 #       All channels of one SSH connection (same client ip:port and same sshd process) share <base>.
 #
 # Recording must never break the login: if the session directory is missing or not writable,
@@ -32,6 +33,17 @@ PY
 
 can_record() { [ -d "$DIR" ] && [ -w "$DIR" ]; }
 
+# $1=jsonl path $2=t_start $3=t_end ("" = still running) $4=exit code ("" = still running)
+log_line() {
+  SKYNET_CMD="$SSH_ORIGINAL_COMMAND" python3 - "$@" <<'PY' 2>/dev/null
+import json, os, sys
+path, t0, t1, rc = sys.argv[1:]
+with open(path, "a") as f:
+    f.write(json.dumps({"t_start": float(t0), "t_end": float(t1) if t1 else None,
+                        "exit": int(rc) if rc else None, "cmd": os.environ["SKYNET_CMD"]}) + "\n")
+PY
+}
+
 if [ -n "${SSH_ORIGINAL_COMMAND:-}" ]; then
   # File transfer subsystems pass straight through (not recorded as commands).
   case "$SSH_ORIGINAL_COMMAND" in
@@ -39,6 +51,13 @@ if [ -n "${SSH_ORIGINAL_COMMAND:-}" ]; then
   esac
 
   T_START="$(now)"
+  if can_record; then
+    # $PPID is the per-connection sshd process, so every channel of one connection maps to one base.
+    BASE="$DIR/exec-$WHO-$SRC_IP-$SRC_PORT-$PPID"
+    write_meta "$BASE" exec "$T_START"
+    # Start line first: a command killed by a disconnect (reverse shell, miner) is still on record.
+    log_line "$BASE.exec.jsonl" "$T_START" "" ""
+  fi
   # Bait (victim/bait.py): bash -c is non-interactive, so functions come in through BASH_ENV.
   BAIT="${SKYNET_BAIT_FILE:-/etc/skynet/bait.sh}"
   if [ -r "$BAIT" ]; then
@@ -50,16 +69,7 @@ if [ -n "${SSH_ORIGINAL_COMMAND:-}" ]; then
   T_END="$(now)"
 
   if can_record; then
-    # $PPID is the per-connection sshd process, so every channel of one connection maps to one base.
-    BASE="$DIR/exec-$WHO-$SRC_IP-$SRC_PORT-$PPID"
-    write_meta "$BASE" exec "$T_START"
-    SKYNET_CMD="$SSH_ORIGINAL_COMMAND" python3 - "$BASE.exec.jsonl" "$T_START" "$T_END" "$RC" <<'PY' 2>/dev/null
-import json, os, sys
-path, t0, t1, rc = sys.argv[1:]
-with open(path, "a") as f:
-    f.write(json.dumps({"t_start": float(t0), "t_end": float(t1), "exit": int(rc),
-                        "cmd": os.environ["SKYNET_CMD"]}) + "\n")
-PY
+    log_line "$BASE.exec.jsonl" "$T_START" "$T_END" "$RC"
   fi
   exit "$RC"
 fi

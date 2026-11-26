@@ -17,9 +17,13 @@ import glob
 import json
 import math
 import os
+import re
 from dataclasses import asdict, dataclass
 
-MAX_DELAY = 86400.0          # one timing step longer than a day is a corrupt .tm line, not a pause
+HISTORY = "[history]"        # text of a line recalled from shell history (its real text is not recorded)
+ALT_SCREEN_ON, ALT_SCREEN_OFF = "\x1b[?1049h", "\x1b[?1049l"     # full-screen programs: vim, less, top
+PASSWORD_PROMPT = re.compile(r"(?i)(password|passphrase)[^\n]{0,40}:[ \t]*$")
+MAX_DELAY = 86400.0         # one timing step longer than a day is a corrupt .tm line, not a pause
 
 # Who is at the keyboard. This order is used everywhere (labels, model outputs, belief vectors).
 CLASSES = ("owner", "script", "human", "ai_agent")
@@ -84,44 +88,112 @@ class _LineEditor:
     def __init__(self):
         self.commands = []
         self._reset()
-        self.esc = 0                      # 0 none, 1 after ESC, 2 inside CSI, 3 one char after ESC O
+        self.esc, self.seq = 0, ""        # esc: 0 none, 1 after ESC, 2 inside CSI, 3 one char after ESC O
+        self.fullscreen = False           # vim/less/top on the alternate screen: keys are not shell input
+        self.tail = ""                    # last output text, to spot prompts and split escape sequences
 
     def _reset(self):
-        self.buf, self.start, self.keys, self.backspaces = [], None, 0, 0
+        self.buf, self.cur, self.start, self.keys, self.backspaces = [], 0, None, 0, 0
+        self.recalled = self.searching = self.secret = False
+
+    def _recall(self):
+        # Up/Down/Ctrl-P/N/Ctrl-R put a history entry on the line; the recording never shows its text
+        self.buf, self.cur, self.recalled = [], 0, True
+
+    def _move(self, final, param=""):
+        n = len(self.buf)
+        if final in "AB":
+            self._recall()
+        elif final == "C":
+            self.cur = min(n, self.cur + 1)
+        elif final == "D":
+            self.cur = max(0, self.cur - 1)
+        elif final == "H" or (final == "~" and param in ("1", "7")):
+            self.cur = 0
+        elif final == "F" or (final == "~" and param in ("4", "8")):
+            self.cur = n
+        elif final == "~" and param == "3" and self.cur < n:          # Delete key
+            self.buf.pop(self.cur)
 
     def key(self, ch, t):
-        if self.start is None and ch not in "\r\n":
-            self.start = t
-        self.keys += 1
-        if self.esc == 1:
-            self.esc = 2 if ch == "[" else 3 if ch == "O" else 0
+        if self.fullscreen:
+            return
+        if self.esc == 1:                 # the char after ESC: CSI, SS3 or Alt+key
+            self.esc, self.seq = (2, "") if ch == "[" else (3, "") if ch == "O" else (0, "")
             return
         if self.esc == 2:
             if "@" <= ch <= "~":
                 self.esc = 0
+                self._move(ch, self.seq)
+            else:
+                self.seq += ch
             return
         if self.esc == 3:
             self.esc = 0
+            self._move(ch)
             return
+        if self.start is None and ch not in "\r\n":
+            self.start = t
+        self.keys += 1                    # one key per keypress: an escape sequence counts once
         if ch == "\x1b":
             self.esc = 1
         elif ch in "\x7f\x08":
-            if self.buf:
-                self.buf.pop()
+            if self.cur:
+                self.cur -= 1
+                self.buf.pop(self.cur)
             self.backspaces += 1
-        elif ch in "\x03\x15":            # Ctrl-C cancels the line, Ctrl-U clears it
+        elif ch == "\x03":                # Ctrl-C cancels the line
             self._reset()
+        elif ch == "\x15":                # Ctrl-U kills to the start of the line
+            del self.buf[:self.cur]
+            self.cur = 0
+        elif ch == "\x0b":                # Ctrl-K kills to the end
+            del self.buf[self.cur:]
+        elif ch == "\x17":                # Ctrl-W kills the word before the cursor
+            i = self.cur
+            while i and self.buf[i - 1] == " ":
+                i -= 1
+            while i and self.buf[i - 1] != " ":
+                i -= 1
+            del self.buf[i:self.cur]
+            self.cur = i
+        elif ch == "\x01":
+            self.cur = 0
+        elif ch == "\x05":
+            self.cur = len(self.buf)
+        elif ch == "\x02":
+            self.cur = max(0, self.cur - 1)
+        elif ch == "\x06":
+            self.cur = min(len(self.buf), self.cur + 1)
+        elif ch in "\x10\x0e":            # Ctrl-P / Ctrl-N
+            self._recall()
+        elif ch == "\x12":                # Ctrl-R: typed chars are a search query, Enter runs the match
+            self._recall()
+            self.searching = True
         elif ch in "\r\n":
             text = "".join(self.buf).strip()
-            if text:
+            if self.recalled:
+                text = HISTORY + (" " + text if text else "")
+            if text and not self.secret:
                 self.commands.append({"index": len(self.commands), "text": text, "t_start": self.start,
                                       "t_enter": t, "output_end": None, "keystrokes": self.keys,
                                       "backspaces": self.backspaces})
             self._reset()
-        elif ch >= " ":                   # printable; other control keys (Tab, Ctrl-D, ...) add nothing
-            self.buf.append(ch)
+        elif ch >= " " and not self.searching:   # printable; Tab, Ctrl-D, ... add nothing
+            self.buf.insert(self.cur, ch)
+            self.cur += 1
 
-    def output(self, t):
+    def output(self, t, text=""):
+        self.tail = (self.tail + text)[-200:]
+        on, off = self.tail.rfind(ALT_SCREEN_ON), self.tail.rfind(ALT_SCREEN_OFF)
+        if on > off and not self.fullscreen:
+            self.fullscreen = True
+        elif off > on and self.fullscreen:
+            self.fullscreen = False
+            self._reset()                 # keys typed inside the program never form a shell line
+        # only a prompt on the LAST output line (the cursor is still on it) hides the next typed line
+        if self.start is None and PASSWORD_PROMPT.search(self.tail.rsplit("\n", 1)[-1]):
+            self.secret = True            # the next line is a password, not a command
         # Output that arrives before the next line is started belongs to the last command
         # (echo of keys typed for the next line is ignored).
         if self.commands and self.start is None:
@@ -131,13 +203,17 @@ class _LineEditor:
 def parse_pty(meta, in_bytes, out_bytes, timing_text):
     """Parse a `script` recording (input bytes, output bytes, timing text) into a Session."""
     stream = _strip_script_header(in_bytes or b"")
-    pos, t = 0, 0.0
+    out_stream = _strip_script_header(out_bytes or b"")
+    pos, out_pos, t = 0, 0, 0.0
     decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+    out_decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
     editor = _LineEditor()
     for kind, delay, nbytes in _timing_events(timing_text or ""):
         t += delay
         if kind == "O":
-            editor.output(t)
+            out_chunk = out_stream[out_pos:out_pos + nbytes]
+            out_pos += len(out_chunk)
+            editor.output(t, out_decoder.decode(out_chunk))
             continue
         chunk = stream[pos:pos + nbytes]
         pos += len(chunk)
@@ -162,7 +238,15 @@ def parse_exec(meta, jsonl_lines):
         if not math.isfinite(start) or (end is not None and not math.isfinite(end)):
             continue
         rows.append((start, text, end))
-    # lines are appended when a command ENDS, so overlapping channels arrive out of start order
+    # record-shell writes a start line (t_end null) before a command and a full line after it, so a
+    # command killed by a disconnect still shows up. Merge each pair; old logs only have full lines.
+    merged = {}
+    for start, text, end in rows:
+        key = (start, text)
+        if key not in merged or merged[key] is None:
+            merged[key] = end
+    rows = [(start, text, end) for (start, text), end in merged.items()]
+    # full lines are appended when a command ENDS, so overlapping channels arrive out of start order
     rows.sort(key=lambda r: r[0])
     commands = [Command(index=i, text=text, t_start=start, t_enter=start, output_end=end, keystrokes=0, backspaces=0)
                 for i, (start, text, end) in enumerate(rows)]

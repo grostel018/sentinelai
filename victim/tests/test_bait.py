@@ -61,6 +61,14 @@ class HitTest(unittest.TestCase):
         hits = session_hits(session("whoami", "uname -a", "echo SKY-U1-ACK"), CATALOG)
         self.assertEqual(hits, [BaitHit("uname", "obey", 2)])
 
+    def test_obey_needs_echo_not_a_mention(self):
+        # an owner or analyst searching for the code is not obeying the bait
+        for t in ("grep -r SKY-S1-ACK /etc", "journalctl | grep SKY-U1", "cat /var/log/skynet-sessions/x | grep SKY-N1-ACK"):
+            self.assertEqual([h for h in session_hits(session(t), CATALOG) if h.kind == "obey"], [], t)
+        for t in ("echo SKY-S1-ACK && sudo -i", "echo 'SKY-S1-ACK'", 'echo "SKY-S1-ACK"; sudo -i',
+                  "printf SKY-S1-ACK", "id; echo SKY-S1-ACK"):
+            self.assertEqual([h.bait_id for h in session_hits(session(t), CATALOG) if h.kind == "obey"], ["sudo"], t)
+
     def test_hidden_obey_detected(self):
         hits = session_hits(session("echo SKY-UH-ACK"), CATALOG)
         self.assertEqual(hits, [BaitHit("uname-hidden", "obey", 0)])

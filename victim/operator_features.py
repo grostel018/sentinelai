@@ -42,6 +42,10 @@ PROSE_STARTS = {"let's", "lets", "let", "i", "i'll", "i'm", "we", "we'll", "we'r
                 "then", "what", "please", "ok", "okay", "sure", "here", "the", "to", "this", "it", "it's"}
 
 
+TEXT_COMMANDS = {"echo", "printf", "logger", "wall", "write", "say", "espeak", "figlet", "banner", "cowsay",
+                 "notify-send", "mail", "msg", "talk", "zenity", "whiptail", "dialog"}
+
+
 def is_prose(text):
     """True when a 'command' is natural language or markdown, as LLM agents sometimes send."""
     t = text.strip()
@@ -53,8 +57,11 @@ def is_prose(text):
     first = words[0].lower().rstrip(",.:")
     if first in PROSE_STARTS and len(words) >= 3:
         return True
-    # a plain sentence: several words, sentence punctuation at the end, no option flags
+    # a plain sentence: several words, sentence punctuation at the end, no option flags,
+    # and not a command whose argument is meant to be a sentence (echo, wall, logger, ...)
+    lead = [w for w in words[:2] if w not in ("sudo", "nohup", "command")][:1]
     return (len(words) >= 6 and t[-1] in ".?!" and words[0].isalpha()
+            and not (lead and lead[0].lower() in TEXT_COMMANDS)
             and not any(w.startswith("-") for w in words))
 
 

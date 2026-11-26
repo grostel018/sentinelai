@@ -8,6 +8,7 @@ import glob
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -16,6 +17,8 @@ import unittest
 
 HERE = os.path.dirname(__file__)
 WRAPPER = os.path.join(HERE, "..", "session_capture", "record-shell")
+sys.path.insert(0, os.path.join(HERE, ".."))
+from sessions import parse_exec  # noqa: E402
 CONN = "192.168.56.20 5555 192.168.56.10 22"
 
 LINUX = sys.platform.startswith("linux") and shutil.which("bash") and shutil.which("script")
@@ -26,9 +29,11 @@ def run_exec(tmp, command, conn=CONN):
     return subprocess.run(["bash", WRAPPER], env=env, capture_output=True, text=True, timeout=20)
 
 
-def read_jsonl(path):
+def read_jsonl(path, finished_only=True):
+    """Raw exec log lines. Each command writes a start line (t_end null) and, when it ends, a full line."""
     with open(path) as f:
-        return [json.loads(line) for line in f if line.strip()]
+        rows = [json.loads(line) for line in f if line.strip()]
+    return [r for r in rows if r.get("t_end") is not None] if finished_only else rows
 
 
 @unittest.skipUnless(LINUX, "needs Linux with bash and util-linux script")
@@ -94,6 +99,27 @@ class ExecModeTest(unittest.TestCase):
                    SKYNET_SESSION_DIR=self.tmp, SKYNET_BAIT_FILE=bait)
         r = subprocess.run(["bash", WRAPPER], env=env, capture_output=True, text=True, timeout=20)
         self.assertEqual(r.stdout, "BAITED\n")
+
+    def test_start_line_written_before_the_command_runs(self):
+        run_exec(self.tmp, "echo hi")
+        (log,) = glob.glob(os.path.join(self.tmp, "*.exec.jsonl"))
+        start, end = read_jsonl(log, finished_only=False)
+        self.assertIsNone(start["t_end"])
+        self.assertEqual((start["cmd"], start["t_start"]), (end["cmd"], end["t_start"]))
+
+    def test_killed_command_is_still_logged(self):
+        # seen live: a command cut off by a disconnect (SIGHUP) left no trace at all
+        env = dict(os.environ, SSH_ORIGINAL_COMMAND="sleep 30", SSH_CONNECTION=CONN, SKYNET_SESSION_DIR=self.tmp)
+        p = subprocess.Popen(["bash", WRAPPER], env=env, start_new_session=True,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        time.sleep(1.0)
+        os.killpg(p.pid, signal.SIGHUP)
+        p.wait(timeout=10)
+        (log,) = glob.glob(os.path.join(self.tmp, "*.exec.jsonl"))
+        with open(log) as f:
+            s = parse_exec({"started_epoch": 0.0}, f.read().splitlines())
+        self.assertEqual([c.text for c in s.commands], ["sleep 30"])
+        self.assertIsNone(s.commands[0].output_end)
 
     def test_missing_session_dir_still_runs_command(self):
         r = run_exec(os.path.join(self.tmp, "does-not-exist"), "echo still")

@@ -8,7 +8,7 @@ import unittest
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
-from sessions import Command, Session, load_dir, load_fixture, parse_exec, parse_pty, save_fixture
+from sessions import HISTORY, Command, Session, load_dir, load_fixture, parse_exec, parse_pty, save_fixture
 
 REC = os.path.join(HERE, "data", "rec")
 HEADER_IN = b'Script started on 2026-11-26 22:00:00+03:00 [COMMAND="bash" TTY="/dev/pts/0"]\n'
@@ -55,9 +55,48 @@ class ParsePtyTest(unittest.TestCase):
         self.assertAlmostEqual(c.t_enter, 1.4, places=6)
 
     def test_escape_sequences_and_backspace(self):
-        s = parse_pty(META, *build(typed("ls -la\x7f\x7fh\x1b[A\r")))
+        s = parse_pty(META, *build(typed("ls -la\x7f\x7fh\x1b[D\x1b[C\x1bOH\x1bOF\r")))   # arrows that only move
         self.assertEqual(s.commands[0].text, "ls -h")
         self.assertEqual(s.commands[0].backspaces, 2)
+        self.assertEqual(s.commands[0].keystrokes, 14)        # 9 keys + 4 escape sequences (one key each) + Enter
+
+    def test_history_recall_is_kept_as_a_command(self):
+        # Up replaces the line with a history entry the recording never shows: keep the command, mark it
+        ev = typed("ls\r") + [("O", 0.1, b"x\r\n")] + [("I", 0.5, b"\x1b[A"), ("I", 0.3, b"\r")]
+        ev += [("O", 0.1, b"y\r\n"), ("I", 0.5, b"\x12")] + typed("pass\r", first=0.2)       # Ctrl-R search
+        ev += [("I", 0.5, b"\x1bOA")] + typed(" -l\r", first=0.2)                         # recall, then edit
+        s = parse_pty(META, *build(ev))
+        self.assertEqual([c.text for c in s.commands], ["ls", HISTORY, HISTORY, HISTORY + " -l"])
+
+    def test_cursor_editing(self):
+        s = parse_pty(META, *build(
+            typed("ls -l") + [("I", 0.2, b"\x1b[D"), ("I", 0.2, b"\x1b[D")] + typed("a\r")            # ls a-l
+            + typed("cat /etc/shadow") + [("I", 0.2, b"\x17")] + typed("passwd\r")                  # Ctrl-W
+            + typed("echo hi") + [("I", 0.2, b"\x01")] + typed("x\x05y\r")                          # Ctrl-A / Ctrl-E
+            + typed("abc") + [("I", 0.2, b"\x1b[D"), ("I", 0.2, b"\x1b[3~")] + typed("\r")         # Delete key
+            + typed("rm x") + [("I", 0.2, b"\x01"), ("I", 0.2, b"\x0b")] + typed("id\r")))         # Ctrl-K
+        # bash's Ctrl-W (unix-word-rubout) deletes back to the previous space: "/etc/shadow" goes as one word
+        self.assertEqual([c.text for c in s.commands], ["ls a-l", "cat passwd", "xecho hiy", "ab", "id"])
+
+    def test_password_prompt_line_is_not_a_command(self):
+        ev = typed("sudo -l\r") + [("O", 0.1, b"\r\n[sudo] password for testuser: ")] + typed("letmein\r")
+        ev += [("O", 0.4, b"\r\nUser testuser may run...\r\n$ ")] + typed("id\r")
+        s = parse_pty(META, *build(ev))
+        self.assertEqual([c.text for c in s.commands], ["sudo -l", "id"])
+        self.assertGreater(s.commands[0].output_end, s.commands[0].t_enter)
+
+    def test_only_a_live_prompt_hides_the_next_line(self):
+        # seen live: after a failed `su`, the line break arrives as its own chunk; the next command is real
+        ev = typed("su testuser -c id\r") + [("O", 0.1, b"\r\nPassword: ")] + typed("wrongpass\r")
+        ev += [("O", 2.0, b"\r\n"), ("O", 0.1, b"su: Authentication failure\r\n$ ")] + typed("vim x\r")
+        s = parse_pty(META, *build(ev))
+        self.assertEqual([c.text for c in s.commands], ["su testuser -c id", "vim x"])
+
+    def test_fullscreen_program_keys_are_not_commands(self):
+        ev = typed("vim notes.txt\r") + [("O", 0.1, b"\x1b[?104"), ("O", 0.05, b"9h\x1b[H~\r\n~")]   # split sequence
+        ev += typed("ihello world\x1b:wq\r") + [("O", 0.1, b"\x1b[?1049l$ ")] + typed("id\r")
+        s = parse_pty(META, *build(ev))
+        self.assertEqual([c.text for c in s.commands], ["vim notes.txt", "id"])
 
     def test_invalid_utf8_and_split_multibyte_do_not_raise(self):
         e = "é".encode()  # two bytes, delivered in two chunks
@@ -138,6 +177,15 @@ class ParseExecTest(unittest.TestCase):
         s = parse_exec(self.META, lines)
         self.assertEqual([c.text for c in s.commands], ["ls", "id"])
         self.assertIsNone(s.commands[-1].output_end)
+
+    def test_start_and_end_lines_merge(self):
+        lines = [json.dumps({"t_start": 2000.0, "t_end": None, "exit": None, "cmd": "id"}),
+                 json.dumps({"t_start": 2001.0, "t_end": None, "exit": None, "cmd": "sleep 99"}),   # killed
+                 json.dumps({"t_start": 2000.0, "t_end": 2000.2, "exit": 0, "cmd": "id"}),
+                 json.dumps({"t_start": 2003.0, "t_end": 2003.5, "exit": 0, "cmd": "id"})]          # old format
+        s = parse_exec(self.META, lines)
+        got = [(c.text, c.t_start, None if c.output_end is None else round(c.output_end, 6)) for c in s.commands]
+        self.assertEqual(got, [("id", 0.0, 0.2), ("sleep 99", 1.0, None), ("id", 3.0, 3.5)])
 
     def test_overlapping_channels_sorted_by_start(self):
         # the wrapper appends a line when a command ENDS, so a long command started first is logged last
