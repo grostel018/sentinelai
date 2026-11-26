@@ -12,6 +12,8 @@ Groups (sources in docs/lab-notebook.md, "Task 6 research"):
   style    chained commands, distinct programs, known bot one-liners, natural-language "commands"
            (an LLM agent sometimes sends prose or markdown instead of a command)
   bait     read / obey / honeytoken use / honey-account login (see bait.py)
+  meta     has_typing / has_reply_timing mark missing data (arXiv 2607.26935: absence-of-event features
+           survived evasion); overlap_ratio = commands started before the previous one ended
 
 Every value is a finite float; anything undefined (one command, no output times, exec mode) is 0.0.
 Stdlib only: runs on the victim.
@@ -25,6 +27,7 @@ FEATURE_NAMES = (
     "n_commands", "gap_mean", "gap_std", "gap_cv", "gap_max", "reply_gap_median",
     "typing_rate", "backspace_rate", "cmd_diversity", "chained_ratio", "tool_fingerprint",
     "exec_mode", "prose_ratio", "bait_read", "bait_obey", "honeytoken_use", "honey_login",
+    "has_typing", "has_reply_timing", "overlap_ratio",
 )
 
 T_BOUND = 1e7               # seconds from session start (~115 days); anything beyond is a corrupt time
@@ -118,6 +121,12 @@ def session_features(s, hits, upto=None):
         "bait_obey": 1.0 if "obey" in kinds else 0.0,
         "honeytoken_use": 1.0 if "honeytoken_use" in kinds else 0.0,
         "honey_login": 1.0 if "honey_login" in kinds else 0.0,
+        # missingness flags: "no data" is not "zero" (exec sessions have no keystrokes)
+        "has_typing": 1.0 if keys else 0.0,
+        "has_reply_timing": 1.0 if replies else 0.0,
+        # harness behaviour: a command started before the previous one finished (parallel exec channels)
+        "overlap_ratio": sum(1 for e, b in zip(ends, starts[1:]) if e is not None and b is not None and b < e) / n
+                         if n else 0.0,
     }
     return {k: _finite(f[k]) for k in FEATURE_NAMES}
 

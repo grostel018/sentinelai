@@ -60,6 +60,19 @@ class TestFeatures(unittest.TestCase):
         self.assertAlmostEqual(f["reply_gap_median"], 0.5)
         self.assertEqual(f["exec_mode"], 1.0)
 
+    def test_missing_data_is_flagged_not_zero(self):
+        # exec sessions have no keystrokes: "no data" must differ from "typed at 0 keys/s" (arXiv 2607.26935)
+        ex = session_features(session([cmd(0, "id", 0.0, out=0.1), cmd(1, "w", 1.0)]), [])
+        self.assertEqual((ex["has_typing"], ex["has_reply_timing"]), (0.0, 1.0))
+        pty = session_features(session([cmd(0, "ls", 0.0, enter=0.4, keys=3)], "pty"), [])
+        self.assertEqual((pty["has_typing"], pty["has_reply_timing"]), (1.0, 0.0))
+
+    def test_overlap_ratio_counts_commands_started_before_the_previous_one_ended(self):
+        # some agent harnesses fire channels in parallel; people and simple bots wait for output
+        s = session([cmd(0, "a", 0.0, out=3.0), cmd(1, "b", 1.0, out=1.5), cmd(2, "c", 4.0, out=4.2), cmd(3, "d", 5.0)])
+        self.assertAlmostEqual(session_features(s, [])["overlap_ratio"], 1 / 4)
+        self.assertEqual(session_features(session([cmd(0, "a", 0.0)]), [])["overlap_ratio"], 0.0)
+
     def test_typing_and_backspace(self):
         s = session([cmd(0, "ls -la", 0.0, enter=1.0, keys=7, bs=1), cmd(1, "pwd", 3.0, enter=4.0, keys=4)], "pty")
         f = session_features(s, [])

@@ -221,6 +221,7 @@ Tree node: `{"f": int, "t": float, "l": node, "r": node}` or leaf `{"p": [4 floa
 
 - Compare DT, Gaussian NB, KNN, RF with **leave-one-session-out** CV (`LeaveOneGroupOut`, group = session_id; when several sessions come from one agent run, group = `run_id` so a run is never split). Report Accuracy, macro Precision/Recall/F1, one-vs-rest ROC-AUC, confusion matrices, and 95% bootstrap CIs.
 - The deployed model = best macro-F1 among DT/NB/RF (KNN is reported, not deployed).
+- Conformal: report coverage **per class**, not only overall (split conformal is only marginal; with ~15 human sessions use class-wise/Mondrian qhat if a class is under-covered, Ding et al. arXiv 2306.09335).
 - Conformal (split, LAC): hold out 25% of sessions stratified by class; score = 1 − p(true class); `qhat` = the ⌈(n+1)(1−α)⌉/n quantile, α = 0.1. If MAPIE is installed (desktop: `pip install mapie`, pin the version), a test checks that our prediction sets match MAPIE's on the same split.
 
 - [ ] **Step 1: Failing tests** — `test_export_matches_sklearn` (exported DT/RF/NB predict_proba equals sklearn within 1e-9 on 20 random rows); `test_qhat_coverage_on_synthetic` (coverage ≥ 1 − α − 0.05 on a toy dataset); `test_groups_never_split`.
