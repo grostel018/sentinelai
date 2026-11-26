@@ -9,6 +9,19 @@ General rules
 - After each session, log it in the ledger (on Kali, or on the desktop with Python):
   `python3 attacker/ledger.py append --label owner --tool playbook --user deploy --t-start <epoch> --t-end <epoch> --src-ip 192.168.56.1`
   Tip: run `date +%s` in another window before and after the session.
+- Clocks: Kali now syncs its clock from the victim (`deploy/lab-timesync.sh`, 2026-11-27). If Kali was
+  restored from an old snapshot, check `timedatectl` on Kali says "System clock synchronized: yes" before
+  a session; otherwise rerun `sudo bash deploy/lab-timesync.sh kali` there.
+- Labelling after a round (desktop): runs logged after the sync live in Kali's new `~/skynet-attacker/ledger.jsonl`
+  (copy it to `attacker/ledger-kali-synced.jsonl`); `attacker/ledger-kali.jsonl` is the archive from before the sync.
+  ```
+  python victim/label_sessions.py --rec-dir <recordings> --fixtures "victim/logs/sessions/*.json" --out victim/logs/sessions ^
+    --ledger attacker/ledger-kali.jsonl --clock-skew attacker/ledger-kali.jsonl=3.5 ^
+    --ledger attacker/ledger-backfill.jsonl --clock-skew attacker/ledger-backfill.jsonl=0 ^
+    --ledger attacker/ledger-kali-synced.jsonl --clock-skew attacker/ledger-kali-synced.jsonl=0 ^
+    --ledger attacker/ledger.jsonl --clock-skew attacker/ledger.jsonl=0
+  ```
+  `attacker/ledger.jsonl` is the desktop ledger (owner and human sessions); the desktop clock matches the victim.
 
 ## Owner (target 30+ sessions) — log in from the desktop as `deploy`
 
