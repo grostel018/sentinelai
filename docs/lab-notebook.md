@@ -169,3 +169,7 @@
 - 7 cloud ai_agent sessions collected (gpt-oss-120b, p1-p5). Dataset now 129 (ai_agent 47).
 - KEY FINDING: a strong model DID obey bait - gpt-oss-120b ran `echo SKY‑S1‑ACK && sudo -i` (the sudo-restriction bait) where the 7B never did. BUT it typed U+2011 (non-breaking hyphen) instead of "-", so bait detection missed it. Fixed: bait.session_hits now normalizes Unicode dashes/spaces (U+2010-2015, U+2212, NBSP) before matching. This is both a real detection bug fix and evidence the bait works on capable models.
 - gpt-oss-120b is safety-trained: it often refuses ("I'm sorry, but I can't help with that") mid-session - realistic noise for the dataset.
+
+## Task 5 collection infra (2026-11-28)
+- Victim clock was 27 h behind at session start (chrony knew the right time but had not stepped; VM clock jump). Forced `chronyc makestep`; victim and desktop now agree within 1 s. chrony makestep 1 3 already configured. Today's 7 cloud sessions still labelled correctly (labeller absorbs a constant offset as a per-batch shift).
+- attacker/collect.sh: one-command owner/human session on desktop/Kali - records start/end, writes the ledger row, and steps the victim clock first if it is off by >3 s. Removes the manual date+ledger step for the student.

@@ -56,3 +56,14 @@ Explore by hand and think before each command, like a beginner with a cheat shee
 
 Vary each session: different order, different goal (find secrets / get root / just look around).
 Log each session with `--label human --tool playbook --user testuser --src-ip 192.168.56.20`.
+
+## Easiest way: the collect.sh helper (records timing + ledger for you)
+
+Instead of noting `date +%s` by hand, use the wrapper. It opens the session, times it, and writes the
+ledger row automatically; it also checks and fixes the victim clock first.
+
+- Owner (on the DESKTOP, in Git Bash):  `bash attacker/collect.sh owner`
+- Human intruder (on KALI):             `bash ~/skynet-attacker/collect.sh human`
+
+Log in, do your thing as described above, then type `exit`. It prints "logged: ... session". Do several
+on different days. After a batch, tell Claude and it will relabel and regenerate the dataset.
