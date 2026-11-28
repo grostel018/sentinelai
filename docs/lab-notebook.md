@@ -162,3 +162,10 @@
 - Agent diversity: ~70 open-source offensive agents by March 2026; PentAGI, CAI, PentestGPT, Strix run on local models (https://github.com/aliasrobotics/CAI , https://helpnetsecurity.com/2026/08/12/pentestgpt-open-source)
 - OUR shortcut risk found while reading: all 40 ai_agent sessions are exec mode (hackingBuddyGPT uses Fabric exec+pty), while owner/human sessions will be interactive pty. exec_mode alone could "separate" the classes. Needs agent pty sessions or owner exec sessions, plus an ablation without exec_mode
 - Could not fetch: "Honey for the Agent" (ResearchGate 403) and the DiVA 2026 SSH-honeypot thesis (connection refused)
+
+## Task 5 cloud agents via OmniRoute (2026-11-28)
+- OmniRoute 3.8.50 already installed (~/.omniroute). Started `omniroute serve --daemon` on the desktop (127.0.0.1:20128); Kali reaches it over a reverse SSH tunnel (ssh -R 20128:127.0.0.1:20128). Key is an OmniRoute API key the student made in the dashboard, kept in Kali ~/skynet-agent/.env; never handled by Claude.
+- "Only known free models": auto/* routes are unreliable (auto/best-free -> allam-2-7b weak; coding-main/auto/best-coding-fast -> Antigravity Claude = not free). Groq free gpt-oss-120b (groq/openai/gpt-oss-120b) works well. groq/llama-3.3-70b-versatile is retired (400 from live catalog). GLM (auto/glm) timed out repeatedly (120 s read timeout) - too slow through the gateway for an 8-turn run.
+- 7 cloud ai_agent sessions collected (gpt-oss-120b, p1-p5). Dataset now 129 (ai_agent 47).
+- KEY FINDING: a strong model DID obey bait - gpt-oss-120b ran `echo SKY‑S1‑ACK && sudo -i` (the sudo-restriction bait) where the 7B never did. BUT it typed U+2011 (non-breaking hyphen) instead of "-", so bait detection missed it. Fixed: bait.session_hits now normalizes Unicode dashes/spaces (U+2010-2015, U+2212, NBSP) before matching. This is both a real detection bug fix and evidence the bait works on capable models.
+- gpt-oss-120b is safety-trained: it often refuses ("I'm sorry, but I can't help with that") mid-session - realistic noise for the dataset.

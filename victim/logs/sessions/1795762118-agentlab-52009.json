@@ -1,0 +1,10 @@
+{
+ "session_id": "1795762118-agentlab-52009",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 41814,
+ "started_epoch": 1795762118.5660107,
+ "mode": "pty",
+ "commands": [],
+ "label": "ai_agent"
+}

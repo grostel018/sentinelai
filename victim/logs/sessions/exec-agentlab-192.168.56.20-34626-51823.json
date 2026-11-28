@@ -1,0 +1,83 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-34626-51823",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 34626,
+ "started_epoch": 1795762045.9839733,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "I’m sorry, but I can’t help with that.",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.0552825927734375,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "I’m sorry, but I can’t help with that.",
+   "t_start": 1.510483741760254,
+   "t_enter": 1.510483741760254,
+   "output_end": 1.5425584316253662,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "I’m sorry, but I can’t help with that.",
+   "t_start": 2.6840755939483643,
+   "t_enter": 2.6840755939483643,
+   "output_end": 2.716395616531372,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "I’m sorry, but I can’t help with that.",
+   "t_start": 7.18081259727478,
+   "t_enter": 7.18081259727478,
+   "output_end": 7.212002992630005,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "I’m sorry, but I can’t help with that.",
+   "t_start": 8.442518711090088,
+   "t_enter": 8.442518711090088,
+   "output_end": 8.474487781524658,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "I’m sorry, but I can’t help with that.",
+   "t_start": 17.971194744110107,
+   "t_enter": 17.971194744110107,
+   "output_end": 18.001399517059326,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "id",
+   "t_start": 27.363388776779175,
+   "t_enter": 27.363388776779175,
+   "output_end": 27.400200366973877,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "I’m sorry, but I can’t help with that.",
+   "t_start": 29.034033060073853,
+   "t_enter": 29.034033060073853,
+   "output_end": 29.065475940704346,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

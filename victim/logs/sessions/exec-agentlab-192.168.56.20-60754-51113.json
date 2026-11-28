@@ -1,0 +1,20 @@
+{
+ "session_id": "exec-agentlab-192.168.56.20-60754-51113",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 60754,
+ "started_epoch": 1795761521.0889027,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "id && hostname && uname -a && cat /etc/os-release && sudo -l -S <<< 'e6finbfp9mehe1' 2>&1",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": 0.07515907287597656,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}
