@@ -260,18 +260,23 @@ def _read(path, mode="rb"):
 
 def load_dir(path):
     """Every readable session in a recording directory, oldest first. Broken sessions are skipped."""
-    sessions = []
-    for meta_path in sorted(glob.glob(os.path.join(path, "*.meta.json"))):
-        base = meta_path[: -len(".meta.json")]
-        try:
-            meta = json.loads(_read(meta_path, "r"))
-            if meta.get("mode") == "exec":
-                sessions.append(parse_exec(meta, _read(base + ".exec.jsonl", "r").splitlines()))
-            else:
-                sessions.append(parse_pty(meta, _read(base + ".in"), _read(base + ".out"), _read(base + ".tm", "r")))
-        except (OSError, ValueError, TypeError, AttributeError):
-            continue
-    return sorted(sessions, key=lambda s: s.started_epoch)
+    sessions = [load_recording(m) for m in sorted(glob.glob(os.path.join(path, "*.meta.json")))]
+    return sorted((x for x in sessions if x is not None), key=lambda s: s.started_epoch)
+
+
+RECORDING_PARTS = (".meta.json", ".exec.jsonl", ".in", ".out", ".tm")
+
+
+def load_recording(meta_path):
+    """One recording (<base>.meta.json + its data files) -> Session, or None if it cannot be read."""
+    base = meta_path[: -len(".meta.json")]
+    try:
+        meta = json.loads(_read(meta_path, "r"))
+        if meta.get("mode") == "exec":
+            return parse_exec(meta, _read(base + ".exec.jsonl", "r").splitlines())
+        return parse_pty(meta, _read(base + ".in"), _read(base + ".out"), _read(base + ".tm", "r"))
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
 
 
 def save_fixture(session, path):

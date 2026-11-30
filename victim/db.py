@@ -55,7 +55,55 @@ CREATE TABLE IF NOT EXISTS actions (
     ttl         INTEGER NOT NULL,
     ok          INTEGER NOT NULL,
     reason      TEXT NOT NULL,
-    detail      TEXT
+    detail      TEXT,
+    session_id  TEXT               -- operator-model actions: the SSH session that caused them
+);
+
+-- Operator model (Task 10): one row per recorded SSH session, its commands, the belief after each
+-- command, bait hits, and the self-check of each block. Command text is attacker-controlled data.
+CREATE TABLE IF NOT EXISTS sessions (
+    session_id    TEXT PRIMARY KEY,
+    user          TEXT,
+    src_ip        TEXT,
+    src_port      INTEGER,
+    started_epoch REAL,
+    mode          TEXT,
+    label         TEXT,              -- ground truth when known (replays), else NULL
+    action        TEXT,              -- latest policy decision: allow | watch | review | block
+    reasons       TEXT,              -- JSON list
+    cset          TEXT,              -- JSON list: latest conformal set
+    updated_epoch REAL
+);
+CREATE TABLE IF NOT EXISTS commands (
+    session_id TEXT NOT NULL,
+    idx        INTEGER NOT NULL,
+    text       TEXT NOT NULL,
+    t_start    REAL,                 -- seconds from session start
+    t_enter    REAL,
+    output_end REAL,
+    PRIMARY KEY (session_id, idx)
+);
+CREATE TABLE IF NOT EXISTS beliefs (
+    session_id TEXT NOT NULL,
+    idx        INTEGER NOT NULL,     -- belief after command idx (one row at 0 for a session with no commands)
+    owner REAL, script REAL, human REAL, ai_agent REAL,
+    cset       TEXT,                 -- JSON list
+    PRIMARY KEY (session_id, idx)
+);
+CREATE TABLE IF NOT EXISTS bait_hits (
+    session_id    TEXT NOT NULL,
+    bait_id       TEXT NOT NULL,
+    kind          TEXT NOT NULL,
+    command_index INTEGER
+);
+CREATE TABLE IF NOT EXISTS selfchecks (
+    id         INTEGER PRIMARY KEY,
+    action_id  INTEGER REFERENCES actions(id),
+    at_epoch   REAL NOT NULL,
+    ok         INTEGER NOT NULL,
+    in_set     INTEGER NOT NULL,
+    new_events INTEGER NOT NULL,
+    detail     TEXT
 );
 """
 
@@ -76,6 +124,10 @@ def _migrate(conn):
     cols = {r[1] for r in conn.execute("PRAGMA table_info(incidents)")}
     if "ml_factors" not in cols:
         conn.execute("ALTER TABLE incidents ADD COLUMN ml_factors TEXT")
+        conn.commit()
+    # Databases created before the operator model: actions gain the session that caused them.
+    if "session_id" not in {r[1] for r in conn.execute("PRAGMA table_info(actions)")}:
+        conn.execute("ALTER TABLE actions ADD COLUMN session_id TEXT")
         conn.commit()
 
 
@@ -125,10 +177,10 @@ def count_events(conn):
 
 def insert_action(conn, incident_id, record, at_epoch):
     cur = conn.execute(
-        "INSERT INTO actions (incident_id, at_epoch, ip, decision, ttl, ok, reason, detail)"
-        " VALUES (?,?,?,?,?,?,?,?)",
+        "INSERT INTO actions (incident_id, at_epoch, ip, decision, ttl, ok, reason, detail, session_id)"
+        " VALUES (?,?,?,?,?,?,?,?,?)",
         (incident_id, at_epoch, record["ip"], record["decision"], record["ttl"], int(record["ok"]),
-         record["reason"], record["detail"]),
+         record["reason"], record["detail"], record.get("session_id")),
     )
     conn.commit()
     return cur.lastrowid
@@ -146,3 +198,43 @@ def set_triage(conn, incident_id, result):
 def set_ml_score(conn, incident_id, score):
     conn.execute("UPDATE incidents SET ml_score = ? WHERE id = ?", (score, incident_id))
     conn.commit()
+
+
+def store_session(conn, s, beliefs, csets, hits, decision, now=None):
+    """Replace everything stored for one session with its latest parse. beliefs[k] / csets[k] belong to
+    step k of operator_model.belief_timeline. decision may be None (not decided yet)."""
+    sid = s.session_id
+    for table in ("commands", "beliefs", "bait_hits"):
+        conn.execute(f"DELETE FROM {table} WHERE session_id = ?", (sid,))
+    conn.execute(
+        "INSERT OR REPLACE INTO sessions (session_id, user, src_ip, src_port, started_epoch, mode, label,"
+        " action, reasons, cset, updated_epoch) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        (sid, s.user, s.src_ip, s.src_port, s.started_epoch, s.mode, s.label,
+         decision.action if decision else None, json.dumps(list(decision.reasons)) if decision else None,
+         json.dumps(sorted(csets[-1])) if csets else None, now))
+    conn.executemany(
+        "INSERT INTO commands (session_id, idx, text, t_start, t_enter, output_end) VALUES (?,?,?,?,?,?)",
+        [(sid, c.index, c.text, c.t_start, c.t_enter, c.output_end) for c in s.commands])
+    conn.executemany(
+        "INSERT INTO beliefs (session_id, idx, owner, script, human, ai_agent, cset) VALUES (?,?,?,?,?,?,?)",
+        [(sid, k, b["owner"], b["script"], b["human"], b["ai_agent"], json.dumps(sorted(cs)))
+         for k, (b, cs) in enumerate(zip(beliefs, csets))])
+    conn.executemany("INSERT INTO bait_hits (session_id, bait_id, kind, command_index) VALUES (?,?,?,?)",
+                     [(sid, h.bait_id, h.kind, h.command_index) for h in hits])
+    conn.commit()
+
+
+def session_actions(conn):
+    """session_id -> set of action decisions already recorded for it (survives a restart)."""
+    out = {}
+    for r in conn.execute("SELECT session_id, decision FROM actions WHERE session_id IS NOT NULL"):
+        out.setdefault(r["session_id"], set()).add(r["decision"])
+    return out
+
+
+def insert_selfcheck(conn, action_id, result, at_epoch):
+    cur = conn.execute(
+        "INSERT INTO selfchecks (action_id, at_epoch, ok, in_set, new_events, detail) VALUES (?,?,?,?,?,?)",
+        (action_id, at_epoch, int(result.ok), int(result.in_set), result.new_events, result.detail))
+    conn.commit()
+    return cur.lastrowid

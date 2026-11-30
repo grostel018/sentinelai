@@ -91,6 +91,31 @@ class Responder:
             record["detail"] = result.get("detail")
         return record
 
+    def respond_operator(self, ip, ttl, reason, session_id=None):
+        """Block for the operator model (response_policy already applied its rules). Same guarantees as
+        respond(): TTL capped at AI_TTL_MAX, never shortens a longer block, dry_run honoured."""
+        ttl = min(int(ttl), AI_TTL_MAX)
+        record = {"ip": ip, "kind": "operator", "decision": "block", "ttl": ttl, "reason": reason,
+                  "decided_by": "ai", "ok": True, "detail": None, "session_id": session_id}
+        if not self.cfg["enabled"]:
+            record.update(decision="none", ttl=0, detail="response disabled")
+            return record
+        now = self.clock()
+        if self._until.get(ip, 0) >= now + ttl:
+            left = int(self._until[ip] - now)
+            record.update(decision="none", ttl=0, detail=f"already blocked for {left}s more, kept")
+            return record
+        self._until[ip] = now + ttl
+        if self.cfg["dry_run"]:
+            record["detail"] = "dry run: firewall not changed"
+            return record
+        result = self.block(ip, ttl)
+        record["ok"] = bool(result.get("ok"))
+        if not record["ok"]:
+            record["decision"] = "block_failed"
+            record["detail"] = result.get("detail")
+        return record
+
     def setup(self):
         return self._helper("setup")
 

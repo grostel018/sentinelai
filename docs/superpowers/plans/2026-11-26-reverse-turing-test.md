@@ -304,9 +304,9 @@ class SessionFollower:
 ```
 DB: `sessions(session_id PK, user, src_ip, src_port, started_epoch, mode, label)`, `commands(session_id, idx, text, t_start, t_enter, output_end)`, `beliefs(session_id, idx, owner, script, human, ai_agent, cset JSON)`, `bait_hits(session_id, bait_id, kind, command_index)`, `selfchecks(action_id, at_epoch, ok, detail)`. The dashboard stays read-only.
 
-- [ ] **Step 1: Failing tests** — `test_selfcheck_ok_when_quiet`; `test_selfcheck_fails_on_new_event`; `test_follower_replays_ai_fixture_to_block` (AI fixture + fake responder → one block with ttl 120, beliefs stored per command); `test_follower_owner_fixture_never_blocks`; `test_follower_acts_once` (polling twice does not block twice).
-- [ ] **Step 2–4: FAIL → implement → PASS.** Live: snapshot, `sentinelctl.sh start`, one AI agent run and one owner session.
-- [ ] **Step 5: Commit.**
+- [x] **Step 1: Failing tests** — `test_selfcheck_ok_when_quiet`; `test_selfcheck_fails_on_new_event`; `test_follower_replays_ai_fixture_to_block` (AI fixture + fake responder → one block with ttl 120, beliefs stored per command); `test_follower_owner_fixture_never_blocks`; `test_follower_acts_once` (polling twice does not block twice).
+- [x] **Step 2–4: FAIL → implement → PASS** (2026-12-01, desktop + smoke run of sentinel.py). - [ ] Live: snapshot, `sentinelctl.sh start`, one AI agent run and one owner session.
+- [x] **Step 5: Commit** (code). Live run pending: VM was off
 
 **Done when:** in a live run the AI agent is detected and handled, and the owner is untouched.
 

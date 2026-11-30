@@ -12,6 +12,11 @@ Each new incident is stored, handed to the responder (rules decide clear-cut att
 decides grey-zone ML anomalies by risk; blocks go through sentinel-nft), then explained by the
 LLM triage, and printed as JSON.
 Use --no-block to detect without touching the firewall.
+
+With --sessions-dir (live --follow only), the operator model also watches the SSH session recordings
+(session_follower.py): belief per command, response policy, block/review once per session, and a
+self-check 30 s after each block.
+    python3 victim/sentinel.py --follow /var/log/auth.log --sessions-dir /var/log/skynet-sessions
 """
 
 import argparse
@@ -28,6 +33,8 @@ from envload import load_env
 from ml_detector import MLDetector
 from parser import parse_line
 from responder import Responder
+from selfcheck import SelfCheck
+from session_follower import SessionFollower
 from reconcile import reconcile
 from triage import Triager
 from tailer import Tailer
@@ -110,8 +117,10 @@ def replay(paths, pipeline):
         pipeline.feed_event(event)
 
 
-def follow(paths, pipeline, poll=0.5):
+def follow(paths, pipeline, poll=0.5, tick=None, tick_every=1.0):
+    """Tail the logs; call tick() (the session follower) at most every tick_every seconds."""
     tailers = [Tailer(p, poll=poll) for p in paths]
+    next_tick = 0.0
     try:
         while True:
             busy = False
@@ -119,11 +128,41 @@ def follow(paths, pipeline, poll=0.5):
                 for line in t.read_available():
                     pipeline.feed_line(line)
                     busy = True
+            if tick and time.monotonic() >= next_tick:
+                tick()
+                next_tick = time.monotonic() + tick_every
             if not busy:
                 time.sleep(poll)
     finally:
         for t in tailers:
             t.close()
+
+
+def make_session_tick(session_dir, conn, cfg, responder):
+    """The operator-model follower as a callable for follow(), or None if its model is missing."""
+    from bait import load_catalog
+    from operator_model import OperatorModel
+    from sentinel_nft import Refused, load_whitelist
+    op_cfg = cfg.get("operator", {})
+    path = op_cfg.get("model_path", "model/operator.json")
+    path = path if os.path.isabs(path) else os.path.join(HERE, path)
+    if not os.path.exists(path):
+        print(f"[sentinel] operator model off (no {path}; train with operator_train.py)", file=sys.stderr)
+        return None
+    try:
+        whitelist = {str(n) for n in load_whitelist()}
+    except Refused as e:                 # the root helper refuses to block without it anyway
+        print(f"[sentinel] {e}; operator model treats only loopback as protected", file=sys.stderr)
+        whitelist = {"127.0.0.0/8"}
+    follower = SessionFollower(session_dir, conn, OperatorModel.load(path), load_catalog(), op_cfg, responder,
+                               SelfCheck(responder, conn), whitelist)
+    print(f"[sentinel] operator model on: {session_dir}", file=sys.stderr, flush=True)
+
+    def tick():
+        for session_id, d in follower.poll():
+            print(json.dumps({"session": session_id, "action": d.action, "ttl": d.ttl,
+                              "reasons": list(d.reasons)}), flush=True)
+    return tick
 
 
 def main(argv=None):
@@ -138,9 +177,13 @@ def main(argv=None):
     ap.add_argument("--no-ml", action="store_true", help="skip the ML anomaly scorer (rules-only system)")
     ap.add_argument("--no-ai-decisions", action="store_true",
                     help="ML still detects and explains, but never blocks (advisory mode)")
+    ap.add_argument("--sessions-dir", metavar="DIR",
+                    help="also run the operator model on SSH session recordings in DIR (with --follow)")
     args = ap.parse_args(argv)
     if sum(bool(x) for x in (args.replay, args.follow, args.stdin)) != 1:
         ap.error("give exactly one of --replay, --follow or --stdin")
+    if args.sessions_dir and not args.follow:
+        ap.error("--sessions-dir needs --follow (live mode)")
 
     load_env()
     cfg = load_config(args.config)
@@ -172,6 +215,7 @@ def main(argv=None):
     responder = Responder(resp_cfg)
     handler = make_handler(conn, responder, Triager(llm_cfg))
     pipeline = Pipeline(conn, Detector(cfg["detector"]), ml_detector=ml_detector, on_incident=handler)
+    tick = make_session_tick(args.sessions_dir, conn, cfg, responder) if args.sessions_dir else None
 
     try:
         if args.replay:
@@ -187,7 +231,7 @@ def main(argv=None):
                     pipeline.feed_line(line.rstrip("\n"))
             else:
                 print(f"[sentinel] following {', '.join(args.follow)}; Ctrl-C to stop", file=sys.stderr)
-                follow(args.follow, pipeline)
+                follow(args.follow, pipeline, tick=tick)
     except FileNotFoundError as e:
         sys.exit(f"[ERROR] log file not found: {e.filename}")
     except PermissionError as e:

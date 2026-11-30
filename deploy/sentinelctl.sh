@@ -6,6 +6,7 @@ set -u
 cd "$(dirname "$0")/.."
 DB="${SENTINEL_DB:-$HOME/sentinel.db}"
 PORT="${SENTINEL_PORT:-8787}"
+SESSIONS="${SKYNET_SESSION_DIR:-/var/log/skynet-sessions}"   # operator model input (install-capture.sh)
 
 # $1 = component (sentinel|dashboard); the rest mirror start/stop/status/log per component.
 pidfile() { echo "/tmp/$1.pid"; }
@@ -14,8 +15,10 @@ save()    { echo "$1" > "$(pidfile "$2")"; }
 
 start_sentinel() {
   running sentinel && { echo "sentinel already running"; return; }
+  local extra=()
+  [ -d "$SESSIONS" ] && extra=(--sessions-dir "$SESSIONS")
   nohup python3 victim/sentinel.py --db "$DB" --follow /var/log/auth.log \
-        --follow /var/log/nginx/access.log "$@" > /tmp/sentinel.out 2> /tmp/sentinel.err < /dev/null &
+        --follow /var/log/nginx/access.log "${extra[@]}" "$@" > /tmp/sentinel.out 2> /tmp/sentinel.err < /dev/null &
   save $! sentinel; sleep 1
   running sentinel && echo "sentinel started (db $DB)" || { echo "sentinel failed:"; cat /tmp/sentinel.err; }
 }
