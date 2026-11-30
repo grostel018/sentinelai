@@ -5,8 +5,8 @@ operator_train.py — train and compare the "who is at the keyboard" classifiers
     python victim/operator_train.py                          # defaults below (desktop: needs sklearn)
     python victim/operator_train.py --sessions victim/logs/sessions --out victim/model/operator.json
 
-Data: every labelled session in labels.csv -> operator_features.session_features (bait hits from the
-catalog). Group = run_id from the ledger (one agent run can open several SSH sessions; a run is never
+Data: every labelled session in labels.csv -> operator_features.session_features with NO bait hits:
+the model learns behaviour only, and bait is added once at run time as likelihood ratios (operator_model). Group = run_id from the ledger (one agent run can open several SSH sessions; a run is never
 split between train and test), or the session id when a session has no run.
 
 What it reports (docs/operator-results.md + .json, figures docs/figures/operator_*.png):
@@ -119,10 +119,12 @@ def load_dataset(sessions_dir, ledger_paths, catalog):
             s = load_fixture(os.path.join(sessions_dir, row["fixture"]))
             if s.label not in CLASSES:
                 continue
-            f_ = session_features(s, session_hits(s, catalog))
+            # behaviour only: bait evidence enters once, as likelihood ratios in operator_model.belief_timeline
+            f_ = session_features(s, [])
+            n_hits = len(session_hits(s, catalog))
             rows.append({"session_id": s.session_id, "label": s.label, "group": group_of(row),
                          "generator": generator_family(tools.get(row.get("run_id", ""), "")),
-                         "mode": s.mode, "x": vector(f_)})
+                         "mode": s.mode, "bait_hits": n_hits, "x": vector(f_)})
     return rows
 
 

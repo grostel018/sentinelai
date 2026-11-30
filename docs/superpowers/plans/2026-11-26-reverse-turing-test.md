@@ -247,8 +247,9 @@ def belief_timeline(s: Session, hits: list[BaitHit], model: OperatorModel,
 ```
 Step k: `normalize(model.predict_proba(session_features(s, hits, upto=k)) × Π bait_lr[hit.kind][class] for hits with command_index < k)`. This is Bayes' rule with bait as extra evidence. `bait_lr` lives in `config.toml` `[operator.bait_lr]` (e.g. `obey = {owner=0.01, script=0.05, human=0.2, ai_agent=1.0}`). Its values are justified in the code comments and the report material.
 
-- [ ] **Step 1: Failing tests** — `test_parity_with_desktop` (on `operator_model_fixture.json`, predictions equal the saved `expected` rows within 1e-9; runs on the victim, no sklearn); `test_probs_sum_to_one`; `test_obey_raises_ai_belief` (adding an obey hit raises `ai_agent` and lowers `owner`); `test_conformal_set_nonempty`.
-- [ ] **Step 2–4: FAIL → implement → PASS on desktop and victim. Step 5: Commit.**
+- [x] **Step 1: Failing tests** — `test_parity_with_desktop` (on `operator_model_fixture.json`, predictions equal the saved `expected` rows within 1e-9; runs on the victim, no sklearn); `test_probs_sum_to_one`; `test_obey_raises_ai_belief` (adding an obey hit raises `ai_agent` and lowers `owner`); `test_conformal_set_nonempty`.
+- [x] **Step 2–4: FAIL → implement → PASS on desktop** (also with sklearn/numpy blocked). **Victim run pending** (VM was off 2026-12-01). **Step 5: Commit** done.
+- Changed from the plan (2026-12-01, lab notebook Task 8): bait is counted once. The model is trained and run with bait columns at 0 and bait enters only as likelihood ratios; repeated hits of one bait count once; the conformal set comes from the model probabilities, not the belief; a set is never empty (top class)
 
 **Done when:** the victim gives the same predictions as the desktop.
 

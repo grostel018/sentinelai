@@ -1,7 +1,16 @@
 """
 operator_model.py — run the exported "who is at the keyboard" model without sklearn (victim side).
 
-    p = proba_from_export(model_json["model"], vector(features))   # 4 floats in CLASSES order
+    m = OperatorModel.load("model/operator.json")
+    p = m.predict_proba(session_features(s, []))           # {class: prob}, behaviour only
+    cset = m.conformal_set(p)                               # classes we cannot rule out (alpha = 0.1)
+    timeline = belief_timeline(s, hits, m, bait_lr)         # one belief per command, bait included
+
+Bait evidence is counted ONCE: the model never sees it (bait columns are 0 in training and here), and
+belief_timeline multiplies the model's probabilities by the bait likelihood ratios from config.toml
+[operator.bait_lr] (Bayes' rule; valid because bait response and command behaviour are treated as
+independent given the class). Repeated hits of one bait are one piece of evidence. The conformal set is
+taken from the model probabilities, the calibrated quantity, not from the belief after bait.
 
 The model JSON is written by operator_train.py on the desktop. Formats:
   tree    {"f": feature index, "t": threshold, "l": node, "r": node} or leaf {"p": [...]}; go left when
@@ -11,12 +20,14 @@ The model JSON is written by operator_train.py on the desktop. Formats:
   gaussian_nb    {"prior": [...], "mean": [[...]], "var": [[...]]}  (var already includes var_smoothing)
 "labels" lists the classes the model was trained on, in its own order; a class it never saw gets 0.
 
-Task 8 adds the OperatorModel class, conformal sets and the belief timeline. Stdlib only.
+Stdlib only.
 """
 
+import json
 import math
 import struct
 
+from operator_features import session_features
 from sessions import CLASSES
 
 
@@ -62,4 +73,60 @@ def proba_from_export(model, x):
     out = [0.0] * len(CLASSES)
     for label, v in zip(model["labels"], p):
         out[CLASSES.index(label)] = v
+    return out
+
+
+class OperatorModel:
+    def __init__(self, doc):
+        self.doc = doc
+        self.features = list(doc["features"])
+        self.model = doc["model"]
+        self.modelled = frozenset(self.model["labels"])      # classes the model was trained on
+        self.mode = doc.get("conformal_mode", "marginal")
+        self.qhat = float(doc["qhat"])
+        self.qhat_per_class = {c: float(v) for c, v in (doc.get("qhat_per_class") or {}).items()}
+
+    @classmethod
+    def load(cls, path):
+        with open(path, encoding="utf-8") as f:
+            return cls(json.load(f))
+
+    def predict_proba(self, features):
+        x = [float(features[name]) for name in self.features]       # KeyError if a feature is missing
+        return dict(zip(CLASSES, proba_from_export(self.model, x)))
+
+    def conformal_set(self, probs):
+        """{c : 1 - p_c <= qhat_c} over the modelled classes; never empty (falls back to the top class)."""
+        if self.mode == "mondrian":
+            s = {c for c, q in self.qhat_per_class.items() if c in self.modelled and 1 - probs[c] <= q}
+        else:
+            s = {c for c in self.modelled if 1 - probs[c] <= self.qhat}
+        return frozenset(s or {max(CLASSES, key=lambda c: probs[c])})
+
+
+def load_bait_lr(cfg):
+    """config dict -> {kind: {class: likelihood ratio}}; a class left out of a kind gets 1.0."""
+    raw = cfg.get("operator", {}).get("bait_lr", {})
+    return {kind: {c: float(v.get(c, 1.0)) for c in CLASSES} for kind, v in raw.items()}
+
+
+def _apply_lr(p, kinds, bait_lr):
+    post = dict(p)
+    for kind in kinds:
+        lr = bait_lr.get(kind, {})
+        post = {c: post[c] * lr.get(c, 1.0) for c in CLASSES}
+    total = sum(post.values())
+    return {c: v / total for c, v in post.items()} if total > 0 else dict(p)
+
+
+def belief_timeline(s, hits, model, bait_lr):
+    """Belief after each command k = 1..n (one entry even for a session with no commands).
+    Step k uses the first k commands and the hits seen in them (a hit without a command index, such as a
+    honey-account login, counts from the start)."""
+    n = len(s.commands)
+    out = []
+    for k in range(1, n + 1) if n else [0]:
+        p = model.predict_proba(session_features(s, [], upto=k))
+        seen = {(h.bait_id, h.kind) for h in hits if h.command_index is None or h.command_index < k}
+        out.append(_apply_lr(p, sorted(kind for _, kind in seen), bait_lr))
     return out
