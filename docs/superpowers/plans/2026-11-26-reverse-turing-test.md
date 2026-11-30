@@ -225,9 +225,9 @@ Tree node: `{"f": int, "t": float, "l": node, "r": node}` or leaf `{"p": [4 floa
 - Conformal: report coverage **per class**, not only overall (split conformal is only marginal; with ~15 human sessions use class-wise/Mondrian qhat if a class is under-covered, Ding et al. arXiv 2306.09335).
 - Conformal (split, LAC): hold out 25% of sessions stratified by class; score = 1 − p(true class); `qhat` = the ⌈(n+1)(1−α)⌉/n quantile, α = 0.1. If MAPIE is installed (desktop: `pip install mapie`, pin the version), a test checks that our prediction sets match MAPIE's on the same split.
 
-- [ ] **Step 1: Failing tests** — `test_export_matches_sklearn` (exported DT/RF/NB predict_proba equals sklearn within 1e-9 on 20 random rows); `test_qhat_coverage_on_synthetic` (coverage ≥ 1 − α − 0.05 on a toy dataset); `test_groups_never_split`.
-- [ ] **Step 2–4: FAIL → implement → PASS.** Run training on the real fixtures, commit results + figures.
-- [ ] **Step 5: Commit.**
+- [x] **Step 1: Failing tests** — `test_export_matches_sklearn` (exported DT/RF/NB predict_proba equals sklearn within 1e-9 on 20 random rows); `test_qhat_coverage_on_synthetic` (coverage ≥ 1 − α − 0.05 on a toy dataset); `test_groups_never_split`.
+- [x] **Step 2–4: FAIL → implement → PASS.** Run training on the real fixtures, commit results + figures.
+- [x] **Step 5: Commit.** (2026-11-30, on 3 classes; rerun after human/typed-owner collection. MAPIE parity not done: mapie not installed)
 
 ---
 
