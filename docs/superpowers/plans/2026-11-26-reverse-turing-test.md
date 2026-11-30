@@ -276,8 +276,9 @@ Expected-cost choice over actions using `[operator.cost]` (a 4 classes × 4 acti
 4. `n_commands < min_commands` and no bait hit → at most `watch`.
 5. Block `ttl` = `ai_ttl_seconds` (120) for every operator-model block.
 
-- [ ] **Step 1: Failing tests** — `test_host_never_blocked`; `test_owner_in_set_never_blocked`; `test_pre_auth_only_never_blocks` (no commands, no hits, high ai_agent belief → not `block`); `test_obey_singleton_blocks_120`; `test_short_session_watch`; `test_ambiguous_set_reviews`; `test_reasons_name_rule`.
-- [ ] **Step 2–4: FAIL → implement → PASS. Step 5: Commit.**
+- [x] **Step 1: Failing tests** — `test_host_never_blocked`; `test_owner_in_set_never_blocked`; `test_pre_auth_only_never_blocks` (no commands, no hits, high ai_agent belief → not `block`); `test_obey_singleton_blocks_120`; `test_short_session_watch`; `test_ambiguous_set_reviews`; `test_reasons_name_rule`.
+- [x] **Step 2–4: FAIL → implement → PASS. Step 5: Commit.** (2026-12-01)
+- Changed from the plan (lab notebook Task 9): rule 3 no longer needs a single-class set, only a set without owner plus post-auth evidence, because the deployed per-class qhat puts ai_agent in every set and the singleton rule would never block a bot; rule 3's evidence test is enforced by rule 4. Replay of all 129 sessions: owner never blocked, script 34/43 and ai_agent 36/47 blocked by command 3
 
 ---
 

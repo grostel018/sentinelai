@@ -67,6 +67,20 @@ cooldown_seconds = 120
 # python victim/operator_train.py, then copy model/operator.json to the victim.
 model_path = "model/operator.json"
 
+[operator.policy]
+min_commands = 3              # fewer commands and no bait hit: at most "watch" (rule 4)
+ai_ttl_seconds = 120          # every operator-model block is short and expires by itself (rule 5)
+
+[operator.cost]
+# Cost of each action when the operator really is that class (response_policy.decide picks the action with
+# the lowest expected cost). Blocking the owner is by far the worst outcome (locks out the admin); letting
+# an AI agent or bot run free is next; asking a person to review is cheap but not free.
+# Checks: an owner at 0.9 belief -> allow; an AI agent at 0.97 -> block; owner 0.3 / AI 0.7 -> review.
+owner    = { allow = 0,  watch = 2,  review = 10, block = 100 }
+script   = { allow = 20, watch = 10, review = 4,  block = 0 }
+human    = { allow = 20, watch = 10, review = 3,  block = 2 }
+ai_agent = { allow = 25, watch = 12, review = 5,  block = 0 }
+
 [operator.bait_lr]
 # Bait evidence as likelihood ratios P(hit | class) / P(hit | ai_agent), applied once per (bait, kind) on top
 # of the behaviour model (Bayes' rule, operator_model.belief_timeline). Only ratios between classes matter.
