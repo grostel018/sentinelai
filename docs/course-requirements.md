@@ -12,14 +12,14 @@ Status key: ✅ done · 🟡 partial · ❌ not started
 
 ## A. Presentation content (8 required items)
 
-- [ ] **1. Research question & aim** — the problem, the research question, the goal. 🟡 *(have the contribution/aim; finalize wording)*
+- [x] **1. Research question & aim** — the problem, the research question, the goal. ✅ *Can an AI agent analysing SSH logs and sessions recognise who an intruder is (human, script or AI agent) and choose a response for each — blocking automated attackers and bait-touching humans automatically — without ever locking out the legitimate owner?* Aim, claims and section map: [`story.md`](story.md).
 - [ ] **2. Literature review of 20–30 academic papers** — summarize their methods and findings. 🟡 **26 sources found and noted** in [`literature-sources.md`](literature-sources.md) (citations checked; ⚠️ numbers still to check in the PDFs). The student writes the review prose.
-- [x] **3. Algorithms used + why** — ✅ NSL-KDD study compares Random Forest, Logistic Regression, Linear SVM, Isolation Forest (`ml_study/`).
-- [x] **4. Dataset introduction** — ✅ NSL-KDD: source, 41 features, 125,973/22,544 samples, class distribution, descriptive stats (mean/median/mode), graphs (`ml_study/results.md`, `figures/`).
-- [x] **5. Model selection & parameters** — ✅ documented in `ml_study/results.md` (hyperparameters per model).
-- [x] **6. Experimental results** — ✅ Accuracy/Precision/Recall/F1/ROC-AUC for all 4 models + ROC curves, confusion matrices, comparison chart (`ml_study/`).
+- [ ] **3. Algorithms used + why** — 🟡 moving to the operator study (Blocks 3–5): 3 classes human/script/ai_agent, decision tree / Naive Bayes / KNN / random forest. The NSL-KDD study (Random Forest, Logistic Regression, Linear SVM, Isolation Forest, `ml_study/`) stays as a baseline section.
+- [ ] **4. Dataset introduction** — 🟡 moving to the operator study (Blocks 3–4): our lab session dataset, `docs/dataset.md`. NSL-KDD stats (`ml_study/results.md`, `figures/`) stay as a baseline section.
+- [ ] **5. Model selection & parameters** — 🟡 moving to the operator study (Block 5, `docs/operator-results.md`). NSL-KDD hyperparameters stay in `ml_study/results.md` as a baseline section.
+- [ ] **6. Experimental results** — 🟡 moving to the operator study (Block 5): Accuracy/Precision/Recall/F1/ROC-AUC, out-of-sample. NSL-KDD results (`ml_study/`) stay as a baseline section.
 - [ ] **7. Comparison with literature** — compare our results to the reviewed papers. 🟡 Comparison tables (NSL-KDD numbers + design comparison) drafted in [`literature-sources.md`](literature-sources.md); the student writes the discussion.
-- [ ] **8. General evaluation & conclusion** — answer to the research question, key findings, strengths, limitations. ✅ *(have it)*
+- [ ] **8. General evaluation & conclusion** — answer to the research question, key findings, strengths, limitations. 🟡 *(answer to the new question after Blocks 5, 6, 8)*
 
 ## B. Project report — academic structure (mandatory sections)
 
@@ -47,15 +47,11 @@ Status key: ✅ done · 🟡 partial · ❌ not started
 
 ---
 
-## Work plan (priority order, for ~end of October)
+## Work plan
 
-1. **Multi-model ML study + dataset statistics** — add supervised classifiers (e.g. Random Forest, Logistic Regression, SVM) alongside Isolation Forest; report Accuracy/Precision/Recall/F1/ROC-AUC; add dataset descriptive stats + class-distribution and feature graphs. → satisfies A3, A4, A5, A6. *(Claude can build.)*
-2. **Literature review (20–30 papers)** — gather and summarize real sources (IDS, anomaly detection, Isolation Forest, SSH brute-force ML, LLM-for-security). → A2, A7, B11, B14. *(Claude gathers sources; **student writes**.)*
-3. **Academic report** — restructure into sections 9–16 with references and the literature comparison. *(Claude scaffolds; **student writes the prose** — constraint C.)*
-4. **Presentation** — build around the 8 items in section A.
-5. *(Optional, only if time remains: Docker one-command demo; third-party log-generator for independent-dataset validation.)*
+See [`story.md`](story.md) "Writing timeline" and the status table in [`superpowers/plans/2026-12-02-remake-master-plan.md`](superpowers/plans/2026-12-02-remake-master-plan.md).
 
 ## Decisions still needed from the student
 
 - **Q1 / Q6 (supervisor):** the department's exact report format/rules, and confirmation that an ML scorer + LLM assistant satisfies the required AI component.
-- The assigned presentation date.
+- The student sends the scope-change message to the teacher ([`teacher-message.md`](teacher-message.md)). Presentation date is known: Thu 2026-12-17 15:15.
