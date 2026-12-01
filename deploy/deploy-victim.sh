@@ -2,8 +2,8 @@
 # Deploys exactly the tested code + model to the victim and proves it (run on the desktop, Git Bash):
 #     bash deploy/deploy-victim.sh            (env VICTIM, default kali@192.168.56.10)
 #
-# 1. ships `git ls-files -- victim deploy requirements.txt` (incl. victim/model/operator.json) by tar
-#    over ssh into ~/sentinelai.new
+# 1. ships `git ls-files -- victim deploy attacker requirements.txt` (attacker/ because the suite tests it;
+#    includes victim/model/operator.json) by tar over ssh into ~/sentinelai.new
 # 2. compares SHA-256 manifests computed on both sides (deploy/manifest.py); any difference aborts
 # 3. runs the victim test suite there; a failure aborts and leaves ~/sentinelai untouched
 # 4. stops sentinel, swaps ~/sentinelai.new -> ~/sentinelai, removes ~/sentinel-scratch
@@ -17,7 +17,7 @@ SSH=(ssh -o BatchMode=yes -o ConnectTimeout=5 "$VICTIM")
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-git ls-files -- victim deploy requirements.txt > "$TMP/files"
+git ls-files -- victim deploy attacker requirements.txt > "$TMP/files"
 COMMIT="$(git rev-parse HEAD)"
 DIRTY=no; [ -n "$(git status --porcelain)" ] && DIRTY=yes
 NFILES="$(wc -l < "$TMP/files" | tr -d ' ')"
@@ -40,7 +40,7 @@ cd ~/sentinelai.new/victim
 python3 -m unittest discover -s tests > /tmp/deploy-tests.log 2>&1
 rc=$?
 grep -E '^(FAIL|ERROR):' /tmp/deploy-tests.log
-tail -3 /tmp/deploy-tests.log
+grep -E "^(Ran|OK|FAILED)" /tmp/deploy-tests.log
 exit $rc
 EOF
 then
