@@ -1,0 +1,126 @@
+# Self-review, 2026-12-02: what is wrong with the direction, the results and the live path
+
+Written down from one review session (direction reflection, a 25-point issue list, a code audit of the live
+path with reproductions on the victim). Nothing here is fixed yet unless marked. Fix order at the end.
+
+## 1. Direction (the four root problems)
+
+1. **Labels come from time matching, not accounts.** Bots and human intruders both log in as `testuser`,
+   so a session's class is found by matching its start time to a ledger row. That one choice caused the
+   clock syncing, several per-machine ledgers, `--clock-skew`, `collect.sh`, and "is the script on Kali?".
+   Typing a few commands took 8 steps. Fix: one account per class (e.g. `intruder` for the human class);
+   the label comes from the username (not a model feature, so no leak).
+2. **"Owner vs human intruder" is role-play.** The student types both classes, so the model would learn
+   how one person acts when pretending. The owner class is currently "one command, no gaps" (all owner
+   sessions are scripted `owner_jobs.py`). In real life the owner is protected by SSH key, known IP and
+   whitelist. Proposed fix: 3 classes (human, script, ai_agent); policy blocks only when the set holds
+   automation only; anything possibly human -> review.
+3. **Statistics the data cannot carry.** Mondrian conformal with ~33 calibration sessions gave ai_agent
+   qhat = 1.0 (in every set, uninformative). Bait likelihood ratios are judgement calls. Hard to defend
+   in an exam; more rigor was added when less was needed.
+4. **The grade risk is the report, not the code.** Engineering is ahead of plan; the report prose (only the
+   student can write it, Turnitin <= 40 %), literature review and discussion have not started. Presentation
+   2026-12-17.
+
+## 2. Issues list (25)
+
+### A. Results claim more than the data shows
+1. **One AI framework.** All 47 ai_agent sessions are hackingBuddyGPT (`attacker/agent/run_agent.sh`), 46
+   as exec channels. The model may detect hackingBuddyGPT's harness, not "an AI". The held-out test only
+   swaps the LLM, never the framework.
+2. **The bots are our own script.** `bot_session.py` (fixed/uniform delays, our command lists): script
+   F1 0.98 measures our generator. Real bot data (public Cowrie/DShield logs) would be an honest test.
+3. **Mostly small local models.** 40 of 47 ai_agent sessions are qwen2.5-coder 3B/7B; frontier agents make
+   fewer errors and move faster.
+4. **Task 9 replay was partly in-sample** (deployed model was fitted on 75 % of the same sessions).
+5. **Bait weights are circular**: judged on the same data that inspired them; the bait text was written
+   with hackingBuddyGPT's prompt style in mind.
+6. **"Best model" is a coin toss**: RF 0.930 vs DT 0.914, 95 % CIs overlap almost completely. Say "tree
+   models tie".
+7. **Small sample**: 129 sessions, 94 independent groups, 3 of 4 classes.
+8. **"57 % -> 100 % of attacks blocked"** (`docs/ai-impact.md`) is measured on synthetic data from `synth.py`,
+   whose generators match the rules (the file itself says so). Must not be a headline.
+9. **The course ML study (NSL-KDD) is unrelated to the system** (1999-era network flows vs SSH sessions).
+   The operator study could carry course items 3–6 instead, NSL-KDD as a short baseline.
+10. **Three ML systems, no single story**: NSL-KDD comparison, Isolation Forest + RF on log windows
+    (ADR-003), operator RF.
+
+### B. Story and scope
+11. Research question still marked "partial" in `course-requirements.md`, yet 14 tasks were planned on it.
+12. Drift from the scope registered with the teacher ("automated log analysis + AI assistant/chatbot") to a
+    reverse Turing test; the assistant (registered deliverable) is the last half-day task.
+13. Plan too big: 14 tasks in 3 weeks; dashboard, assistant, benchmark, laptop test, ADR, video still open
+    before the 2026-12-12 freeze.
+14. Demo plan unclear: memory says "recorded video from the desktop", the plan still has laptop tasks (4b, 13).
+15. The new work is invisible: `dashboard.py` and `assistant.py` contain no session/operator code.
+16. Docs stale and contradicting: `project-guide.md`, `report.md`, `presentation.md` last changed 2026-10-24,
+    `defense-prep.md` 2026-11-17; none mentions operator classification (weekly project-guide rule broken).
+17. Literature review mismatched: 26 sources on IDS / NSL-KDD / SSH brute force; nothing on LLM-agent
+    detection, AI honeypots or reverse Turing tests (only notebook snippets).
+18. Several notebook citations (e.g. the arXiv 2607/2608 ones) come from search summaries, not papers read.
+    Verify before they reach the report.
+
+### C. Engineering and process
+19. Rigor where it earns no marks (mutation tests, 336 tests, Mondrian, 1e-16 parity) while the graded
+    report and slides did not move.
+20. No `requirements.txt` / pinned versions; the model export depends on sklearn 1.9.1 behaviour. The
+    submitted source code may not install for the grader.
+21. The lab breaks on every start (Hyper-V/VBS, Kali SSH hang, 27 h clock drift, NTP off after snapshot
+    restore). A known-good snapshot + one "lab check" script would save most of it.
+22. Three names: folder `automated_flag`, repo `sentinelai`, product Skynet / SentinelAI.
+23. 120 s blocks are unproven: never measured what an agent does after the block expires.
+24. `owner_jobs.py` made 38 "owner" sessions out of scripts, teaching "one command = owner".
+25. "Not modelled" special cases in model, conformal sets and policy exist only because `human` had no data.
+
+## 3. Live-path audit (code + victim, reproduced)
+
+### Confirmed defects
+1. **A real person typing is blocked as an AI agent.** `victim/tests/data/rec/typed-4cmds` (real typed
+   session: `ls /etc | head -3`, `whoami`, `echo hello`, `exit`), replayed from non-whitelisted
+   192.168.56.30: model ai_agent 0.61 / script 0.39 / owner 0.00, set `{ai_agent}`, decision **block 120 s**.
+   Owner safety rests only on the whitelist (owner from a laptop or hotspot IP would be locked out;
+   human-intruder collection would be blocked by command 3 if Sentinel ran). Fix: 3 classes + never block a
+   typed (pty) session without a bait hit until typed data exists.
+2. **The new live path was never deployed.** The victim runs `~/sentinel-scratch` (hand-copied, not git)
+   without `session_follower.py`, `selfcheck.py`, `response_policy.py`, `operator_model.py` or
+   `model/operator.json`; `~/sentinelai` there is at `48c292a` ("Week 3 Day 2"). Installed
+   `skynet-record-shell` and `sentinel-nft` do match the repo (md5). Fix: one deploy script (code + model,
+   prints a checksum comparison).
+3. **Typed sessions are invisible until they end.** `script` without `-f`: on the victim, `.in/.out/.tm`
+   stayed 0 bytes with two commands typed; 242/364/458 bytes only after `exit`. With `script -f` they grew
+   live (171/277/391 mid-session). Fix: add `-f` in `victim/session_capture/record-shell`, reinstall.
+4. **Reconnecting dodges the policy.** Real 8-command AI session `exec-agentlab-192.168.56.20-34364-4899`:
+   one connection -> block; split into 2-command connections -> never blocked (decisions are per connection,
+   `min_commands` = 3 never reached). Our agent already used several connections in 9 runs. Fix: aggregate
+   evidence per source IP over a time window.
+5. **A forged recording gets any IP blocked.** Fake `.meta.json` with `src_ip 192.168.56.99` + a real AI
+   session's commands -> 192.168.56.99 blocked 120 s. `/var/log/skynet-sessions` is 1777, recordings are
+   owned by the recorded user, and the follower trusts the IP in the file (the same access lets an intruder
+   empty their own recording). Fix: act only when sshd's root-written `Accepted ... from IP port P` line in
+   auth.log matches the recording's user, IP and port.
+6. Minor: `exit` counts as a command of evidence.
+
+### Checked and ruled out
+- Disconnect lines fooling the self-check: the parser makes events only from failed / invalid / accepted
+  logins and web requests.
+- Deployed wrapper / firewall helper out of date: md5 matches the repo.
+- Log permissions: `kali` is in `adm`, reads auth.log and the nginx log.
+
+### Unresolved
+- Does a 120 s drop block only pause an open session? From the Windows desktop the open session was reset
+  the moment the block started, and a new connection timed out. Kali (Linux, `tcp_retries2 = 15`, ~15 min
+  of retries; victim sshd `ClientAliveInterval 0`) is the real attacker and needs the same test run from Kali.
+
+### Data hygiene
+- A one-command `deploy` session (`echo ok-deploy; uptime`, ~00:58 victim time on 2026-12-02) is a
+  connection test, not owner data: drop it when relabelling.
+
+## 4. Proposed fix order
+1. Deploy script + `script -f` (audit 2, 3): small, unblocks the live run.
+2. Three classes, labels by account, "human in set -> never block" (direction 1–2, issues 24–25, audit 1).
+3. Per-IP evidence + auth.log cross-check in the follower (audit 4, 5).
+4. One story: operator study as the course ML study, NSL-KDD as baseline, drop the synthetic 57 % -> 100 %
+   claim; state the limits (one framework, own bots, small models) (issues 1–10).
+5. Docs and literature rebuilt around the new question, citations verified; student writes the prose
+   (issues 16–18).
+6. Cut scope: video demo, dashboard + live run + small benchmark, then stop (issues 13–15).
