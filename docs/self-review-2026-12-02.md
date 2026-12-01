@@ -63,9 +63,9 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 ### C. Engineering and process
 19. Rigor where it earns no marks (mutation tests, 336 tests, Mondrian, 1e-16 parity) while the graded
     report and slides did not move.
-20. No `requirements.txt` / pinned versions; the model export depends on sklearn 1.9.1 behaviour. The
+20. **FIXED 92d66e3..ef7723c (Block 1):** `requirements.txt` pinned, `test_requirements` checks every import. No `requirements.txt` / pinned versions; the model export depends on sklearn 1.9.1 behaviour. The
     submitted source code may not install for the grader.
-21. The lab breaks on every start (Hyper-V/VBS, Kali SSH hang, 27 h clock drift, NTP off after snapshot
+21. **FIXED 9a7191c, c1fd465 (Block 1):** `bash deploy/lab-check.sh` + snapshots `block1-known-good-2026-12-03`, cold start measured. The lab breaks on every start (Hyper-V/VBS, Kali SSH hang, 27 h clock drift, NTP off after snapshot
     restore). A known-good snapshot + one "lab check" script would save most of it.
 22. Three names: folder `automated_flag`, repo `sentinelai`, product Skynet / SentinelAI.
 23. 120 s blocks are unproven: never measured what an agent does after the block expires.
@@ -81,12 +81,12 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
    Owner safety rests only on the whitelist (owner from a laptop or hotspot IP would be locked out;
    human-intruder collection would be blocked by command 3 if Sentinel ran). Fix: 3 classes + never block a
    typed (pty) session without a bait hit until typed data exists.
-2. **The new live path was never deployed.** The victim runs `~/sentinel-scratch` (hand-copied, not git)
+2. **The new live path was never deployed.** **FIXED 92d66e3..5bf6fef (Block 1):** `bash deploy/deploy-victim.sh` ships to `~/sentinelai` with a SHA-256 comparison and the victim suite. The victim runs `~/sentinel-scratch` (hand-copied, not git)
    without `session_follower.py`, `selfcheck.py`, `response_policy.py`, `operator_model.py` or
    `model/operator.json`; `~/sentinelai` there is at `48c292a` ("Week 3 Day 2"). Installed
    `skynet-record-shell` and `sentinel-nft` do match the repo (md5). Fix: one deploy script (code + model,
    prints a checksum comparison).
-3. **Typed sessions are invisible until they end.** `script` without `-f`: on the victim, `.in/.out/.tm`
+3. **Typed sessions are invisible until they end.** **FIXED 25094ad (Block 1):** `script -f`, test `test_typed_session_files_grow_before_exit`. `script` without `-f`: on the victim, `.in/.out/.tm`
    stayed 0 bytes with two commands typed; 242/364/458 bytes only after `exit`. With `script -f` they grew
    live (171/277/391 mid-session). Fix: add `-f` in `victim/session_capture/record-shell`, reinstall.
 4. **Reconnecting dodges the policy.** Real 8-command AI session `exec-agentlab-192.168.56.20-34364-4899`:
