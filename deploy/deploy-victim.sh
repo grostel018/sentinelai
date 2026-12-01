@@ -6,14 +6,15 @@
 #    includes victim/model/operator.json) by tar over ssh into ~/sentinelai.new
 # 2. compares SHA-256 manifests computed on both sides (deploy/manifest.py); any difference aborts
 # 3. runs the victim test suite there; a failure aborts and leaves ~/sentinelai untouched
-# 4. stops sentinel, swaps ~/sentinelai.new -> ~/sentinelai, removes ~/sentinel-scratch
+# 4. stops sentinel, carries victim-only files (victim/.env, victim/triage_cache.json*) over,
+#    swaps ~/sentinelai.new -> ~/sentinelai, removes ~/sentinel-scratch
 # 5. reinstalls the capture wrapper / sshd drop-in if they differ from the deployed copies
 # 6. writes ~/sentinelai/DEPLOYED.txt (commit, dirty, model hash, file count, time)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VICTIM="${VICTIM:-kali@192.168.56.10}"
-SSH=(ssh -o BatchMode=yes -o ConnectTimeout=5 "$VICTIM")
+SSH=(ssh -o BatchMode=yes -o ConnectTimeout=5 -o ServerAliveInterval=5 -o ServerAliveCountMax=2 "$VICTIM")
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -50,6 +51,12 @@ fi
 "${SSH[@]}" 'bash -s' <<'EOF'
 set -e
 bash ~/sentinelai.new/deploy/sentinelctl.sh stop
+# Victim-only files that git never ships (LLM key, LLM triage cache) move to the new copy.
+for keep in victim/.env victim/triage_cache.json victim/triage_cache.json.*; do
+  for f in ~/sentinelai/$keep; do
+    if [ -e "$f" ]; then cp -p "$f" ~/sentinelai.new/victim/; echo "kept ${f#$HOME/sentinelai/}"; fi
+  done
+done
 rm -rf ~/sentinelai.old
 if [ -e ~/sentinelai ]; then mv -T ~/sentinelai ~/sentinelai.old; fi
 mv -T ~/sentinelai.new ~/sentinelai

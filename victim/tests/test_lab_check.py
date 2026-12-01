@@ -113,6 +113,48 @@ class MainTest(unittest.TestCase):
         self.assertIn("ssh failed", capture)
         self.assertTrue(lines[0].startswith("OK   vms"))
 
+    def test_hung_ssh_marks_host_down_after_one_timeout(self):
+        # Connected but the command hangs (overloaded VM): one 15 s wait per host, not one per check,
+        # and every later line says ssh failed instead of giving wrong repair advice.
+        calls = []
+
+        def fake_run(cmd, **kwargs):
+            if cmd[0] == "ssh":
+                calls.append(cmd[-2])
+                raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout", 15))
+            if "rev-parse" in cmd:
+                return subprocess.CompletedProcess(cmd, 0, HEAD + "\n", "")
+            return subprocess.CompletedProcess(cmd, 0, RUNNING, "")
+
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc = lc.main([], run=fake_run)
+        lines = out.getvalue().splitlines()
+        self.assertEqual(rc, 1)
+        self.assertEqual(sorted(calls), sorted([lc.VICTIM, lc.KALI]))
+        for line in lines[1:]:
+            self.assertIn("ssh failed", line)
+            self.assertIn("timed out", line)
+
+    def test_unexpected_remote_output_gives_fail_lines_not_a_crash(self):
+        def fake_run(cmd, **kwargs):
+            if cmd[0] == "ssh":
+                return subprocess.CompletedProcess(cmd, 0, "Welcome to the lab!\n", "")
+            if "rev-parse" in cmd:
+                return subprocess.CompletedProcess(cmd, 0, HEAD + "\n", "")
+            return subprocess.CompletedProcess(cmd, 0, RUNNING, "")
+
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc = lc.main([], run=fake_run)
+        lines = out.getvalue().splitlines()
+        self.assertEqual(rc, 1)
+        self.assertEqual([line.split()[1] for line in lines], CHECK_NAMES)
+        by_name = {line.split()[1]: line for line in lines}
+        self.assertTrue(by_name["clock_victim"].startswith("FAIL"))
+        self.assertIn("unexpected output", by_name["clock_victim"])
+        self.assertTrue(by_name["disk_victim"].startswith("FAIL"))
+
 
 if __name__ == "__main__":
     unittest.main()

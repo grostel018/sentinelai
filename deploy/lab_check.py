@@ -20,7 +20,8 @@ VICTIM = os.environ.get("VICTIM", "kali@192.168.56.10")
 KALI = os.environ.get("KALI", "kali@192.168.56.20")
 VBOXMANAGE = os.environ.get("VBOXMANAGE", r"D:\oracle virtualbox\VBoxManage.exe")
 VM_NAMES = ("Rostelserver", "kali-linux-2026.2-virtualbox-amd64")
-SSH_OPTS = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=5"]
+SSH_OPTS = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
+            "-o", "ServerAliveInterval=5", "-o", "ServerAliveCountMax=2"]
 TIMEOUT = 15
 
 Check = collections.namedtuple("Check", "name ok detail")
@@ -100,7 +101,7 @@ def _md5_file(path):
 
 
 class _Runner:
-    """Runs commands; remembers a host whose SSH failed so its later checks fail at once."""
+    """Runs commands; remembers a host whose SSH failed or hung so its later checks fail at once."""
 
     def __init__(self, run):
         self.run = run
@@ -109,7 +110,9 @@ class _Runner:
     def local(self, cmd):
         try:
             return self.run(cmd, capture_output=True, text=True, timeout=TIMEOUT)
-        except (OSError, subprocess.TimeoutExpired) as e:
+        except subprocess.TimeoutExpired:
+            return subprocess.CompletedProcess(cmd, 255, "", f"timed out after {TIMEOUT} s")
+        except OSError as e:
             return subprocess.CompletedProcess(cmd, 1, "", str(e))
 
     def ssh(self, host, command):
@@ -125,69 +128,103 @@ class _Runner:
         return Check(name, False, f"ssh failed: {self.down.get(host, '?')}")
 
 
+def _safe(name, fn):
+    """One check; unexpected remote output becomes a FAIL line instead of crashing the whole report."""
+    try:
+        return fn()
+    except (ValueError, TypeError, IndexError, KeyError) as e:
+        return Check(name, False, f"unexpected output: {e}")
+
+
 def _clock(runner, host):
     t0 = time.time()
     r = runner.ssh(host, "date +%s.%N")
     t1 = time.time()
-    if r is None or r.returncode != 0:
+    if r is None:
         return None
+    if r.returncode != 0:
+        raise ValueError(f"date failed: {r.stderr.strip()[:60]}")
     return t0, float(r.stdout.strip()), t1
 
 
 def run_checks(run=subprocess.run):
     x = _Runner(run)
-    checks = [vms_check(x.local([VBOXMANAGE, "list", "runningvms"]).stdout)]
+    checks = [_safe("vms", lambda: vms_check(x.local([VBOXMANAGE, "list", "runningvms"]).stdout))]
 
     for name, host in (("ssh_victim", VICTIM), ("ssh_kali", KALI)):
         r = x.ssh(host, "true")
         checks.append(x.failed(name, host) if r is None else Check(name, r.returncode == 0, host))
 
-    victim_t = _clock(x, VICTIM)
-    if victim_t is None:
-        checks.append(x.failed("clock_victim", VICTIM))
-    else:
-        checks.append(skew_check("clock_victim", *victim_t, fix=f"ssh {VICTIM} sudo chronyc makestep"))
-    kali_t = _clock(x, KALI)
-    if kali_t is None or victim_t is None:
-        checks.append(x.failed("clock_kali", KALI if kali_t is None else VICTIM))
-    else:
+    times = {}
+
+    def clock_victim():
+        times["victim"] = _clock(x, VICTIM)
+        if times["victim"] is None:
+            return x.failed("clock_victim", VICTIM)
+        return skew_check("clock_victim", *times["victim"], fix=f"ssh {VICTIM} sudo chronyc makestep")
+
+    def clock_kali():
+        kali_t = _clock(x, KALI)
+        victim_t = times.get("victim")
+        if kali_t is None or victim_t is None:
+            return x.failed("clock_kali", KALI if kali_t is None else VICTIM)
         victim_skew = victim_t[1] - (victim_t[0] + victim_t[2]) / 2
         mid = (kali_t[0] + kali_t[2]) / 2
         # Kali's offset from the victim = Kali's skew vs the desktop minus the victim's skew vs the desktop.
-        checks.append(skew_check("clock_kali", mid, kali_t[1] - victim_skew, mid,
-                                 fix=f"ssh {KALI} sudo systemctl restart systemd-timesyncd"))
+        return skew_check("clock_kali", mid, kali_t[1] - victim_skew, mid,
+                          fix=f"ssh {KALI} sudo systemctl restart systemd-timesyncd")
 
-    r = x.ssh(VICTIM, "sudo -n /usr/local/sbin/sentinel-nft list")
-    checks.append(x.failed("nft_helper", VICTIM) if r is None else
-                  helper_check(r.returncode, r.stdout, r.stderr))
+    checks.append(_safe("clock_victim", clock_victim))
+    checks.append(_safe("clock_kali", clock_kali))
+
+    def nft_helper():
+        r = x.ssh(VICTIM, "sudo -n /usr/local/sbin/sentinel-nft list")
+        return x.failed("nft_helper", VICTIM) if r is None else helper_check(r.returncode, r.stdout, r.stderr)
+
+    checks.append(_safe("nft_helper", nft_helper))
 
     status = x.ssh(VICTIM, "bash ~/sentinelai/deploy/sentinelctl.sh status")
-    tables = x.ssh(VICTIM, "sudo -n nft list tables")
-    if status is None or tables is None:
-        checks.append(x.failed("nft_table", VICTIM))
-    else:
-        checks.append(nft_check("sentinel running" in status.stdout, tables.stdout))
 
-    for name, local, remote in (
-            ("capture", "victim/session_capture/record-shell", "/usr/local/bin/skynet-record-shell"),
-            ("capture_conf", "victim/session_capture/sshd-skynet.conf", "/etc/ssh/sshd_config.d/50-skynet.conf")):
+    def nft_table():
+        tables = x.ssh(VICTIM, "sudo -n nft list tables")
+        if status is None or tables is None:
+            return x.failed("nft_table", VICTIM)
+        return nft_check("sentinel running" in status.stdout, tables.stdout)
+
+    checks.append(_safe("nft_table", nft_table))
+
+    def md5(name, local, remote):
         r = x.ssh(VICTIM, f"md5sum {remote}")
         if r is None:
-            checks.append(x.failed(name, VICTIM))
-        else:
-            checks.append(md5_check(name, _md5_file(os.path.join(REPO, local)),
-                                    r.stdout.split()[0] if r.returncode == 0 else "missing"))
+            return x.failed(name, VICTIM)
+        return md5_check(name, _md5_file(os.path.join(REPO, local)),
+                         r.stdout.split()[0] if r.returncode == 0 else "missing")
 
-    r = x.ssh(VICTIM, "cat ~/sentinelai/DEPLOYED.txt")
-    head = x.local(["git", "-C", REPO, "rev-parse", "HEAD"]).stdout.strip()
-    checks.append(x.failed("deployed", VICTIM) if r is None else
-                  deployed_check(r.stdout if r.returncode == 0 else "", head))
+    checks.append(_safe("capture", lambda: md5("capture", "victim/session_capture/record-shell",
+                                               "/usr/local/bin/skynet-record-shell")))
+    checks.append(_safe("capture_conf", lambda: md5("capture_conf", "victim/session_capture/sshd-skynet.conf",
+                                                    "/etc/ssh/sshd_config.d/50-skynet.conf")))
 
+    def deployed():
+        r = x.ssh(VICTIM, "cat ~/sentinelai/DEPLOYED.txt")
+        head = x.local(["git", "-C", REPO, "rev-parse", "HEAD"]).stdout.strip()
+        if r is None:
+            return x.failed("deployed", VICTIM)
+        return deployed_check(r.stdout if r.returncode == 0 else "", head)
+
+    checks.append(_safe("deployed", deployed))
     checks.append(x.failed("sentinel", VICTIM) if status is None else
                   Check("sentinel", None, status.stdout.strip().replace("\n", ", ")))
 
-    r = x.ssh(VICTIM, "df -B1 --output=avail / | tail -1")
-    checks.append(x.failed("disk_victim", VICTIM) if r is None else disk_check(int(r.stdout.strip() or 0)))
+    def disk():
+        r = x.ssh(VICTIM, "df -B1 --output=avail / | tail -1")
+        if r is None:
+            return x.failed("disk_victim", VICTIM)
+        if r.returncode != 0:
+            raise ValueError(f"df failed: {r.stderr.strip()[:60]}")
+        return disk_check(int(r.stdout.strip()))
+
+    checks.append(_safe("disk_victim", disk))
     return checks
 
 
