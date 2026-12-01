@@ -203,6 +203,7 @@ existing data is migrated without loss; the "not modelled" code paths go away.
 
 **Decisions for the block plan:** account names; label for `owner_jobs` sessions (benign automation:
 `script`, excluded, or flagged); owner typed sessions count as `human` (D2 says yes).
+Decided in Block 2: classes `human`, `script`, `ai_agent`; owner typed sessions = `human`.
 
 **Produces:** the new `CLASSES` tuple (exact value in the plan); `labels.csv` with `label_source`; a
 migration test.
@@ -222,10 +223,11 @@ external bot source, more capable models, and typed human sessions on ≥ 3 days
 
 **In scope:**
 - A second AI agent harness (researched: another open-source pentest agent, or a minimal own agent loop on
-  a pty instead of exec) run against `agentlab`; logged with a `framework` field.
+  a pty instead of exec) run against `agentlab`; logged with a `framework` field. Block 2 cuts: a small own agent
+  loop on a pty, or an open-source harness only if it runs within 1 day.
 - External bot data: public SSH honeypot datasets with per-command timestamps (Cowrie/DShield style); a
   converter to our `Session` fixtures marked `source=external`; if none has usable timing, the reason is
-  written down and the alternative chosen.
+  written down and the alternative chosen. Capped at 1 day (Block 2 cuts), else written down as a limit.
 - More sessions from stronger cloud models via the existing OmniRoute/OpenRouter path.
 - A short student collection guide for the new accounts.
 - `framework` / `source` columns ready for held-out evaluation in Block 5.
@@ -253,6 +255,7 @@ enough to defend, and which is checked on unseen frameworks and bot sources.
 
 **In scope:**
 - `operator_train.py` on the new classes; the deployed model stated as "ties within CI" when it does.
+- Mondrian conformal dropped (Block 2 cuts): plain split conformal or a calibrated threshold; no mutation tests.
 - Replace Mondrian conformal with what the data supports (decision: plain split conformal, or no sets and a
   calibrated threshold); keep the `OperatorModel` API stable for Block 6 or state the new one.
 - Every replay/evaluation from out-of-fold predictions, never the deployed model on its own training data.
@@ -284,8 +287,9 @@ recordings), A6 (`exit` counted), I23 (block effect — code part), and the 3-cl
 steered by forged recording files.
 
 **In scope:**
-- `response_policy.py`: 3-class costs; "`human` in the set -> never block (review)"; a typed (pty) session
-  without a bait hit is never blocked; the whitelist rule stays.
+- `response_policy.py`: 3-class costs; `human` in the set -> never block on the model alone (alert + review); a
+  bait or honeytoken hit blocks anyone; a typed (pty) session without a bait hit is never blocked; the whitelist
+  rule stays (Block 2 response policy, `docs/story.md`).
 - Per-source-IP evidence in `session_follower.py`: sessions of one IP within a window are judged together
   (decision: window, how beliefs combine).
 - Recording authenticity: act only when auth.log has `Accepted ... for <user> from <ip> port <port>`
@@ -318,12 +322,13 @@ decision and its reasons, the self-check; the assistant answers questions about 
 
 **In scope:** old Task 11 and Task 12 specs (`docs/design/dashboard-mockup.html`, JSON endpoints, HTML
 escaping of session text, assistant citations, prompt-injection-as-data test), adapted to 3 classes and
-Block 6's DB columns.
+Block 6's DB columns. Block 2 cuts: no theme toggle, one replay speed, no generated Results tab (figures go in
+the slides); dashboard title `Skynet` (I22).
 
 **Out of scope:** new model or policy features.
 
-**Decisions for the block plan:** which mockup parts are cut (Block 2's cut list); LLM backend for the
-recorded demo and the offline fallback.
+**Decisions for the block plan:** LLM backend for the live replay on the laptop + offline fallback (cuts are
+already set by Block 2).
 
 **Done when:** the dashboard shows a replayed AI session's belief rising and the block with reasons
 (screenshot in the notebook); the assistant answers "why was session X blocked?" citing session/cmd/action
@@ -343,9 +348,11 @@ demo that runs from a cold start.
 **In scope:**
 - U1 from Kali (Linux TCP retries) with a real agent and a plain session; decide whether a block must also
   end open sessions (e.g. `ss -K` via the root helper) and implement it if yes.
-- fail2ban vs Skynet benchmark (two separate passes, generated table, owner sessions in both).
+- fail2ban vs Skynet benchmark: one small pass each on the same attack set (Block 2 cuts), generated table,
+  owner sessions in both.
 - Agent behaviour after the block expires (retries? gives up?).
-- Demo script and recorded video per Block 2's decision; cold-start rehearsal using Block 1's lab check.
+- Demo = Block 2 option A: recorded video from the desktop (shot list in `docs/story.md`) + live replay/assistant
+  on the laptop; no laptop VM run. Cold-start rehearsal using Block 1's lab check.
 
 **Out of scope:** new detection features.
 
@@ -388,7 +395,9 @@ generating command), the figure set, a README with the one name and how to run.
 
 **Out of scope:** report prose and slide text (student).
 
-**Done when:** no doc mentions dropped claims or old classes; every number in defense-prep and the slides
+**Done when:** `grep -nE '57 ?%|100 ?%' docs/defense-prep.md docs/presentation.md` finds no blocked-attacks
+headline; `docs/ai-impact.md` (generated by `victim/ai_impact.py`) says 'synthetic data' in its first lines (I8);
+README and slides use the name Skynet and say the repo is `sentinelai` (I22); no doc mentions dropped claims or old classes; every number in defense-prep and the slides
 outline has a source line; ADR-004 is committed; the student confirms the pack is enough to write from.
 
 ---
