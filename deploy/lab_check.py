@@ -9,6 +9,7 @@ sentinel status (info only), free disk on the victim. Standard library only.
 """
 import collections
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -46,6 +47,21 @@ def nft_check(sentinel_running, tables_output):
     if not sentinel_running:
         return Check("nft_table", True, "absent (created when sentinel starts)")
     return Check("nft_table", False, "sentinel runs but table inet sentinel is missing")
+
+
+def helper_check(returncode, stdout, stderr):
+    """sentinel-nft answers in JSON whenever sudo -n let it run; `list` fails only for a missing table."""
+    if returncode == 0:
+        return Check("nft_helper", True, "sentinel-nft runs via sudo -n")
+    try:
+        answer = json.loads(stdout)
+    except ValueError:
+        answer = None
+    if isinstance(answer, dict) and "No such file or directory" in answer.get("detail", ""):
+        return Check("nft_helper", True, "sentinel-nft runs via sudo -n (table not set up yet)")
+    first = (stderr.strip() or stdout.strip() or "no output").splitlines()[0]
+    return Check("nft_helper", False,
+                 f"sudo -n sentinel-nft failed ({first}): sudo bash ~/sentinelai/deploy/install-enforcer.sh")
 
 
 def md5_check(name, local_md5, remote_md5):
@@ -143,9 +159,7 @@ def run_checks(run=subprocess.run):
 
     r = x.ssh(VICTIM, "sudo -n /usr/local/sbin/sentinel-nft list")
     checks.append(x.failed("nft_helper", VICTIM) if r is None else
-                  Check("nft_helper", r.returncode == 0,
-                        "sentinel-nft runs via sudo -n" if r.returncode == 0 else
-                        "sudo -n sentinel-nft failed: sudo bash ~/sentinelai/deploy/install-enforcer.sh"))
+                  helper_check(r.returncode, r.stdout, r.stderr))
 
     status = x.ssh(VICTIM, "bash ~/sentinelai/deploy/sentinelctl.sh status")
     tables = x.ssh(VICTIM, "sudo -n nft list tables")

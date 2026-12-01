@@ -48,6 +48,21 @@ class PureChecksTest(unittest.TestCase):
     def test_nft_check_absent_while_running_fails(self):
         self.assertIs(lc.nft_check(True, "table ip filter\n").ok, False)
 
+    def test_helper_check_ok_when_list_works(self):
+        self.assertIs(lc.helper_check(0, '{"ok": true, "action": "list", "blocked": []}', "").ok, True)
+
+    def test_helper_check_ok_when_table_not_set_up_yet(self):
+        # After a cold boot the table is absent until sentinel starts; the helper still ran as root.
+        out = '{"ok": false, "error": "nft", "detail": "Error: No such file or directory\\nlist set inet sentinel"}'
+        c = lc.helper_check(3, out, "")
+        self.assertIs(c.ok, True)
+        self.assertIn("table not set up yet", c.detail)
+
+    def test_helper_check_sudo_refused_fails(self):
+        c = lc.helper_check(1, "", "sudo: a password is required\n")
+        self.assertIs(c.ok, False)
+        self.assertIn("install-enforcer.sh", c.detail)
+
     def test_md5_check_mismatch_fails(self):
         self.assertIs(lc.md5_check("capture", "a" * 32, "b" * 32).ok, False)
         self.assertIs(lc.md5_check("capture", "a" * 32, "a" * 32).ok, True)
