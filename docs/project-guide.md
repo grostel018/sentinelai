@@ -211,7 +211,7 @@ python3 victim/sentinel.py --no-llm --no-ml --replay victim/logs/slow-bruteforce
 python3 victim/sentinel.py --no-llm --no-ai-decisions --replay victim/logs/slow-bruteforce-demo.log
 python3 victim/sentinel.py --no-llm --replay victim/logs/slow-bruteforce-demo.log
 ```
-Run the attack (on Kali): `bash attacker/attack_ssh.sh`. Deploy code to the victim and test it there: `powershell -File deploy/deploy.ps1`.
+Run the attack (on Kali): `bash attacker/attack_ssh.sh`. Deploy code to the victim and test it there: `bash deploy/deploy-victim.sh` (ships to `~/sentinelai` on the victim, compares SHA-256 checksums, runs the victim tests).
 
 The VMs have no internet by default. To pull from GitHub on a VM, toggle its NAT adapter on (`sudo ip link set <iface> up`), pull, and toggle it off.
 
@@ -221,7 +221,7 @@ The VMs have no internet by default. To pull from GitHub on a VM, toggle its NAT
 2. **The ML result is honest, and the stealth case is now proven (see `docs/evaluation.md`).** Three scenarios: on normal bursts rules alone are near-perfect; on **synthetic slow brute force rules recall drops to 0.00 while ML holds at 1.00** — the case for ML; and on a **real** captured slow enumeration (22 s apart) the rules caught it and ML did not, because that spacing still fit the enumeration rule. The honest conclusion is that rules and ML are **complementary** (rules strong on short bursts/enumeration, ML strong on slow failed-password guessing), so running both and fusing them covers both. That is the argument for the report.
 3. **Live ML needs sklearn on whatever runs the pipeline.** The victim is Python 3.14 with no sklearn, so live scoring is currently off there; the ML deliverable is the training + evaluation on the desktop. Installing sklearn on the victim (if 3.14 wheels exist) would turn live scoring on.
 4. **Kali's SSH session hangs** after login (host-only quirk), so attacks are run by hand on the Kali console. It does not affect the demo.
-5. **VM stability / scratch dir:** host virtualization (Hyper-V/VBS) under VirtualBox is the suspected cause of earlier crashes; nothing changed as the victim is stable. `~/sentinel-scratch` on the victim is a disposable test copy.
+5. **VM stability / scratch dir:** host virtualization (Hyper-V/VBS) under VirtualBox is the suspected cause of earlier crashes; nothing changed as the victim is stable. `~/sentinelai` on the victim is the only deployed copy (written by `deploy/deploy-victim.sh`, see its `DEPLOYED.txt`).
 6. **Laptop not yet tested.** The demo laptop (Acer Swift SF314-511, integrated graphics) has not run both VMs plus the dashboard yet. Do this before relying on it.
 
 ## 9. Glossary

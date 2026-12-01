@@ -1,7 +1,7 @@
 """Tests for victim/session_capture/record-shell (the sshd ForceCommand wrapper).
 
 They run the real wrapper with bash and util-linux `script`, so they only run on Linux
-(the victim VM via deploy/deploy.ps1). On Windows they are skipped.
+(the victim VM via bash deploy/deploy-victim.sh). On Windows they are skipped.
 """
 
 import glob
