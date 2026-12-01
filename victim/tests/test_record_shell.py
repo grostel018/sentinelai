@@ -173,6 +173,7 @@ class PtyModeTest(unittest.TestCase):
         with open(base + ".tm") as f:
             kinds = [line.split(" ", 1)[0] for line in f]
         self.assertGreaterEqual(kinds.count("I"), len("echo hi\r"))
+        self.assertIn("O", kinds)
 
     def test_typed_session_files_grow_before_exit(self):
         # script without -f buffers everything until the shell exits (self-review A3): the follower
@@ -199,7 +200,6 @@ class PtyModeTest(unittest.TestCase):
             os.write(fd, b"exit\r")
             self._drain(fd, 1.0)
             os.waitpid(pid, 0)
-        self.assertIn("O", kinds)
 
 
 if __name__ == "__main__":
