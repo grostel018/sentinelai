@@ -79,6 +79,6 @@ if can_record; then
   STARTED="$(now)"
   BASE="$DIR/$(date +%s)-$WHO-$$"
   write_meta "$BASE" pty "$STARTED"
-  exec script -q --log-in "$BASE.in" --log-out "$BASE.out" --log-timing "$BASE.tm" -c "$LOGIN_SHELL -l"
+  exec script -q -f --log-in "$BASE.in" --log-out "$BASE.out" --log-timing "$BASE.tm" -c "$LOGIN_SHELL -l"
 fi
 exec "$LOGIN_SHELL" -l
