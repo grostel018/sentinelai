@@ -89,7 +89,7 @@ numbered 1–25 across A/B/C), **A1–A6** = section 3 confirmed defects, **U1**
 | Block | Type | Title | Depends on | Target dates | Status |
 |---|---|---|---|---|---|
 | 1 | Lab & deploy | Lab foundation and deployment | — | 12-02 → 12-03 | ☑ [plan](2026-12-02-block-1-lab-deploy.md) |
-| 2 | Story | Research question, scope and one story | — | 12-02 → 12-03 | ☐ |
+| 2 | Story | Research question, scope and one story | — | 12-02 → 12-03 | ☑ [plan](2026-12-02-block-2-story.md) |
 | 3 | Data | Three classes, labels by account | 2 (class decision) | 12-03 → 12-04 | ☐ |
 | 4 | Data | Data diversity and collection | 1, 3 | 12-04 → 12-08 | ☐ |
 | 5 | Model | Model and evaluation remake | 3 (rerun after 4) | 12-04, rerun 12-08 | ☐ |

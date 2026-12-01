@@ -18,7 +18,7 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 3. **Statistics the data cannot carry.** Mondrian conformal with ~33 calibration sessions gave ai_agent
    qhat = 1.0 (in every set, uninformative). Bait likelihood ratios are judgement calls. Hard to defend
    in an exam; more rigor was added when less was needed.
-4. **The grade risk is the report, not the code.** Engineering is ahead of plan; the report prose (only the
+4. **DECIDED 7928157 (Block 2): writing timeline in `docs/story.md`; prose = student.** **The grade risk is the report, not the code.** Engineering is ahead of plan; the report prose (only the
    student can write it, Turnitin <= 40 %), literature review and discussion have not started. Presentation
    2026-12-17.
 
@@ -38,20 +38,20 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 6. **"Best model" is a coin toss**: RF 0.930 vs DT 0.914, 95 % CIs overlap almost completely. Say "tree
    models tie".
 7. **Small sample**: 129 sessions, 94 independent groups, 3 of 4 classes.
-8. **"57 % -> 100 % of attacks blocked"** (`docs/ai-impact.md`) is measured on synthetic data from `synth.py`,
+8. **DECIDED 7928157 (Block 2, claim DROPPED in `docs/story.md`); text removal MOVED to block 10.** **"57 % -> 100 % of attacks blocked"** (`docs/ai-impact.md`) is measured on synthetic data from `synth.py`,
    whose generators match the rules (the file itself says so). Must not be a headline.
-9. **The course ML study (NSL-KDD) is unrelated to the system** (1999-era network flows vs SSH sessions).
+9. **FIXED 7928157, 4135517 (Block 2): operator study = main study, NSL-KDD = baseline.** **The course ML study (NSL-KDD) is unrelated to the system** (1999-era network flows vs SSH sessions).
    The operator study could carry course items 3–6 instead, NSL-KDD as a short baseline.
-10. **Three ML systems, no single story**: NSL-KDD comparison, Isolation Forest + RF on log windows
+10. **FIXED 7928157 (Block 2): one role per ML system in the `story.md` section map.** **Three ML systems, no single story**: NSL-KDD comparison, Isolation Forest + RF on log windows
     (ADR-003), operator RF.
 
 ### B. Story and scope
-11. Research question still marked "partial" in `course-requirements.md`, yet 14 tasks were planned on it.
-12. Drift from the scope registered with the teacher ("automated log analysis + AI assistant/chatbot") to a
+11. **FIXED 4135517 (Block 2): question in `course-requirements.md` item 1.** Research question still marked "partial" in `course-requirements.md`, yet 14 tasks were planned on it.
+12. **FIXED fa4a7da (Block 2): message drafted in `docs/teacher-message.md`; student sends.** Drift from the scope registered with the teacher ("automated log analysis + AI assistant/chatbot") to a
     reverse Turing test; the assistant (registered deliverable) is the last half-day task.
-13. Plan too big: 14 tasks in 3 weeks; dashboard, assistant, benchmark, laptop test, ADR, video still open
+13. **FIXED 7928157, 6ff7463 (Block 2): cut list in `story.md`, briefs trimmed.** Plan too big: 14 tasks in 3 weeks; dashboard, assistant, benchmark, laptop test, ADR, video still open
     before the 2026-12-12 freeze.
-14. Demo plan unclear: memory says "recorded video from the desktop", the plan still has laptop tasks (4b, 13).
+14. **FIXED 7928157, 6ff7463 (Block 2): video + live replay, no laptop VM run.** Demo plan unclear: memory says "recorded video from the desktop", the plan still has laptop tasks (4b, 13).
 15. The new work is invisible: `dashboard.py` and `assistant.py` contain no session/operator code.
 16. Docs stale and contradicting: `project-guide.md`, `report.md`, `presentation.md` last changed 2026-10-24,
     `defense-prep.md` 2026-11-17; none mentions operator classification (weekly project-guide rule broken).
@@ -67,7 +67,7 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
     submitted source code may not install for the grader.
 21. **FIXED 9a7191c, c1fd465 (Block 1):** `bash deploy/lab-check.sh` + snapshots `block1-known-good-2026-12-03`, cold start measured. The lab breaks on every start (Hyper-V/VBS, Kali SSH hang, 27 h clock drift, NTP off after snapshot
     restore). A known-good snapshot + one "lab check" script would save most of it.
-22. Three names: folder `automated_flag`, repo `sentinelai`, product Skynet / SentinelAI.
+22. **DECIDED 7928157 (Block 2): Skynet; renames MOVED to blocks 7, 10.** Three names: folder `automated_flag`, repo `sentinelai`, product Skynet / SentinelAI.
 23. 120 s blocks are unproven: never measured what an agent does after the block expires.
 24. `owner_jobs.py` made 38 "owner" sessions out of scripts, teaching "one command = owner".
 25. "Not modelled" special cases in model, conformal sets and policy exist only because `human` had no data.
