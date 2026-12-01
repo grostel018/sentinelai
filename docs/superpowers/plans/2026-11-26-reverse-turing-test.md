@@ -1,3 +1,5 @@
+> **Superseded (2026-12-02):** open work now follows [2026-12-02-remake-master-plan.md](2026-12-02-remake-master-plan.md) (blocks 1–10, from docs/self-review-2026-12-02.md). This file stays as the record of Tasks 0–10.
+
 # Skynet reverse Turing test — Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.

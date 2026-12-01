@@ -207,3 +207,4 @@
 
 ## Self-review (2026-12-02)
 - Full write-up: [self-review-2026-12-02.md](self-review-2026-12-02.md): 4 direction problems, 25 issues, and a live-path audit with 5 reproduced defects (a real typed session blocked as ai_agent from a non-whitelisted IP; new live path never deployed on the victim; `script` without `-f` hides typed sessions until exit; reconnecting every 2 commands dodges the policy; a forged recording blocks any IP). Proposed fix order at the end of that file
+- Remake master plan: [2026-12-02-remake-master-plan.md](superpowers/plans/2026-12-02-remake-master-plan.md): 10 blocks by type (lab & deploy, story, data ×2, model, live code, product, evaluation, academic ×2), each done in its own session that first writes and gets approval for its own block plan
