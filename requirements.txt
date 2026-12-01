@@ -1,0 +1,30 @@
+# SentinelAI desktop dependencies (training, evaluation, figures, the NSL-KDD study).
+# Pinned to the versions the results were produced with (desktop Python 3.12.9, measured 2026-12-02):
+#     pip install -r requirements.txt
+# The victim VM needs NO install: everything under victim/ that runs there uses only the
+# Python 3.14 standard library (the model is exported to victim/model/operator.json).
+# victim/tests/test_requirements.py checks that every third-party import is pinned here.
+
+# model training and evaluation (victim/operator_train.py, evaluate.py, ml_study/)
+scikit-learn==1.9.1
+numpy==2.5.2
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.7.0
+narwhals==2.27.1
+
+# figures
+matplotlib==3.11.2
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.67.0
+kiwisolver==1.5.1
+packaging==26.3
+pillow==12.3.0
+pyparsing==3.3.3
+python-dateutil==2.9.0.post0
+six==1.17.0
+
+# ml_study (NSL-KDD baseline)
+pandas==3.1.0
+tzdata==2026.3
