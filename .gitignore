@@ -9,7 +9,7 @@ docs/*.docx
 victim/triage_cache.json*
 *.db-wal
 *.db-shm
-victim/model/
+victim/model/*.joblib
 debug.log
 !victim/logs/*.log
 .demo-pids
