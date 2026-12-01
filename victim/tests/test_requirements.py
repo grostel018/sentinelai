@@ -79,16 +79,18 @@ class RequirementsTest(unittest.TestCase):
             self.assertIn(dist, pins, f"{mod} (imported in {where}) has no pin in requirements.txt")
 
     def test_installed_versions_match_pins(self):
-        checked = 0
+        # Only the training environment is pinned. The victim has no scikit-learn, and its OS ships
+        # unrelated python3-* packages (e.g. packaging 26.0 on Ubuntu 26.04) that our code never imports.
+        try:
+            importlib.metadata.version("scikit-learn")
+        except importlib.metadata.PackageNotFoundError:
+            self.skipTest("not the training environment (expected on the victim: stdlib only)")
         for dist, version in read_pins().items():
             try:
                 installed = importlib.metadata.version(dist)
             except importlib.metadata.PackageNotFoundError:
-                continue
-            checked += 1
+                self.fail(f"{dist} pinned but not installed")
             self.assertEqual(installed, version, dist)
-        if not checked:
-            self.skipTest("no pinned package installed (expected on the victim: stdlib only)")
 
 
 if __name__ == "__main__":
