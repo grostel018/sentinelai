@@ -173,6 +173,32 @@ class PtyModeTest(unittest.TestCase):
         with open(base + ".tm") as f:
             kinds = [line.split(" ", 1)[0] for line in f]
         self.assertGreaterEqual(kinds.count("I"), len("echo hi\r"))
+
+    def test_typed_session_files_grow_before_exit(self):
+        # script without -f buffers everything until the shell exits (self-review A3): the follower
+        # would see a typed session only after it ended.
+        import pty
+        env = dict(os.environ, SSH_CONNECTION=CONN, SKYNET_SESSION_DIR=self.tmp, SHELL="/bin/bash",
+                   HOME=self.tmp)
+        env.pop("SSH_ORIGINAL_COMMAND", None)
+        pid, fd = pty.fork()
+        if pid == 0:
+            os.execvpe("bash", ["bash", WRAPPER], env)
+        try:
+            self._drain(fd, 1.0)
+            for ch in "echo hi\r":
+                os.write(fd, ch.encode())
+                time.sleep(0.05)
+            self._drain(fd, 1.0)
+            (meta_path,) = glob.glob(os.path.join(self.tmp, "*.meta.json"))
+            base = meta_path[: -len(".meta.json")]
+            sizes = {ext: os.path.getsize(base + ext) for ext in (".in", ".out", ".tm")}
+            for ext, size in sizes.items():
+                self.assertGreater(size, 0, f"{ext} still empty while the session is open: {sizes}")
+        finally:
+            os.write(fd, b"exit\r")
+            self._drain(fd, 1.0)
+            os.waitpid(pid, 0)
         self.assertIn("O", kinds)
 
 
