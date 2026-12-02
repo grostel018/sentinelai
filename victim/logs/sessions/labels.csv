@@ -129,3 +129,4 @@ exec-agentlab-192.168.56.20-41814-51960,ai_agent,ledger,lab,96d52ea13186,agentla
 1795762118-agentlab-52009,ai_agent,ledger,lab,96d52ea13186,agentlab,192.168.56.20,1795762118.566,pty,0,1795762118-agentlab-52009.json
 1796224555-intruder-10612,human,account,lab,,intruder,192.168.56.1,1796224555.177,pty,3,1796224555-intruder-10612.json
 1796226176-intruder-10951,human,account,lab,,intruder,192.168.56.1,1796226176.969,pty,26,1796226176-intruder-10951.json
+1796227395-deploy-11512,human,account,lab,,deploy,192.168.56.1,1796227395.954,pty,8,1796227395-deploy-11512.json

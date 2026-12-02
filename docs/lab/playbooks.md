@@ -77,7 +77,7 @@ As the owner you know the bait is fake: ignore bait messages and files, as a rea
 |---|---|---|---|---|
 | 2026-12-02 | 18:15 | me | intruder | live check (`ls`, `whoami`, `exit`) |
 | 2026-12-02 | 18:42 | me | intruder | 1–3 mixed (look around, treasure hunt, root); long commands pasted |
-| | | | | |
+| 2026-12-02 | 19:03 | me | deploy | A (morning check) |
 | | | | | |
 | | | | | |
 | | | | | |

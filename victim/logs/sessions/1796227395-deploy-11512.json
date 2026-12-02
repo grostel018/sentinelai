@@ -1,0 +1,83 @@
+{
+ "session_id": "1796227395-deploy-11512",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 52055,
+ "started_epoch": 1796227395.954262,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "uptime",
+   "t_start": 6.767109,
+   "t_enter": 13.262817,
+   "output_end": 13.276716000000002,
+   "keystrokes": 11,
+   "backspaces": 2
+  },
+  {
+   "index": 1,
+   "text": "systemctl status nginx",
+   "t_start": 28.250950000000003,
+   "t_enter": 34.05684900000001,
+   "output_end": 34.07876100000001,
+   "keystrokes": 25,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "sudo systemctl status apache2",
+   "t_start": 72.128944,
+   "t_enter": 74.705218,
+   "output_end": 74.71828600000002,
+   "keystrokes": 32,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "[history] | tail",
+   "t_start": 96.50442000000002,
+   "t_enter": 137.0536600000001,
+   "output_end": 137.0682750000001,
+   "keystrokes": 61,
+   "backspaces": 1
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 147.86355700000013,
+   "t_enter": 149.12628100000015,
+   "output_end": 149.14018000000019,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "sudo tail -n 30 /var/log/nginx/access.log",
+   "t_start": 167.57623400000017,
+   "t_enter": 169.39901000000015,
+   "output_end": 169.41297900000015,
+   "keystrokes": 44,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "quit",
+   "t_start": 184.67071000000016,
+   "t_enter": 186.45349900000016,
+   "output_end": 186.62227600000017,
+   "keystrokes": 5,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "exit",
+   "t_start": 188.62499200000016,
+   "t_enter": 189.60994900000017,
+   "output_end": 189.61514800000015,
+   "keystrokes": 5,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}
