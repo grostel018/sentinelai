@@ -12,6 +12,8 @@ builds toward this file. Outline only: the report prose is written by the studen
   reactions to planted bait (a reverse Turing test: Skynet is the interrogator).
 - **Aim 2:** turn that belief into a safe response (block / review / allow) and show on real lab data that it blocks
   automation and bait-touching intruders while no owner or human session without bait evidence is blocked.
+- **Course frame:** free scope (student, 2026-12-02): the objective is to use AI in the project and make
+  something good and impressive with it; no scope approval needed.
 - **Why it matters:** AI agents now run intrusions; fail2ban and similar tools see only failed logins, not who is
   typing after login.
 - **Closest work** (pending Block 9 verification): Palisade LLM Agent Honeypot (arXiv 2410.13919: bait separates
@@ -25,7 +27,7 @@ builds toward this file. Outline only: the report prose is written by the studen
 |---|---|---|
 | 3-class operator study: macro F1 with 95 % CI, per-class F1, ROC-AUC | — | TO PRODUCE (Block 5) |
 | Held-out AI framework and held-out / external bot scores | — | TO PRODUCE (Block 5) |
-| Safety: owner and human sessions without a bait hit that were blocked | target 0 of N | TO PRODUCE (Blocks 6, 8) |
+| Safety: owner and human sessions without a bait hit that were blocked, reported next to the measured human error rate (typed sessions predicted as automation) | target 0 of N | TO PRODUCE (Blocks 5, 6, 8) |
 | AI agent runs blocked, with self-check ok | — | TO PRODUCE (Blocks 6, 8) |
 
 ## Response policy
@@ -36,6 +38,9 @@ builds toward this file. Outline only: the report prose is written by the studen
 | anyone | touched bait or a honeytoken | block (the owner never touches bait) |
 | human | model only, no bait hit | alert + review on the dashboard, assistant explains; no automatic block |
 | failed-login attacks (brute force, slow guessing) | rules + log-window ML | block, as today |
+
+- Stopgap: a typed (pty) session without a bait hit is not blocked until Block 5 measures the human error rate;
+  Block 6 drops the rule if that rate is 0 (otherwise an AI agent could dodge a block by asking for a pty).
 
 ## Name
 

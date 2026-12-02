@@ -1,6 +1,6 @@
 # Scope-change message to the teacher (draft)
 
-*Draft: rewrite it in your own words before sending; you send it, by the channel you normally use. Keep only
+*Optional: the project has free scope, so no approval is needed. Courtesy note only. Draft: rewrite it in your own words before sending; you send it, by the channel you normally use. Keep only
 what is true when you send it.*
 
 ## English

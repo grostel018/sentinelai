@@ -54,4 +54,4 @@ See [`story.md`](story.md) "Writing timeline" and the status table in [`superpow
 ## Decisions still needed from the student
 
 - **Q1 / Q6 (supervisor):** the department's exact report format/rules, and confirmation that an ML scorer + LLM assistant satisfies the required AI component.
-- The student sends the scope-change message to the teacher ([`teacher-message.md`](teacher-message.md)). Presentation date is known: Thu 2026-12-17 15:15.
+- Scope: free (no approval needed, student 2026-12-02); [`teacher-message.md`](teacher-message.md) is an optional courtesy note. Presentation date is known: Thu 2026-12-17 15:15.

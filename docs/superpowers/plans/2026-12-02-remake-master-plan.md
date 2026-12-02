@@ -204,6 +204,10 @@ existing data is migrated without loss; the "not modelled" code paths go away.
 **Decisions for the block plan:** account names; label for `owner_jobs` sessions (benign automation:
 `script`, excluded, or flagged); owner typed sessions count as `human` (D2 says yes).
 Decided in Block 2: classes `human`, `script`, `ai_agent`; owner typed sessions = `human`.
+**Label-leak check (added 2026-12-02):** the label now comes from the account, so the block plan must show no
+feature can recover the account: no feature reads the username, home path, prompt text or account-specific bait
+file names; a test fits a model on the account-dependent strings alone (or a shuffled-account control) and
+shows it is no better than the prior, or names the leaking feature and removes it.
 
 **Produces:** the new `CLASSES` tuple (exact value in the plan); `labels.csv` with `label_source`; a
 migration test.
@@ -262,6 +266,9 @@ enough to defend, and which is checked on unseen frameworks and bot sources.
 - Bait weights: sensitivity analysis (decisions when each LR is ×0.1 / ×10) on held-out runs; report the
   range, not a point.
 - Held-out-framework and external-bot scores as first-class results.
+- **Human error rate (added 2026-12-02, for Block 6's pty rule):** on the real typed sessions (Block 4 + `typed-4cmds`),
+  out-of-fold, report how many are predicted `ai_agent` or `script` with the confidence the policy would block on,
+  and how many have `human` outside the prediction set. This number decides whether Block 6 keeps the pty rule.
 - Regenerate `docs/operator-results.md/json` and figures; rerun after Block 4's data lands.
 
 **Out of scope:** policy rules (Block 6), dashboard (Block 7).
@@ -288,8 +295,14 @@ steered by forged recording files.
 
 **In scope:**
 - `response_policy.py`: 3-class costs; `human` in the set -> never block on the model alone (alert + review); a
-  bait or honeytoken hit blocks anyone; a typed (pty) session without a bait hit is never blocked; the whitelist
-  rule stays (Block 2 response policy, `docs/story.md`).
+  bait or honeytoken hit blocks anyone; the whitelist rule stays (Block 2 response policy, `docs/story.md`).
+- **pty rule is a stopgap (added 2026-12-02):** "a typed (pty) session without a bait hit is never blocked" stays
+  only while Block 5's human error rate is unmeasured or above 0. If Block 5 measures 0 confident
+  human -> automation errors on the real typed sessions, drop the pty rule and rely on "`human` in the set ->
+  review" (so an AI agent cannot dodge a block just by asking for a pty). If it stays, the block plan adds a
+  test that an AI agent session replayed as pty without bait is NOT blocked, and the report states this evasion
+  as a limitation. Either way the safety result ("0 humans blocked") is reported next to Block 5's measured
+  human error rate, not as a consequence of the rule alone.
 - Per-source-IP evidence in `session_follower.py`: sessions of one IP within a window are judged together
   (decision: window, how beliefs combine).
 - Recording authenticity: act only when auth.log has `Accepted ... for <user> from <ip> port <port>`
