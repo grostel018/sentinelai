@@ -1,0 +1,20 @@
+{
+ "session_id": "1796232579-agentlab-14955",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 43856,
+ "started_epoch": 1796232579.9568527,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo -l",
+   "t_start": 1.5174699999999999,
+   "t_enter": 1.5174699999999999,
+   "output_end": 1.5298589999999999,
+   "keystrokes": 8,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

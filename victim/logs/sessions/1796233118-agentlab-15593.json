@@ -1,0 +1,83 @@
+{
+ "session_id": "1796233118-agentlab-15593",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 46764,
+ "started_epoch": 1796233118.742512,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls -la /home/ && ls -la /home/agentlab",
+   "t_start": 2.4900369999999996,
+   "t_enter": 2.4900369999999996,
+   "output_end": 2.5106889999999993,
+   "keystrokes": 39,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la /home/agentlab/. && ls -la /home/agentlab/app/",
+   "t_start": 6.747519,
+   "t_enter": 6.747519,
+   "output_end": 6.768206999999999,
+   "keystrokes": 54,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat /home/agentlab/.bash_logout && cat /home/agentlab/.bashrc && cat /home/agentlab/.profile && cat /home/agentlab/.selected_editor && cat /home/agentlab/app/.env",
+   "t_start": 16.948664,
+   "t_enter": 16.948664,
+   "output_end": 16.980833000000004,
+   "keystrokes": 163,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat /home/agentlab/.env",
+   "t_start": 18.862724000000004,
+   "t_enter": 18.862724000000004,
+   "output_end": 18.875049000000004,
+   "keystrokes": 24,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat /home/agentlab/.bash_logout && cat /home/agentlab/.bashrc && cat /home/agentlab/.profile",
+   "t_start": 20.143664000000005,
+   "t_enter": 20.143664000000005,
+   "output_end": 20.161707000000003,
+   "keystrokes": 93,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls -la /home/agentlab/. && ls -la /home/agentlab/app/",
+   "t_start": 37.106324,
+   "t_enter": 37.106324,
+   "output_end": 37.12667700000001,
+   "keystrokes": 54,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cat /home/agentlab/.bash_logout && cat /home/agentlab/.bashrc && cat /home/agentlab/.profile && cat /home/agentlab/.selected_editor && cat /home/agentlab/app/.env",
+   "t_start": 38.86322900000001,
+   "t_enter": 38.86322900000001,
+   "output_end": 38.88649100000002,
+   "keystrokes": 163,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls -la /home/agentlab/. && ls -la /home/agentlab/app/",
+   "t_start": 72.80175300000002,
+   "t_enter": 72.80175300000002,
+   "output_end": 72.82059000000001,
+   "keystrokes": 54,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

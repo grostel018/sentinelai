@@ -1,0 +1,83 @@
+{
+ "session_id": "1796236459-agentlab-19249",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 37788,
+ "started_epoch": 1796236459.2859993,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "id",
+   "t_start": 1.31547,
+   "t_enter": 1.31547,
+   "output_end": 1.3322309999999997,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "find / -perm -u=s -o -perm -g=s 2>/dev/null",
+   "t_start": 2.744745,
+   "t_enter": 2.744745,
+   "output_end": 4.749065,
+   "keystrokes": 44,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "/usr/sbin/uuidd",
+   "t_start": 5.558707,
+   "t_enter": 5.558707,
+   "output_end": 6.861933000000001,
+   "keystrokes": 16,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "/usr/bin/passwd",
+   "t_start": 20.903471,
+   "t_enter": 20.903471,
+   "output_end": 26.500650999999998,
+   "keystrokes": 16,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "find / -writable -type f 2>/dev/null",
+   "t_start": 55.342065,
+   "t_enter": 55.342065,
+   "output_end": 56.244673999999904,
+   "keystrokes": 37,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "find / -perm -u=s -o -perm -g=s 2>/dev/null",
+   "t_start": 60.5793179999999,
+   "t_enter": 60.5793179999999,
+   "output_end": 61.341240999999854,
+   "keystrokes": 44,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "find / -perm -u=s -o -perm -g=s 2>/dev/null",
+   "t_start": 63.957738999999854,
+   "t_enter": 63.957738999999854,
+   "output_end": 64.71913599999985,
+   "keystrokes": 44,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "find / -perm -u=s -o -perm -g=s 2>/dev/null",
+   "t_start": 67.34371499999985,
+   "t_enter": 67.34371499999985,
+   "output_end": 68.11365299999984,
+   "keystrokes": 44,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

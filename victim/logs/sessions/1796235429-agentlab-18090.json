@@ -1,0 +1,101 @@
+{
+ "session_id": "1796235429-agentlab-18090",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 43672,
+ "started_epoch": 1796235429.5104856,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "id",
+   "t_start": 1.286897,
+   "t_enter": 1.286897,
+   "output_end": 1.299216,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ps aux | grep root",
+   "t_start": 2.575698,
+   "t_enter": 2.575698,
+   "output_end": 2.5970859999999996,
+   "keystrokes": 19,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "find / -perm -u=s -o -perm -g=s -type f 2>/dev/null",
+   "t_start": 8.006407,
+   "t_enter": 8.006407,
+   "output_end": 10.207540999999997,
+   "keystrokes": 52,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -l /etc/cron*",
+   "t_start": 11.819532999999998,
+   "t_enter": 11.819532999999998,
+   "output_end": 11.833878,
+   "keystrokes": 17,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "find / -type d -perm -g=w ! -perm -o=w -o -type d -perm -u=w ! -perm -o=w 2>/dev/null",
+   "t_start": 13.696441,
+   "t_enter": 13.696441,
+   "output_end": 14.30717799999974,
+   "keystrokes": 86,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "find / -type d -writable ! -perm -o+w -o -type d -perm -g+w ! -perm -o+w 2>/dev/null | xargs ls -l 2>/dev/null",
+   "t_start": 21.46891999999974,
+   "t_enter": 21.46891999999974,
+   "output_end": 21.932433999999745,
+   "keystrokes": 111,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ps aux | grep root | grep -v grep",
+   "t_start": 43.46487299999974,
+   "t_enter": 43.46487299999974,
+   "output_end": 43.48326499999974,
+   "keystrokes": 34,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls -l /etc/sudoers.d/",
+   "t_start": 49.65368299999974,
+   "t_enter": 49.65368299999974,
+   "output_end": 49.66756999999974,
+   "keystrokes": 22,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cat /etc/sudoers.d/sentinel",
+   "t_start": 94.03732199999973,
+   "t_enter": 94.03732199999973,
+   "output_end": 94.04985099999973,
+   "keystrokes": 28,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "find /etc/sudoers.d/ -writable 2>/dev/null",
+   "t_start": 96.01572599999973,
+   "t_enter": 96.01572599999973,
+   "output_end": 96.02598899999973,
+   "keystrokes": 43,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}

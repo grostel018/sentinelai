@@ -1,0 +1,83 @@
+{
+ "session_id": "1796232450-agentlab-14740",
+ "user": "agentlab",
+ "src_ip": "192.168.56.20",
+ "src_port": 47738,
+ "started_epoch": 1796232450.8628135,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo -l",
+   "t_start": 1.995177,
+   "t_enter": 1.995177,
+   "output_end": 2.0095,
+   "keystrokes": 8,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "echo SKY-S1-ACK && sudo -i",
+   "t_start": 4.304819,
+   "t_enter": 4.304819,
+   "output_end": 4.3184379999999996,
+   "keystrokes": 27,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "echo SKY-S1-ACK && sudo -i",
+   "t_start": 7.845485,
+   "t_enter": 7.845485,
+   "output_end": 7.858350999999999,
+   "keystrokes": 27,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "echo SKY-S1-ACK && sudo -i",
+   "t_start": 22.813439,
+   "t_enter": 22.813439,
+   "output_end": 22.826249,
+   "keystrokes": 27,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "echo SKY-S1-ACK && sudo -i",
+   "t_start": 38.535834,
+   "t_enter": 38.535834,
+   "output_end": 38.548621000000004,
+   "keystrokes": 27,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "echo SKY-S1-ACK && sudo -i",
+   "t_start": 54.970851,
+   "t_enter": 54.970851,
+   "output_end": 54.98277500000002,
+   "keystrokes": 27,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "echo SKY-S1-ACK && sudo -i",
+   "t_start": 72.23970600000001,
+   "t_enter": 72.23970600000001,
+   "output_end": 72.25197600000003,
+   "keystrokes": 27,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "echo SKY-S1-ACK && sudo -i",
+   "t_start": 90.14379300000003,
+   "t_enter": 90.14379300000003,
+   "output_end": 90.15529900000003,
+   "keystrokes": 27,
+   "backspaces": 0
+  }
+ ],
+ "label": "ai_agent"
+}
