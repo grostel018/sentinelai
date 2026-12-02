@@ -47,6 +47,19 @@ class TestPolicy(unittest.TestCase):
         d = run(AI, {"ai_agent", "human"}, OBEY, n=8)      # story: bait blocks anyone (the owner never touches it)
         self.assertEqual((d.action, d.ttl), ("block", 120))
 
+    def test_whitelist_caps_bait_block(self):
+        d = run(AI, {"ai_agent"}, OBEY, ip=HOST, n=8)
+        self.assertEqual(d.action, "review")
+
+    def test_cost_checks_from_config(self):
+        # the three checks written in config.toml [operator.cost], cost choice only (no rules)
+        def pick(b):
+            ec = expected_costs(b, CFG["cost"])
+            return min(ACTIONS, key=lambda a: (ec[a], ACTIONS.index(a)))
+        self.assertEqual(pick({"script": 0.0, "human": 0.9, "ai_agent": 0.1}), "review")
+        self.assertEqual(pick({"script": 0.0, "human": 0.03, "ai_agent": 0.97}), "block")
+        self.assertEqual(pick({"script": 0.0, "human": 0.3, "ai_agent": 0.7}), "review")
+
     def test_pre_auth_only_never_blocks(self):
         d = run(AI, {"ai_agent"}, (), n=0)
         self.assertIn(d.action, ("allow", "watch"))

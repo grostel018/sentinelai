@@ -23,6 +23,19 @@ MODEL = os.path.join(HERE, "data", "operator_model_fixture.json")
 with open(os.path.join(HERE, "..", "config.toml"), "rb") as f:
     OP_CFG = tomllib.load(f)["operator"]
 WL = {"192.168.56.1"}
+REC = os.path.join(HERE, "data", "rec")
+TYPED_USER = "intruder"
+
+
+def write_typed(dirpath, ip, start=1_796_300_000.0):
+    """The real typed session typed-4cmds (ls /etc | head -3, whoami, echo hello, exit) as a pty recording."""
+    base = os.path.join(dirpath, "typed")
+    for ext in (".in", ".out", ".tm"):
+        shutil.copyfile(os.path.join(REC, "typed-4cmds" + ext), base + ext)
+    with open(base + ".meta.json", "w", encoding="utf-8") as f:
+        json.dump({"session_id": "typed", "user": TYPED_USER, "src_ip": ip, "src_port": 40000,
+                   "started_epoch": start, "mode": "pty"}, f)
+    return start
 
 
 class FakeRun:
@@ -100,6 +113,14 @@ class TestFollower(Base):
             acted = self.follower().poll()
             self.assertNotIn("block", [d.action for _, d in acted])
             self.assertEqual(self.run.blocked, {})
+
+    def test_typed_session_from_foreign_ip_not_blocked(self):
+        # A1 (self-review audit 1): this real typed session from a non-whitelisted address was blocked 120 s
+        start = write_typed(self.dir, "192.168.56.30")
+        self.now[0] = start + 60
+        acted = self.follower().poll()
+        self.assertNotIn("block", [d.action for _, d in acted])
+        self.assertEqual(self.run.blocked, {})
 
     def test_follower_acts_once(self):
         s = write_recording(self.dir, AI)
