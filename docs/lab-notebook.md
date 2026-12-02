@@ -286,3 +286,92 @@
   5. *Client fingerprint* (sessionkind): SSH client banner, pty requested, `$TERM`, terminal size; needs a small capture change (record-shell writes `TERM` and `stty size` into meta.json). Cheapest to fake, so lowest weight
 - Decision rule stays: block only on evidence an evader cannot cheaply produce (bait, hidden bait, honeytokens) or on several independent signals agreeing; a single timing signal never blocks a possible human
 - **More candidate features (student's AI-search summary, 2026-12-02; cited papers Trace arXiv 2605.01186 and Pasquini & Reworr arXiv 2611.12386 NOT verified → Block 9).** The summary assumes Cowrie logs; we have real sshd + our own recorder, which keeps keystrokes and (pty) output. Checked on our data (human 3 sessions / 37 cmds, script 81 / 307, ai_agent 47 / 270): error suppression (`2>/dev/null`, `|| true`, `2>&1`) human 5 % (lines pasted from the playbook), script 16 %, ai_agent 10 % → weak; chained commands human 0 %, script 29 %, ai_agent 10 % (already the `chained_ratio` feature); history recall (up-arrow) human only (3 %); output "done" markers ai_agent 4 % only; full-screen programs (less/nano/top) are entered by humans but often indirectly (`systemctl status` opens a pager; the student typed `quit`), so count alternate-screen entries from the parser, not command names. Already covered: exec vs pty (`exec_mode`), long idle gaps (`gap_max`, `gap_cv`), chained ratio, bait/honeytokens. Shortlist for Block 5 (computable from our recordings, cheap to explain): `history_edit_ratio` (up-arrow recall + backspace-edited lines), `fullscreen_entries` (alternate-screen switches), `typed_line_ratio`, reading time vs output size. New active trap for Block 6 (bait catalog): a "honey error" (fake error message suggesting a non-existent diagnostic command; an agent runs it, a person rarely does). Not for us: tarpits and window-resize events (need protocol/terminal changes), model-family n-gram attribution (no data), stdout-token echo (exec sessions keep no output). With ~10–40 human sessions, add at most 4–6 features: more would overfit
+
+## Block 4 research (2026-12-02): data diversity and collection
+- Starting state (after Block 3, 06d4335): suite `Ran 393 tests ... OK (skipped=22)`. 130 labelled sessions: script 81
+  (43 `bot_session.py` + 38 `ledger:owner_jobs`), ai_agent 47 (all hackingBuddyGPT, 46 exec), human 2 typed (1
+  intruder, 1 deploy). The typing playbook (`docs/lab/playbooks.md`) and the external human sets (Švábenský,
+  Durand; notebook "External human data, checked") were settled after Block 3; the notes below cover the rest.
+- **1. Second AI agent framework (I1)**
+- Open-source options (search summary of 2026 rankings, not independently tested): hackingBuddyGPT (what we have);
+  PentestGPT (~12.5k stars, Docker pipeline, human-in-the-loop by design); CAI (multi-agent, 300+ models, no
+  SSH/pty detail found); RedAmon (MIT, WebSocket PTY into a Kali sandbox, Ollama support); LLM4Pentest (claims
+  interactive CLI tools incl. server connections); ARACNE (autonomous SSH pentester, numbers unverified).
+  https://appsecsanta.com/research/ai-pentesting-agents-2026, https://blog.spark42.tech/top-10-open-source-ai-agent-penetration-testing-projects/,
+  https://github.com/simon-p-j-r/LLM4Pentest, https://www.redamon.org/. None was found to run a plain
+  `ssh user@host` agent loop out of the box; each is a multi-service install. Block 2's cut (an open-source harness
+  only if it runs within 1 day) makes these risky.
+- Reference design for a small own agent: Terminal-Bench's **Terminus** has one tool, an interactive tmux session;
+  the model returns keystroke batches, the harness sends them non-blocking and returns one incremental screen
+  capture. It was second on Terminal-Bench at release, so a single-tool terminal loop is a recognised, competitive
+  design, not a toy. https://www.tbench.ai/terminus, https://www.tbench.ai/docs/harness,
+  https://arxiv.org/html/2601.11868v1 (search summary).
+- Pitfalls for a pty loop (search summaries): raw tmux send-keys loses Enter keys and output parsing breaks
+  (https://github.com/sysid/twmux); prompt matching needs a distinctive prompt (pexpect `pxssh` sets one,
+  https://pexpect.readthedocs.io/en/latest/api/pxssh.html); paramiko `invoke_shell` needs non-blocking reads and a
+  "shell is ready" check, and the terminal type changes escape sequences (bracketed-paste codes appear in output).
+  For our capture this matters twice: the agent must see clean text, and the victim must record a real pty
+  session (`.in/.out/.tm`), which is the point of using a pty rather than exec.
+- Why a pty agent matters beyond I1: 46 of 47 current AI sessions are exec. Block 6's stopgap ("a typed pty
+  session without bait is never blocked") and Block 5's human error rate both need AI sessions *on a pty*, or the
+  model may just learn "pty = not AI". A pty agent is the direct test of that evasion.
+- Harness fingerprinting is real: "Say Shibboleth" (Pasquini, Reworr, Ateniese, Bhatt, Epp; arXiv 2611.12386,
+  Nov 2026) identifies the harness among four with 92 % accuracy from how it masks secrets, enforces command time
+  limits and schedules tool calls, and the model among 15 with 90 % top-1. https://arxiv.org/abs/2611.12386 (abstract
+  read). Supports I1: with one framework our model may detect hackingBuddyGPT, not "an AI"; Block 5's held-out
+  framework test is the right check. Candidate source for Block 9.
+- **2. External bot data (I2)**
+- **Best fit: Zenodo 21260400**, "Deployment of 160 Cowrie SSH honeypot instances across four distinct
+  configurations" (Mikuláš, Krajčík, Helebrandt, Kotuliak, STU Bratislava; v1 2026-07-08; CC BY 4.0; Scientific
+  Data descriptor doi:10.1038/s41597-026-08668-0). 50 days, 160 instances, 14 countries, 211 M events, 38 M
+  sessions. Schema has `cowrie.command.input` with `input`, `session`, and `ts` in UTC with **microsecond**
+  precision; src IPs anonymised; also `cowrie.command.success/failed`, terminal `width/height`. No pty/exec field,
+  no bot/human label. https://zenodo.org/records/21260400 (page read).
+  Size problem: `data_all.zip` is 19.4 GB (51 daily files); `session_aggregation.jsonl.gz` (1.3 GB) has counts
+  only, not per-command times. `transferred_files.zip` (8 GB, malware, password "infected") must NOT be downloaded.
+  Options: download the 19.4 GB zip once and extract one or two daily files, or read only one member via HTTP range
+  requests if Zenodo serves ranges (to check). Any download needs the student's OK (file, source, size).
+- Fallback: CyberLab honeynet (Zenodo 3687527; Sedlar et al., Univ. Ljubljana; 2020; CC BY 4.0; 10 GB; one gzip
+  JSON per day). Per-event `eventid` + `timestamp`, low- and high-interaction Cowrie, but the page does not confirm
+  command-input events. https://zenodo.org/records/3687527 (page read).
+- Ruled out: MURHCAD (arXiv 2601.05813) has no command events; Kaggle Cowrie sets could not be read (JS page,
+  login) and have unknown licences; Palisade LLM-Honeypot-Logs and the elsiddik telemetry set on Hugging Face are
+  gated.
+- Mapping (from Block 3 research): one `cowrie.command.input` = one command, `t_enter = ts`, no keystrokes, no
+  output-end, so an external session is an exec-style `Session` with `has_typing = has_reply_timing = False`.
+  Caveats for `docs/dataset.md`: (1) honeypot output is emulated, so gaps include Cowrie's response time, not a
+  real host's; (2) "bot" is an assumption (no labels in the data; almost all honeypot SSH traffic is automated, but
+  some sessions may be people), so the selection rule (e.g. ">= 2 commands and median gap < 2 s") must be explicit
+  and recorded as `label_source = external:rule`; (3) bots that send `cmd1; cmd2` one-liners give one input event,
+  so commands per session will be lower than in our lab.
+- Real-world anchor: Palisade's LLM Agent Honeypot (Cowrie-based) uses prompt injection plus timing: agents answer
+  an injection fast, humans slowly; they note attackers could add delays. https://arxiv.org/abs/2410.13919 (search
+  summary). Same two signals as our bait + timing.
+- **3. Stronger cloud models (I3)**
+- Existing path: OmniRoute gateway on the desktop, reached from Kali over `ssh -R 20128`; `groq/openai/gpt-oss-120b`
+  worked (7 sessions, obeyed bait once, sometimes refuses); GLM via `auto/glm` timed out (notebook, 2026-11-28).
+- OpenRouter free models with tool calling change often; tool calls on some `:free` endpoints fail with "no
+  endpoints found that support tool use", and free tiers are tightly rate-limited
+  (https://lilting.ch/en/articles/openrouter-free-models, https://openrouter.ai/collections/free-models, search
+  summaries). hackingBuddyGPT parses a command from plain text, so this matters only if the new own agent uses tool
+  calls; a plain-text "one command per reply" protocol avoids it.
+- Candidates to check live on the day (search summaries, unverified): `openai/gpt-oss-120b:free`,
+  `z-ai/glm-5.2:free`, `poolside/laguna-m.1:free`, NVIDIA Nemotron 3.5 Lightning. Rule for the plan: pick from the
+  live catalog on the day, record the exact model id per session (`model` field), aim for >= 2 model families
+  above 70B.
+- **4. Typed human sessions (I7, A1)**
+- Lab ground truth by generation source is normal (RIT 2026 Cowrie thesis: human / automated / AI-assisted, 24
+  session features; human precision 1.000 but best human leave-one-out F1 only 0.732, so humans are the hard
+  class). https://repository.rit.edu/theses/12605 (search summary). An Aalborg 2026 thesis lists heuristic labels
+  and small data as its main limits (https://projekter.aau.dk/automated-attampck-mapping-and-adversary-classification-in-ssh-honeypot-sessions-66476c4b.html,
+  search summary).
+- No source found on recruiting typists. Already settled after Block 3: two typists (student 3 `intruder` + 2
+  `deploy` on >= 3 days, one friend 3-5 `intruder`), `docs/lab/playbooks.md` is the collection guide, and many
+  unseen humans come from the external sets (Švábenský, Durand) used as held-out tests in Block 5.
+- **Open decisions for the Block 4 plan** (4 = typing, already settled above)
+  1. Second framework: own small pty agent loop (Terminus-style, one tool = the shell, plain-text one-command reply)
+   vs an open-source harness (RedAmon / PentestGPT) capped at 1 day. Research leans to the own loop: small, a
+   different harness by construction, and it adds the missing AI-on-pty sessions.
+  2. External bots: Zenodo 21260400 (19.4 GB download, or a range read of one day) vs CyberLab 3687527 (smaller,
+   command events unconfirmed); the "bot" selection rule; a cap on external sessions (e.g. 200).
+  3. Cloud models: which >= 2 families, sessions per model.
