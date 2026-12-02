@@ -126,5 +126,30 @@ class TestSplits(unittest.TestCase):
                          "agent:groq/openai/gpt-oss-120b")
 
 
+@unittest.skipUnless(HAVE_SKLEARN, "sklearn not installed (expected on the victim)")
+class TestTrainingSet(unittest.TestCase):
+    def test_external_dir_not_in_training(self):
+        # Block 4: external sets live in logs/external/<name>/ and must never reach training unless Block 5 adds them
+        import shutil
+        import tempfile
+        from bait import load_catalog
+        from external_data import to_sessions, write_external
+        from label_sessions import write_labelled
+        from sessions import Command, Session
+        tmp = tempfile.mkdtemp()
+        try:
+            lab = os.path.join(tmp, "sessions")
+            cmds = tuple(Command(i, "id", float(i), float(i), i + 0.1, 0, 0) for i in range(3))
+            s = Session("lab1", "testuser", "192.168.56.20", 5000, 1000.0, "exec", cmds)
+            write_labelled([{"session": s, "label": "script", "label_source": "ledger", "source": "lab", "run_id": "r"}], lab)
+            write_external("x", "script", to_sessions("u", [(0.0, "id"), (1.0, "ls")], "x"),
+                           os.path.join(lab, "..", "external", "x"))
+            write_external("y", "script", to_sessions("v", [(0.0, "id"), (1.0, "ls")], "y"), os.path.join(lab, "external"))
+            rows = ot.load_dataset(lab, [], load_catalog())
+            self.assertEqual([r["session_id"] for r in rows], ["lab1"])
+        finally:
+            shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main()
