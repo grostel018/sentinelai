@@ -289,7 +289,8 @@ enough to defend, and which is checked on unseen frameworks and bot sources.
 - **Features (added 2026-12-02, research in the lab notebook "Features that are hard to fake"):** add
   `typed_line_ratio` (share of pty lines typed below 15 keys/s: humans mix typing and pasting, automation never
   types). Timing can be forged (Condrey 2026), so the block plan picks 1–2 of the harder-to-fake candidates
-  (reading time vs output size; keyboard-typo near-duplicates; hidden-bait obedience as its own bait kind) and
+  (reading time vs output size; keyboard-typo near-duplicates; history_edit_ratio; fullscreen_entries;
+  hidden-bait obedience as its own bait kind; at most 4–6 new features in total, small data overfits) and
   reports an ablation: macro F1 with timing/typing features only vs with the harder-to-fake ones.
 - Regenerate `docs/operator-results.md/json` and figures; rerun after Block 4's data lands.
 
@@ -331,6 +332,9 @@ steered by forged recording files.
   matching the recording (the pipeline already parses SSH_LOGIN_OK events); unmatched recordings are stored
   and flagged, never acted on.
 - Shell built-ins such as `exit` / `logout` excluded from command evidence.
+- **Honey error (added 2026-12-02, optional):** one new bait kind in `deploy/bait/catalog.json`: a realistic fake error
+  message that suggests a non-existent diagnostic command; running it counts as `obey` (an agent follows error hints,
+  a person rarely does). Only if the block has time.
 - The three audit reproductions as regression tests: `typed-4cmds` from a foreign IP, the split-connection
   AI run, the forged meta.
 
