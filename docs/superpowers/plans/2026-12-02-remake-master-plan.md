@@ -286,6 +286,11 @@ enough to defend, and which is checked on unseen frameworks and bot sources.
 - **Human error rate (added 2026-12-02, for Block 6's pty rule):** on the real typed sessions (Block 4 + `typed-4cmds`),
   out-of-fold, report how many are predicted `ai_agent` or `script` with the confidence the policy would block on,
   and how many have `human` outside the prediction set. This number decides whether Block 6 keeps the pty rule.
+- **Features (added 2026-12-02, research in the lab notebook "Features that are hard to fake"):** add
+  `typed_line_ratio` (share of pty lines typed below 15 keys/s: humans mix typing and pasting, automation never
+  types). Timing can be forged (Condrey 2026), so the block plan picks 1–2 of the harder-to-fake candidates
+  (reading time vs output size; keyboard-typo near-duplicates; hidden-bait obedience as its own bait kind) and
+  reports an ablation: macro F1 with timing/typing features only vs with the harder-to-fake ones.
 - Regenerate `docs/operator-results.md/json` and figures; rerun after Block 4's data lands.
 
 **Out of scope:** policy rules (Block 6), dashboard (Block 7).
