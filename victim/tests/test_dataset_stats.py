@@ -6,8 +6,8 @@ import unittest
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
-from dataset_stats import (MIN_HUMAN_DAYS, MIN_OWNER_HUMAN, TARGETS, compute, label_sources, load_labelled, main,
-                           render)
+from dataset_stats import (LIMITS, MIN_HUMAN_DAYS, MIN_OWNER_HUMAN, TARGETS, check_targets, compute, label_sources,
+                           load_external, load_labelled, load_rows, main, render)
 from label_sessions import write_labelled
 from sessions import CLASSES, Command, Session
 
@@ -55,8 +55,8 @@ class TestStats(unittest.TestCase):
 
     def test_targets_three_classes(self):
         self.assertEqual(set(TARGETS), set(CLASSES))
-        self.assertEqual(TARGETS, {"script": (40, None), "human": (20, None), "ai_agent": (30, None)})
-        self.assertEqual((MIN_HUMAN_DAYS, MIN_OWNER_HUMAN), (3, 5))
+        self.assertEqual(TARGETS, {"script": (40, None), "human": (12, None), "ai_agent": (75, None)})   # Block 4
+        self.assertEqual((MIN_HUMAN_DAYS, MIN_OWNER_HUMAN), (3, 3))
 
     def test_by_user_and_label_source(self):
         ss = [sess("o1", "human", 1_800_000_000.0, [0.0, 1.0], user="deploy", mode="pty"),
@@ -78,8 +78,8 @@ class TestStats(unittest.TestCase):
         md = render(st, figure=None)
         self.assertIn("| intruder | 0 | 2 | 0 |", md)
         self.assertIn("Label source: account 2, ledger 1, ledger:owner_jobs 1", md)
-        self.assertIn("human: 3 typed sessions (deploy 1, intruder 2) on 2 day(s); target 20+ on ≥ 3 days, "
-                      "≥ 5 from deploy", md)
+        self.assertIn("human: 3 typed sessions (deploy 1, intruder 2) on 2 day(s); target 12+ on ≥ 3 days, "
+                      "≥ 3 from deploy", md)
 
     def test_missing_labels_csv_is_a_clean_error(self):
         tmp = tempfile.mkdtemp()
@@ -102,3 +102,105 @@ class TestStats(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+T0 = 1_800_000_000.0
+
+
+def meta(framework="", model="", typist=""):
+    return {"framework": framework, "model": model, "typist": typist}
+
+
+def full_set():
+    """A set that meets every Block 4 target (checked by test_all_met_returns_empty)."""
+    ss, m = [], {}
+    def add(s, **kw):
+        ss.append(s)
+        m[s.session_id] = meta(**kw)
+    for i in range(40):
+        add(sess(f"s{i}", "script", T0, [0.0, 1.0], user="testuser"))
+    for i in range(12):
+        user = "deploy" if i < 3 else "intruder"
+        add(sess(f"h{i}", "human", T0 + (i % 3) * DAY, [0.0, 5.0], user=user, mode="pty"), typist="t1" if i < 8 else "t2")
+    plan = ([("hackingbuddygpt", "qwen2.5-coder:7b")] * 40 + [("hackingbuddygpt", "groq/openai/gpt-oss-120b")] * 6
+            + [("hackingbuddygpt", "openrouter/nvidia/nemotron")] * 5
+            + [("mini-swe-agent", "qwen2.5-coder:7b")] * 8 + [("mini-swe-agent", "groq/openai/gpt-oss-120b")] * 8
+            + [("mini-swe-agent", "openrouter/nvidia/nemotron")] * 8)
+    for i, (fw, model) in enumerate(plan):
+        add(sess(f"a{i}", "ai_agent", T0, [0.0, 1.0], user="agentlab", mode="pty" if fw == "mini-swe-agent" else "exec"),
+            framework=fw, model=model)
+    external = [{"name": "cowrie_zenodo21260400", "label": "script", "sessions": 300, "commands": 900, "licence": "CC BY 4.0"},
+                {"name": "durand_ctf", "label": "human", "sessions": 839, "commands": 5000, "licence": "CC0-1.0"},
+                {"name": "svabensky", "label": "human", "sessions": 352, "commands": 16000, "licence": "CC BY 4.0"}]
+    return ss, m, external
+
+
+class TestBlock4Targets(unittest.TestCase):
+    def st(self, ss=None, m=None, ext=None):
+        a, b, c = full_set()
+        return compute(a if ss is None else ss, meta=b if m is None else m, external=c if ext is None else ext)
+
+    def test_all_met_returns_empty(self):
+        self.assertEqual(check_targets(self.st()), [])
+
+    def test_targets_need_two_frameworks(self):
+        ss, m, ext = full_set()
+        keep = [s for s in ss if m[s.session_id]["framework"] != "mini-swe-agent"]
+        msgs = check_targets(compute(keep, meta=m, external=ext))
+        self.assertTrue(any("framework" in x for x in msgs), msgs)
+
+    def test_targets_need_crossed_models(self):
+        ss, m, ext = full_set()
+        keep = [s for s in ss if m[s.session_id]["model"] != "openrouter/nvidia/nemotron"
+                or m[s.session_id]["framework"] == "mini-swe-agent"]     # nemotron now only in one framework
+        msgs = check_targets(compute(keep, meta=m, external=ext))
+        self.assertTrue(any("both frameworks" in x for x in msgs), msgs)
+
+    def test_targets_need_two_typists(self):
+        ss, m, ext = full_set()
+        m = {k: dict(v, typist="t1" if v["typist"] else "") for k, v in m.items()}
+        msgs = check_targets(compute(ss, meta=m, external=ext))
+        self.assertTrue(any("typist" in x for x in msgs), msgs)
+
+    def test_targets_need_external_bots(self):
+        ss, m, ext = full_set()
+        msgs = check_targets(compute(ss, meta=m, external=[e for e in ext if e["label"] != "script"]))
+        self.assertTrue(any("external bot" in x for x in msgs), msgs)
+
+    def test_render_has_new_sections_and_limits(self):
+        md = render(self.st(), figure=None)
+        for head in ("## Frameworks and models", "## Typists", "## External data (held out)", "## Limits"):
+            self.assertIn(head, md)
+        for sentence in LIMITS:
+            self.assertIn(sentence, md)
+        self.assertIn("| mini-swe-agent | openrouter/nvidia/nemotron | 8 | 8 | 0 |", md)
+        self.assertIn("| durand_ctf | human | 839 | 5000 | CC0-1.0 |", md)
+
+    def test_load_rows_and_external(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            s = sess("x1", "ai_agent", T0, [0.0, 1.0], user="agentlab")
+            write_labelled([{"session": s, "label": "ai_agent", "label_source": "account", "source": "lab", "run_id": "r",
+                             "framework": "mini-swe-agent", "model": "m", "typist": ""}], os.path.join(tmp, "lab"))
+            self.assertEqual(load_rows(os.path.join(tmp, "lab"))["x1"]["framework"], "mini-swe-agent")
+            ext = os.path.join(tmp, "external", "durand_ctf")
+            write_labelled([{"session": sess("d1", "human", T0, [0.0, 1.0, 2.0]), "label": "human",
+                             "label_source": "external:durand_ctf", "source": "external", "run_id": ""}], ext)
+            with open(os.path.join(ext, "SOURCE.md"), "w", encoding="utf-8") as f:
+                f.write("- Source: x, licence **CC0-1.0**\n")
+            self.assertEqual(load_external(os.path.join(tmp, "external")),
+                             [{"name": "durand_ctf", "label": "human", "sessions": 1, "commands": 3, "licence": "CC0-1.0"}])
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_strict_exit_code(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            write_labelled([{"session": sess("a", "script", T0, [0.0, 1.0]), "label": "script",
+                             "label_source": "ledger", "source": "lab", "run_id": ""}], tmp)
+            out = os.path.join(tmp, "d.md")
+            self.assertEqual(main(["--sessions", tmp, "--out", out, "--external", os.path.join(tmp, "none")]), 0)
+            self.assertEqual(main(["--sessions", tmp, "--out", out, "--external", os.path.join(tmp, "none"), "--strict"]), 1)
+        finally:
+            shutil.rmtree(tmp)
+
