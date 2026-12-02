@@ -8,15 +8,16 @@ import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REQS = os.path.join(REPO, "requirements.txt")
+KALI_REQS = os.path.join(REPO, "attacker", "agent", "requirements-kali.txt")   # the agents' venv on Kali (Block 4)
 SCAN_DIRS = ("victim", "deploy", "attacker", "ml_study")
 IMPORT_TO_DIST = {"sklearn": "scikit-learn", "dotenv": "python-dotenv", "PIL": "pillow",
-                  "dateutil": "python-dateutil"}
+                  "dateutil": "python-dateutil", "yaml": "pyyaml", "minisweagent": "mini-swe-agent"}
 PIN = re.compile(r"^([A-Za-z0-9_.-]+)==(\S+)$")
 
 
-def read_pins():
+def read_pins(path=REQS):
     pins = {}
-    with open(REQS) as f:
+    with open(path) as f:
         for line in f:
             line = line.strip()
             if line and not line.startswith("#"):
@@ -72,8 +73,14 @@ class RequirementsTest(unittest.TestCase):
         for name, version in pins.items():
             self.assertIsNotNone(version, f"not pinned with ==: {name}")
 
+    def test_kali_file_every_line_pinned(self):
+        pins = read_pins(KALI_REQS)
+        self.assertIn("mini-swe-agent", pins)
+        for name, version in pins.items():
+            self.assertIsNotNone(version, f"not pinned with ==: {name}")
+
     def test_every_third_party_import_is_pinned(self):
-        pins = read_pins()
+        pins = {**read_pins(), **read_pins(KALI_REQS)}
         for mod, where in third_party_imports().items():
             dist = IMPORT_TO_DIST.get(mod, mod).lower()
             self.assertIn(dist, pins, f"{mod} (imported in {where}) has no pin in requirements.txt")

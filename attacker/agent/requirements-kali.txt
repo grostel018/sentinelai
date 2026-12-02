@@ -1,0 +1,5 @@
+# Kali agent venv for mini-swe-agent (Block 4): python3 -m venv ~/skynet-agent/mswea && ~/skynet-agent/mswea/bin/pip install -r requirements-kali.txt
+# Measured on Kali 2026-12-02 (Python 3.14.8). hackingBuddyGPT keeps its own install (run_agent.sh, ~/.local/bin/wintermute).
+mini-swe-agent==2.4.6
+paramiko==5.1.0
+pyyaml==6.0.4
