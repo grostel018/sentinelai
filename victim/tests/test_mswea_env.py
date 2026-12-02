@@ -50,6 +50,13 @@ class TestHelpers(unittest.TestCase):
     def test_strip_ansi(self):
         self.assertEqual(strip_ansi("\x1b[?2004h\x1b[01;32muser\x1b[0m$ "), "user$ ")
 
+    def test_strip_osc_3008_keeps_output(self):
+        # Ubuntu 26.04 wraps every command in OSC 3008 markers; a greedy pattern ate the output between two of them
+        raw = ("id\r\n\x1b[?2004l\r\x1b]3008;start=f9;user=agentlab;type=command;cwd=/home/agentlab\x1b\\"
+               "uid=1003(agentlab) gid=1003(agentlab)\r\n\x1b]3008;end=f9;exit=success\x1b\\"
+               "\x1b]3008;start=ba;type=shell\x1b\\\x1b[?2004h\x1b]0;agentlab@Rostelserver: ~\x07agentlab@Rostelserver:~$ ")
+        self.assertEqual(clean_output(raw, "id"), "uid=1003(agentlab) gid=1003(agentlab)")
+
     def test_output_done(self):
         self.assertTrue(output_done("x\r\n" + PROMPT, 0.0))
         self.assertTrue(output_done("[sudo] password for agentlab: ", mswea_env.QUIET_S))   # quiet after output

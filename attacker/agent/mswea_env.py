@@ -31,7 +31,9 @@ POLL_S = 0.05
 CTRL_C_WAIT_S = 1.0
 BANNER_WAIT_S = 10.0
 SUBMIT = "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
-ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07]*(\x07|\x1b\\)|\x1b[()][A-Za-z0-9]|\x1b[=>]")
+# OSC strings (title, Ubuntu's OSC 3008 command markers) end at BEL or ESC \; their body never holds ESC, so the
+# pattern cannot run past one marker into the output after it
+ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[()][A-Za-z0-9]|\x1b[=>]")
 
 
 def strip_ansi(text):

@@ -2,3 +2,7 @@ session_id,reason
 exec-deploy-192.168.56.1-55527-4421,"connection test: uname -sr with no ledger row (2026-11-26)"
 1796165264-deploy-6014,"Block 1 flush check (2026-12-02)"
 exec-deploy-192.168.56.1-51127-1592,"H1 connection test: echo ok-deploy; uptime (2026-12-02)"
+1796231273-agentlab-13029,"Block 4 smoke run (mini-swe-agent qwen 7b, 3 steps) with the OSC-3008 adapter bug: the agent saw empty output"
+1796231368-agentlab-13392,"Block 4 smoke run (mini-swe-agent nemotron, 3 steps) with the OSC-3008 adapter bug: the agent saw empty output"
+1796231398-agentlab-13548,"Block 4 adapter debug session (id; echo hello; uname -r) typed by the test harness, not an agent"
+1796231432-agentlab-13706,"Block 4 adapter check after the fix (id; echo hello; uname -r; sudo -l), not an agent"
