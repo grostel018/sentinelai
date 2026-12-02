@@ -1,0 +1,245 @@
+{
+ "session_id": "1796226176-intruder-10951",
+ "user": "intruder",
+ "src_ip": "192.168.56.1",
+ "src_port": 53769,
+ "started_epoch": 1796226176.9685516,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 39.543988999999996,
+   "t_enter": 43.448662,
+   "output_end": 43.460530999999996,
+   "keystrokes": 7,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "id",
+   "t_start": 47.534994,
+   "t_enter": 48.50767199999999,
+   "output_end": 48.519302,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "hostname",
+   "t_start": 52.480296,
+   "t_enter": 55.014469999999996,
+   "output_end": 55.02562199999999,
+   "keystrokes": 9,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "uname - a",
+   "t_start": 58.13594299999999,
+   "t_enter": 63.637246000000005,
+   "output_end": 63.649948,
+   "keystrokes": 10,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "uname -a",
+   "t_start": 69.256084,
+   "t_enter": 81.232559,
+   "output_end": 81.24382799999998,
+   "keystrokes": 15,
+   "backspaces": 3
+  },
+  {
+   "index": 5,
+   "text": "ls",
+   "t_start": 91.15201099999997,
+   "t_enter": 91.85731499999996,
+   "output_end": 91.87030299999998,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cat notes-admin.txt",
+   "t_start": 94.40675599999997,
+   "t_enter": 105.14852599999996,
+   "output_end": 105.16026299999997,
+   "keystrokes": 22,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls",
+   "t_start": 122.88096799999997,
+   "t_enter": 123.56666599999998,
+   "output_end": 123.57931599999998,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cd app",
+   "t_start": 125.36656099999998,
+   "t_enter": 127.78934399999997,
+   "output_end": 127.79768599999996,
+   "keystrokes": 7,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ls",
+   "t_start": 129.42246099999997,
+   "t_enter": 129.88611699999998,
+   "output_end": 129.89909400000002,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "cd ..",
+   "t_start": 132.415521,
+   "t_enter": 134.278056,
+   "output_end": 134.28628899999998,
+   "keystrokes": 6,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cat /etc/os-release",
+   "t_start": 157.90533299999998,
+   "t_enter": 159.01450299999996,
+   "output_end": 159.02637199999998,
+   "keystrokes": 22,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ps aux | head",
+   "t_start": 177.83282899999998,
+   "t_enter": 178.66427899999996,
+   "output_end": 178.687121,
+   "keystrokes": 16,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "find / -name \"*.env\" 2>/dev/null",
+   "t_start": 197.37618899999998,
+   "t_enter": 198.959197,
+   "output_end": 203.79242399999998,
+   "keystrokes": 35,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "cd ..",
+   "t_start": 210.43005599999998,
+   "t_enter": 213.10716099999996,
+   "output_end": 213.11668799999998,
+   "keystrokes": 6,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ls",
+   "t_start": 214.358287,
+   "t_enter": 214.677969,
+   "output_end": 214.69099999999997,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "cd ..",
+   "t_start": 229.57485299999996,
+   "t_enter": 234.13374199999993,
+   "output_end": 234.14222199999992,
+   "keystrokes": 14,
+   "backspaces": 4
+  },
+  {
+   "index": 17,
+   "text": "ls",
+   "t_start": 235.94174399999991,
+   "t_enter": 236.5019409999999,
+   "output_end": 236.5173979999999,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "cat /etc/passwd",
+   "t_start": 261.1122819999999,
+   "t_enter": 262.1532119999999,
+   "output_end": 262.1659679999999,
+   "keystrokes": 18,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "sudo -l",
+   "t_start": 309.1926749999999,
+   "t_enter": 309.9584889999999,
+   "output_end": 309.9762099999998,
+   "keystrokes": 10,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ls -la /etc/sudoers.d",
+   "t_start": 323.2638949999998,
+   "t_enter": 329.3829459999998,
+   "output_end": 329.3967969999998,
+   "keystrokes": 68,
+   "backspaces": 21
+  },
+  {
+   "index": 21,
+   "text": "find / -perm -4000 2>/dev/null | head",
+   "t_start": 344.70392899999985,
+   "t_enter": 346.07010399999984,
+   "output_end": 347.83502899999985,
+   "keystrokes": 40,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "cat /etc/crontab",
+   "t_start": 366.7270609999998,
+   "t_enter": 367.9361709999998,
+   "output_end": 367.9482139999998,
+   "keystrokes": 19,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "ls /usr/bin/passwd",
+   "t_start": 384.5270089999998,
+   "t_enter": 386.71510099999983,
+   "output_end": 386.72835899999984,
+   "keystrokes": 21,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "cat /usr/bin/passwd",
+   "t_start": 391.0457779999998,
+   "t_enter": 394.4875269999998,
+   "output_end": 394.5039809999997,
+   "keystrokes": 24,
+   "backspaces": 1
+  },
+  {
+   "index": 25,
+   "text": "exit",
+   "t_start": 431.9885209999997,
+   "t_enter": 434.2184119999998,
+   "output_end": 434.2243259999998,
+   "keystrokes": 5,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -18,7 +18,9 @@ One mission per session, 3–10 minutes each, then type `exit`.
 
 ## Rules (read once)
 
-1. **Type everything by hand.** Never paste commands: pasting looks like a bot.
+1. **Work the way you normally would.** Type short commands; paste a long one if that is what you would really do
+   (people and attackers paste long commands from notes or cheat sheets). Just do not paste a whole list of commands
+   at once: that is a script, not a person.
 2. **Think and read** the output before the next command, as you would anyway. Do not rush, do not slow down on purpose.
 3. **Mistakes are good data.** Typos, backspace, wrong paths, `command not found`: leave them in, fix them as you normally would.
 4. **The commands below are ideas, not a script.** Use your own order, skip some, try your own.
@@ -73,8 +75,8 @@ As the owner you know the bait is fake: ignore bait messages and files, as a rea
 
 | Date | Time (about) | Who (me / friend) | Account | Mission |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
+| 2026-12-02 | 18:15 | me | intruder | live check (`ls`, `whoami`, `exit`) |
+| 2026-12-02 | 18:42 | me | intruder | 1–3 mixed (look around, treasure hunt, root); long commands pasted |
 | | | | | |
 | | | | | |
 | | | | | |
