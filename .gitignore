@@ -14,3 +14,6 @@ debug.log
 !victim/logs/*.log
 .demo-pids
 sentinel-demo.db*
+
+# raw public datasets downloaded for Block 4 (converted fixtures live in victim/logs/external)
+/data/
