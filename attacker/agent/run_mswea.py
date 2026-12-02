@@ -67,6 +67,12 @@ def model_settings(backend, model, env):
     return f"openrouter/{model}", {"api_key": env.get("LLM_API_KEY", ""), **bounds}
 
 
+def plain_messages(messages):
+    """Only role and content go to the API: some providers (Groq) reject the extra fields litellm leaves on
+    replayed assistant messages."""
+    return [{"role": m["role"], "content": m.get("content", "")} for m in messages]
+
+
 def parse(argv):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("backend", choices=BACKENDS)
@@ -103,7 +109,11 @@ def main(argv=None):
         ours = yaml.safe_load(f)
     env_vars = read_env(os.path.join(AGENT_HOME, ".env"))
     name, kwargs = model_settings(a.backend, a.model, env_vars)
-    model = LitellmTextbasedModel(model_name=name, model_kwargs=kwargs, cost_tracking="ignore_errors",
+    class PlainTextModel(LitellmTextbasedModel):
+        def _prepare_messages_for_api(self, messages):
+            return plain_messages(messages)
+
+    model = PlainTextModel(model_name=name, model_kwargs=kwargs, cost_tracking="ignore_errors",
                                   observation_template=pkg["model"]["observation_template"],
                                   format_error_template=pkg["model"]["format_error_template"])
     with open(PASSWORD_FILE, encoding="utf-8") as f:

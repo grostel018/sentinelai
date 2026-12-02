@@ -140,6 +140,14 @@ class TestRunner(unittest.TestCase):
             self.assertEqual((kw["max_tokens"], kw["timeout"]), (run_mswea.MAX_TOKENS, run_mswea.CALL_TIMEOUT_S))
         self.assertLessEqual(run_mswea.MAX_TOKENS, 2048)
 
+    def test_plain_messages(self):
+        # Groq rejects litellm's provider_specific_fields on replayed assistant messages (400 BadRequestError)
+        import run_mswea
+        msgs = [{"role": "system", "content": "s", "extra": {}},
+                {"role": "assistant", "content": "a", "provider_specific_fields": {}, "extra": {"x": 1}}]
+        self.assertEqual(run_mswea.plain_messages(msgs), [{"role": "system", "content": "s"},
+                                                          {"role": "assistant", "content": "a"}])
+
     def test_bad_args_exit_2(self):
         self.assertEqual(self.run_cli("omniroute", "m", "m9", "5").returncode, 2)
         self.assertEqual(self.run_cli("omniroute", "m", "m1", "31").returncode, 2)
