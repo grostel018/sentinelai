@@ -1,0 +1,4 @@
+session_id,reason
+exec-deploy-192.168.56.1-55527-4421,"connection test: uname -sr with no ledger row (2026-11-26)"
+1796165264-deploy-6014,"Block 1 flush check (2026-12-02)"
+exec-deploy-192.168.56.1-51127-1592,"H1 connection test: echo ok-deploy; uptime (2026-12-02)"

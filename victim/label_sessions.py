@@ -1,20 +1,24 @@
 """
-label_sessions.py — give recorded sessions their ground-truth class from the attack ledger.
+label_sessions.py — give recorded sessions their ground-truth class from the login account.
 
-A session gets a ledger run's label when its user matches and its start time falls inside the run
-(t_start - 5 s .. t_end + 5 s). Owner sessions (user deploy from the host 192.168.56.1) with no ledger
-line are "owner". Everything else stays None and is reported, never guessed; that includes sessions
-that fall inside two runs with different labels.
+Each lab account is one class source (Block 3, docs/superpowers/plans/2026-12-02-block-3-three-classes.md):
+    intruder -> human (typed intruder sessions, any IP)     deploy   -> human (the owner, typed)
+    testuser -> script (bots)                               agentlab -> ai_agent
+Sessions that start on or after ACCOUNT_LABELS_FROM get the label of their account (label_source "account").
+Older sessions were labelled by matching start times to the attack ledger; those rows were migrated once
+(--migrate-v1) and are now frozen: kept as they are in labels.csv, never relabelled. Older sessions not in
+labels.csv stay unlabelled (they may be connection tests). Ids in excluded.csv are never labelled.
 
-Ledger times come from the attacker's clock and session times from the victim's, so the script also
-prints the median start offset. A few seconds positive is the SSH connect time; a negative offset means
-the clocks drifted. Fix the clocks, don't widen the window.
+The ledger is still read, but only to group the sessions of one run (run_id, used for grouped CV splits).
+Ledger times come from the attacker's clock, so each ledger is aligned batch by batch (--clock-skew).
 
-    python3 label_sessions.py --rec-dir /var/log/skynet-sessions --ledger ledger.jsonl \
-        --out logs/sessions
+    python3 label_sessions.py --rec-dir /var/log/skynet-sessions --fixtures "logs/sessions/*.json" \
+        --ledger ledger.jsonl --out logs/sessions
+    python3 label_sessions.py --out logs/sessions --migrate-v1      # once: v1 labels.csv -> v2
 """
 
 import argparse
+import collections
 import csv
 import dataclasses
 import glob
@@ -30,10 +34,13 @@ from sessions import CLASSES, load_dir, load_fixture, save_fixture
 WINDOW_S = 5.0                # tolerance when ledger times are used as they are
 SKEW_SEARCH_S = 1.5           # with a measured clock skew, search this far either side of it
 ALIGNED_WINDOW_S = 1.0       # tolerance after the ledger is aligned to the victim clock (estimate_offset)
-OWNER_IP = "192.168.56.1"
-OWNER_USER = "deploy"
 CSV_NAME = "labels.csv"
-CSV_FIELDS = ("session_id", "label", "run_id", "user", "src_ip", "started_epoch", "mode", "n_commands", "fixture")
+CSV_FIELDS = ("session_id", "label", "label_source", "source", "run_id", "user", "src_ip", "started_epoch", "mode",
+              "n_commands", "fixture")
+EXCLUDED_NAME = "excluded.csv"       # session_id,reason: connection tests and other non-data sessions
+ACCOUNT_LABELS = {"intruder": "human", "deploy": "human", "testuser": "script", "agentlab": "ai_agent"}
+ACCOUNT_LABELS_FROM = 1796245200.0   # 2026-12-03 00:00 UTC+3: account labels apply from here on
+LEGACY_JOBS_TOOL = "owner_jobs"      # the owner's scripted admin jobs (v1 "owner"): automation, so script
 
 
 def read_ledger(path):
@@ -54,6 +61,8 @@ def _valid_runs(ledger):
             label, user, t0, t1 = r["label"], r["user"], float(r["t_start"]), float(r["t_end"])
         except (KeyError, TypeError, ValueError, IndexError):
             continue
+        if label == "owner":             # v1 class: only the scripted owner jobs carry over (as script)
+            label = "script" if str(r.get("tool", "")).startswith(LEGACY_JOBS_TOOL) else None
         if isinstance(label, str) and label in CLASSES and math.isfinite(t0) and math.isfinite(t1) and t0 <= t1:
             runs.append((label, user, t0, t1, str(r.get("run_id", ""))))
     return runs
@@ -63,20 +72,21 @@ def _hits(session, runs, window):
     return [r for r in runs if r[1] == session.user and r[2] - window <= session.started_epoch <= r[3] + window]
 
 
-def match(sessions, ledger, owner_ip=OWNER_IP, owner_user=OWNER_USER, window=WINDOW_S):
-    """Return the sessions with label set from the ledger (or the owner rule); unknown ones get None."""
-    runs = _valid_runs(ledger)
-    out = []
-    for s in sessions:
-        labels = {r[0] for r in _hits(s, runs, window)}
-        if len(labels) == 1:
-            label = labels.pop()
-        elif not labels and s.src_ip == owner_ip and s.user == owner_user:
-            label = "owner"
-        else:
-            label = None
-        out.append(dataclasses.replace(s, label=label))
-    return out
+def account_label(session):
+    """(label, "account") for a session of a lab account that started after the cut-over, else (None, "")."""
+    label = ACCOUNT_LABELS.get(session.user)
+    if label is None or session.started_epoch < ACCOUNT_LABELS_FROM:
+        return None, ""
+    return label, "account"
+
+
+def read_excluded(sessions_dir):
+    """{session_id: reason} from excluded.csv; no file -> {}."""
+    try:
+        with open(os.path.join(sessions_dir, EXCLUDED_NAME), newline="", encoding="utf-8") as f:
+            return {r["session_id"]: r.get("reason", "") for r in csv.DictReader(f) if r.get("session_id")}
+    except FileNotFoundError:
+        return {}
 
 
 def run_of(session, ledger, window=WINDOW_S):
@@ -171,16 +181,6 @@ def shift_ledger(ledger, shift):
     return out
 
 
-def unmatched(sessions):
-    return [s for s in sessions if s.label is None]
-
-
-def lost_labels(before, after):
-    """Sessions that had a label (e.g. in an old fixture) and have none now: usually a ledger left out."""
-    had = {s.session_id: s.label for s in before if s.label is not None}
-    return [s for s in after if s.label is None and s.session_id in had]
-
-
 def clock_offset(sessions, ledger, window=WINDOW_S):
     """Median of (session start - nearest matching run start) over ledger-matched sessions, or None."""
     runs = _valid_runs(ledger)
@@ -196,29 +196,74 @@ def fixture_name(session_id):
     return re.sub(r"[^A-Za-z0-9._-]", "_", session_id) + ".json"
 
 
-def write_labelled(sessions, out_dir, ledger=(), window=WINDOW_S):
-    """Save each labelled session as a fixture in out_dir and rewrite out_dir/labels.csv. Returns the csv path."""
+def _read_csv(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        r = csv.DictReader(f)
+        return list(r.fieldnames or []), list(r)
+
+
+def _write_csv(path, rows):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=CSV_FIELDS, lineterminator="\n")
+        w.writeheader()
+        w.writerows({k: r[k] for k in CSV_FIELDS} for r in rows)
+
+
+def write_labelled(rows, out_dir):
+    """Write out_dir/labels.csv. A row with "session" (a Session) gets its fixture saved and its csv fields filled
+    from the session; a row without it (a frozen csv row, "fixture" set) is kept exactly. Returns the csv path."""
     os.makedirs(out_dir, exist_ok=True)
-    rows, used = [], set()
-    for s in sorted(sessions, key=lambda x: x.started_epoch):
-        if s.label is None:
+    used = {r["fixture"] for r in rows if "session" not in r}
+    out = []
+    for r in rows:
+        if "session" not in r:
+            out.append(r)
             continue
+        s = dataclasses.replace(r["session"], label=r["label"])
         name, n = fixture_name(s.session_id), 1
         while name in used:                       # two ids that sanitise to the same file name
             n += 1
             name = fixture_name(s.session_id)[: -len(".json")] + f"~{n}.json"
         used.add(name)
         save_fixture(s, os.path.join(out_dir, name))
-        rows.append({"session_id": s.session_id, "label": s.label, "run_id": run_of(s, ledger, window),
-                     "user": s.user, "src_ip": s.src_ip,
-                     "started_epoch": f"{s.started_epoch:.3f}", "mode": s.mode,
-                     "n_commands": len(s.commands), "fixture": name})
+        out.append({"session_id": s.session_id, "label": s.label, "label_source": r["label_source"],
+                    "source": r["source"], "run_id": r["run_id"], "user": s.user, "src_ip": s.src_ip,
+                    "started_epoch": f"{s.started_epoch:.3f}", "mode": s.mode, "n_commands": len(s.commands),
+                    "fixture": name})
+    out.sort(key=lambda r: float(r["started_epoch"]))
     path = os.path.join(out_dir, CSV_NAME)
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=CSV_FIELDS, lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+    _write_csv(path, out)
     return path
+
+
+def migrate_v1(sessions_dir, ledger_paths):
+    """One-off: a v1 labels.csv (4 classes, no label_source) -> v2. owner rows from the scripted owner jobs become
+    script ("ledger:owner_jobs"); excluded rows and their fixtures are removed; every other row keeps its label
+    ("ledger"). A v2 file is left as it is. Returns {label: count}."""
+    path = os.path.join(sessions_dir, CSV_NAME)
+    fields, rows = _read_csv(path)
+    if "label_source" in fields:
+        return dict(collections.Counter(r["label"] for r in rows))
+    excluded = read_excluded(sessions_dir)
+    tools = {str(r["run_id"]): str(r.get("tool", "")) for p in ledger_paths for r in read_ledger(p)
+             if isinstance(r, dict) and r.get("run_id")}
+    out = []
+    for r in rows:
+        fixture = os.path.join(sessions_dir, r["fixture"])
+        if r["session_id"] in excluded:
+            if os.path.exists(fixture):
+                os.remove(fixture)
+            continue
+        label, source = r["label"], "ledger"
+        if label == "owner":
+            if not tools.get(r["run_id"], "").startswith(LEGACY_JOBS_TOOL):
+                raise ValueError(f"v1 owner session {r['session_id']} is not an {LEGACY_JOBS_TOOL} run: "
+                                 f"label it by hand or list it in {EXCLUDED_NAME}")
+            label, source = "script", "ledger:" + LEGACY_JOBS_TOOL
+            save_fixture(dataclasses.replace(load_fixture(fixture), label=label), fixture)
+        out.append(dict(r, label=label, label_source=source, source="lab"))
+    _write_csv(path, out)
+    return dict(collections.Counter(r["label"] for r in out))
 
 
 def _load_inputs(rec_dirs, fixture_globs):
@@ -240,16 +285,30 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--rec-dir", action="append", default=[], help="recording directory (repeatable)")
     p.add_argument("--fixtures", action="append", default=[], help="glob of existing fixture JSON files")
-    p.add_argument("--ledger", action="append", default=[], help="ledger.jsonl (repeatable: Kali + host)")
+    p.add_argument("--ledger", action="append", default=[], help="ledger.jsonl, for run ids only (repeatable)")
     p.add_argument("--out", required=True, help="where labelled fixtures and labels.csv go")
-    p.add_argument("--owner-ip", default=OWNER_IP)
     p.add_argument("--clock-skew", action="append", default=[], metavar="LEDGER=SECONDS",
                    help="measured victim clock minus that ledger's clock (repeatable)")
+    p.add_argument("--migrate-v1", action="store_true", help="convert a v1 labels.csv in --out to v2, then stop")
     a = p.parse_args(argv)
 
     for path in a.ledger + a.rec_dir:
         if not os.path.exists(path):
             p.error(f"not found: {path}")
+    if a.migrate_v1:
+        here = os.path.dirname(os.path.abspath(__file__))
+        ledgers = a.ledger or sorted(glob.glob(os.path.join(here, "..", "attacker", "ledger*.jsonl")))
+        counts = migrate_v1(a.out, ledgers)
+        print(f"migrated {os.path.join(a.out, CSV_NAME)}: " + "  ".join(f"{c}={n}" for c, n in sorted(counts.items())))
+        return 0
+
+    csv_path = os.path.join(a.out, CSV_NAME)
+    frozen = []
+    if os.path.exists(csv_path):
+        fields, frozen = _read_csv(csv_path)
+        if "label_source" not in fields:
+            sys.exit(f"{csv_path} is a v1 file (no label_source column): run with --migrate-v1 first")
+    excluded = read_excluded(a.out)
     sessions = _load_inputs(a.rec_dir, a.fixtures)
     skews = {}
     for item in a.clock_skew:
@@ -261,25 +320,37 @@ def main(argv=None):
     ledger, report = [], []
     for path in a.ledger:                         # each ledger file has its own clock (Kali, desktop, ...)
         skew = skews.get(os.path.normcase(os.path.abspath(path)))
-        if skew is None:
-            print(f"  note: no --clock-skew for {path}; wide search (evenly spaced runs can fit one run off)")
         rows, rep = align_ledger(sessions, read_ledger(path), skew=skew)
         ledger += rows
         report += [(path, *x) for x in rep]
-    labelled = match(sessions, ledger, owner_ip=a.owner_ip, window=ALIGNED_WINDOW_S)
-    lost = lost_labels(sessions, labelled)
-    path = write_labelled(labelled, a.out, ledger, ALIGNED_WINDOW_S)
 
-    counts = {c: sum(1 for s in labelled if s.label == c) for c in CLASSES}
-    print(f"{len(sessions)} sessions, {len(ledger)} ledger runs -> {path}")
-    print("  " + "  ".join(f"{c}={n}" for c, n in counts.items()) + f"  total={sum(counts.values())}")
+    known = {r["session_id"] for r in frozen}
+    new, left, skipped = [], [], []
+    for s in sessions:
+        if s.session_id in known:
+            continue
+        if s.session_id in excluded:
+            skipped.append(s)
+            continue
+        label, source = account_label(s)
+        if label is None:
+            left.append(s)
+            continue
+        new.append({"session": s, "label": label, "label_source": source, "source": "lab",
+                    "run_id": run_of(s, ledger, ALIGNED_WINDOW_S)})
+    path = write_labelled(frozen + new, a.out)
+
+    _, rows = _read_csv(path)
+    counts = {c: sum(1 for r in rows if r["label"] == c) for c in CLASSES}
+    sources = collections.Counter(r["label_source"] for r in rows)
+    print(f"{len(rows)} labelled ({len(new)} new) -> {path}")
+    print("  " + "  ".join(f"{c}={n}" for c, n in counts.items()) + "   label_source: " +
+          "  ".join(f"{k}={v}" for k, v in sorted(sources.items())))
     for lpath, user, t0, n, shift in report:
         warn = "  (large: sync the VM clocks)" if abs(shift) > 10 else ""
         print(f"  {os.path.basename(lpath)} {user} batch from {t0:.0f} ({n} runs): ledger shifted {shift:+.2f} s{warn}")
-    if lost:
-        print(f"  WARNING: {len(lost)} session(s) lost their previous label; did you pass every ledger "
-              f"(Kali, host, backfill)? " + ", ".join(s.session_id for s in lost))
-    left = unmatched(labelled)
+    for s in skipped:
+        print(f"  excluded: {s.session_id} ({excluded[s.session_id]})")
     if left:
         print(f"  {len(left)} unlabelled (not saved):")
         for s in left:

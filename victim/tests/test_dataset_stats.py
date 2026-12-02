@@ -65,7 +65,8 @@ class TestStats(unittest.TestCase):
     def test_load_labelled_reads_csv_dir(self):
         tmp = tempfile.mkdtemp()
         try:
-            write_labelled(self.sessions, tmp)
+            write_labelled([{"session": s, "label": s.label, "label_source": "ledger", "source": "lab", "run_id": ""}
+                            for s in self.sessions], tmp)
             self.assertEqual(sorted(s.session_id for s in load_labelled(tmp)), ["a", "b", "c", "d"])
         finally:
             shutil.rmtree(tmp)

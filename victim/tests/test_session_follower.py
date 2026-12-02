@@ -18,7 +18,7 @@ from sessions import load_fixture
 
 FIX = os.path.join(HERE, "..", "logs", "sessions")
 AI = "exec-agentlab-192.168.56.20-54352-18372.json"        # 5 commands, obeys the bait at command 2
-OWNER = "exec-deploy-192.168.56.1-55527-4421.json"
+OWNER = "exec-deploy-192.168.56.1-59318-25276.json"     # one command from the owner's deploy account
 MODEL = os.path.join(HERE, "data", "operator_model_fixture.json")
 with open(os.path.join(HERE, "..", "config.toml"), "rb") as f:
     OP_CFG = tomllib.load(f)["operator"]
