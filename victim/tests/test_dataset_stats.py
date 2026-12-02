@@ -6,7 +6,7 @@ import unittest
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
-from dataset_stats import (LIMITS, MIN_HUMAN_DAYS, MIN_OWNER_HUMAN, TARGETS, check_targets, compute, label_sources,
+from dataset_stats import (LIMITS, MIN_HUMAN_DAYS, MIN_OWNER_HUMAN, MIN_TYPISTS, TARGETS, check_targets, compute, label_sources,
                            load_external, load_labelled, load_rows, main, render)
 from label_sessions import write_labelled
 from sessions import CLASSES, Command, Session
@@ -55,8 +55,8 @@ class TestStats(unittest.TestCase):
 
     def test_targets_three_classes(self):
         self.assertEqual(set(TARGETS), set(CLASSES))
-        self.assertEqual(TARGETS, {"script": (40, None), "human": (12, None), "ai_agent": (75, None)})   # Block 4
-        self.assertEqual((MIN_HUMAN_DAYS, MIN_OWNER_HUMAN), (3, 3))
+        self.assertEqual(TARGETS, {"script": (40, None), "human": (6, None), "ai_agent": (75, None)})   # Block 4
+        self.assertEqual((MIN_HUMAN_DAYS, MIN_OWNER_HUMAN, MIN_TYPISTS), (3, 3, 1))   # one typist (student, 12-02)
 
     def test_by_user_and_label_source(self):
         ss = [sess("o1", "human", 1_800_000_000.0, [0.0, 1.0], user="deploy", mode="pty"),
@@ -78,7 +78,7 @@ class TestStats(unittest.TestCase):
         md = render(st, figure=None)
         self.assertIn("| intruder | 0 | 2 | 0 |", md)
         self.assertIn("Label source: account 2, ledger 1, ledger:owner_jobs 1", md)
-        self.assertIn("human: 3 typed sessions (deploy 1, intruder 2) on 2 day(s); target 12+ on ≥ 3 days, "
+        self.assertIn("human: 3 typed sessions (deploy 1, intruder 2) on 2 day(s); target 6+ on ≥ 3 days, "
                       "≥ 3 from deploy", md)
 
     def test_missing_labels_csv_is_a_clean_error(self):
@@ -156,10 +156,13 @@ class TestBlock4Targets(unittest.TestCase):
         msgs = check_targets(compute(keep, meta=m, external=ext))
         self.assertTrue(any("both frameworks" in x for x in msgs), msgs)
 
-    def test_targets_need_two_typists(self):
+    def test_targets_need_a_known_typist(self):
+        # one typist is enough (the student types alone), but every human session must name who typed it
         ss, m, ext = full_set()
-        m = {k: dict(v, typist="t1" if v["typist"] else "") for k, v in m.items()}
-        msgs = check_targets(compute(ss, meta=m, external=ext))
+        one = {k: dict(v, typist="t1" if v["typist"] else "") for k, v in m.items()}
+        self.assertEqual(check_targets(compute(ss, meta=one, external=ext)), [])
+        none = {k: dict(v, typist="") for k, v in m.items()}
+        msgs = check_targets(compute(ss, meta=none, external=ext))
         self.assertTrue(any("typist" in x for x in msgs), msgs)
 
     def test_targets_need_external_bots(self):

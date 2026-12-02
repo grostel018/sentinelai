@@ -239,7 +239,7 @@ external bot source, more capable models, and typed human sessions on ≥ 3 days
   honeypots, 1 s timestamps) into `Session` fixtures: label `human`, `source=external`,
   `label_source=external:<dataset>`, exec-style (command times only). Kept out of the main training set (they would
   teach "exec, no typing = human"); Block 5 uses them as held-out human tests. Capped at 1 day for both.
-- **Two typists (added 2026-12-02, student's decision):** the student (3 `intruder` + 2 `deploy` sessions on ≥ 3
+- **Two typists (added 2026-12-02, student's decision; CHANGED same day: one typist, the student alone — 1 more `intruder` + 2 more `deploy`, 6 typed sessions on ≥ 3 days; see the Block 4 plan):** the student (3 `intruder` + 2 `deploy` sessions on ≥ 3
   days) and one friend (3–5 `intruder` sessions), following `docs/lab/playbooks.md` (beginners are fine: the model
   learns keyboard rhythm, not attack skill); a `typist` id per session from the playbook's table. Many unseen humans
   come from the external sets, not from more typists. Block 4 restates the human targets in `dataset_stats.py`
@@ -255,7 +255,7 @@ dates.
 **Produces:** new fixtures and `labels.csv` rows with `framework` / `source`; updated `docs/dataset.md`.
 
 **Done when:** `docs/dataset.md` shows ≥ 2 AI frameworks, an external (or justified) bot source, typed human
-sessions on ≥ 3 days from 2 typists, the two external human sets converted (or the reason written down), and
+sessions on ≥ 3 days (one typist since 2026-12-02: no friend available), the two external human sets converted (or the reason written down), and
 class counts at the plan's targets.
 
 ---
@@ -278,8 +278,8 @@ enough to defend, and which is checked on unseen frameworks and bot sources.
 - Bait weights: sensitivity analysis (decisions when each LR is ×0.1 / ×10) on held-out runs; report the
   range, not a point.
 - Held-out-framework and external-bot scores as first-class results.
-- **Human generalisation (added 2026-12-02):** leave-one-typist-out for the lab human sessions (2 typists: train
-  on one, test on the other, a weak check stated as such); a
+- **Human generalisation (added 2026-12-02):** ~~leave-one-typist-out~~ dropped 2026-12-02 (one typist only, no friend
+  available; stated as a limit); a
   command-timing-only model (command gaps and style; typing and mode features left out, trained on the same lab
   data) tested on the external human sets (Švábenský, Durand): share of sessions it calls `human`, and share it
   would call automation with blocking confidence. Durand timestamps have 1 s resolution: compare at that resolution.

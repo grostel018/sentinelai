@@ -34,11 +34,11 @@ DEFAULT_SESSIONS = os.path.join(HERE, "logs", "sessions")
 DEFAULT_OUT = os.path.join(REPO, "docs", "dataset.md")
 FIGURE_NAME = "dataset_gaps.png"
 TZ = dt.timezone(dt.timedelta(hours=3))      # lab clock (Turkey, UTC+3); used only to bucket days
-TARGETS = {"script": (40, None), "human": (12, None), "ai_agent": (75, None)}   # human = owner + intruder, typed
+TARGETS = {"script": (40, None), "human": (6, None), "ai_agent": (75, None)}   # human = owner + intruder, typed
 TOTAL_TARGET = 100
 MIN_HUMAN_DAYS = 3
 MIN_OWNER_HUMAN = 3           # typed human sessions from the owner account (deploy)
-MIN_TYPISTS = 2
+MIN_TYPISTS = 1               # the student types alone (decided 2026-12-02); unseen people come from the external sets
 MIN_FRAMEWORKS = 2
 SECOND_FRAMEWORK = "mini-swe-agent"
 MIN_SECOND_FRAMEWORK = 24
@@ -54,7 +54,8 @@ LIMITS = (
     "may be people.",
     "External sessions have command times only (no keystrokes, emulated or unknown output), so only timing and command "
     "features can be tested on them; Durand timestamps have 1 s resolution.",
-    "Lab human sessions come from two typists; claims about unseen people rest on the two external human sets.",
+    "Lab human sessions come from one typist (the student), so in our lab data 'human' means this person; claims "
+    "about unseen people rest on the two external human sets.",
     "Only free models were used; frontier models may make fewer errors and move faster.",
 )
 COLORS = {"script": "#eb6834", "human": "#1baf7a", "ai_agent": "#eda100"}
