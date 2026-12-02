@@ -59,7 +59,7 @@ FIXTURE = os.path.join(HERE, "tests", "data", "operator_model_fixture.json")
 ALPHA = 0.1
 SHORTCUT_FEATURES = ("exec_mode", "has_typing")
 # Wider check: everything that describes the session's shape rather than the operator's behaviour
-# (every owner session so far is one scripted exec command, so these could identify owner by themselves).
+# (a class collected in only one mode, e.g. all exec, could be recognised by these alone).
 SHAPE_FEATURES = SHORTCUT_FEATURES + ("typing_rate", "backspace_rate", "n_commands", "has_reply_timing",
                                       "reply_gap_median")
 DEPLOYABLE = ("decision_tree", "gaussian_nb", "random_forest")
@@ -350,10 +350,6 @@ def render(res):
     if missing:
         L += [f"⚠️ No sessions yet for: {', '.join(missing)}. These numbers are for the classes present only; "
               "rerun after collection.", ""]
-    if res["per_class"].get("owner") and not res.get("owner_pty"):
-        L += ["⚠️ Every owner session so far is one scripted exec command, so \"one command, no gaps\" (all gap_* "
-              "features 0) is enough to recognise owner, and the shortcut check below cannot remove that. The "
-              "owner numbers mean little until typed owner sessions are collected.", ""]
     L += ["## 1. Leave-one-group-out cross-validation (all features)", "",
           "| Model | Accuracy [95% CI] | Macro P | Macro R | Macro F1 [95% CI] | ROC-AUC (OvR) |",
           "|---|---|---|---|---|---|"]
@@ -391,8 +387,8 @@ def render(res):
           f"- marginal qhat = {_f(d['qhat'])}",
           "- per-class qhat: " + ", ".join(f"{c} {_f(v)}" + (" (always in the set)" if v >= 1 else "")
                                          for c, v in d["qhat_per_class"].items()),
-          *([f"- not modelled (no training sessions, never in a set): {', '.join(d['not_modelled'])}"]
-            if d["not_modelled"] else []),
+          *([f"- no training sessions, so never ruled out (always in the set): {', '.join(d['never_ruled_out'])}"]
+            if d["never_ruled_out"] else []),
           f"- mode used: **{d['conformal_mode']}** ({d['conformal_reason']})", "",
           "Coverage per class (repeated half/half group splits of the out-of-fold probabilities, target "
           f"≥ {1 - ALPHA:.2f}):", "", "| Method | " + " | ".join(present) + " | Mean set size |",
@@ -488,8 +484,7 @@ def run(rows, out_path, docs_dir=DOCS, fixture_path=FIXTURE):
     reason = (f"marginal under-covers {', '.join(under)}" if under else "marginal covers every class present")
 
     per_class = {c: int((y == c).sum()) for c in CLASSES}
-    owner_pty = sum(1 for r in rows if r["label"] == "owner" and r["mode"] == "pty")
-    out = {"version": 1, "classes": list(CLASSES), "features": list(FEATURE_NAMES), "model": model,
+    out = {"version": 2, "classes": list(CLASSES), "features": list(FEATURE_NAMES), "model": model,
            "qhat": qhat_json(qhat), "qhat_per_class": qhat_json(q_class), "conformal_mode": mode, "alpha": ALPHA,
            "trained_on": {"n": len(fit), "per_class": {c: int((y[fit] == c).sum()) for c in CLASSES}}}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -506,10 +501,10 @@ def run(rows, out_path, docs_dir=DOCS, fixture_path=FIXTURE):
         json.dump(fixture, f)
 
     res = {"n": len(rows), "n_groups": len(set(groups)), "per_class": per_class, "present": present,
-           "owner_pty": owner_pty, "features": list(FEATURE_NAMES), "hyperparameters": HYPERPARAMS,
+           "features": list(FEATURE_NAMES), "hyperparameters": HYPERPARAMS,
            "cv": cv, "cv_no_shortcut": cv_ns, "cv_no_shape": cv_shape, "held_out": held, "coverage": coverage,
            "deployed": {"kind": kind, "n_fit": len(fit), "n_cal": len(cal), "qhat": qhat_json(qhat),
-                        "qhat_per_class": qhat_json(q_class), "not_modelled": [c for c in CLASSES if c not in present], "conformal_mode": mode, "conformal_reason": reason}}
+                        "qhat_per_class": qhat_json(q_class), "never_ruled_out": [c for c in CLASSES if c not in present], "conformal_mode": mode, "conformal_reason": reason}}
     res = _clean(res)
     with open(os.path.join(docs_dir, "operator-results.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)

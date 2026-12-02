@@ -28,10 +28,10 @@ DEFAULT_SESSIONS = os.path.join(HERE, "logs", "sessions")
 DEFAULT_OUT = os.path.join(REPO, "docs", "dataset.md")
 FIGURE_NAME = "dataset_gaps.png"
 TZ = dt.timezone(dt.timedelta(hours=3))      # lab clock (Turkey, UTC+3); used only to bucket days
-TARGETS = {"owner": (30, None), "script": (40, None), "human": (15, 20), "ai_agent": (30, None)}
+TARGETS = {"script": (40, None), "human": (15, 20), "ai_agent": (30, None)}
 TOTAL_TARGET = 100
 MIN_HUMAN_DAYS = 3
-COLORS = {"owner": "#2a78d6", "script": "#eb6834", "human": "#1baf7a", "ai_agent": "#eda100"}
+COLORS = {"script": "#eb6834", "human": "#1baf7a", "ai_agent": "#eda100"}
 
 
 def load_labelled(sessions_dir):
@@ -106,9 +106,8 @@ def render(st, figure=FIGURE_NAME):
     lines.append("")
     if st["total"] < TOTAL_TARGET:
         lines.append(f"Total is below target ({st['total']} of {TOTAL_TARGET}).")
-    for c in ("owner", "human"):                  # classes that need a person at the keyboard
-        if st["modes"][c]["pty"] == 0:
-            lines.append(f"{c} has no typed (pty) sessions yet: scripted exec sessions do not stand in for a person typing.")
+    if st["modes"]["human"]["pty"] == 0:             # the class that needs a person at the keyboard
+        lines.append("human has no typed (pty) sessions yet: scripted exec sessions do not stand in for a person typing.")
     if st["days"]["human"] < MIN_HUMAN_DAYS:
         lines.append(f"Human sessions cover {st['days']['human']} day(s); the plan asks for at least {MIN_HUMAN_DAYS}.")
     lines += ["", "## Commands per session", "", "| Class | Mean | Median | Min | Max |", "|---|---|---|---|---|"]

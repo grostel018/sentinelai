@@ -15,7 +15,7 @@ import os
 import sys
 import uuid
 
-CLASSES = ("owner", "script", "human", "ai_agent")     # same order as victim/sessions.py
+CLASSES = ("script", "human", "ai_agent")     # same order as victim/sessions.py
 DEFAULT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ledger.jsonl")
 
 

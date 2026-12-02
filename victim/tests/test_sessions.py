@@ -206,7 +206,7 @@ class FixtureAndDirTest(unittest.TestCase):
 
     def test_fixture_round_trip(self):
         s = parse_pty(META, *build(typed("ls\r") + [("O", 0.1, b"x\r\n")] + typed("id\r")))
-        s = Session(**{**s.__dict__, "label": "owner"})
+        s = Session(**{**s.__dict__, "label": "human"})
         path = os.path.join(self.tmp, "s.json")
         save_fixture(s, path)
         self.assertEqual(load_fixture(path), s)

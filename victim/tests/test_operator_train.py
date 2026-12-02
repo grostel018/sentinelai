@@ -21,7 +21,7 @@ except ImportError:
     HAVE_SKLEARN = False
 
 
-def toy(n=200, n_classes=4, n_features=6, seed=0):
+def toy(n=200, n_classes=len(CLASSES), n_features=6, seed=0):
     """Overlapping Gaussian blobs, one per class, labelled with CLASSES names."""
     rng = random.Random(seed)
     X, y = [], []
@@ -54,7 +54,7 @@ class TestExport(unittest.TestCase):
         self.check(GaussianNB(), X, y)
 
     def test_missing_class_gets_zero(self):
-        X, y = toy(n_classes=3)                             # owner, script, human only: no ai_agent
+        X, y = toy(n_classes=2)                             # script, human only: no ai_agent
         for est in (DecisionTreeClassifier(random_state=0), GaussianNB(),
                     RandomForestClassifier(n_estimators=5, random_state=0)):
             self.check(est, X, y)
@@ -77,16 +77,16 @@ class TestConformal(unittest.TestCase):
         self.assertLess(ot.conformal_qhat([0.1] * 9, alpha=0.1), math.inf)
 
     def test_mondrian_per_class(self):
-        q = ot.mondrian_qhat([0.1] * 20 + [0.5] * 3, ["owner"] * 20 + ["script"] * 3, alpha=0.1)
-        self.assertAlmostEqual(q["owner"], 0.1)
+        q = ot.mondrian_qhat([0.1] * 20 + [0.5] * 3, ["ai_agent"] * 20 + ["script"] * 3, alpha=0.1)
+        self.assertAlmostEqual(q["ai_agent"], 0.1)
         self.assertEqual(q["script"], math.inf)              # 3 points cannot certify 90 %
         self.assertEqual(q["human"], math.inf)               # trained on but not calibrated -> always in the set
-        q2 = ot.mondrian_qhat([0.1] * 20, ["owner"] * 20, alpha=0.1, classes=("owner", "script"))
+        q2 = ot.mondrian_qhat([0.1] * 20, ["ai_agent"] * 20, alpha=0.1, classes=("ai_agent", "script"))
         self.assertNotIn("human", q2)
-        p = [0.0] * 4
-        p[CLASSES.index("owner")] = 0.95
-        self.assertEqual(ot.prediction_set(p, q2), {"owner", "script"})   # script: inf; human: not modelled
-        self.assertEqual(ot.qhat_json(q2), {"owner": 0.1, "script": 1.0})
+        p = [0.0] * len(CLASSES)
+        p[CLASSES.index("ai_agent")] = 0.95
+        self.assertEqual(ot.prediction_set(p, q2), {"ai_agent", "script"})   # script: inf; human: no data here
+        self.assertEqual(ot.qhat_json(q2), {"ai_agent": 0.1, "script": 1.0})
 
 
 @unittest.skipUnless(HAVE_SKLEARN, "sklearn not installed (expected on the victim)")

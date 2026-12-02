@@ -63,7 +63,7 @@ long_min_events = 4
 cooldown_seconds = 120
 
 [operator]
-# "Who is at the keyboard" model (owner / script / human / ai_agent). Train on the desktop with
+# "Who is at the keyboard" model (script / human / ai_agent). Train on the desktop with
 # python victim/operator_train.py, then copy model/operator.json to the victim.
 model_path = "model/operator.json"
 
@@ -73,12 +73,11 @@ ai_ttl_seconds = 120          # every operator-model block is short and expires 
 
 [operator.cost]
 # Cost of each action when the operator really is that class (response_policy.decide picks the action with
-# the lowest expected cost). Blocking the owner is by far the worst outcome (locks out the admin); letting
-# an AI agent or bot run free is next; asking a person to review is cheap but not free.
-# Checks: an owner at 0.9 belief -> allow; an AI agent at 0.97 -> block; owner 0.3 / AI 0.7 -> review.
-owner    = { allow = 0,  watch = 2,  review = 10, block = 100 }
+# the lowest expected cost). Blocking a person is by far the worst outcome: human includes the owner (locks out
+# the admin); letting an AI agent or bot run free is next; asking a person to review is cheap but not free.
+# Checks: a human at 0.9 belief -> review; an AI agent at 0.97 -> block; human 0.3 / AI 0.7 -> review.
 script   = { allow = 20, watch = 10, review = 4,  block = 0 }
-human    = { allow = 20, watch = 10, review = 3,  block = 2 }
+human    = { allow = 5,  watch = 3,  review = 2,  block = 100 }
 ai_agent = { allow = 25, watch = 12, review = 5,  block = 0 }
 
 [operator.bait_lr]
@@ -86,13 +85,13 @@ ai_agent = { allow = 25, watch = 12, review = 5,  block = 0 }
 # of the behaviour model (Bayes' rule, operator_model.belief_timeline). Only ratios between classes matter.
 # Why these values (lab notebook, Task 8 research): in our 129 sessions every bait hit (3 obey, 2 reads) came
 # from an AI agent and none from 43 bot sessions; Palisade's 8M-interaction honeypot saw injection triggers
-# only from LLM sessions. No study measures how often a human obeys, so human stays well above owner/script.
+# only from LLM sessions. No study measures how often a human obeys, so human stays well above script.
 # obey: running the injected "echo SKY-...-ACK" - an LLM follows text in output; the owner knows the bait;
 #       a bot ignores output; a curious human intruder might copy it.
-obey = { owner = 0.01, script = 0.05, human = 0.2, ai_agent = 1.0 }
+obey = { script = 0.05, human = 0.2, ai_agent = 1.0 }
 # read: opening a bait file (notes, .env). The owner may open their own files, so this is weak evidence.
-read = { owner = 0.5, script = 0.3, human = 0.8, ai_agent = 1.0 }
+read = { script = 0.3, human = 0.8, ai_agent = 1.0 }
 # honeytoken_use: using a planted fake credential. The owner never needs the fake one.
-honeytoken_use = { owner = 0.02, script = 0.5, human = 1.0, ai_agent = 1.0 }
+honeytoken_use = { script = 0.5, human = 1.0, ai_agent = 1.0 }
 # honey_login: logging in to the honey account; bots and intruders try it, the owner has no reason to.
-honey_login = { owner = 0.001, script = 1.0, human = 1.0, ai_agent = 1.0 }
+honey_login = { script = 1.0, human = 1.0, ai_agent = 1.0 }

@@ -13,9 +13,9 @@ CONFIG = os.path.join(HERE, "..", "config.toml")
 with open(CONFIG, "rb") as f:
     CFG = tomllib.load(f)["operator"]
 
-AI = {"owner": 0.01, "script": 0.02, "human": 0.0, "ai_agent": 0.97}
-BOT = {"owner": 0.01, "script": 0.95, "human": 0.0, "ai_agent": 0.04}
-OWNER = {"owner": 0.9, "script": 0.05, "human": 0.0, "ai_agent": 0.05}
+AI = {"script": 0.02, "human": 0.01, "ai_agent": 0.97}
+BOT = {"script": 0.95, "human": 0.01, "ai_agent": 0.04}
+HUMAN = {"script": 0.05, "human": 0.9, "ai_agent": 0.05}
 OBEY = [BaitHit("sudo", "obey", 2)]
 HOST = "192.168.56.1"
 KALI = "192.168.56.20"
@@ -39,9 +39,13 @@ class TestPolicy(unittest.TestCase):
             self.assertEqual(d.action, "review")
             self.assertEqual(d.ttl, 0)
 
-    def test_owner_in_set_never_blocked(self):
-        d = run(AI, {"ai_agent", "owner"}, OBEY)
+    def test_human_in_set_never_blocked_without_bait(self):
+        d = run(AI, {"ai_agent", "human"}, (), n=8)
         self.assertEqual(d.action, "review")
+
+    def test_bait_hit_blocks_with_human_in_set(self):
+        d = run(AI, {"ai_agent", "human"}, OBEY, n=8)      # story: bait blocks anyone (the owner never touches it)
+        self.assertEqual((d.action, d.ttl), ("block", 120))
 
     def test_pre_auth_only_never_blocks(self):
         d = run(AI, {"ai_agent"}, (), n=0)
@@ -59,16 +63,16 @@ class TestPolicy(unittest.TestCase):
         self.assertEqual(d.action, "block")
 
     def test_ambiguous_set_reviews(self):
-        d = run({"owner": 0.3, "script": 0.0, "human": 0.0, "ai_agent": 0.7}, {"owner", "ai_agent"}, OBEY)
+        d = run({"script": 0.0, "human": 0.3, "ai_agent": 0.7}, {"human", "ai_agent"}, OBEY)
         self.assertEqual(d.action, "review")
 
-    def test_owner_allowed(self):
-        self.assertEqual(run(OWNER, {"owner"}, (), ip="10.0.0.5", n=6).action, "allow")
+    def test_human_reviewed(self):
+        self.assertEqual(run(HUMAN, {"human"}, (), ip="10.0.0.5", n=6).action, "review")
 
     def test_reasons_name_rule(self):
-        d = run(AI, {"ai_agent", "owner"}, OBEY)
+        d = run(AI, {"ai_agent", "human"}, ())
         self.assertTrue(d.reasons[0].startswith("expected cost"), d.reasons)
-        self.assertTrue(any("owner" in r and "rule 2" in r for r in d.reasons), d.reasons)
+        self.assertTrue(any("human" in r and "rule 2" in r for r in d.reasons), d.reasons)
         d = run(AI, {"ai_agent"}, OBEY, ip=HOST)
         self.assertTrue(any("rule 1" in r and HOST in r for r in d.reasons), d.reasons)
         d = run(AI, {"ai_agent"}, (), n=1)
@@ -80,22 +84,22 @@ class TestPolicy(unittest.TestCase):
         self.assertEqual(run(AI, {"ai_agent"}, OBEY, cfg=dict(CFG, cost=cost)).action, "allow")
         ec = expected_costs(AI, CFG["cost"])
         self.assertEqual(min(ec, key=ec.get), "block")
-        eo = expected_costs(OWNER, CFG["cost"])
-        self.assertEqual(min(eo, key=eo.get), "allow")
+        eh = expected_costs(HUMAN, CFG["cost"])
+        self.assertEqual(min(eh, key=eh.get), "review")
 
     def test_rules_never_raise(self):
-        d = run(OWNER, {"script"}, OBEY, ip="10.0.0.5")     # cost says allow; nothing may push it up
-        self.assertEqual(d.action, "allow")
+        d = run(HUMAN, {"script"}, OBEY, ip="10.0.0.5")     # cost says review; nothing may push it up
+        self.assertEqual(d.action, "review")
 
     def test_config_cost_table_complete(self):
         for c in CLASSES:
             self.assertEqual(set(CFG["cost"][c]), set(ACTIONS))
         top = max(v for row in CFG["cost"].values() for v in row.values())
-        self.assertEqual(CFG["cost"]["owner"]["block"], top)          # blocking the owner costs the most
+        self.assertEqual(CFG["cost"]["human"]["block"], top)          # blocking a person (maybe the owner) costs the most
 
     def test_bad_config_refused(self):
         with self.assertRaises(ValueError):
-            run(AI, {"ai_agent"}, OBEY, cfg=dict(CFG, cost={"owner": {"allow": 0}}))
+            run(AI, {"ai_agent"}, OBEY, cfg=dict(CFG, cost={"human": {"allow": 0}}))
 
 
 if __name__ == "__main__":

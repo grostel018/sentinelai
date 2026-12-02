@@ -13,8 +13,8 @@ from sessions import CLASSES, Command, Session
 
 FIXTURE = os.path.join(HERE, "data", "operator_model_fixture.json")
 CONFIG = os.path.join(HERE, "..", "config.toml")
-LR = {"obey": {"owner": 0.01, "script": 0.05, "human": 0.2, "ai_agent": 1.0},
-      "read": {"owner": 0.3, "script": 0.2, "human": 0.6, "ai_agent": 1.0}}
+LR = {"obey": {"script": 0.05, "human": 0.2, "ai_agent": 1.0},
+      "read": {"script": 0.2, "human": 0.6, "ai_agent": 1.0}}
 
 
 def session(n=4):
@@ -56,7 +56,7 @@ class TestOperatorModel(unittest.TestCase):
         hit = belief_timeline(s, [BaitHit("sudo", "obey", 1)], self.m, LR)
         self.assertEqual(hit[0], base[0])                       # step 1 sees only command 0: hit not yet
         self.assertGreater(hit[-1]["ai_agent"], base[-1]["ai_agent"])
-        self.assertLess(hit[-1]["owner"], base[-1]["owner"])
+        self.assertLess(hit[-1]["script"], base[-1]["script"])
         for b in hit:
             self.assertAlmostEqual(sum(b.values()), 1.0, places=9)
 
@@ -75,18 +75,30 @@ class TestOperatorModel(unittest.TestCase):
     def test_timeline_one_step_per_command(self):
         self.assertEqual(len(belief_timeline(session(4), [], self.m, LR)), 4)
         empty = belief_timeline(session(0), [BaitHit("honey-account", "honey_login", None)], self.m,
-                                {"honey_login": {"owner": 0.001, "script": 1.0, "human": 1.0, "ai_agent": 1.0}})
+                                {"honey_login": {"script": 1.0, "human": 1.0, "ai_agent": 1.0}})
         self.assertEqual(len(empty), 1)                         # pre-command belief still exists
 
     def test_conformal_set_nonempty(self):
-        for p in ({c: 0.25 for c in CLASSES}, {"owner": 0.0, "script": 0.0, "human": 0.0, "ai_agent": 1.0},
+        for p in ({c: 0.25 for c in CLASSES}, {"script": 0.0, "human": 0.0, "ai_agent": 1.0},
                   self.m.predict_proba(session_features(session(), []))):
             self.assertTrue(self.m.conformal_set(p))
 
-    def test_not_modelled_never_in_set(self):
-        for c in CLASSES:
-            if c not in self.m.modelled:
-                self.assertNotIn(c, self.m.conformal_set({k: 0.25 for k in CLASSES}))
+    def test_unmodelled_class_always_in_set(self):
+        # a class the model never saw cannot be ruled out (Block 3: replaces the "not modelled" special cases)
+        unseen = set(CLASSES) - self.m.modelled
+        self.assertEqual(unseen, {"human"})                   # fixture trained before typed human data exists
+        self.assertTrue(unseen <= self.m.conformal_set({"script": 0.0, "human": 0.0, "ai_agent": 1.0}))
+        self.assertTrue(unseen <= self.m.conformal_set({k: 1 / 3 for k in CLASSES}))
+
+    def test_v1_model_refused(self):
+        with self.assertRaisesRegex(ValueError, "operator_train"):
+            OperatorModel({**self.m.doc, "version": 1})
+
+    def test_old_label_refused(self):
+        doc = json.loads(json.dumps(self.m.doc))
+        doc["model"]["labels"][0] = "owner"
+        with self.assertRaisesRegex(ValueError, "owner"):
+            OperatorModel(doc)
 
     def test_config_bait_lr(self):
         with open(CONFIG, "rb") as f:
@@ -94,7 +106,7 @@ class TestOperatorModel(unittest.TestCase):
         for kind in ("obey", "read", "honeytoken_use", "honey_login"):
             self.assertEqual(set(lr[kind]), set(CLASSES))
             self.assertTrue(all(v > 0 for v in lr[kind].values()))
-            self.assertLess(lr[kind]["owner"], lr[kind]["ai_agent"])     # bait never points at the owner
+            self.assertLessEqual(lr[kind]["human"], lr[kind]["ai_agent"])  # bait never points away from the agent
 
 
 if __name__ == "__main__":

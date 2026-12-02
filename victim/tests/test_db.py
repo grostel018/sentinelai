@@ -56,6 +56,29 @@ class DbTest(unittest.TestCase):
         db.insert_incident(conn, newer)
         self.assertEqual(db.list_incidents(conn)[0]["last_ts"], newer.last_ts.isoformat())
 
+    def test_old_beliefs_table_migrated(self):
+        # a v1 sentinel.db (Block 3): beliefs had an owner column, a session may carry the label 'owner'
+        import sqlite3
+        from sessions import Command, Session
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "old.db")
+            old = sqlite3.connect(path)
+            old.executescript(db.SCHEMA.replace("script REAL, human REAL, ai_agent REAL",
+                                                "owner REAL, script REAL, human REAL, ai_agent REAL"))
+            old.execute("INSERT INTO sessions (session_id, label) VALUES ('s', 'owner')")
+            old.commit()
+            old.close()
+            conn = db.connect(path)
+            cols = {r[1] for r in conn.execute("PRAGMA table_info(beliefs)")}
+            self.assertEqual(cols, {"session_id", "idx", "script", "human", "ai_agent", "cset"})
+            self.assertIsNone(conn.execute("SELECT label FROM sessions WHERE session_id = 's'").fetchone()[0])
+            s = Session(session_id="s2", user="u", src_ip="1.2.3.4", src_port=1, started_epoch=0.0, mode="exec",
+                        commands=(Command(0, "id", 0.0, 0.0, 0.1, 0, 0),))
+            db.store_session(conn, s, [{"script": 0.2, "human": 0.3, "ai_agent": 0.5}], [frozenset({"ai_agent"})],
+                             [], None, now=1.0)
+            self.assertEqual(conn.execute("SELECT human FROM beliefs WHERE session_id = 's2'").fetchone()[0], 0.3)
+            conn.close()
+
     def test_file_database_persists_and_schema_is_idempotent(self):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "t.db")

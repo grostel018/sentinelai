@@ -26,7 +26,7 @@ PASSWORD_PROMPT = re.compile(r"(?i)(password|passphrase)[^\n]{0,40}:[ \t]*$")
 MAX_DELAY = 86400.0         # one timing step longer than a day is a corrupt .tm line, not a pause
 
 # Who is at the keyboard. This order is used everywhere (labels, model outputs, belief vectors).
-CLASSES = ("owner", "script", "human", "ai_agent")
+CLASSES = ("script", "human", "ai_agent")
 
 
 @dataclass(frozen=True)
@@ -49,7 +49,7 @@ class Session:
     started_epoch: float
     mode: str                 # "pty" | "exec"
     commands: tuple
-    label: str | None = None  # one of operator_features CLASSES, or None
+    label: str | None = None  # one of CLASSES, or None
 
 
 def _session(meta, mode, commands):

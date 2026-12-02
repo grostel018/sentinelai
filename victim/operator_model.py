@@ -18,7 +18,9 @@ The model JSON is written by operator_train.py on the desktop. Formats:
           (sklearn 1.4.1 changed tree_.value from counts to fractions).
   random_forest  {"trees": [node, ...]}  -> mean of the trees' leaf distributions (sklearn's predict_proba)
   gaussian_nb    {"prior": [...], "mean": [[...]], "var": [[...]]}  (var already includes var_smoothing)
-"labels" lists the classes the model was trained on, in its own order; a class it never saw gets 0.
+"labels" lists the classes the model was trained on, in its own order; a class it never saw gets probability 0
+but is never ruled out: conformal_set always contains it (no data, no evidence against it).
+Format version 2 (Block 3: script / human / ai_agent). A version-1 file (with the old owner class) is refused.
 
 Stdlib only.
 """
@@ -29,6 +31,8 @@ import struct
 
 from operator_features import session_features
 from sessions import CLASSES
+
+MODEL_VERSION = 2
 
 
 def _leaf(node, x):
@@ -78,6 +82,12 @@ def proba_from_export(model, x):
 
 class OperatorModel:
     def __init__(self, doc):
+        if doc.get("version") != MODEL_VERSION:
+            raise ValueError(f"operator model format version {doc.get('version')!r}, need {MODEL_VERSION}: "
+                             f"retrain with operator_train.py")
+        bad = [c for c in doc["model"]["labels"] if c not in CLASSES]
+        if bad:
+            raise ValueError(f"operator model has classes {bad} outside {CLASSES}: retrain with operator_train.py")
         self.doc = doc
         self.features = list(doc["features"])
         self.model = doc["model"]
@@ -96,11 +106,13 @@ class OperatorModel:
         return dict(zip(CLASSES, proba_from_export(self.model, x)))
 
     def conformal_set(self, probs):
-        """{c : 1 - p_c <= qhat_c} over the modelled classes; never empty (falls back to the top class)."""
+        """{c : 1 - p_c <= qhat_c} over the modelled classes, plus every class the model has no data for (it cannot
+        be ruled out); never empty (falls back to the top class)."""
         if self.mode == "mondrian":
             s = {c for c, q in self.qhat_per_class.items() if c in self.modelled and 1 - probs[c] <= q}
         else:
             s = {c for c in self.modelled if 1 - probs[c] <= self.qhat}
+        s |= {c for c in CLASSES if c not in self.modelled}
         return frozenset(s or {max(CLASSES, key=lambda c: probs[c])})
 
 

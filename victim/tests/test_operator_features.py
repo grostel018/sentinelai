@@ -98,7 +98,7 @@ class TestFeatures(unittest.TestCase):
         shell = ["ls -la", "test -f /etc/shadow && echo yes", "cat /etc/passwd | awk -F: '{print $1}'",
                  "find / -perm -4000 -o -perm -2000 -exec ls -l {} \\;", "echo 'Hello there, how are you?'",
                  "sudo -l", "cp -r a b c d .", "", "   ",
-                 # commands whose argument IS a sentence: an owner types these
+                 # commands whose argument IS a sentence: a person types these
                  "echo This is a test of the backup.", "printf Hello world from the server now.",
                  "logger Backup started by the admin user today.", "wall The server will reboot in five minutes!",
                  "sudo wall The server will reboot in five minutes!", "say Hello there friend of mine."]

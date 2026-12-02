@@ -14,16 +14,17 @@ again on its own side).
    cost table in config.toml [operator.cost]. Ties go to the milder action.
 2. Safety rules, in order. They can only lower the action, never raise it:
    rule 1  src_ip whitelisted (address or CIDR)           -> at most review
-   rule 2  "owner" in the conformal set                   -> never block (review)
+   rule 2  "human" in the conformal set and no bait hit   -> never block on the model alone (review).
+           A bait hit lifts rule 2: bait blocks anyone, the owner never touches it (docs/story.md).
+           human includes the owner; a class without training data is always in the set (operator_model)
    rule 3  block needs post-auth evidence: a bait hit or >= min_commands commands (enforced by rule 4,
            which caps the same case lower).
-           The set must exclude the owner (rule 2) but need not be a single class: with the deployed
-           per-class qhat, ai_agent is in every set, and mixing up two intruder classes does not make a
-           block wrong (lab notebook, Task 9; changed from the plan's singleton rule)
+           Without a bait hit the set must exclude human (rule 2) but need not be a single class: mixing up
+           script and ai_agent does not make a block wrong (lab notebook, Task 9)
    rule 4  fewer than min_commands commands and no bait hit -> at most watch
    rule 5  every operator-model block lasts ai_ttl_seconds (120 s)
 Why cost + set: the cost choice depends on the probabilities, which a random forest does not calibrate;
-the conformal set is distribution-free, so it guards the one harmful action, blocking the owner.
+the conformal set is distribution-free, so it guards the one harmful action, blocking a person (maybe the owner).
 
 Stdlib only.
 """
@@ -93,8 +94,13 @@ def decide(belief, cset, hits, src_ip, n_commands, whitelist, cfg):
     min_cmd = pol["min_commands"]
     if whitelisted(src_ip, whitelist):
         cap("review", f"rule 1: {src_ip} is whitelisted, never blocked")
-    if "owner" in cset:
-        cap("review", f"rule 2: owner is in the conformal set {{{', '.join(sorted(cset))}}}, never blocked")
+    if "human" in cset:
+        if hits:
+            reasons.append(f"rule 2: human is in the set {{{', '.join(sorted(cset))}}} but bait was hit "
+                           f"(bait blocks anyone)")
+        else:
+            cap("review", f"rule 2: human is in the set {{{', '.join(sorted(cset))}}} and no bait hit, "
+                          f"never blocked on the model alone")
     # rule 3's evidence test (a bait hit or >= min_cmd commands) fails exactly when rule 4 applies, and
     # rule 4 caps lower (watch), so one check enforces both
     if n_commands < min_cmd and not hits:
@@ -104,6 +110,6 @@ def decide(belief, cset, hits, src_ip, n_commands, whitelist, cfg):
     if action == "block":
         ttl = pol["ai_ttl_seconds"]
         what = f"{len(hits)} bait hit(s)" if hits else f"{n_commands} commands"
-        reasons.append(f"rule 3: set {{{', '.join(sorted(cset))}}} excludes owner; evidence: {what}")
+        reasons.append(f"rule 3: set {{{', '.join(sorted(cset))}}}; evidence: {what}")
         reasons.append(f"rule 5: operator-model blocks last {ttl} s")
     return Decision(action, ttl, tuple(reasons))

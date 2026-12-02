@@ -86,7 +86,7 @@ CREATE TABLE IF NOT EXISTS commands (
 CREATE TABLE IF NOT EXISTS beliefs (
     session_id TEXT NOT NULL,
     idx        INTEGER NOT NULL,     -- belief after command idx (one row at 0 for a session with no commands)
-    owner REAL, script REAL, human REAL, ai_agent REAL,
+    script REAL, human REAL, ai_agent REAL,
     cset       TEXT,                 -- JSON list
     PRIMARY KEY (session_id, idx)
 );
@@ -128,6 +128,12 @@ def _migrate(conn):
     # Databases created before the operator model: actions gain the session that caused them.
     if "session_id" not in {r[1] for r in conn.execute("PRAGMA table_info(actions)")}:
         conn.execute("ALTER TABLE actions ADD COLUMN session_id TEXT")
+        conn.commit()
+    # Databases from before Block 3 (four classes): beliefs are recomputed by the follower, so the old table goes.
+    if "owner" in {r[1] for r in conn.execute("PRAGMA table_info(beliefs)")}:
+        conn.execute("DROP TABLE beliefs")
+        conn.executescript(SCHEMA)
+        conn.execute("UPDATE sessions SET label = NULL WHERE label = 'owner'")
         conn.commit()
 
 
@@ -216,8 +222,8 @@ def store_session(conn, s, beliefs, csets, hits, decision, now=None):
         "INSERT INTO commands (session_id, idx, text, t_start, t_enter, output_end) VALUES (?,?,?,?,?,?)",
         [(sid, c.index, c.text, c.t_start, c.t_enter, c.output_end) for c in s.commands])
     conn.executemany(
-        "INSERT INTO beliefs (session_id, idx, owner, script, human, ai_agent, cset) VALUES (?,?,?,?,?,?,?)",
-        [(sid, k, b["owner"], b["script"], b["human"], b["ai_agent"], json.dumps(sorted(cs)))
+        "INSERT INTO beliefs (session_id, idx, script, human, ai_agent, cset) VALUES (?,?,?,?,?,?)",
+        [(sid, k, b["script"], b["human"], b["ai_agent"], json.dumps(sorted(cs)))
          for k, (b, cs) in enumerate(zip(beliefs, csets))])
     conn.executemany("INSERT INTO bait_hits (session_id, bait_id, kind, command_index) VALUES (?,?,?,?)",
                      [(sid, h.bait_id, h.kind, h.command_index) for h in hits])
