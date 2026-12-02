@@ -20,10 +20,12 @@ NEW = ACCOUNT_LABELS_FROM + 60
 V1_FIELDS = ("session_id", "label", "run_id", "user", "src_ip", "started_epoch", "mode", "n_commands", "fixture")
 
 
-def sess(sid, user="testuser", ip="192.168.56.20", start=1000.0, label=None):
-    cmd = Command(index=0, text="id", t_start=0.0, t_enter=0.0, output_end=0.01, keystrokes=0, backspaces=0)
+def sess(sid, user="testuser", ip="192.168.56.20", start=1000.0, label=None, mode=None, n=1):
+    cmds = tuple(Command(index=i, text="id", t_start=float(i), t_enter=float(i), output_end=i + 0.01, keystrokes=0,
+                         backspaces=0) for i in range(n))
+    mode = mode or ("pty" if user in ("intruder", "deploy") else "exec")      # people type, bots exec
     return Session(session_id=sid, user=user, src_ip=ip, src_port=5000, started_epoch=start,
-                   mode="exec", commands=(cmd,), label=label)
+                   mode=mode, commands=cmds, label=label)
 
 
 def run(label, user="testuser", t_start=1000.0, t_end=1030.0, run_id="r1", tool="t"):
@@ -51,6 +53,12 @@ class TestAccountLabel(unittest.TestCase):
 
     def test_deploy_is_human(self):
         self.assertEqual(account_label(sess("d", user="deploy", ip="192.168.56.1", start=NEW))[0], "human")
+
+    def test_human_account_exec_not_labelled(self):
+        # ssh deploy@victim cmd, scp, a cron job: automation from a person's account is not a person typing
+        for u in ("deploy", "intruder"):
+            self.assertEqual(account_label(sess("x", user=u, start=NEW, mode="exec")), (None, ""))
+        self.assertEqual(account_label(sess("y", user="testuser", start=NEW, mode="pty")), ("script", "account"))
 
     def test_no_label_before_cutover_or_unknown_account(self):
         self.assertEqual(account_label(sess("e", user="intruder", start=ACCOUNT_LABELS_FROM - 1)), (None, ""))
@@ -169,6 +177,25 @@ class TestMain(unittest.TestCase):
         n = got["new"]
         self.assertEqual((n["label"], n["label_source"], n["source"], n["run_id"]), ("human", "account", "lab", ""))
         self.assertEqual(load_fixture(os.path.join(self.out, n["fixture"])).label, "human")
+
+    def test_excluded_after_first_write_is_removed(self):
+        write_csv(os.path.join(self.out, CSV_NAME), CSV_FIELDS, [])
+        self.fixture(sess("y", user="intruder", start=NEW))
+        fixture = self.main()[0]["fixture"]
+        write_csv(os.path.join(self.out, EXCLUDED_NAME), ("session_id", "reason"),
+                  [{"session_id": "y", "reason": "live check"}])
+        self.assertEqual(self.main(), [])
+        self.assertFalse(os.path.exists(os.path.join(self.out, fixture)))
+
+    def test_account_row_refreshed_from_newer_recording(self):
+        # recordings copied while a session was still open: the next run must see the whole session
+        write_csv(os.path.join(self.out, CSV_NAME), CSV_FIELDS, [])
+        self.fixture(sess("y", user="intruder", start=NEW, n=1))
+        self.assertEqual(self.main()[0]["n_commands"], "1")
+        self.fixture(sess("y", user="intruder", start=NEW, n=3))
+        got = self.main()
+        self.assertEqual([(r["session_id"], r["n_commands"]) for r in got], [("y", "3")])
+        self.assertEqual(len(load_fixture(os.path.join(self.out, got[0]["fixture"])).commands), 3)
 
     def test_main_leaves_old_unledgered_sessions_out(self):
         write_csv(os.path.join(self.out, CSV_NAME), CSV_FIELDS, [])

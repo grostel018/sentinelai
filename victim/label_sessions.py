@@ -4,10 +4,13 @@ label_sessions.py — give recorded sessions their ground-truth class from the l
 Each lab account is one class source (Block 3, docs/superpowers/plans/2026-12-02-block-3-three-classes.md):
     intruder -> human (typed intruder sessions, any IP)     deploy   -> human (the owner, typed)
     testuser -> script (bots)                               agentlab -> ai_agent
-Sessions that start on or after ACCOUNT_LABELS_FROM get the label of their account (label_source "account").
+Sessions that start on or after ACCOUNT_LABELS_FROM get the label of their account (label_source "account");
+exec sessions of the human accounts get none (automation from a person's account is not a person typing).
+Account rows are re-derived whenever their recording is passed in again (it may have grown since).
 Older sessions were labelled by matching start times to the attack ledger; those rows were migrated once
 (--migrate-v1) and are now frozen: kept as they are in labels.csv, never relabelled. Older sessions not in
-labels.csv stay unlabelled (they may be connection tests). Ids in excluded.csv are never labelled.
+labels.csv stay unlabelled (they may be connection tests). Ids in excluded.csv are never labelled, and a row
+written before its id was excluded is removed with its fixture.
 
 The ledger is still read, but only to group the sessions of one run (run_id, used for grouped CV splits).
 Ledger times come from the attacker's clock, so each ledger is aligned batch by batch (--clock-skew).
@@ -39,7 +42,8 @@ CSV_FIELDS = ("session_id", "label", "label_source", "source", "run_id", "user",
               "n_commands", "fixture")
 EXCLUDED_NAME = "excluded.csv"       # session_id,reason: connection tests and other non-data sessions
 ACCOUNT_LABELS = {"intruder": "human", "deploy": "human", "testuser": "script", "agentlab": "ai_agent"}
-ACCOUNT_LABELS_FROM = 1796245200.0   # 2026-12-03 00:00 UTC+3: account labels apply from here on
+ACCOUNT_LABELS_FROM = 1796169600.0   # 2026-12-02 03:00 UTC+3 (after the last connection test, before the
+                                     # Block 3 deploy): account labels apply from here on
 LEGACY_JOBS_TOOL = "owner_jobs"      # the owner's scripted admin jobs (v1 "owner"): automation, so script
 
 
@@ -73,9 +77,12 @@ def _hits(session, runs, window):
 
 
 def account_label(session):
-    """(label, "account") for a session of a lab account that started after the cut-over, else (None, "")."""
+    """(label, "account") for a session of a lab account that started after the cut-over, else (None, "").
+    A human account's exec session (ssh host cmd, scp, a cron job) is automation, not a person typing: no label."""
     label = ACCOUNT_LABELS.get(session.user)
     if label is None or session.started_epoch < ACCOUNT_LABELS_FROM:
+        return None, ""
+    if label == "human" and session.mode != "pty":
         return None, ""
     return label, "account"
 
@@ -324,6 +331,17 @@ def main(argv=None):
         ledger += rows
         report += [(path, *x) for x in rep]
 
+    # excluded ids leave labels.csv (and their fixtures) even when they were written before; account rows are
+    # re-derived when a recording is present (it may have grown since); ledger rows are frozen for good
+    present = {s.session_id for s in sessions}
+    keep = []
+    for r in frozen:
+        drop = r["session_id"] in excluded or (r["label_source"] == "account" and r["session_id"] in present)
+        if not drop:
+            keep.append(r)
+        elif r["session_id"] in excluded and os.path.exists(os.path.join(a.out, r["fixture"])):
+            os.remove(os.path.join(a.out, r["fixture"]))
+    frozen = keep
     known = {r["session_id"] for r in frozen}
     new, left, skipped = [], [], []
     for s in sessions:

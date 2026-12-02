@@ -86,7 +86,7 @@ filtering, the pty stopgap rule (Block 6); collecting typed sessions, the studen
 **Interfaces:**
 - Produces (in `label_sessions.py`):
   - `ACCOUNT_LABELS = {"intruder": "human", "deploy": "human", "testuser": "script", "agentlab": "ai_agent"}`
-  - `ACCOUNT_LABELS_FROM = 1796245200.0`
+  - `ACCOUNT_LABELS_FROM = 1796169600.0`
   - `CSV_FIELDS = ("session_id", "label", "label_source", "source", "run_id", "user", "src_ip", "started_epoch", "mode", "n_commands", "fixture")`
   - `EXCLUDED_NAME = "excluded.csv"`; `read_excluded(sessions_dir) -> dict[str, str]` (id → reason; missing file → `{}`)
   - `account_label(session) -> tuple[str | None, str]` → `(label, "account")` or `(None, "")`
