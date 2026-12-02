@@ -13,6 +13,7 @@ The figure needs matplotlib (desktop only); without it the markdown is still wri
 """
 
 import argparse
+import collections
 import csv
 import datetime as dt
 import os
@@ -28,9 +29,10 @@ DEFAULT_SESSIONS = os.path.join(HERE, "logs", "sessions")
 DEFAULT_OUT = os.path.join(REPO, "docs", "dataset.md")
 FIGURE_NAME = "dataset_gaps.png"
 TZ = dt.timezone(dt.timedelta(hours=3))      # lab clock (Turkey, UTC+3); used only to bucket days
-TARGETS = {"script": (40, None), "human": (15, 20), "ai_agent": (30, None)}
+TARGETS = {"script": (40, None), "human": (20, None), "ai_agent": (30, None)}   # human = owner + intruder, typed
 TOTAL_TARGET = 100
 MIN_HUMAN_DAYS = 3
+MIN_OWNER_HUMAN = 5           # typed human sessions from the owner account (deploy)
 COLORS = {"script": "#eb6834", "human": "#1baf7a", "ai_agent": "#eda100"}
 
 
@@ -42,6 +44,12 @@ def load_labelled(sessions_dir):
             if s.label in CLASSES:
                 out.append(s)
     return out
+
+
+def label_sources(sessions_dir):
+    """{label_source: count} from labels.csv."""
+    with open(os.path.join(sessions_dir, CSV_NAME), newline="", encoding="utf-8") as f:
+        return dict(sorted(collections.Counter(r.get("label_source", "") for r in csv.DictReader(f)).items()))
 
 
 def _day(epoch):
@@ -57,7 +65,7 @@ def _summary(values):
             "p10": pct(0.10), "p90": pct(0.90), "min": v[0], "max": v[-1]}
 
 
-def compute(sessions):
+def compute(sessions, sources=None):
     by = {c: [s for s in sessions if s.label == c] for c in CLASSES}
     gaps = {c: [round(b.t_start - a.t_start, 6) for s in by[c] for a, b in zip(s.commands, s.commands[1:])]
             for c in CLASSES}
@@ -73,6 +81,10 @@ def compute(sessions):
         "gaps": gaps,
         "gap_stats": {c: _summary(gaps[c]) for c in CLASSES},
         "per_day": dict(sorted(per_day.items())),
+        "by_user": {u: {c: sum(1 for s in sessions if s.user == u and s.label == c) for c in CLASSES}
+                    for u in sorted({s.user for s in sessions})},
+        "typed_human_by_user": dict(collections.Counter(s.user for s in by["human"] if s.mode == "pty")),
+        "label_sources": dict(sources or {}),
     }
 
 
@@ -108,8 +120,17 @@ def render(st, figure=FIGURE_NAME):
         lines.append(f"Total is below target ({st['total']} of {TOTAL_TARGET}).")
     if st["modes"]["human"]["pty"] == 0:             # the class that needs a person at the keyboard
         lines.append("human has no typed (pty) sessions yet: scripted exec sessions do not stand in for a person typing.")
-    if st["days"]["human"] < MIN_HUMAN_DAYS:
-        lines.append(f"Human sessions cover {st['days']['human']} day(s); the plan asks for at least {MIN_HUMAN_DAYS}.")
+    typed = st["typed_human_by_user"]
+    lines.append(f"human: {sum(typed.values())} typed sessions (deploy {typed.get('deploy', 0)}, intruder "
+                 f"{typed.get('intruder', 0)}) on {st['days']['human']} day(s); target {TARGETS['human'][0]}+ on "
+                 f"≥ {MIN_HUMAN_DAYS} days, ≥ {MIN_OWNER_HUMAN} from deploy")
+    if st["label_sources"]:
+        lines.append("")
+        lines.append("Label source: " + ", ".join(f"{k} {v}" for k, v in st["label_sources"].items()))
+    lines += ["", "## Sessions per account", "", "| Account | " + " | ".join(CLASSES) + " |",
+              "|---|" + "---|" * len(CLASSES)]
+    for user, cnt in st["by_user"].items():
+        lines.append(f"| {user} | " + " | ".join(str(cnt[c]) for c in CLASSES) + " |")
     lines += ["", "## Commands per session", "", "| Class | Mean | Median | Min | Max |", "|---|---|---|---|---|"]
     for c in CLASSES:
         s = st["cmds"][c]
@@ -179,7 +200,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     if not os.path.exists(os.path.join(a.sessions, CSV_NAME)):
         p.error(f"no {CSV_NAME} in {a.sessions}: run label_sessions.py first")
-    st = compute(load_labelled(a.sessions))
+    st = compute(load_labelled(a.sessions), label_sources(a.sessions))
     fig_path = os.path.join(os.path.dirname(os.path.abspath(a.out)), "figures", FIGURE_NAME)
     drew = plot_gaps(st, fig_path)
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
