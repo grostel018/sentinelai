@@ -233,6 +233,15 @@ external bot source, more capable models, and typed human sessions on ≥ 3 days
   converter to our `Session` fixtures marked `source=external`; if none has usable timing, the reason is
   written down and the alternative chosen. Capped at 1 day (Block 2 cuts), else written down as a limit.
 - More sessions from stronger cloud models via the existing OmniRoute/OpenRouter path.
+- **External human data (added 2026-12-02, sources checked in the lab notebook "External human data, checked"):**
+  convert Švábenský et al. (Zenodo 6670113: 275 trainees, ~21.7k timestamped commands) and the Durand et al.
+  honeypot CTF dataset (GitHub mathis-durand/honeypot-based-ctf-dataset, CC0: human ethical hackers attacking
+  honeypots, 1 s timestamps) into `Session` fixtures: label `human`, `source=external`,
+  `label_source=external:<dataset>`, exec-style (command times only). Kept out of the main training set (they would
+  teach "exec, no typing = human"); Block 5 uses them as held-out human tests. Capped at 1 day for both.
+- **Several typists (added 2026-12-02):** ≥ 5 different people type sessions on `intruder` (friends or classmates, a
+  few sessions each, guided by the playbook: beginners are fine, the model learns keyboard rhythm, not attack
+  skill), plus the student; a `typist` id per session so the human data is not one person.
 - A short student collection guide for the new accounts.
 - `framework` / `source` columns ready for held-out evaluation in Block 5.
 
@@ -244,7 +253,8 @@ dates.
 **Produces:** new fixtures and `labels.csv` rows with `framework` / `source`; updated `docs/dataset.md`.
 
 **Done when:** `docs/dataset.md` shows ≥ 2 AI frameworks, an external (or justified) bot source, typed human
-sessions on ≥ 3 days, and class counts at the plan's targets.
+sessions on ≥ 3 days from ≥ 5 typists, the two external human sets converted (or the reason written down), and
+class counts at the plan's targets.
 
 ---
 
@@ -266,6 +276,10 @@ enough to defend, and which is checked on unseen frameworks and bot sources.
 - Bait weights: sensitivity analysis (decisions when each LR is ×0.1 / ×10) on held-out runs; report the
   range, not a point.
 - Held-out-framework and external-bot scores as first-class results.
+- **Human generalisation (added 2026-12-02):** leave-one-typist-out scores for the lab human sessions; a
+  command-timing-only model (command gaps and style; typing and mode features left out, trained on the same lab
+  data) tested on the external human sets (Švábenský, Durand): share of sessions it calls `human`, and share it
+  would call automation with blocking confidence. Durand timestamps have 1 s resolution: compare at that resolution.
 - **Human error rate (added 2026-12-02, for Block 6's pty rule):** on the real typed sessions (Block 4 + `typed-4cmds`),
   out-of-fold, report how many are predicted `ai_agent` or `script` with the confidence the policy would block on,
   and how many have `human` outside the prediction set. This number decides whether Block 6 keeps the pty rule.
@@ -279,8 +293,8 @@ model kind.
 **Produces:** `victim/model/operator.json` (new format version); the `OperatorModel` interface Block 6
 uses; `docs/operator-results.*` with out-of-sample numbers only.
 
-**Done when:** results regenerate with one command; every number is out-of-sample; held-out framework and
-external scores are present; the real typed sessions (Block 4 and `typed-4cmds`) are classified `human`, or
+**Done when:** results regenerate with one command; every number is out-of-sample; held-out framework,
+external-bot, leave-one-typist-out and external-human scores are present; the real typed sessions (Block 4 and `typed-4cmds`) are classified `human`, or
 the error is measured and handed to Block 6.
 
 ---

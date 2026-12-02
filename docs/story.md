@@ -27,6 +27,7 @@ builds toward this file. Outline only: the report prose is written by the studen
 |---|---|---|
 | 3-class operator study: macro F1 with 95 % CI, per-class F1, ROC-AUC | — | TO PRODUCE (Block 5) |
 | Held-out AI framework and held-out / external bot scores | — | TO PRODUCE (Block 5) |
+| Unseen humans: leave-one-typist-out (lab) and external human sets (Švábenský 275 trainees, Durand CTF attackers) | — | TO PRODUCE (Blocks 4, 5) |
 | Safety: owner and human sessions without a bait hit that were blocked, reported next to the measured human error rate (typed sessions predicted as automation) | target 0 of N | TO PRODUCE (Blocks 5, 6, 8) |
 | AI agent runs blocked, with self-check ok | — | TO PRODUCE (Blocks 6, 8) |
 
