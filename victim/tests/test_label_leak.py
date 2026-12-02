@@ -59,6 +59,16 @@ class TestLabelLeak(unittest.TestCase):
         for token in (".user", ".src_ip", ".src_port", ".session_id", "/home/"):
             self.assertNotIn(token, src)
 
+    def test_new_columns_not_features(self):
+        # Block 4: framework/model/typist/source say who made a session; only the Session reaches the features
+        src = inspect.getsource(operator_features)
+        for token in ("framework", "typist", "label_source", "csv"):
+            self.assertNotIn(token, src)
+        if HAVE_SKLEARN:
+            load = inspect.getsource(operator_train.load_dataset)
+            self.assertIn('"x": vector(f_)', load)
+            self.assertIn("f_ = session_features(s, [])", load)
+
     @unittest.skipUnless(HAVE_SKLEARN, "sklearn not installed (expected on the victim)")
     def test_training_rows_carry_no_bait(self):
         rows = operator_train.load_dataset(SESSIONS, LEDGERS, load_catalog())

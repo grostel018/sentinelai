@@ -44,7 +44,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
 from bait import load_catalog, session_hits
-from label_sessions import CSV_NAME, read_ledger
+from label_sessions import CSV_NAME, framework_of, read_ledger
 from operator_features import FEATURE_NAMES, session_features, vector
 from operator_model import proba_from_export
 from sessions import CLASSES, load_fixture
@@ -95,13 +95,14 @@ def group_of(row):
 
 
 def generator_family(tool):
-    """Ledger tool string -> the generator that made the session (agent model, bot command list, ...)."""
+    """Ledger tool string -> the generator that made the session (agent model, bot command list, ...). Agents group
+    by model whatever the framework, so one model never sits on both sides of a split."""
     if not tool:
         return "unknown"
+    framework, model = framework_of(tool)
+    if model:
+        return "agent:" + model
     parts = tool.split(":")
-    if parts[0] == "hackingBuddyGPT" and len(parts) > 2:
-        model = ":".join(parts[2:])
-        return "agent:" + re.sub(r":p\d+$", "", model)
     if parts[0] == "bot_session" and len(parts) > 1:
         return "bot:" + parts[1]
     return parts[0]

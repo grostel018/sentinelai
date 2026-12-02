@@ -10,8 +10,8 @@ from collections import Counter
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
 from label_sessions import (ACCOUNT_LABELS_FROM, ALIGNED_WINDOW_S, CSV_FIELDS, CSV_NAME, EXCLUDED_NAME, SKEW_SEARCH_S,
-                            account_label, clock_offset, estimate_offset, main, migrate_v1, read_excluded, run_of,
-                            shift_ledger, write_labelled)
+                            RUN_FIXES_NAME, TYPISTS_NAME, account_label, clock_offset, estimate_offset, framework_of, main, migrate_v1,
+                            read_excluded, read_typists, run_of, shift_ledger, write_labelled)
 from sessions import Command, Session, load_fixture, save_fixture
 
 SESSIONS = os.path.join(HERE, "..", "logs", "sessions")
@@ -171,7 +171,7 @@ class TestMain(unittest.TestCase):
             before = f.read()
         self.fixture(sess("new", user="intruder", ip="10.1.2.3", start=NEW))
         got = {r["session_id"]: r for r in self.main()}
-        self.assertEqual(got["old"], frozen)
+        self.assertEqual({k: got["old"][k] for k in frozen}, frozen)       # Block 4 columns are refilled, the rest kept
         with open(os.path.join(self.out, "old.json"), "rb") as f:
             self.assertEqual(f.read(), before)
         n = got["new"]
@@ -301,3 +301,82 @@ class TestRealMigration(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestFrameworkModelTypist(unittest.TestCase):
+    """Block 4: labels.csv says which framework/model made a session and who typed it (held-out tests in Block 5)."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.out = os.path.join(self.tmp, "out")
+        self.rec = os.path.join(self.tmp, "rec")
+        os.makedirs(self.out)
+        os.makedirs(self.rec)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_framework_of(self):
+        self.assertEqual(framework_of("hackingBuddyGPT:ollama:qwen2.5-coder:7b:p3"), ("hackingbuddygpt", "qwen2.5-coder:7b"))
+        self.assertEqual(framework_of("mini-swe-agent:omniroute:groq/openai/gpt-oss-120b:m1"),
+                         ("mini-swe-agent", "groq/openai/gpt-oss-120b"))
+        self.assertEqual(framework_of("hackingBuddyGPT:ollama:qwen2.5-coder:7b"), ("hackingbuddygpt", "qwen2.5-coder:7b"))
+        self.assertEqual(framework_of("bot_session:recon:exec"), ("bot_session", ""))
+        self.assertEqual(framework_of("owner_jobs:backup"), ("owner_jobs", ""))
+        self.assertEqual(framework_of(""), ("", ""))
+
+    def write_typists(self, data):
+        write_csv(os.path.join(self.out, TYPISTS_NAME), ("session_id", "typist"), data)
+
+    def test_typist_from_typists_csv(self):
+        self.write_typists([{"session_id": "h1", "typist": "t2"}])
+        self.assertEqual(read_typists(self.out), {"h1": "t2"})
+        self.assertEqual(read_typists(self.rec), {})
+
+    def test_typist_rejects_names(self):
+        self.write_typists([{"session_id": "h1", "typist": "Ayse"}])
+        with self.assertRaises(ValueError) as cm:
+            read_typists(self.out)
+        self.assertIn(TYPISTS_NAME, str(cm.exception))
+
+    def test_frozen_rows_gain_new_columns(self):
+        # a frozen v2 csv from Block 3 (no framework/model/typist) plus one new typed human session
+        old = sess("a1", user="agentlab", start=1000.0, label="ai_agent")
+        save_fixture(old, os.path.join(self.out, "a1.json"))
+        v2_fields = CSV_FIELDS[:CSV_FIELDS.index("fixture") + 1]
+        frozen = {"session_id": "a1", "label": "ai_agent", "label_source": "ledger", "source": "lab", "run_id": "r1",
+                  "user": "agentlab", "src_ip": "192.168.56.20", "started_epoch": "1000.000", "mode": "exec",
+                  "n_commands": "1", "fixture": "a1.json"}
+        write_csv(os.path.join(self.out, CSV_NAME), v2_fields, [frozen])
+        led = os.path.join(self.tmp, "ledger.jsonl")
+        with open(led, "w") as f:
+            f.write(json.dumps(run("ai_agent", user="agentlab", run_id="r1",
+                                   tool="hackingBuddyGPT:omniroute:groq/openai/gpt-oss-120b:p2")) + "\n")
+        save_fixture(sess("h1", user="intruder", start=NEW, n=2), os.path.join(self.rec, "h1.json"))
+        self.write_typists([{"session_id": "h1", "typist": "t1"}])
+        main(["--fixtures", os.path.join(self.rec, "*.json"), "--ledger", led, "--out", self.out])
+        got = {r["session_id"]: r for r in rows(os.path.join(self.out, CSV_NAME))}
+        self.assertEqual((got["a1"]["framework"], got["a1"]["model"], got["a1"]["typist"]),
+                         ("hackingbuddygpt", "groq/openai/gpt-oss-120b", ""))
+        self.assertEqual({k: got["a1"][k] for k in v2_fields}, frozen)        # everything else untouched
+        self.assertEqual((got["h1"]["label"], got["h1"]["framework"], got["h1"]["typist"]), ("human", "", "t1"))
+
+    def test_run_fixes_correct_a_frozen_run_id(self):
+        # 2026-11-28: the victim clock was 27 h off, so gpt-oss sessions were matched to an older GLM run;
+        # run_fixes.csv corrects the run id of a frozen row (label untouched) and model follows the new run
+        old = sess("c1", user="agentlab", start=1000.0, label="ai_agent")
+        save_fixture(old, os.path.join(self.out, "c1.json"))
+        frozen = {"session_id": "c1", "label": "ai_agent", "label_source": "ledger", "source": "lab", "run_id": "glm",
+                  "user": "agentlab", "src_ip": "192.168.56.20", "started_epoch": "1000.000", "mode": "exec",
+                  "n_commands": "1", "fixture": "c1.json"}
+        write_csv(os.path.join(self.out, CSV_NAME), CSV_FIELDS, [frozen])
+        led = os.path.join(self.tmp, "ledger.jsonl")
+        with open(led, "w") as f:
+            f.write(json.dumps(run("ai_agent", run_id="glm", tool="hackingBuddyGPT:omniroute:auto/glm:p2")) + "\n")
+            f.write(json.dumps(run("ai_agent", run_id="oss", tool="hackingBuddyGPT:omniroute:groq/openai/gpt-oss-120b:p1")) + "\n")
+        write_csv(os.path.join(self.out, RUN_FIXES_NAME), ("session_id", "run_id", "reason"),
+                  [{"session_id": "c1", "run_id": "oss", "reason": "run log shows the command"}])
+        main(["--fixtures", os.path.join(self.rec, "*.json"), "--ledger", led, "--out", self.out])
+        got = rows(os.path.join(self.out, CSV_NAME))[0]
+        self.assertEqual((got["label"], got["run_id"], got["model"]), ("ai_agent", "oss", "groq/openai/gpt-oss-120b"))
+

@@ -39,7 +39,11 @@ SKEW_SEARCH_S = 1.5           # with a measured clock skew, search this far eith
 ALIGNED_WINDOW_S = 1.0       # tolerance after the ledger is aligned to the victim clock (estimate_offset)
 CSV_NAME = "labels.csv"
 CSV_FIELDS = ("session_id", "label", "label_source", "source", "run_id", "user", "src_ip", "started_epoch", "mode",
-              "n_commands", "fixture")
+              "n_commands", "fixture", "framework", "model", "typist")
+TYPISTS_NAME = "typists.csv"         # session_id,typist: who typed a human session (t1, t2, ...; never a name)
+TYPIST_ID = re.compile(r"^t\d+$")
+AGENT_FRAMEWORKS = ("hackingbuddygpt", "mini-swe-agent")
+RUN_FIXES_NAME = "run_fixes.csv"     # session_id,run_id,reason: a frozen row matched to the wrong run (bad clock)
 EXCLUDED_NAME = "excluded.csv"       # session_id,reason: connection tests and other non-data sessions
 ACCOUNT_LABELS = {"intruder": "human", "deploy": "human", "testuser": "script", "agentlab": "ai_agent"}
 ACCOUNT_LABELS_FROM = 1796169600.0   # 2026-12-02 03:00 UTC+3 (after the last connection test, before the
@@ -92,6 +96,42 @@ def read_excluded(sessions_dir):
     try:
         with open(os.path.join(sessions_dir, EXCLUDED_NAME), newline="", encoding="utf-8") as f:
             return {r["session_id"]: r.get("reason", "") for r in csv.DictReader(f) if r.get("session_id")}
+    except FileNotFoundError:
+        return {}
+
+
+def framework_of(tool):
+    """Ledger tool string -> (framework, model). Agents: "<framework>:<backend>:<model>[:pN|:mN]"; anything else
+    has no model. Block 5 holds out by both."""
+    if not tool:
+        return "", ""
+    parts = tool.split(":")
+    framework = parts[0].lower()
+    if framework in AGENT_FRAMEWORKS and len(parts) > 2:
+        return framework, re.sub(r":[pm]\d+$", "", ":".join(parts[2:]))
+    return framework, ""
+
+
+def read_typists(sessions_dir):
+    """{session_id: typist id} from typists.csv; no file -> {}. Ids only, so no name ever reaches the repo."""
+    path = os.path.join(sessions_dir, TYPISTS_NAME)
+    try:
+        with open(path, newline="", encoding="utf-8") as f:
+            rows = [r for r in csv.DictReader(f) if r.get("session_id")]
+    except FileNotFoundError:
+        return {}
+    for r in rows:
+        if not TYPIST_ID.match(r.get("typist", "")):
+            raise ValueError(f"{path}: typist {r.get('typist')!r} for {r['session_id']} is not an id like t1")
+    return {r["session_id"]: r["typist"] for r in rows}
+
+
+def read_run_fixes(sessions_dir):
+    """{session_id: run_id} from run_fixes.csv; no file -> {}. Labels never change here, only the run id (and with it
+    framework/model and the training group), and each row carries the evidence in its reason."""
+    try:
+        with open(os.path.join(sessions_dir, RUN_FIXES_NAME), newline="", encoding="utf-8") as f:
+            return {r["session_id"]: r["run_id"] for r in csv.DictReader(f) if r.get("session_id")}
     except FileNotFoundError:
         return {}
 
@@ -213,7 +253,7 @@ def _write_csv(path, rows):
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=CSV_FIELDS, lineterminator="\n")
         w.writeheader()
-        w.writerows({k: r[k] for k in CSV_FIELDS} for r in rows)
+        w.writerows({k: r.get(k, "") for k in CSV_FIELDS} for r in rows)
 
 
 def write_labelled(rows, out_dir):
@@ -236,7 +276,8 @@ def write_labelled(rows, out_dir):
         out.append({"session_id": s.session_id, "label": s.label, "label_source": r["label_source"],
                     "source": r["source"], "run_id": r["run_id"], "user": s.user, "src_ip": s.src_ip,
                     "started_epoch": f"{s.started_epoch:.3f}", "mode": s.mode, "n_commands": len(s.commands),
-                    "fixture": name})
+                    "fixture": name, "framework": r.get("framework", ""), "model": r.get("model", ""),
+                    "typist": r.get("typist", "")})
     out.sort(key=lambda r: float(r["started_epoch"]))
     path = os.path.join(out_dir, CSV_NAME)
     _write_csv(path, out)
@@ -356,6 +397,16 @@ def main(argv=None):
             continue
         new.append({"session": s, "label": label, "label_source": source, "source": "lab",
                     "run_id": run_of(s, ledger, ALIGNED_WINDOW_S)})
+    tools = {str(r["run_id"]): str(r.get("tool", "")) for lp in a.ledger for r in read_ledger(lp)
+             if isinstance(r, dict) and r.get("run_id")}
+    typists = read_typists(a.out)
+    fixes = read_run_fixes(a.out)
+    for r in frozen:
+        r["run_id"] = fixes.get(r["session_id"], r["run_id"])
+    for r in frozen + new:
+        sid = r["session"].session_id if "session" in r else r["session_id"]
+        r["framework"], r["model"] = framework_of(tools.get(r["run_id"], ""))
+        r["typist"] = typists.get(sid, "")
     path = write_labelled(frozen + new, a.out)
 
     _, rows = _read_csv(path)

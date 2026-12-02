@@ -375,3 +375,7 @@
   2. External bots: Zenodo 21260400 (19.4 GB download, or a range read of one day) vs CyberLab 3687527 (smaller,
    command events unconfirmed); the "bot" selection rule; a cap on external sessions (e.g. 200).
   3. Cloud models: which >= 2 families, sessions per model.
+
+## Block 4 data fix (2026-12-02): cloud sessions matched to the wrong run
+- The new `model` column showed all 7 cloud sessions as `auto/glm`. The Kali run logs say otherwise: only `exec-agentlab-...-60754-51113` is the GLM p2 run (2026-11-27); the other 6 came from the gpt-oss-120b runs of 2026-11-28 05:05-05:10, when the victim clock was 27 h behind, so time matching put them on the GLM run. Labels were right (`ai_agent`); run ids, model and training groups were wrong. Consequence for older results: the "held-out auto/glm 71 %" line (Task 7 research) was really mostly gpt-oss
+- Fixed without touching labels: `victim/logs/sessions/run_fixes.csv` (session -> run id, with the log file as evidence), applied by `label_sessions.py` to frozen rows; one missing ledger row (gpt-oss p2, log `20261128-050541-omniroute-p2.log`) backfilled into `attacker/ledger-backfill.jsonl`, its model inferred (between gpt-oss p1 and p3, same refusal text). Now: gpt-oss-120b 6 sessions, auto/glm 1

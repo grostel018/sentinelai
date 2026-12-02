@@ -121,6 +121,9 @@ class TestSplits(unittest.TestCase):
         self.assertEqual(ot.generator_family("bot_session:miner:pty"), "bot:miner")
         self.assertEqual(ot.generator_family("owner_jobs:disk"), "owner_jobs")
         self.assertEqual(ot.generator_family(""), "unknown")
+        # Block 4: the second framework groups by model too (same model in both frameworks = same generator)
+        self.assertEqual(ot.generator_family("mini-swe-agent:omniroute:groq/openai/gpt-oss-120b:m2"),
+                         "agent:groq/openai/gpt-oss-120b")
 
 
 if __name__ == "__main__":
