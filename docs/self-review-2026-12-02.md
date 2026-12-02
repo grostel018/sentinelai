@@ -5,12 +5,12 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 
 ## 1. Direction (the four root problems)
 
-1. **Labels come from time matching, not accounts.** Bots and human intruders both log in as `testuser`,
+1. **FIXED afc0f8d, 693d3b8 (Block 3): labels by account (`label_sessions.account_label`), live `intruder` session labelled `human` with no ledger.** **Labels come from time matching, not accounts.** Bots and human intruders both log in as `testuser`,
    so a session's class is found by matching its start time to a ledger row. That one choice caused the
    clock syncing, several per-machine ledgers, `--clock-skew`, `collect.sh`, and "is the script on Kali?".
    Typing a few commands took 8 steps. Fix: one account per class (e.g. `intruder` for the human class);
    the label comes from the username (not a model feature, so no leak).
-2. **"Owner vs human intruder" is role-play.** The student types both classes, so the model would learn
+2. **FIXED afc0f8d, 57dd56f (Block 3): classes `script`/`human`/`ai_agent`, owner typed = human.** **"Owner vs human intruder" is role-play.** The student types both classes, so the model would learn
    how one person acts when pretending. The owner class is currently "one command, no gaps" (all owner
    sessions are scripted `owner_jobs.py`). In real life the owner is protected by SSH key, known IP and
    whitelist. Proposed fix: 3 classes (human, script, ai_agent); policy blocks only when the set holds
@@ -37,7 +37,7 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
    with hackingBuddyGPT's prompt style in mind.
 6. **"Best model" is a coin toss**: RF 0.930 vs DT 0.914, 95 % CIs overlap almost completely. Say "tree
    models tie".
-7. **Small sample**: 129 sessions, 94 independent groups, 3 of 4 classes.
+7. **Targets restated c28ba2d (Block 3: script 40+, human 20+ typed on ≥ 3 days, ≥ 5 from deploy, ai_agent 30+); sample size MOVED to blocks 4, 5.** **Small sample**: 129 sessions, 94 independent groups, 3 of 4 classes.
 8. **DECIDED 7928157 (Block 2, claim DROPPED in `docs/story.md`); text removal MOVED to block 10.** **"57 % -> 100 % of attacks blocked"** (`docs/ai-impact.md`) is measured on synthetic data from `synth.py`,
    whose generators match the rules (the file itself says so). Must not be a headline.
 9. **FIXED 7928157, 4135517 (Block 2): operator study = main study, NSL-KDD = baseline.** **The course ML study (NSL-KDD) is unrelated to the system** (1999-era network flows vs SSH sessions).
@@ -69,8 +69,8 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
     restore). A known-good snapshot + one "lab check" script would save most of it.
 22. **DECIDED 7928157 (Block 2): Skynet; renames MOVED to blocks 7, 10.** Three names: folder `automated_flag`, repo `sentinelai`, product Skynet / SentinelAI.
 23. 120 s blocks are unproven: never measured what an agent does after the block expires.
-24. `owner_jobs.py` made 38 "owner" sessions out of scripts, teaching "one command = owner".
-25. "Not modelled" special cases in model, conformal sets and policy exist only because `human` had no data.
+24. **FIXED afc0f8d, dcbb36b (Block 3): the 38 sessions relabelled `script` (`label_source=ledger:owner_jobs`), `owner_jobs.py` deleted.** `owner_jobs.py` made 38 "owner" sessions out of scripts, teaching "one command = owner".
+25. **FIXED 57dd56f (Block 3): one rule, a class without training data is never ruled out of the set.** "Not modelled" special cases in model, conformal sets and policy exist only because `human` had no data.
 
 ## 3. Live-path audit (code + victim, reproduced)
 
@@ -112,7 +112,7 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
   of retries; victim sshd `ClientAliveInterval 0`) is the real attacker and needs the same test run from Kali.
 
 ### Data hygiene
-- A one-command `deploy` session (`echo ok-deploy; uptime`, ~00:58 victim time on 2026-12-02) is a
+- **FIXED afc0f8d (Block 3): in `victim/logs/sessions/excluded.csv` (`exec-deploy-192.168.56.1-51127-1592`).** A one-command `deploy` session (`echo ok-deploy; uptime`, ~00:58 victim time on 2026-12-02) is a
   connection test, not owner data: drop it when relabelling.
 
 ## 4. Proposed fix order

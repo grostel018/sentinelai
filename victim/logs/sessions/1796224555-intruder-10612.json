@@ -1,0 +1,38 @@
+{
+ "session_id": "1796224555-intruder-10612",
+ "user": "intruder",
+ "src_ip": "192.168.56.1",
+ "src_port": 51440,
+ "started_epoch": 1796224555.176691,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 5.404981,
+   "t_enter": 6.084554000000001,
+   "output_end": 6.097401000000001,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "whoami",
+   "t_start": 8.861970000000001,
+   "t_enter": 14.278003000000004,
+   "output_end": 14.290675000000002,
+   "keystrokes": 7,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "exit",
+   "t_start": 15.452973000000002,
+   "t_enter": 17.410106,
+   "output_end": 17.414982,
+   "keystrokes": 5,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}
