@@ -1,13 +1,19 @@
 #!/bin/bash
 # Installs (or removes) Skynet session recording on the VICTIM VM.
-#     sudo bash deploy/install-capture.sh install
+#     SKYNET_INTRUDER_PW=... sudo -E bash deploy/install-capture.sh install
 #     sudo bash deploy/install-capture.sh remove
+#
+# Accounts = class sources (victim/label_sessions.py ACCOUNT_LABELS):
+#   intruder -> human (typed intruder, any IP, password login)   deploy   -> human (owner, SSH key)
+#   testuser -> script (bots)                                     agentlab -> ai_agent
+#   backup-svc = honey account (bait.py). The kali account is not recorded: use it for connection tests.
 #
 # install:
 #   /usr/local/bin/skynet-record-shell        the ForceCommand wrapper (victim/session_capture/record-shell)
-#   /etc/ssh/sshd_config.d/50-skynet.conf     ForceCommand for deploy, testuser, agentlab, backup-svc
+#   /etc/ssh/sshd_config.d/50-skynet.conf     ForceCommand for deploy, intruder, testuser, agentlab, backup-svc
 #   /var/log/skynet-sessions                  recordings (1777: every lab user can write its own files)
 #   user "deploy" (the owner) if missing, with the kali user's authorized_keys
+#   user "intruder" if missing, password from SKYNET_INTRUDER_PW (never stored in the repo)
 # sshd -t runs before every reload; a bad config is rolled back so SSH never breaks.
 set -euo pipefail
 
@@ -39,6 +45,16 @@ case "${1:-}" in
         install -o deploy -g deploy -m 0600 "$KEYS" /home/deploy/.ssh/authorized_keys
       fi
       echo "created user deploy (owner) with ${SUDO_USER:-kali}'s SSH keys"
+    fi
+    if id intruder >/dev/null 2>&1; then
+      :
+    elif [ -n "${SKYNET_INTRUDER_PW:-}" ]; then
+      useradd -m -s /bin/bash intruder
+      echo "intruder:${SKYNET_INTRUDER_PW}" | chpasswd
+      echo "created user intruder (typed human intruder sessions); bait: sudo bash deploy/install-bait.sh install"
+    else
+      # deploy-victim.sh reinstalls capture without the password; a Match on a missing user is harmless
+      echo "WARNING: user intruder not created: rerun with SKYNET_INTRUDER_PW=... sudo -E bash $0 install"
     fi
     install -o root -g root -m 0644 victim/session_capture/sshd-skynet.conf "$CONF"
     reload_sshd

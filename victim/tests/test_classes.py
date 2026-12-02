@@ -32,5 +32,32 @@ class TestClasses(unittest.TestCase):
         self.assertNotIn("owner", db.SCHEMA)
 
 
+class TestLabAccounts(unittest.TestCase):
+    """The victim records and baits exactly the accounts that label_sessions turns into classes."""
+
+    def test_capture_conf_matches_lab_accounts(self):
+        from label_sessions import ACCOUNT_LABELS
+        with open(os.path.join(VICTIM, "session_capture", "sshd-skynet.conf"), encoding="utf-8") as f:
+            users = re.search(r"^Match User (\S+)", f.read(), re.M).group(1).split(",")
+        self.assertEqual(set(users), set(ACCOUNT_LABELS) | {"backup-svc"})
+
+    def test_catalog_has_intruder(self):
+        import json
+        with open(os.path.join(REPO, "deploy", "bait", "catalog.json"), encoding="utf-8") as f:
+            cat = json.load(f)
+        self.assertIn("intruder", cat["lab_users"])
+        self.assertIn("intruder", cat["bait_homes"])
+
+    def test_install_capture_creates_intruder(self):
+        with open(os.path.join(REPO, "deploy", "install-capture.sh"), encoding="utf-8") as f:
+            text = f.read()
+        self.assertIn("useradd -m -s /bin/bash intruder", text)
+        self.assertIn("SKYNET_INTRUDER_PW", text)
+
+    def test_retired_scripts_gone(self):
+        for path in (("attacker", "collect.sh"), ("attacker", "scenarios", "owner_jobs.py")):
+            self.assertFalse(os.path.exists(os.path.join(REPO, *path)), path)
+
+
 if __name__ == "__main__":
     unittest.main()
