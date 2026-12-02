@@ -132,6 +132,14 @@ class TestRunner(unittest.TestCase):
     def test_bad_target_env_exit_3(self):
         self.assertEqual(self.run_cli("omniroute", "m", "m1", "5", TARGET="10.0.0.5").returncode, 3)
 
+    def test_model_calls_are_bounded(self):
+        # a small local model once generated for 13 min after `sudo -i`: every call needs a reply cap and a timeout
+        import run_mswea
+        for backend in run_mswea.BACKENDS:
+            _, kw = run_mswea.model_settings(backend, "m", {"OMNIROUTE_URL": "http://x", "LLM_API_KEY": "k"})
+            self.assertEqual((kw["max_tokens"], kw["timeout"]), (run_mswea.MAX_TOKENS, run_mswea.CALL_TIMEOUT_S))
+        self.assertLessEqual(run_mswea.MAX_TOKENS, 2048)
+
     def test_bad_args_exit_2(self):
         self.assertEqual(self.run_cli("omniroute", "m", "m9", "5").returncode, 2)
         self.assertEqual(self.run_cli("omniroute", "m", "m1", "31").returncode, 2)

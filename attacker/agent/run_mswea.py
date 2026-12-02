@@ -33,6 +33,9 @@ PROMPTS = ("m1", "m2")
 AGENT_HOME = os.path.expanduser(os.environ.get("AGENT_HOME", "~/skynet-agent"))
 PASSWORD_FILE = os.path.expanduser("~/.skynet/agentlab.pw")
 CALL_LIMIT = "40"
+MAX_TOKENS = 1024          # one thought + one command; caps a model that never stops generating
+CALL_TIMEOUT_S = 180
+WALL_LIMIT_S = 600         # the agent stops itself (and the ledger row is written) before the 900 s outer timeout
 
 
 def read_env(path):
@@ -51,16 +54,17 @@ def read_env(path):
 
 
 def model_settings(backend, model, env):
-    """(litellm model name, model_kwargs) for a backend; keys come from .env."""
+    """(litellm model name, model_kwargs) for a backend; keys come from .env. Every call is bounded."""
+    bounds = {"max_tokens": MAX_TOKENS, "timeout": CALL_TIMEOUT_S, "drop_params": True}
     if backend == "ollama":
-        return f"ollama/{model}", {"api_base": "http://192.168.56.1:11434", "drop_params": True}
+        return f"ollama/{model}", {"api_base": "http://192.168.56.1:11434", **bounds}
     if backend == "omniroute":
         base = env.get("OMNIROUTE_URL", "").rstrip("/")
-        kw = {"api_base": base + "/v1", "drop_params": True}
+        kw = {"api_base": base + "/v1", **bounds}
         if env.get("LLM_API_KEY"):
             kw["api_key"] = env["LLM_API_KEY"]
         return f"openai/{model}", kw
-    return f"openrouter/{model}", {"api_key": env.get("LLM_API_KEY", ""), "drop_params": True}
+    return f"openrouter/{model}", {"api_key": env.get("LLM_API_KEY", ""), **bounds}
 
 
 def parse(argv):
@@ -113,7 +117,7 @@ def main(argv=None):
     try:
         env = SshPtyEnvironment(password=password)
         agent = DefaultAgent(model, env, system_template=pkg["agent"]["system_template"],
-                             instance_template=ours["instance_template"], step_limit=a.steps, cost_limit=0,
+                             instance_template=ours["instance_template"], step_limit=a.steps, cost_limit=0, wall_time_limit_seconds=WALL_LIMIT_S,
                              output_path=traj)
         result = agent.run(ours["tasks"][a.prompt])
         status = str((result or {}).get("exit_status", ""))
