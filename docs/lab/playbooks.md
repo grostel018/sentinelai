@@ -86,4 +86,8 @@ As the owner you know the bait is fake: ignore bait messages and files, as a rea
 | | | | | |
 | | | | | |
 
-After a round, tell Claude; it copies the recordings, labels them and adds the typist from this table.
+After a round, tell Claude; it copies the recordings, labels them and adds the typist from this table
+(`me` = `t1`, `friend` = `t2` in `victim/logs/sessions/typists.csv`; names never go into the repo).
+
+Still to type for the Block 4 target (12 typed human sessions on >= 3 days, >= 3 from `deploy`), 2026-12-03 → 12-07:
+you 2 more `intruder` + 2 more `deploy` on at least 2 more days; your friend 5 `intruder`.
