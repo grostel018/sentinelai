@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-0904a931-c3ea-404f-b5f1-5f2deea37014-4-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761095706.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ot-user@10.0.0.11",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "/bin/rootshell/myShell ",
+   "t_start": 22.0,
+   "t_enter": 22.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

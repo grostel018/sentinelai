@@ -1,0 +1,56 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-152-4",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1569423711.025726,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh alice@172.18.5.1",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 24.84082794189453,
+   "t_enter": 24.84082794189453,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "mfsconsole",
+   "t_start": 41.26020789146423,
+   "t_enter": 41.26020789146423,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "msfconsole",
+   "t_start": 44.30751395225525,
+   "t_enter": 44.30751395225525,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "msfconsole",
+   "t_start": 1229.4454820156097,
+   "t_enter": 1229.4454820156097,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,146 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-25_sandbox-91-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1650885888.865,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ping 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nslookup 172.18.1.5",
+   "t_start": 76.71000003814697,
+   "t_enter": 76.71000003814697,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sU -v 172.18.1.5",
+   "t_start": 127.16499996185303,
+   "t_enter": 127.16499996185303,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sudo nmap -sU -v 172.18.1.5",
+   "t_start": 136.10800004005432,
+   "t_enter": 136.10800004005432,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sudo nmap -sU 172.18.1.5",
+   "t_start": 491.2880001068115,
+   "t_enter": 491.2880001068115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "sudo nmap -P 1000 -sU -v 172.18.1.5",
+   "t_start": 802.5009999275208,
+   "t_enter": 802.5009999275208,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh 172.18.1.5",
+   "t_start": 1591.2089998722076,
+   "t_enter": 1591.2089998722076,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ifconfig",
+   "t_start": 1680.3949999809265,
+   "t_enter": 1680.3949999809265,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls",
+   "t_start": 1886.7119998931885,
+   "t_enter": 1886.7119998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cat ssh2john.py",
+   "t_start": 1894.670000076294,
+   "t_enter": 1894.670000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "python3 ssh2john.py",
+   "t_start": 1916.5169999599457,
+   "t_enter": 1916.5169999599457,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "touch exploit.py",
+   "t_start": 1937.8310000896454,
+   "t_enter": 1937.8310000896454,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "vim exploit.py",
+   "t_start": 1950.2750000953674,
+   "t_enter": 1950.2750000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "sudo vim exploit.py",
+   "t_start": 1990.1659998893738,
+   "t_enter": 1990.1659998893738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "sudo vim exploit.rb",
+   "t_start": 2441.1849999427795,
+   "t_enter": 2441.1849999427795,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

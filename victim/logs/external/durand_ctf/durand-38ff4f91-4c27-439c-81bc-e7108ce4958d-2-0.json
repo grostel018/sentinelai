@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-38ff4f91-4c27-439c-81bc-e7108ce4958d-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760715446.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -o StrictHostKeyChecking=no -o ConnectTimeout=3 -p 2222 ot-user@10.0.0.11",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo -l 2>&1",
+   "t_start": 3.0,
+   "t_enter": 3.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la /usr/bin/rootshell/myShell ",
+   "t_start": 50.0,
+   "t_enter": 50.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

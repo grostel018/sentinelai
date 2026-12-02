@@ -1,0 +1,371 @@
+{
+ "session_id": "svabensky-Junior_hacker_adaptive_2021-05-28_sandbox-81-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1622190837.934,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "startgame",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "/root",
+   "t_start": 176.49499988555908,
+   "t_enter": 176.49499988555908,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cd./root",
+   "t_start": 248.34500002861023,
+   "t_enter": 248.34500002861023,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd.",
+   "t_start": 274.67599987983704,
+   "t_enter": 274.67599987983704,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls.",
+   "t_start": 280.5869998931885,
+   "t_enter": 280.5869998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "/root directory",
+   "t_start": 289.24000000953674,
+   "t_enter": 289.24000000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls. /root /hacking",
+   "t_start": 671.5639998912811,
+   "t_enter": 671.5639998912811,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "--help",
+   "t_start": 746.039999961853,
+   "t_enter": 746.039999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap --help",
+   "t_start": 755.9189999103546,
+   "t_enter": 755.9189999103546,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap -v -sn 10.1.26.0/24",
+   "t_start": 854.085000038147,
+   "t_enter": 854.085000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap v- sn- 10.1.26.9",
+   "t_start": 1121.6500000953674,
+   "t_enter": 1121.6500000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "-v -sn 10.1.26.9",
+   "t_start": 1212.7379999160767,
+   "t_enter": 1212.7379999160767,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "-sn 10.1.26.9",
+   "t_start": 1517.539999961853,
+   "t_enter": 1517.539999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap -v -sn 10.1.26.9",
+   "t_start": 1547.6219999790192,
+   "t_enter": 1547.6219999790192,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "username@10.1.26.255",
+   "t_start": 1797.6659998893738,
+   "t_enter": 1797.6659998893738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "shh",
+   "t_start": 1817.1889998912811,
+   "t_enter": 1817.1889998912811,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ssh username@10.1.26.9",
+   "t_start": 1950.555999994278,
+   "t_enter": 1950.555999994278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "shh username@10.1.26.9",
+   "t_start": 2045.1340000629425,
+   "t_enter": 2045.1340000629425,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ssh username@10.1.26.9",
+   "t_start": 2068.983999967575,
+   "t_enter": 2068.983999967575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ssh admin@10.1.26.9",
+   "t_start": 2210.667000055313,
+   "t_enter": 2210.667000055313,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "scp@: /home/admin",
+   "t_start": 2447.917999982834,
+   "t_enter": 2447.917999982834,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "HOME directory",
+   "t_start": 2468.414999961853,
+   "t_enter": 2468.414999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "/home/admin",
+   "t_start": 2473.4489998817444,
+   "t_enter": 2473.4489998817444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "scp /home/admin",
+   "t_start": 2504.463000059128,
+   "t_enter": 2504.463000059128,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "-i",
+   "t_start": 2517.175999879837,
+   "t_enter": 2517.175999879837,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "-i /home/admin",
+   "t_start": 2529.0869998931885,
+   "t_enter": 2529.0869998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "HOME directory /home/admin",
+   "t_start": 2634.4589998722076,
+   "t_enter": 2634.4589998722076,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "HOME /home/admin",
+   "t_start": 2645.798000097275,
+   "t_enter": 2645.798000097275,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "scp",
+   "t_start": 2669.4589998722076,
+   "t_enter": 2669.4589998722076,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "scp -i /home/admin",
+   "t_start": 2684.614000082016,
+   "t_enter": 2684.614000082016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "-o",
+   "t_start": 2698.611000061035,
+   "t_enter": 2698.611000061035,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "-i identify_file",
+   "t_start": 2713.0729999542236,
+   "t_enter": 2713.0729999542236,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "-i identify_file /home/admin",
+   "t_start": 2737.3529999256134,
+   "t_enter": 2737.3529999256134,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "locate /hime/admin",
+   "t_start": 2816.111999988556,
+   "t_enter": 2816.111999988556,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "locate /home/admin",
+   "t_start": 2826.5039999485016,
+   "t_enter": 2826.5039999485016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "-locate /home/admin/*back*",
+   "t_start": 2884.667000055313,
+   "t_enter": 2884.667000055313,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "locate -i \"*.zip\"",
+   "t_start": 2954.1549999713898,
+   "t_enter": 2954.1549999713898,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "locate -i /home/admin/\"*.zip\"",
+   "t_start": 3030.0439999103546,
+   "t_enter": 3030.0439999103546,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "scp @: /home/admin",
+   "t_start": 3109.9530000686646,
+   "t_enter": 3109.9530000686646,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "scp admin@10.1.26.9: /home/admin",
+   "t_start": 3178.7569999694824,
+   "t_enter": 3178.7569999694824,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

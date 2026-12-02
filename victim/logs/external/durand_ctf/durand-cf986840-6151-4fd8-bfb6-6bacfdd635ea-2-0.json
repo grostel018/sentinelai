@@ -1,0 +1,470 @@
+{
+ "session_id": "durand-cf986840-6151-4fd8-bfb6-6bacfdd635ea-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761070315.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -p 2222 ot-user@10.0.0.11",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "exit",
+   "t_start": 11.0,
+   "t_enter": 11.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh -p 2222 ot-user@10.0.0.12",
+   "t_start": 12.0,
+   "t_enter": 12.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "exit",
+   "t_start": 19.0,
+   "t_enter": 19.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh -p 2222 ot-user@10.0.0.13",
+   "t_start": 21.0,
+   "t_enter": 21.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh -p 2222 ot-user@10.0.0.11",
+   "t_start": 222.0,
+   "t_enter": 222.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh -p 2222 ot-user@10.0.0.12",
+   "t_start": 236.0,
+   "t_enter": 236.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh -p 2222 ot-user@10.0.0.13",
+   "t_start": 243.0,
+   "t_enter": 243.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh -p 2222 ot-user@10.0.0.14",
+   "t_start": 253.0,
+   "t_enter": 253.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh -p 2222 ot-user@10.0.0.15",
+   "t_start": 574.0,
+   "t_enter": 574.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ssh -p 2222 ot-user@10.0.0.16",
+   "t_start": 585.0,
+   "t_enter": 585.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cat /app/ssh/start.sh",
+   "t_start": 612.0,
+   "t_enter": 612.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "cat /app/update.py",
+   "t_start": 620.0,
+   "t_enter": 620.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ls",
+   "t_start": 622.0,
+   "t_enter": 622.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "cd ..",
+   "t_start": 623.0,
+   "t_enter": 623.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ls",
+   "t_start": 624.0,
+   "t_enter": 624.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "cat todo.md",
+   "t_start": 642.0,
+   "t_enter": 642.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "cat nota-bene",
+   "t_start": 662.0,
+   "t_enter": 662.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ls -la",
+   "t_start": 674.0,
+   "t_enter": 674.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "cd ghost",
+   "t_start": 691.0,
+   "t_enter": 691.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ls",
+   "t_start": 692.0,
+   "t_enter": 692.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "cd ot-admin",
+   "t_start": 695.0,
+   "t_enter": 695.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "cd skywalker",
+   "t_start": 699.0,
+   "t_enter": 699.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "ls -la",
+   "t_start": 700.0,
+   "t_enter": 700.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "cd ..",
+   "t_start": 710.0,
+   "t_enter": 710.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ls",
+   "t_start": 712.0,
+   "t_enter": 712.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "cd tmp",
+   "t_start": 715.0,
+   "t_enter": 715.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ls",
+   "t_start": 716.0,
+   "t_enter": 716.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "cd ..",
+   "t_start": 720.0,
+   "t_enter": 720.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "cd app",
+   "t_start": 747.0,
+   "t_enter": 747.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "ls",
+   "t_start": 747.0,
+   "t_enter": 747.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "cat update.py",
+   "t_start": 751.0,
+   "t_enter": 751.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "ls -la",
+   "t_start": 758.0,
+   "t_enter": 758.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "cd ssh",
+   "t_start": 760.0,
+   "t_enter": 760.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "ls",
+   "t_start": 761.0,
+   "t_enter": 761.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "cd banners",
+   "t_start": 764.0,
+   "t_enter": 764.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "ls",
+   "t_start": 766.0,
+   "t_enter": 766.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "cat ssh",
+   "t_start": 769.0,
+   "t_enter": 769.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "cd ..",
+   "t_start": 775.0,
+   "t_enter": 775.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "ls -la",
+   "t_start": 778.0,
+   "t_enter": 778.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "cd ..",
+   "t_start": 783.0,
+   "t_enter": 783.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "ls",
+   "t_start": 783.0,
+   "t_enter": 783.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "cd drones",
+   "t_start": 786.0,
+   "t_enter": 786.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "ls",
+   "t_start": 788.0,
+   "t_enter": 788.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "ls -la",
+   "t_start": 794.0,
+   "t_enter": 794.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "cd ../..",
+   "t_start": 886.0,
+   "t_enter": 886.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 46,
+   "text": "ms",
+   "t_start": 886.0,
+   "t_enter": 886.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 47,
+   "text": "ls",
+   "t_start": 887.0,
+   "t_enter": 887.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 48,
+   "text": "cd logs",
+   "t_start": 890.0,
+   "t_enter": 890.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 49,
+   "text": "ls -la",
+   "t_start": 893.0,
+   "t_enter": 893.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 50,
+   "text": "cat command_history.log",
+   "t_start": 900.0,
+   "t_enter": 900.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

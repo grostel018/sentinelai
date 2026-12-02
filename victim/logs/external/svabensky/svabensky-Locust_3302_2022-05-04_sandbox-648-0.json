@@ -1,0 +1,200 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-648-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651646465.244,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -l",
+   "t_start": 4.453999996185303,
+   "t_enter": 4.453999996185303,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -h",
+   "t_start": 11.794000148773193,
+   "t_enter": 11.794000148773193,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ifconfig",
+   "t_start": 71.08800005912781,
+   "t_enter": 71.08800005912781,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ping 172.18.1.5",
+   "t_start": 100.13100004196167,
+   "t_enter": 100.13100004196167,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap 172.18.1.5",
+   "t_start": 109.69900012016296,
+   "t_enter": 109.69900012016296,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap 172.18.1.0/24",
+   "t_start": 147.3659999370575,
+   "t_enter": 147.3659999370575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap 172.18.1.0/24",
+   "t_start": 462.1050000190735,
+   "t_enter": 462.1050000190735,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -A 172.18.1.5",
+   "t_start": 688.8819999694824,
+   "t_enter": 688.8819999694824,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "http-robots.txt",
+   "t_start": 761.6180000305176,
+   "t_enter": 761.6180000305176,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap -A 172.18.1.5",
+   "t_start": 942.2910001277924,
+   "t_enter": 942.2910001277924,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap -O 172.18.1.5",
+   "t_start": 961.268000125885,
+   "t_enter": 961.268000125885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "sudo nmap -O 172.18.1.5",
+   "t_start": 986.0250000953674,
+   "t_enter": 986.0250000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "sudo nmap -sV 172.18.1.5",
+   "t_start": 1036.0529999732971,
+   "t_enter": 1036.0529999732971,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "msfconsole",
+   "t_start": 1966.6690001487732,
+   "t_enter": 1966.6690001487732,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "msfconsole -h",
+   "t_start": 1975.4430000782013,
+   "t_enter": 1975.4430000782013,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ifconfig",
+   "t_start": 2558.7350001335144,
+   "t_enter": 2558.7350001335144,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "msfconsole",
+   "t_start": 2807.723999977112,
+   "t_enter": 2807.723999977112,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "msfconsole",
+   "t_start": 2808.587000131607,
+   "t_enter": 2808.587000131607,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "namp -A 172.18.0.0/16",
+   "t_start": 2835.6579999923706,
+   "t_enter": 2835.6579999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nmap -A 172.18.0.0/16",
+   "t_start": 3002.930000066757,
+   "t_enter": 3002.930000066757,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

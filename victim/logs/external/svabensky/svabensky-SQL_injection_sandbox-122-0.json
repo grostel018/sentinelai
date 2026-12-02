@@ -1,0 +1,119 @@
+{
+ "session_id": "svabensky-SQL_injection_sandbox-122-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1610616070.451,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 10.1.0.3",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls",
+   "t_start": 23.375999927520752,
+   "t_enter": 23.375999927520752,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "/var/www/html/uploads/script.php",
+   "t_start": 1346.4590001106262,
+   "t_enter": 1346.4590001106262,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh player@server",
+   "t_start": 2292.143000125885,
+   "t_enter": 2292.143000125885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh player@server",
+   "t_start": 2883.3689999580383,
+   "t_enter": 2883.3689999580383,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "/opt/level-5",
+   "t_start": 3530.308000087738,
+   "t_enter": 3530.308000087738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "/opt/level-5",
+   "t_start": 3668.5460000038147,
+   "t_enter": 3668.5460000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "/opt/level-5",
+   "t_start": 3676.6370000839233,
+   "t_enter": 3676.6370000839233,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "/opt/level-5",
+   "t_start": 3794.260999917984,
+   "t_enter": 3794.260999917984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "/opt/level-5",
+   "t_start": 3911.3389999866486,
+   "t_enter": 3911.3389999866486,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "/opt/level-5",
+   "t_start": 4096.772000074387,
+   "t_enter": 4096.772000074387,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "/opt/level-5",
+   "t_start": 4294.417999982834,
+   "t_enter": 4294.417999982834,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

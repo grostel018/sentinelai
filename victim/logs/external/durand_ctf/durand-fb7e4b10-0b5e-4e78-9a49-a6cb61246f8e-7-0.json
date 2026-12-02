@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-fb7e4b10-0b5e-4e78-9a49-a6cb61246f8e-7-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760448453.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 10.0.0.0/24 -sP",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ip ",
+   "t_start": 23.0,
+   "t_enter": 23.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

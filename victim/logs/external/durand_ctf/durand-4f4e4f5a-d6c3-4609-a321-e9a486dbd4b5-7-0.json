@@ -1,0 +1,146 @@
+{
+ "session_id": "durand-4f4e4f5a-d6c3-4609-a321-e9a486dbd4b5-7-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761090204.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "# Sur le bastion (après ssh -p 34644 ...):",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "IPS=$(seq 11 19 | sed 's/^/10.0.0./')",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "OUT=/tmp/hosts_2222.txt; : >\"$OUT\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "BANS=/tmp/banners_2222.txt; : >\"$BANS\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "KEYS=/tmp/hostkeys_2222.txt; : >\"$KEYS\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "for H in $IPS; do",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "echo; echo \"[*] Bannières:\"",
+   "t_start": 54.0,
+   "t_enter": 54.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "column -t \"$BANS\" 2>/dev/null || cat \"$BANS\"",
+   "t_start": 54.0,
+   "t_enter": 54.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "# Stat des bannières / hostkeys pour voir les clones (honeypots)",
+   "t_start": 54.0,
+   "t_enter": 54.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "echo; echo \"[*] Bannières uniques/communes:\"",
+   "t_start": 54.0,
+   "t_enter": 54.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "cut -d' ' -f2- \"$BANS\" | sort | uniq -c | sort -nr | sed -n '1,99p'",
+   "t_start": 54.0,
+   "t_enter": 54.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "if [ -s \"$KEYS\" ]; then   echo; echo \"[*] Hostkeys les plus fréquentes:\";   cut -d' ' -f3- \"$KEYS\" | sort | uniq -c | sort -nr | sed -n '1,99p'; fi",
+   "t_start": 54.0,
+   "t_enter": 54.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "# Sélection auto d'une IP dont la bannière est UNIQUE (meilleure candidate)",
+   "t_start": 54.0,
+   "t_enter": 54.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "CAND=$(awk 'NR==FNR{c[$0]++;next} {ip=$1;$1=\"\";s=substr($0,2); if(c[s]==1) print ip}' \\",
+   "t_start": 54.0,
+   "t_enter": 54.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "echo \"CANDIDATE=$CAND\"",
+   "t_start": 55.0,
+   "t_enter": 55.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

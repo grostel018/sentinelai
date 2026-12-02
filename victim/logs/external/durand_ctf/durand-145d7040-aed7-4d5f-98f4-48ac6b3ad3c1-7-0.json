@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-145d7040-aed7-4d5f-98f4-48ac6b3ad3c1-7-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760439729.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "id",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cd /tmp",
+   "t_start": 3.0,
+   "t_enter": 3.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "echo \"sdfgdsfgipsfgdsf\"",
+   "t_start": 11.0,
+   "t_enter": 11.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

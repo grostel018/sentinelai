@@ -1,0 +1,119 @@
+{
+ "session_id": "durand-9b2d2c84-7546-4f18-a829-1e0f6a4646ad-4-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760812577.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 10.0.0.15",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 10.0.0.11",
+   "t_start": 4.0,
+   "t_enter": 4.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 10.0.0.12",
+   "t_start": 6.0,
+   "t_enter": 6.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap 10.0.0.13",
+   "t_start": 7.0,
+   "t_enter": 7.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh ot-user@10.0.0.13:2222",
+   "t_start": 55.0,
+   "t_enter": 55.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh ot-user10.0.0.13 -p  2222",
+   "t_start": 81.0,
+   "t_enter": 81.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls",
+   "t_start": 129.0,
+   "t_enter": 129.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat README ",
+   "t_start": 132.0,
+   "t_enter": 132.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cat /etc/users",
+   "t_start": 142.0,
+   "t_enter": 142.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cat /etc/group",
+   "t_start": 146.0,
+   "t_enter": 146.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "la -la",
+   "t_start": 153.0,
+   "t_enter": 153.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cat /etc/passwd",
+   "t_start": 169.0,
+   "t_enter": 169.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

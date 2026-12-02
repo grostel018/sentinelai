@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-7cf99363-919d-489e-a439-cfc2f0d6b68d-14-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760443019.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "# Try connecting to each and immediately check hostname in one command",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "for ip in 10.0.0.{14..19}; do   echo \"=== Trying $ip ===\";   sshpass -p 'p@ssword' ssh -o StrictHostKeyChecking=no -o ConnectTimeout=3 -p 2222 ot-user@$ip \"hostname; cat /etc/hostname\" 2>&1 | head -5; done",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

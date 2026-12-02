@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-197a90fa-af13-4eb0-b151-5cae396b2fc3-5-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760372134.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -p 2222 ot-user@10.0.0.13",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "uname -a",
+   "t_start": 288.0,
+   "t_enter": 288.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

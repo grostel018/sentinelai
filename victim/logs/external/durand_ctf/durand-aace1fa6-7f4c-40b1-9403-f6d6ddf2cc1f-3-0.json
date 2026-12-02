@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-aace1fa6-7f4c-40b1-9403-f6d6ddf2cc1f-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760729217.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh ot-user@10.0.0.11",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh ot-user@10.0.0.12",
+   "t_start": 2.0,
+   "t_enter": 2.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat /etc/crontab",
+   "t_start": 44.0,
+   "t_enter": 44.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

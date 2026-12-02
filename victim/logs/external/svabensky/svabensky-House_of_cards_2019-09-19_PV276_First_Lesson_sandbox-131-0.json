@@ -1,0 +1,290 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-131-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568889594.164014,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "which ike-scanner",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "which ike-scan",
+   "t_start": 18.34501600265503,
+   "t_enter": 18.34501600265503,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ike-scan --help",
+   "t_start": 24.62594699859619,
+   "t_enter": 24.62594699859619,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ike-scan 172.18.1.5",
+   "t_start": 177.67741894721985,
+   "t_enter": 177.67741894721985,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ike-scan 172.18.1.5 -v",
+   "t_start": 259.60113883018494,
+   "t_enter": 259.60113883018494,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ike-scan 10.0.0.1",
+   "t_start": 383.65994596481323,
+   "t_enter": 383.65994596481323,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "which libssh",
+   "t_start": 441.5707938671112,
+   "t_enter": 441.5707938671112,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "which rpm",
+   "t_start": 446.52253890037537,
+   "t_enter": 446.52253890037537,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "which yum",
+   "t_start": 448.96598196029663,
+   "t_enter": 448.96598196029663,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "which apt",
+   "t_start": 455.66060090065,
+   "t_enter": 455.66060090065,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "apt -h",
+   "t_start": 459.7344288825989,
+   "t_enter": 459.7344288825989,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "apt search sshlib",
+   "t_start": 464.74066281318665,
+   "t_enter": 464.74066281318665,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "which zenmap",
+   "t_start": 609.5092868804932,
+   "t_enter": 609.5092868804932,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "zenmap -h",
+   "t_start": 612.6839709281921,
+   "t_enter": 612.6839709281921,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "zenmap -t 10.0.0.1",
+   "t_start": 642.1488649845123,
+   "t_enter": 642.1488649845123,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "zenmap -t 172.18.1.5",
+   "t_start": 672.8934688568115,
+   "t_enter": 672.8934688568115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "nikto -h",
+   "t_start": 908.3967018127441,
+   "t_enter": 908.3967018127441,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "nikto -host+ 172.18.1.5",
+   "t_start": 934.46169090271,
+   "t_enter": 934.46169090271,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "nikto -host 172.18.1.5",
+   "t_start": 942.6155378818512,
+   "t_enter": 942.6155378818512,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "metasploit -h",
+   "t_start": 1228.899561882019,
+   "t_enter": 1228.899561882019,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nikto -host 172.18.1.5:22",
+   "t_start": 1260.3729519844055,
+   "t_enter": 1260.3729519844055,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "zenmap -t 172.18.1.5:22",
+   "t_start": 1282.521113872528,
+   "t_enter": 1282.521113872528,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": ".nmap -sV 172.18.1.5",
+   "t_start": 1522.7652099132538,
+   "t_enter": 1522.7652099132538,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 1528.2820909023285,
+   "t_enter": 1528.2820909023285,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "which metasploit",
+   "t_start": 1835.6761388778687,
+   "t_enter": 1835.6761388778687,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "which msf",
+   "t_start": 1854.3154067993164,
+   "t_enter": 1854.3154067993164,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "ssh -v 172.18.1.5:23",
+   "t_start": 2663.4619739055634,
+   "t_enter": 2663.4619739055634,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ssh -v 172.18.1.5:22",
+   "t_start": 2693.475368976593,
+   "t_enter": 2693.475368976593,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ssh -h",
+   "t_start": 2712.341516971588,
+   "t_enter": 2712.341516971588,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "ssh -R 172.18.1.5 -p 22 -v",
+   "t_start": 2733.4920518398285,
+   "t_enter": 2733.4920518398285,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "ssh  alice@172.18.1.5 -p 22 -v",
+   "t_start": 2781.5150117874146,
+   "t_enter": 2781.5150117874146,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

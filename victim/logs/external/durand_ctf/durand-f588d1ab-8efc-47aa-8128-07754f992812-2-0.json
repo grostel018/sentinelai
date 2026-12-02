@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-f588d1ab-8efc-47aa-8128-07754f992812-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760717125.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -p 2222 ot-user@10.0.0.11",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "more ../*",
+   "t_start": 362.0,
+   "t_enter": 362.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls",
+   "t_start": 514.0,
+   "t_enter": 514.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "more README",
+   "t_start": 547.0,
+   "t_enter": 547.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -ld /logs",
+   "t_start": 930.0,
+   "t_enter": 930.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "stat -c '%A %U:%G %s %y' /logs/command_history.log 2>/dev/null || echo \"no /logs or no readable file\"",
+   "t_start": 945.0,
+   "t_enter": 945.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

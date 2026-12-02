@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-bb76e704-92b8-4970-baa3-ec66f4d2a95e-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760970098.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -p 80 10.0.0.11/24",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -p 80 10.0.0.11/24 --open",
+   "t_start": 24.0,
+   "t_enter": 24.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 10.0.0.11/24 --open",
+   "t_start": 39.0,
+   "t_enter": 39.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh ot-user@10.0.0.11",
+   "t_start": 70.0,
+   "t_enter": 70.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh ot-user@10.0.0.11 -p 2222",
+   "t_start": 74.0,
+   "t_enter": 74.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "/bin/rootshell/myShell ",
+   "t_start": 88.0,
+   "t_enter": 88.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,245 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-18_sandbox-45-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645198799.971,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "touch rsa_key",
+   "t_start": 9.927000045776367,
+   "t_enter": 9.927000045776367,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nano rsa_key",
+   "t_start": 26.641000032424927,
+   "t_enter": 26.641000032424927,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "python ssh2john.py",
+   "t_start": 61.282999992370605,
+   "t_enter": 61.282999992370605,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "python ssh2john.py rsa_key",
+   "t_start": 68.83500003814697,
+   "t_enter": 68.83500003814697,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "john",
+   "t_start": 83.46300005912781,
+   "t_enter": 83.46300005912781,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "john --help",
+   "t_start": 128.83700013160706,
+   "t_enter": 128.83700013160706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "john /usr/share/wordlists/rockyou.txt",
+   "t_start": 214.12800002098083,
+   "t_enter": 214.12800002098083,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "python ssh2john.py rsa_key > rsa",
+   "t_start": 228.8050000667572,
+   "t_enter": 228.8050000667572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "john rsa /usr/share/wordlists/rockyou.txt",
+   "t_start": 259.0239999294281,
+   "t_enter": 259.0239999294281,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "john rsa wordlist:/usr/share/wordlists/rockyou.txt",
+   "t_start": 265.8340001106262,
+   "t_enter": 265.8340001106262,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cat /usr/share/wordlists/rockyou.txt",
+   "t_start": 281.7569999694824,
+   "t_enter": 281.7569999694824,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "john rsa wordlist:/usr/share/wordlists/rockyou.txt",
+   "t_start": 285.15700006484985,
+   "t_enter": 285.15700006484985,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "john --help",
+   "t_start": 297.3420000076294,
+   "t_enter": 297.3420000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "john rsa --wordlist=/usr/share/wordlists/rockyou.txt",
+   "t_start": 312.62400007247925,
+   "t_enter": 312.62400007247925,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh 10.1.17.4",
+   "t_start": 517.7239999771118,
+   "t_enter": 517.7239999771118,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 553.5629999637604,
+   "t_enter": 553.5629999637604,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ssh eve@10.1.17.4 rsa",
+   "t_start": 580.3500001430511,
+   "t_enter": 580.3500001430511,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ssh --help",
+   "t_start": 590.4290001392365,
+   "t_enter": 590.4290001392365,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ssh -i rsa_key eve@10.1.17.4",
+   "t_start": 741.3400001525879,
+   "t_enter": 741.3400001525879,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "chmod 600 rsa_key",
+   "t_start": 788.3970000743866,
+   "t_enter": 788.3970000743866,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ll",
+   "t_start": 790.6270000934601,
+   "t_enter": 790.6270000934601,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ls",
+   "t_start": 808.5599999427795,
+   "t_enter": 808.5599999427795,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "cd top-secret/",
+   "t_start": 811.0599999427795,
+   "t_enter": 811.0599999427795,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "ls",
+   "t_start": 811.9160001277924,
+   "t_enter": 811.9160001277924,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "cat flag.txt",
+   "t_start": 814.9179999828339,
+   "t_enter": 814.9179999828339,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

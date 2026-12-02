@@ -1,0 +1,56 @@
+{
+ "session_id": "durand-f388a304-2458-482f-a960-b81343765898-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760638532.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -lq",
+   "t_start": 1.0,
+   "t_enter": 1.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la",
+   "t_start": 3.0,
+   "t_enter": 3.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "pwd",
+   "t_start": 11.0,
+   "t_enter": 11.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "for ip in $(seq 11 19); do   echo \"==== $ip ====\";   timeout 2 bash -c \"echo > /dev/tcp/10.0.0.$ip/2222\" && echo \"Port 2222 open\" || echo \"Closed\"; done",
+   "t_start": 23.0,
+   "t_enter": 23.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

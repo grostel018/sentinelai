@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-197a90fa-af13-4eb0-b151-5cae396b2fc3-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760371895.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "id",
+   "t_start": 9.0,
+   "t_enter": 9.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "sudo -l",
+   "t_start": 20.0,
+   "t_enter": 20.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -la",
+   "t_start": 73.0,
+   "t_enter": 73.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat README",
+   "t_start": 83.0,
+   "t_enter": 83.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat /etc/passwd",
+   "t_start": 94.0,
+   "t_enter": 94.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

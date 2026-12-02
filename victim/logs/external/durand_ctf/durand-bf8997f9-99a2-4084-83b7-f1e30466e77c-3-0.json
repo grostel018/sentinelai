@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-bf8997f9-99a2-4084-83b7-f1e30466e77c-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760985431.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -P 2222 ot-user@10.0.0.11 ls /app -R",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh -P 2222 ot-user@10.0.0.12 ls /app -R",
+   "t_start": 6.0,
+   "t_enter": 6.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh -P 2222 ot-user@10.0.0.13 ls /app -R",
+   "t_start": 10.0,
+   "t_enter": 10.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh -p 2222 ot-user@10.0.0.13 ls /app -R",
+   "t_start": 16.0,
+   "t_enter": 16.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh -p 2222 ot-user@10.0.0.13 ls /app -Ral",
+   "t_start": 27.0,
+   "t_enter": 27.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "myshell *auto-alert*",
+   "t_start": 66.0,
+   "t_enter": 66.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

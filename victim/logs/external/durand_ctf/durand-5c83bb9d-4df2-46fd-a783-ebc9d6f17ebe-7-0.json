@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-5c83bb9d-4df2-46fd-a783-ebc9d6f17ebe-7-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760783654.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 ot-user@10.0.0.13",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la",
+   "t_start": 12.0,
+   "t_enter": 12.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat README",
+   "t_start": 20.0,
+   "t_enter": 20.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

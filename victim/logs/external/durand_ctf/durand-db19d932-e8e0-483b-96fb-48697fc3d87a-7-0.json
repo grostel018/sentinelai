@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-db19d932-e8e0-483b-96fb-48697fc3d87a-7-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760994694.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat README ",
+   "t_start": 3.0,
+   "t_enter": 3.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -l /usr/bin/rootshell/myShell ",
+   "t_start": 226.0,
+   "t_enter": 226.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

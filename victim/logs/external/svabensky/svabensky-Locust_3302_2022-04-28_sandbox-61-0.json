@@ -1,0 +1,173 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-28_sandbox-61-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651129495.546,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ping 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh",
+   "t_start": 142.70300006866455,
+   "t_enter": 142.70300006866455,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "sudo apt-get install wireshark",
+   "t_start": 240.19899988174438,
+   "t_enter": 240.19899988174438,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "whoami",
+   "t_start": 490.09699988365173,
+   "t_enter": 490.09699988365173,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ipconfig",
+   "t_start": 494.19799995422363,
+   "t_enter": 494.19799995422363,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ip config",
+   "t_start": 498.1840000152588,
+   "t_enter": 498.1840000152588,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ip",
+   "t_start": 501.27699995040894,
+   "t_enter": 501.27699995040894,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ip config -a",
+   "t_start": 531.2139999866486,
+   "t_enter": 531.2139999866486,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ifconfig -a",
+   "t_start": 540.9579999446869,
+   "t_enter": 540.9579999446869,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "sudo nmap -sTU -O 172.18.1.5",
+   "t_start": 668.0380001068115,
+   "t_enter": 668.0380001068115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "sudo nmap 172.18.1.5",
+   "t_start": 1011.0569999217987,
+   "t_enter": 1011.0569999217987,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "sudo apt install metasploit-framework",
+   "t_start": 1562.6610000133514,
+   "t_enter": 1562.6610000133514,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "msf > use exploit/unix/webapp/webmin_backdoor",
+   "t_start": 1693.6840000152588,
+   "t_enter": 1693.6840000152588,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "msf",
+   "t_start": 1713.111999988556,
+   "t_enter": 1713.111999988556,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "msf",
+   "t_start": 1759.111999988556,
+   "t_enter": 1759.111999988556,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "msfconsole -q",
+   "t_start": 1801.3889999389648,
+   "t_enter": 1801.3889999389648,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "msfconsole",
+   "t_start": 2122.167999982834,
+   "t_enter": 2122.167999982834,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ifconfig -a",
+   "t_start": 2453.829999923706,
+   "t_enter": 2453.829999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

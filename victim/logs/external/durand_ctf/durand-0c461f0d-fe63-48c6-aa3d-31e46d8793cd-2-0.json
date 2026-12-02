@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-0c461f0d-fe63-48c6-aa3d-31e46d8793cd-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761121112.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "$(echo \"nbbmabp -p1-9999 10.0.0.11-19\" | tr -d 'b')",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "$(echo \"nbbmabp -p1-9999 -sV 10.0.0.11-19\" | tr -d 'b')",
+   "t_start": 166.0,
+   "t_enter": 166.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la",
+   "t_start": 358.0,
+   "t_enter": 358.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd ..",
+   "t_start": 372.0,
+   "t_enter": 372.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -la",
+   "t_start": 376.0,
+   "t_enter": 376.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat todo.md ",
+   "t_start": 399.0,
+   "t_enter": 399.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

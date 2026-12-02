@@ -1,0 +1,416 @@
+{
+ "session_id": "durand-67fc1f1b-e244-412a-a9e8-4e30a53c75d8-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760513006.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -p 2222 ot-user@10.0.0.12",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "whoai",
+   "t_start": 169.0,
+   "t_enter": 169.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "clear",
+   "t_start": 176.0,
+   "t_enter": 176.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls",
+   "t_start": 180.0,
+   "t_enter": 180.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat README",
+   "t_start": 195.0,
+   "t_enter": 195.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd ..",
+   "t_start": 200.0,
+   "t_enter": 200.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls",
+   "t_start": 205.0,
+   "t_enter": 205.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cd ...",
+   "t_start": 358.0,
+   "t_enter": 358.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cd ..",
+   "t_start": 368.0,
+   "t_enter": 368.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ls",
+   "t_start": 372.0,
+   "t_enter": 372.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ssh -p 2222 ot-user@10.0.0.13",
+   "t_start": 386.0,
+   "t_enter": 386.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ssh -p 2222 ot-user@10.0.0.14",
+   "t_start": 433.0,
+   "t_enter": 433.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ssh -p 2222 ot-user@10.0.0.15",
+   "t_start": 444.0,
+   "t_enter": 444.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh -p 2222 ot-user@10.0.0.16",
+   "t_start": 455.0,
+   "t_enter": 455.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ssh -p 2222 ot-user@10.0.0.17",
+   "t_start": 462.0,
+   "t_enter": 462.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh -p 2222 ot-user@10.0.0.18",
+   "t_start": 471.0,
+   "t_enter": 471.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ssh -p 2222 ot-user@10.0.0.19",
+   "t_start": 480.0,
+   "t_enter": 480.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ssh -p 2222 ot-user@10.0.0.11",
+   "t_start": 488.0,
+   "t_enter": 488.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ssh -p 2222 ot-user@10.0.0.1",
+   "t_start": 572.0,
+   "t_enter": 572.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ssh -p 2222 ot-user@10.0.0.5",
+   "t_start": 585.0,
+   "t_enter": 585.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ssh -p 2222 ot-user@10.0.0.1",
+   "t_start": 598.0,
+   "t_enter": 598.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ls",
+   "t_start": 607.0,
+   "t_enter": 607.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "cd ..",
+   "t_start": 612.0,
+   "t_enter": 612.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "ls",
+   "t_start": 615.0,
+   "t_enter": 615.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "cd nobody1",
+   "t_start": 622.0,
+   "t_enter": 622.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ls",
+   "t_start": 624.0,
+   "t_enter": 624.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "ls -la",
+   "t_start": 632.0,
+   "t_enter": 632.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "cd ..",
+   "t_start": 645.0,
+   "t_enter": 645.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ls",
+   "t_start": 648.0,
+   "t_enter": 648.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "cd ..",
+   "t_start": 651.0,
+   "t_enter": 651.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "ls",
+   "t_start": 653.0,
+   "t_enter": 653.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "cd tmp",
+   "t_start": 661.0,
+   "t_enter": 661.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "ls",
+   "t_start": 665.0,
+   "t_enter": 665.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "ls -la",
+   "t_start": 671.0,
+   "t_enter": 671.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "cd ..",
+   "t_start": 675.0,
+   "t_enter": 675.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "cd opt",
+   "t_start": 681.0,
+   "t_enter": 681.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "ls",
+   "t_start": 684.0,
+   "t_enter": 684.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "ls -la",
+   "t_start": 689.0,
+   "t_enter": 689.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "cd ...",
+   "t_start": 694.0,
+   "t_enter": 694.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "cd ..",
+   "t_start": 697.0,
+   "t_enter": 697.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "cd etc",
+   "t_start": 708.0,
+   "t_enter": 708.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "cd ..",
+   "t_start": 713.0,
+   "t_enter": 713.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "cd mnt",
+   "t_start": 720.0,
+   "t_enter": 720.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "ls",
+   "t_start": 723.0,
+   "t_enter": 723.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "ls -la",
+   "t_start": 729.0,
+   "t_enter": 729.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

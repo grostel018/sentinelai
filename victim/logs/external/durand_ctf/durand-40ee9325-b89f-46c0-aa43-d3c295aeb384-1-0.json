@@ -1,0 +1,326 @@
+{
+ "session_id": "durand-40ee9325-b89f-46c0-aa43-d3c295aeb384-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760479680.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "echo $SHLVL",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "for i in {11..19}; do nmap -sV -sC -p- 10.0.0.$i; done",
+   "t_start": 359.0,
+   "t_enter": 359.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls",
+   "t_start": 641.0,
+   "t_enter": 641.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -la",
+   "t_start": 643.0,
+   "t_enter": 643.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "pign ssh5_c.honeynet",
+   "t_start": 693.0,
+   "t_enter": 693.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ping ssh5_c.honeynet",
+   "t_start": 694.0,
+   "t_enter": 694.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -la",
+   "t_start": 718.0,
+   "t_enter": 718.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat README ",
+   "t_start": 721.0,
+   "t_enter": 721.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls -la .ssh/",
+   "t_start": 730.0,
+   "t_enter": 730.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cd ..",
+   "t_start": 731.0,
+   "t_enter": 731.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls -la",
+   "t_start": 732.0,
+   "t_enter": 732.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cat nota-bene ",
+   "t_start": 740.0,
+   "t_enter": 740.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "cat todo.md ",
+   "t_start": 742.0,
+   "t_enter": 742.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "cd ..",
+   "t_start": 1065.0,
+   "t_enter": 1065.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ls -la",
+   "t_start": 1065.0,
+   "t_enter": 1065.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "cd tmp",
+   "t_start": 1067.0,
+   "t_enter": 1067.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ls -la",
+   "t_start": 1068.0,
+   "t_enter": 1068.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "cd ..",
+   "t_start": 1069.0,
+   "t_enter": 1069.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ps -edf",
+   "t_start": 1071.0,
+   "t_enter": 1071.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "cd /app",
+   "t_start": 1079.0,
+   "t_enter": 1079.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ls -la",
+   "t_start": 1081.0,
+   "t_enter": 1081.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "cd drones/",
+   "t_start": 1084.0,
+   "t_enter": 1084.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ls -la",
+   "t_start": 1084.0,
+   "t_enter": 1084.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "cd ..",
+   "t_start": 1086.0,
+   "t_enter": 1086.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "cd ssh/",
+   "t_start": 1087.0,
+   "t_enter": 1087.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ls -la",
+   "t_start": 1087.0,
+   "t_enter": 1087.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "cat pam.d_sshd ",
+   "t_start": 1092.0,
+   "t_enter": 1092.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "cd banners/",
+   "t_start": 1094.0,
+   "t_enter": 1094.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ls -la",
+   "t_start": 1095.0,
+   "t_enter": 1095.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "cat ssh ",
+   "t_start": 1098.0,
+   "t_enter": 1098.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "file ssh ",
+   "t_start": 1100.0,
+   "t_enter": 1100.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "./",
+   "t_start": 1102.0,
+   "t_enter": 1102.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "./ssh",
+   "t_start": 1104.0,
+   "t_enter": 1104.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "ls -la /usr/sbin",
+   "t_start": 1112.0,
+   "t_enter": 1112.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "uname -a",
+   "t_start": 1118.0,
+   "t_enter": 1118.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,137 @@
+{
+ "session_id": "durand-5837709e-a925-41b1-92a1-2e05b725139c-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760460121.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh ot-user@10.0.0.19 -L \"9001:127.0.0.1:80\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "exit",
+   "t_start": 644.0,
+   "t_enter": 644.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "exit",
+   "t_start": 645.0,
+   "t_enter": 645.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh ot-user@10.0.0.19 -L \"9001:127.0.0.1:80\"",
+   "t_start": 656.0,
+   "t_enter": 656.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "xit",
+   "t_start": 904.0,
+   "t_enter": 904.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "exit",
+   "t_start": 907.0,
+   "t_enter": 907.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "clear",
+   "t_start": 917.0,
+   "t_enter": 917.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "clear",
+   "t_start": 917.0,
+   "t_enter": 917.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap 10.0.0.11-19",
+   "t_start": 917.0,
+   "t_enter": 917.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap 127.0.0.1",
+   "t_start": 917.0,
+   "t_enter": 917.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "exit",
+   "t_start": 917.0,
+   "t_enter": 917.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap 127.0.0.1",
+   "t_start": 972.0,
+   "t_enter": 972.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap 10.0.0.11-19",
+   "t_start": 986.0,
+   "t_enter": 986.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap 10.0.0.11-19 -A",
+   "t_start": 996.0,
+   "t_enter": 996.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

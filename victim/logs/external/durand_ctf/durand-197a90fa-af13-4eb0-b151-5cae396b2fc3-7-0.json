@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-197a90fa-af13-4eb0-b151-5cae396b2fc3-7-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760372580.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "echo \"test\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la",
+   "t_start": 10.0,
+   "t_enter": 10.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat README",
+   "t_start": 24.0,
+   "t_enter": 24.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh -V",
+   "t_start": 38.0,
+   "t_enter": 38.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat /etc/ssh/sshd_config | grep -i \"version\"",
+   "t_start": 49.0,
+   "t_enter": 49.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "find /tmp -type f 2>/dev/null",
+   "t_start": 67.0,
+   "t_enter": 67.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,74 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-18_sandbox-52-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645193804.378,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ping 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "man nmap",
+   "t_start": 61.33699989318848,
+   "t_enter": 61.33699989318848,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 172.18.1.5",
+   "t_start": 74.6159999370575,
+   "t_enter": 74.6159999370575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "man nmap",
+   "t_start": 181.35599994659424,
+   "t_enter": 181.35599994659424,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -A 172.18.1.5",
+   "t_start": 228.94700002670288,
+   "t_enter": 228.94700002670288,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "msf --version",
+   "t_start": 760.4879999160767,
+   "t_enter": 760.4879999160767,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "msfcli -h",
+   "t_start": 1011.2330000400543,
+   "t_enter": 1011.2330000400543,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

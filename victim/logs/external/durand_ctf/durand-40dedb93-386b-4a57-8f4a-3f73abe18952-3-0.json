@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-40dedb93-386b-4a57-8f4a-3f73abe18952-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760794600.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "myshell",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "myShell",
+   "t_start": 1.0,
+   "t_enter": 1.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

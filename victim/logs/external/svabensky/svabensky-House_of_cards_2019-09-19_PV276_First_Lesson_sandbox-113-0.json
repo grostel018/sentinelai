@@ -1,0 +1,146 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-113-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568889090.503032,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -p 1-1000 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "libssh -h",
+   "t_start": 138.062597990036,
+   "t_enter": 138.062597990036,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -p 1-56000 172.18.1.5",
+   "t_start": 192.50294303894043,
+   "t_enter": 192.50294303894043,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sshlib",
+   "t_start": 352.4331350326538,
+   "t_enter": 352.4331350326538,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sudo apt-get install libssh-dev",
+   "t_start": 422.42129707336426,
+   "t_enter": 422.42129707336426,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 551.4322121143341,
+   "t_enter": 551.4322121143341,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -h",
+   "t_start": 1615.0868351459503,
+   "t_enter": 1615.0868351459503,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 1629.1783809661865,
+   "t_enter": 1629.1783809661865,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "set RHOST 172.18.1.5",
+   "t_start": 2103.569006919861,
+   "t_enter": 2103.569006919861,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "set RPORT 23",
+   "t_start": 2144.878648996353,
+   "t_enter": 2144.878648996353,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "run",
+   "t_start": 2146.4567000865936,
+   "t_enter": 2146.4567000865936,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "msfconsole",
+   "t_start": 2161.2094950675964,
+   "t_enter": 2161.2094950675964,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": ".ssh alice@172.18.1.5:22",
+   "t_start": 2548.2712869644165,
+   "t_enter": 2548.2712869644165,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh alice@172.18.1.5:22",
+   "t_start": 2553.8958480358124,
+   "t_enter": 2553.8958480358124,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2557.070863008499,
+   "t_enter": 2557.070863008499,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

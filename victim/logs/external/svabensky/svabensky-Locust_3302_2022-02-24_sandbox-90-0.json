@@ -1,0 +1,83 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-24_sandbox-90-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645698633.046,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -A 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "msfconsole",
+   "t_start": 1379.9830000400543,
+   "t_enter": 1379.9830000400543,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "touch script.py",
+   "t_start": 1389.4340000152588,
+   "t_enter": 1389.4340000152588,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nano script.py",
+   "t_start": 1402.3380000591278,
+   "t_enter": 1402.3380000591278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "python script.py https://172.18.1.5:10000 cmd",
+   "t_start": 1460.167000055313,
+   "t_enter": 1460.167000055313,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "https://10.10.20.166:10000/password_change.cgi",
+   "t_start": 1635.2290000915527,
+   "t_enter": 1635.2290000915527,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "python script.py https://172.18.1.5:10000 bash",
+   "t_start": 1666.2690000534058,
+   "t_enter": 1666.2690000534058,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "msfconsole",
+   "t_start": 2335.9800000190735,
+   "t_enter": 2335.9800000190735,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,272 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-688-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651672464.573,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "msfconsole -q",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "background",
+   "t_start": 2.2960000038146973,
+   "t_enter": 2.2960000038146973,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "msfconsole -q",
+   "t_start": 260.56900000572205,
+   "t_enter": 260.56900000572205,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls",
+   "t_start": 261.45500016212463,
+   "t_enter": 261.45500016212463,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 267.5989999771118,
+   "t_enter": 267.5989999771118,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd 'shell)\\nls",
+   "t_start": 285.62199997901917,
+   "t_enter": 285.62199997901917,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls",
+   "t_start": 287.0090000629425,
+   "t_enter": 287.0090000629425,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls",
+   "t_start": 345.36100006103516,
+   "t_enter": 345.36100006103516,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "msfconsole -q",
+   "t_start": 599.1530001163483,
+   "t_enter": 599.1530001163483,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ls",
+   "t_start": 602.6150000095367,
+   "t_enter": 602.6150000095367,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "vim id_rsa",
+   "t_start": 614.518000125885,
+   "t_enter": 614.518000125885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ls",
+   "t_start": 615.6519999504089,
+   "t_enter": 615.6519999504089,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "cat id_rsa",
+   "t_start": 617.6560001373291,
+   "t_enter": 617.6560001373291,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 653.9820001125336,
+   "t_enter": 653.9820001125336,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "python ssh2john.py id_rsa",
+   "t_start": 692.0910000801086,
+   "t_enter": 692.0910000801086,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "python ssh2john.py id_rsa > private",
+   "t_start": 699.8380000591278,
+   "t_enter": 699.8380000591278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ls",
+   "t_start": 700.7079999446869,
+   "t_enter": 700.7079999446869,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "john — wordlist=1000000-password-seclists.txt hash",
+   "t_start": 732.0460000038147,
+   "t_enter": 732.0460000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "john — wordlist=1000000-password-seclists.txt hash",
+   "t_start": 732.0810000896454,
+   "t_enter": 732.0810000896454,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "john — wordlist=1000000-password-seclists.txt hash",
+   "t_start": 732.114000082016,
+   "t_enter": 732.114000082016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "john — wordlist=1000000-password-seclists.txt hash",
+   "t_start": 732.1500000953674,
+   "t_enter": 732.1500000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "john — wordlist=1000000-password-seclists.txt hash",
+   "t_start": 734.4900000095367,
+   "t_enter": 734.4900000095367,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "john — wordlist=1000000-password-seclists.txt hash",
+   "t_start": 734.5250000953674,
+   "t_enter": 734.5250000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "john — wordlist=1000000-password-seclists.txt hash",
+   "t_start": 734.5629999637604,
+   "t_enter": 734.5629999637604,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "john — wordlist=1000000-password-seclists.txt hash",
+   "t_start": 734.595999956131,
+   "t_enter": 734.595999956131,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "john — wordlist=/usr/share/wordlists/rockyou.txt private",
+   "t_start": 758.3860001564026,
+   "t_enter": 758.3860001564026,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt private",
+   "t_start": 772.1890001296997,
+   "t_enter": 772.1890001296997,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt private",
+   "t_start": 779.7480001449585,
+   "t_enter": 779.7480001449585,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 1432.6310000419617,
+   "t_enter": 1432.6310000419617,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

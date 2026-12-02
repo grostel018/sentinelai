@@ -1,0 +1,83 @@
+{
+ "session_id": "cowrie-8ef26dcc69ab-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1751028473.07819,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "/ip cloud print",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ifconfig",
+   "t_start": 1.54475998878479,
+   "t_enter": 1.54475998878479,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "uname -a",
+   "t_start": 3.0052828788757324,
+   "t_enter": 3.0052828788757324,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat /proc/cpuinfo",
+   "t_start": 4.529042959213257,
+   "t_enter": 4.529042959213257,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ps | grep '[Mm]iner'",
+   "t_start": 5.950061798095703,
+   "t_enter": 5.950061798095703,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ps -ef | grep '[Mm]iner'",
+   "t_start": 7.383121013641357,
+   "t_enter": 7.383121013641357,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -la /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* /var/log/smsd.log /etc/smsd.conf* /usr/bin/qmuxd /var/qmux_connect_socket /etc/config/simman /dev/modem* /var/config/sms/*",
+   "t_start": 8.835378885269165,
+   "t_enter": 8.835378885269165,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "echo Hi | cat -n",
+   "t_start": 10.301368951797485,
+   "t_enter": 10.301368951797485,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}

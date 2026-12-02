@@ -1,0 +1,317 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-08-15_KYPO_Summer_School_sandbox-401-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1565797251.169179,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -p1-65535 -vv 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "msfconsole",
+   "t_start": 7.365955114364624,
+   "t_enter": 7.365955114364624,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nc 172.18.1.5",
+   "t_start": 28.003854990005493,
+   "t_enter": 28.003854990005493,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "~",
+   "t_start": 30.439059019088745,
+   "t_enter": 30.439059019088745,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nc 172.18.1.5 23",
+   "t_start": 34.10719704627991,
+   "t_enter": 34.10719704627991,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nc 172.18.1.5 22",
+   "t_start": 39.487468004226685,
+   "t_enter": 39.487468004226685,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh alice@172.18.1.5 ",
+   "t_start": 254.13108897209167,
+   "t_enter": 254.13108897209167,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh alice@172.18.1.5 ",
+   "t_start": 270.4565439224243,
+   "t_enter": 270.4565439224243,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh alice@172.18.1.5 -p 22",
+   "t_start": 274.51084995269775,
+   "t_enter": 274.51084995269775,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfvenom",
+   "t_start": 383.66702699661255,
+   "t_enter": 383.66702699661255,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ping 8.8.8.8",
+   "t_start": 1190.126053094864,
+   "t_enter": 1190.126053094864,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ssh 172.18.1.5",
+   "t_start": 1297.3069880008698,
+   "t_enter": 1297.3069880008698,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 1325.7067339420319,
+   "t_enter": 1325.7067339420319,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "wget http://pastebin.com/raw/hz0dX16z",
+   "t_start": 2039.5368340015411,
+   "t_enter": 2039.5368340015411,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "wget http://pastebin.com/raw/hz0dX16z",
+   "t_start": 2074.612988948822,
+   "t_enter": 2074.612988948822,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "wget http://pastebin.com/raw/hz0dX16z",
+   "t_start": 2115.696886062622,
+   "t_enter": 2115.696886062622,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "while true; do wget http://pastebin.com/raw/hz0dX16z && break; done",
+   "t_start": 2136.3639421463013,
+   "t_enter": 2136.3639421463013,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "while true; do wget http://pastebin.com/raw/hz0dX16z && break; done",
+   "t_start": 2136.384097099304,
+   "t_enter": 2136.384097099304,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "while true; do wget http://pastebin.com/raw/hz0dX16z && break; done",
+   "t_start": 2156.438679933548,
+   "t_enter": 2156.438679933548,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "while true; do wget http://pastebin.com/raw/hz0dX16z && break; done",
+   "t_start": 2156.456685066223,
+   "t_enter": 2156.456685066223,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "wget http://104.20.209.21/raw/hz0dX16z",
+   "t_start": 2220.651093006134,
+   "t_enter": 2220.651093006134,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "wget http://104.20.209.21/raw/hz0dX16z",
+   "t_start": 2264.7168431282043,
+   "t_enter": 2264.7168431282043,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "wget http://pastebin.com/raw/hz0dX16z",
+   "t_start": 2269.69384598732,
+   "t_enter": 2269.69384598732,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "cat hz0dX16z ",
+   "t_start": 2412.097680091858,
+   "t_enter": 2412.097680091858,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "nc -lp 50",
+   "t_start": 3557.8146529197693,
+   "t_enter": 3557.8146529197693,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "openssl passwd ahoj",
+   "t_start": 4155.746098995209,
+   "t_enter": 4155.746098995209,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "openssl passwd -1 -salt xyz ahoj",
+   "t_start": 4167.428894042969,
+   "t_enter": 4167.428894042969,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ssh 172.18.1.5",
+   "t_start": 4924.998338937759,
+   "t_enter": 4924.998338937759,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 4933.352926969528,
+   "t_enter": 4933.352926969528,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "find /usr/share/metasploit-framework/ -name xorg*",
+   "t_start": 5217.969586133957,
+   "t_enter": 5217.969586133957,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "nano /usr/share/metasploit-framework/modules/exploits/multi/local/xorg_x11_suid_server.rb",
+   "t_start": 5227.631749153137,
+   "t_enter": 5227.631749153137,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "ssh 172.18.1.5",
+   "t_start": 5352.45103096962,
+   "t_enter": 5352.45103096962,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "nano /usr/share/metasploit-framework/modules/exploits/multi/local/xorg_x11_suid_server.rb",
+   "t_start": 5535.460663080215,
+   "t_enter": 5535.460663080215,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "ssh 172.18.1.5",
+   "t_start": 5784.584774971008,
+   "t_enter": 5784.584774971008,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,38 @@
+{
+ "session_id": "svabensky-Junior_hacker_2021-02-08_sandbox-7-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1612875910.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo-apt-get update",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo apt-get update",
+   "t_start": 7.0,
+   "t_enter": 7.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "sudo apt-get install fcrackzip",
+   "t_start": 35.0,
+   "t_enter": 35.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

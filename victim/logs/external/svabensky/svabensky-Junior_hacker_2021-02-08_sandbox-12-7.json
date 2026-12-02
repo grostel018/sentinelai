@@ -1,0 +1,137 @@
+{
+ "session_id": "svabensky-Junior_hacker_2021-02-08_sandbox-12-7",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1613140103.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -PS 10.1.26.9",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cd /usr",
+   "t_start": 361.0,
+   "t_enter": 361.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cd share",
+   "t_start": 368.0,
+   "t_enter": 368.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd wordslists",
+   "t_start": 372.0,
+   "t_enter": 372.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 373.0,
+   "t_enter": 373.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd wordlists",
+   "t_start": 383.0,
+   "t_enter": 383.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls",
+   "t_start": 385.0,
+   "t_enter": 385.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "fcrackzip --help",
+   "t_start": 992.0,
+   "t_enter": 992.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cd",
+   "t_start": 1740.0,
+   "t_enter": 1740.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cd Documents/",
+   "t_start": 1743.0,
+   "t_enter": 1743.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "fcrackzip -u -p /usr/share/wordlists/fasttrack.txt invoices2019.zip",
+   "t_start": 1784.0,
+   "t_enter": 1784.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cd Documents/",
+   "t_start": 1917.0,
+   "t_enter": 1917.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "fcrackzip -D -p /usr/share/wordlists/fasttrack.txt invoices2019.zip",
+   "t_start": 1953.0,
+   "t_enter": 1953.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "fcrackzip -u -D -p /usr/share/wordlists/fasttrack.txt invoices2019.zip",
+   "t_start": 1974.0,
+   "t_enter": 1974.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

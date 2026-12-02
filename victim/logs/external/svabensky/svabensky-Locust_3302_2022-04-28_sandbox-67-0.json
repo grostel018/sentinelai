@@ -1,0 +1,83 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-28_sandbox-67-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651131166.722,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -v -A 172.18.1.5",
+   "t_start": 89.9430000782013,
+   "t_enter": 89.9430000782013,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 172.18.1.5",
+   "t_start": 224.7150001525879,
+   "t_enter": 224.7150001525879,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap 172.18.1.1/24",
+   "t_start": 326.39600014686584,
+   "t_enter": 326.39600014686584,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV 172.18.1.1/24",
+   "t_start": 458.39400005340576,
+   "t_enter": 458.39400005340576,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap --script vuln 172.18.1.1/24",
+   "t_start": 1082.4690001010895,
+   "t_enter": 1082.4690001010895,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "msf auxuliary/admin/file_disclosure",
+   "t_start": 1651.8060002326965,
+   "t_enter": 1651.8060002326965,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap --script vuln 172.18.1.0/24",
+   "t_start": 1706.2330000400543,
+   "t_enter": 1706.2330000400543,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

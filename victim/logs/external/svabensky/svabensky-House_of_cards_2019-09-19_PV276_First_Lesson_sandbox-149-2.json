@@ -1,0 +1,137 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-149-2",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1569258570.991282,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 54.98148798942566,
+   "t_enter": 54.98148798942566,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 199.81124901771545,
+   "t_enter": 199.81124901771545,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 230.6103069782257,
+   "t_enter": 230.6103069782257,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh-keygen",
+   "t_start": 639.2055299282074,
+   "t_enter": 639.2055299282074,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh-keygen",
+   "t_start": 667.2507870197296,
+   "t_enter": 667.2507870197296,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh-copy-id -i ~/.ssh/id_rsa.pub alice@172.18.1.5",
+   "t_start": 904.157970905304,
+   "t_enter": 904.157970905304,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 992.6538639068604,
+   "t_enter": 992.6538639068604,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh 172.18.1.5",
+   "t_start": 1153.688826084137,
+   "t_enter": 1153.688826084137,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh-keygen",
+   "t_start": 1310.5601699352264,
+   "t_enter": 1310.5601699352264,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "y",
+   "t_start": 1318.9032020568848,
+   "t_enter": 1318.9032020568848,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ssh-keygen",
+   "t_start": 1321.3081810474396,
+   "t_enter": 1321.3081810474396,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ssh-copy-id -i ~/.ssh/id_rsa.pub alice@172.18.1.5",
+   "t_start": 1340.9928669929504,
+   "t_enter": 1340.9928669929504,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 1359.1812770366669,
+   "t_enter": 1359.1812770366669,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

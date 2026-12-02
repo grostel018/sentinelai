@@ -1,0 +1,65 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-24_sandbox-92-2",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645719463.684,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "su kali",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cd ..",
+   "t_start": 2.453000068664551,
+   "t_enter": 2.453000068664551,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cd kali",
+   "t_start": 5.127000093460083,
+   "t_enter": 5.127000093460083,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls",
+   "t_start": 5.658999919891357,
+   "t_enter": 5.658999919891357,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -lA",
+   "t_start": 8.233999967575073,
+   "t_enter": 8.233999967575073,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat .zsh_history",
+   "t_start": 26.97499990463257,
+   "t_enter": 26.97499990463257,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

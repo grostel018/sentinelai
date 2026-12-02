@@ -1,0 +1,128 @@
+{
+ "session_id": "durand-ce151fb4-5410-4278-b6ab-557308c9c5b0-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760911109.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh ot-user@ot-user",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh ot-user@10.0.0.11",
+   "t_start": 10.0,
+   "t_enter": 10.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat *",
+   "t_start": 44.0,
+   "t_enter": 44.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "find .",
+   "t_start": 48.0,
+   "t_enter": 48.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls .ssh/*",
+   "t_start": 66.0,
+   "t_enter": 66.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls .ssh/",
+   "t_start": 70.0,
+   "t_enter": 70.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls",
+   "t_start": 71.0,
+   "t_enter": 71.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "groups",
+   "t_start": 80.0,
+   "t_enter": 80.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cat /home/todo.md ",
+   "t_start": 99.0,
+   "t_enter": 99.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cat /home/nota-bene ",
+   "t_start": 116.0,
+   "t_enter": 116.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls /home/*",
+   "t_start": 129.0,
+   "t_enter": 129.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ls /*",
+   "t_start": 139.0,
+   "t_enter": 139.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "cat /logs/command_history.log",
+   "t_start": 149.0,
+   "t_enter": 149.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

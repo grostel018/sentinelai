@@ -1,0 +1,299 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-18_sandbox-47-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645193543.816,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ping 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 5.989000082015991,
+   "t_enter": 5.989000082015991,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap --help",
+   "t_start": 21.092999935150146,
+   "t_enter": 21.092999935150146,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sudo nmap 172.18.1.5 -p 10000 -O -sC",
+   "t_start": 151.74399995803833,
+   "t_enter": 151.74399995803833,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sudo nmap 172.18.1.5 -sC",
+   "t_start": 367.5989999771118,
+   "t_enter": 367.5989999771118,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "sudo nmap 172.18.1.5 -sV",
+   "t_start": 492.42199993133545,
+   "t_enter": 492.42199993133545,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls",
+   "t_start": 542.7350001335144,
+   "t_enter": 542.7350001335144,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls *",
+   "t_start": 552.0360000133514,
+   "t_enter": 552.0360000133514,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "sudo nmap 172.18.1.5 -p 10000 --script vuln",
+   "t_start": 631.6519999504089,
+   "t_enter": 631.6519999504089,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "sudo nmap 172.18.1.5 -p 10000 --script nmap-vulners,vulscan",
+   "t_start": 720.6549999713898,
+   "t_enter": 720.6549999713898,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "sudo nmap 172.18.1.5 -p 10000 --script nmap-vulners",
+   "t_start": 727.2420001029968,
+   "t_enter": 727.2420001029968,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "sudo nmap 172.18.1.5 -p 10000 --script vulners",
+   "t_start": 859.1329998970032,
+   "t_enter": 859.1329998970032,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "sudo nmap 172.18.1.5 -p 10000 -sV --script vulners",
+   "t_start": 919.694000005722,
+   "t_enter": 919.694000005722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "sudo nmap 172.18.1.5 -p 10000 -sV --script vulners",
+   "t_start": 1096.5299999713898,
+   "t_enter": 1096.5299999713898,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ls",
+   "t_start": 1127.108999967575,
+   "t_enter": 1127.108999967575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ls Downloads",
+   "t_start": 1133.0030000209808,
+   "t_enter": 1133.0030000209808,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "sudo nmap 172.18.1.5 -p 10000 -sV --script Downloads/vulners.nse",
+   "t_start": 1196.0940001010895,
+   "t_enter": 1196.0940001010895,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "sudo nano /etc/hosts",
+   "t_start": 1210.3810000419617,
+   "t_enter": 1210.3810000419617,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "sudo ls",
+   "t_start": 1212.7969999313354,
+   "t_enter": 1212.7969999313354,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ping 10.1.17.4",
+   "t_start": 2293.638999938965,
+   "t_enter": 2293.638999938965,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nano id_rsa",
+   "t_start": 2378.059000015259,
+   "t_enter": 2378.059000015259,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ls",
+   "t_start": 2471.140000104904,
+   "t_enter": 2471.140000104904,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "python ssh2john.py id_rsa > id_rsa.hash",
+   "t_start": 2491.9990000724792,
+   "t_enter": 2491.9990000724792,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "cat id_rsa.hash",
+   "t_start": 2498.0039999485016,
+   "t_enter": 2498.0039999485016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt id_rsa.hash",
+   "t_start": 2590.0390000343323,
+   "t_enter": 2590.0390000343323,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ssh eve@10.1.17.4 -i id_rsa",
+   "t_start": 2688.786999940872,
+   "t_enter": 2688.786999940872,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "chmod 600 id_rsa",
+   "t_start": 2695.1630001068115,
+   "t_enter": 2695.1630001068115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ll",
+   "t_start": 2710.141000032425,
+   "t_enter": 2710.141000032425,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ls -la",
+   "t_start": 2712.4830000400543,
+   "t_enter": 2712.4830000400543,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "cd top-secret/",
+   "t_start": 2720.917000055313,
+   "t_enter": 2720.917000055313,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "ls",
+   "t_start": 2721.2839999198914,
+   "t_enter": 2721.2839999198914,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "cat flag.txt",
+   "t_start": 2724.779000043869,
+   "t_enter": 2724.779000043869,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

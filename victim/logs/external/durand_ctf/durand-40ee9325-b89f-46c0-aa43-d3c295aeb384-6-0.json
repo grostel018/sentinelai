@@ -1,0 +1,119 @@
+{
+ "session_id": "durand-40ee9325-b89f-46c0-aa43-d3c295aeb384-6-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760483705.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "for i in {11..19}; do ssh -p 2222 ot-user@10.0.0.$i 'sudo -l'; done",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "for i in {11..19}; do ssh -p 2222 ot-user@10.0.0.$i 'sudo -l -S'; done",
+   "t_start": 19.0,
+   "t_enter": 19.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "for i in {13..19}; do ssh -p 2222 ot-user@10.0.0.$i 'sudo -l -S'; done",
+   "t_start": 219.0,
+   "t_enter": 219.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "for i in {18..19}; do ssh -p 2222 ot-user@10.0.0.$i 'sudo -l -S'; done",
+   "t_start": 385.0,
+   "t_enter": 385.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -la",
+   "t_start": 895.0,
+   "t_enter": 895.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ps -edf",
+   "t_start": 899.0,
+   "t_enter": 899.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cd /app",
+   "t_start": 901.0,
+   "t_enter": 901.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls -la",
+   "t_start": 902.0,
+   "t_enter": 902.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cd lobby/",
+   "t_start": 904.0,
+   "t_enter": 904.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ll",
+   "t_start": 905.0,
+   "t_enter": 905.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "cd ..",
+   "t_start": 909.0,
+   "t_enter": 909.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ll",
+   "t_start": 911.0,
+   "t_enter": 911.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

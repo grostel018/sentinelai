@@ -1,0 +1,200 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-675-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651659370.041,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ping 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "man nmap",
+   "t_start": 61.325000047683716,
+   "t_enter": 61.325000047683716,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "man nmap",
+   "t_start": 89.09500002861023,
+   "t_enter": 89.09500002861023,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -A -T4 172.18.1.5",
+   "t_start": 148.89600014686584,
+   "t_enter": 148.89600014686584,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "msfconsole",
+   "t_start": 1680.0280001163483,
+   "t_enter": 1680.0280001163483,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "arp -a",
+   "t_start": 2550.020000219345,
+   "t_enter": 2550.020000219345,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -l /home",
+   "t_start": 2751.9870002269745,
+   "t_enter": 2751.9870002269745,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls -l /home/user-access",
+   "t_start": 2774.9970002174377,
+   "t_enter": 2774.9970002174377,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls -l /home/use",
+   "t_start": 2782.40700006485,
+   "t_enter": 2782.40700006485,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ls -l /home/user",
+   "t_start": 2785.1200001239777,
+   "t_enter": 2785.1200001239777,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls -l /home/debian",
+   "t_start": 2790.901000022888,
+   "t_enter": 2790.901000022888,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ls -l /home/kali",
+   "t_start": 2797.348000049591,
+   "t_enter": 2797.348000049591,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "cat ssh2john.py",
+   "t_start": 2815.184000015259,
+   "t_enter": 2815.184000015259,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ls -l /home/kali",
+   "t_start": 2894.781000137329,
+   "t_enter": 2894.781000137329,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "python ssh2john.py",
+   "t_start": 2923.513000011444,
+   "t_enter": 2923.513000011444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "man ls",
+   "t_start": 3018.433000087738,
+   "t_enter": 3018.433000087738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "man ls -la",
+   "t_start": 3024.6070001125336,
+   "t_enter": 3024.6070001125336,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ls -la /home",
+   "t_start": 3196.8519999980927,
+   "t_enter": 3196.8519999980927,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ls -la /home/debian",
+   "t_start": 3214.268000125885,
+   "t_enter": 3214.268000125885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ls -la /home/kali",
+   "t_start": 3344.935000181198,
+   "t_enter": 3344.935000181198,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nano id_rsa",
+   "t_start": 4642.1340000629425,
+   "t_enter": 4642.1340000629425,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

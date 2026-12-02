@@ -1,0 +1,335 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-05-06_sandbox-128-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1588774812.098331,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -p 80 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -p 20000 172.18.1.5",
+   "t_start": 27.30958890914917,
+   "t_enter": 27.30958890914917,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "for i in {1..65535}; do nmap -p ${i} 172.18.1.5 >> out.txt; done",
+   "t_start": 253.73217296600342,
+   "t_enter": 253.73217296600342,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "for i in {65535..1}; do nmap -p ${i} 172.18.1.5 >> out.txt; done",
+   "t_start": 603.4627940654755,
+   "t_enter": 603.4627940654755,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -p 172.18.1.5",
+   "t_start": 918.9008479118347,
+   "t_enter": 918.9008479118347,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap 172.18.1.5",
+   "t_start": 1043.2194249629974,
+   "t_enter": 1043.2194249629974,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap 172.18.1.5",
+   "t_start": 1121.6686301231384,
+   "t_enter": 1121.6686301231384,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -p 10000 172.18.1.5",
+   "t_start": 1445.0290729999542,
+   "t_enter": 1445.0290729999542,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "mv script script.py",
+   "t_start": 2538.022509098053,
+   "t_enter": 2538.022509098053,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "script.py 172.18.1.5:10000 ls",
+   "t_start": 2807.11696600914,
+   "t_enter": 2807.11696600914,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "python script.py 172.18.1.5:10000 ls",
+   "t_start": 2821.781913995743,
+   "t_enter": 2821.781913995743,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "python script.py 172.18.1.5:10000/session_login.cgi ls",
+   "t_start": 2941.401845932007,
+   "t_enter": 2941.401845932007,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "python script.py 172.18.1.5:10000 ls",
+   "t_start": 2963.5986869335175,
+   "t_enter": 2963.5986869335175,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "python script.py 172.18.1.5:10000 id",
+   "t_start": 3143.7323319911957,
+   "t_enter": 3143.7323319911957,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "python3 script.py 172.18.1.5:10000 ls",
+   "t_start": 3161.4764280319214,
+   "t_enter": 3161.4764280319214,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "python script.py 172.18.1.5:10000 ls",
+   "t_start": 3170.1424651145935,
+   "t_enter": 3170.1424651145935,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "python script.py https://172.18.1.5:10000 ls",
+   "t_start": 3214.3212559223175,
+   "t_enter": 3214.3212559223175,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "python script.py http://172.18.1.5:10000 ls",
+   "t_start": 3226.6040160655975,
+   "t_enter": 3226.6040160655975,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "python script.py http://172.18.1.5:10000 cd /root;ls",
+   "t_start": 3323.424348115921,
+   "t_enter": 3323.424348115921,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "python script.py http://172.18.1.5:10000 \"cd /root;ls\"",
+   "t_start": 3375.5357201099396,
+   "t_enter": 3375.5357201099396,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "python script.py http://172.18.1.5:10000 \"cat *\"",
+   "t_start": 3428.3443081378937,
+   "t_enter": 3428.3443081378937,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "python script.py http://172.18.1.5:10000 \"ls\"",
+   "t_start": 3498.1270840168,
+   "t_enter": 3498.1270840168,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "python script.py http://172.18.1.5:10000 \"cat twofactor.pl\"",
+   "t_start": 3518.6553750038147,
+   "t_enter": 3518.6553750038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "python script.py http://172.18.1.5:10000 \"ls\"",
+   "t_start": 3551.337420940399,
+   "t_enter": 3551.337420940399,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "python script.py http://172.18.1.5:10000 \"cat CHANGELOG\"",
+   "t_start": 3634.121698141098,
+   "t_enter": 3634.121698141098,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "python script.py http://172.18.1.5:10000 \"ls\"",
+   "t_start": 3656.9685990810394,
+   "t_enter": 3656.9685990810394,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "python script.py http://172.18.1.5:10000 \"twofactor_form.cgi\"",
+   "t_start": 3696.806114912033,
+   "t_enter": 3696.806114912033,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "python script.py http://172.18.1.5:10000 \"cat twofactor_form.cgi\"",
+   "t_start": 3706.169116973877,
+   "t_enter": 3706.169116973877,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "python script.py http://172.18.1.5:10000 \"cat *\" > out.txt",
+   "t_start": 3746.9624350070953,
+   "t_enter": 3746.9624350070953,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "grep \"\\d{5}\" out.txt",
+   "t_start": 3959.9424381256104,
+   "t_enter": 3959.9424381256104,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "mv myscript.py",
+   "t_start": 4144.728968143463,
+   "t_enter": 4144.728968143463,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "mv myscript myscript.py",
+   "t_start": 4154.295830011368,
+   "t_enter": 4154.295830011368,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "python3 myscript.py",
+   "t_start": 4507.816441059113,
+   "t_enter": 4507.816441059113,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "python3 myscript.py",
+   "t_start": 4549.85643696785,
+   "t_enter": 4549.85643696785,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "python3 myscript.py",
+   "t_start": 4582.288300037384,
+   "t_enter": 4582.288300037384,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "python3 myscript.py",
+   "t_start": 4611.039000988007,
+   "t_enter": 4611.039000988007,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

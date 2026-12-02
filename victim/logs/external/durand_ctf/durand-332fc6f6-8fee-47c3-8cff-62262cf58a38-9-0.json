@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-332fc6f6-8fee-47c3-8cff-62262cf58a38-9-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760890896.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 10.0.0.11-19",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh ot-user@10.0.0.19 -p 222",
+   "t_start": 10.0,
+   "t_enter": 10.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls /sys/class/net",
+   "t_start": 25.0,
+   "t_enter": 25.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd /tmp",
+   "t_start": 32.0,
+   "t_enter": 32.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat > foo.py",
+   "t_start": 33.0,
+   "t_enter": 33.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "python3 foo.py exploit -T 10.0.0.19 -p 2222 -n eth0",
+   "t_start": 91.0,
+   "t_enter": 91.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

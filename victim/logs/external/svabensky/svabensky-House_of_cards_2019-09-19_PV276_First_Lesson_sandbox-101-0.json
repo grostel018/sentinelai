@@ -1,0 +1,65 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-101-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1569489809.156399,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -sV",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap --help",
+   "t_start": 24.295516967773438,
+   "t_enter": 24.295516967773438,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 71.12672805786133,
+   "t_enter": 71.12672805786133,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap --help",
+   "t_start": 507.08284187316895,
+   "t_enter": 507.08284187316895,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh 172.18.1.5",
+   "t_start": 1291.90287399292,
+   "t_enter": 1291.90287399292,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 1311.9647679328918,
+   "t_enter": 1311.9647679328918,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

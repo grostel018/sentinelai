@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-4f4e4f5a-d6c3-4609-a321-e9a486dbd4b5-5-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761089729.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "OUT=/tmp/ssh_hosts.txt",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "> \"$OUT\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "for i in $(seq 1 254); do   H=\"$NET_PREFIX.$i\";   timeout 0.5 bash -c \"echo > /dev/tcp/$H/22\" 2>/dev/null && echo \"$H\" | tee -a \"$OUT\"; done",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "echo \"[*] Hôtes avec 22 ouvert:\"",
+   "t_start": 2.0,
+   "t_enter": 2.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat \"$OUT\"",
+   "t_start": 2.0,
+   "t_enter": 2.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "awk '/32 host/ {print ip} {ip=$NF}' /proc/net/fib_trie 2>/dev/null | grep -E '^(10|172\\.16|192\\.168)\\.' | sort -u",
+   "t_start": 21.0,
+   "t_enter": 21.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

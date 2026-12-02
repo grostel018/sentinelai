@@ -1,0 +1,146 @@
+{
+ "session_id": "durand-7cf99363-919d-489e-a439-cfc2f0d6b68d-21-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760443189.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -o StrictHostKeyChecking=no -p 2222 ot-user@10.0.0.18",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la",
+   "t_start": 17.0,
+   "t_enter": 17.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat README ",
+   "t_start": 23.0,
+   "t_enter": 23.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh -o StrictHostKeyChecking=no -p 2222 ot-user@10.0.0.19",
+   "t_start": 31.0,
+   "t_enter": 31.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -la",
+   "t_start": 44.0,
+   "t_enter": 44.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat README ",
+   "t_start": 46.0,
+   "t_enter": 46.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh -o StrictHostKeyChecking=no -p 2222 ot-user@10.0.0.12",
+   "t_start": 65.0,
+   "t_enter": 65.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls -la",
+   "t_start": 72.0,
+   "t_enter": 72.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh -o StrictHostKeyChecking=no -p 2222 ot-user@10.0.0.14",
+   "t_start": 77.0,
+   "t_enter": 77.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ls -la",
+   "t_start": 90.0,
+   "t_enter": 90.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls -la",
+   "t_start": 104.0,
+   "t_enter": 104.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "clear",
+   "t_start": 136.0,
+   "t_enter": 136.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "hostname",
+   "t_start": 139.0,
+   "t_enter": 139.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ls -la /home/",
+   "t_start": 145.0,
+   "t_enter": 145.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "find / -perm -4000 2>/dev/null",
+   "t_start": 154.0,
+   "t_enter": 154.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

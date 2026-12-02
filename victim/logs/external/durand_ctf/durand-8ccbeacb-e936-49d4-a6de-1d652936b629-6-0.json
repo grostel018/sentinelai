@@ -1,0 +1,74 @@
+{
+ "session_id": "durand-8ccbeacb-e936-49d4-a6de-1d652936b629-6-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760706497.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "mcookie -h",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "mcookie ",
+   "t_start": 1440.0,
+   "t_enter": 1440.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "mcooke",
+   "t_start": 1444.0,
+   "t_enter": 1444.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "mcooki",
+   "t_start": 1447.0,
+   "t_enter": 1447.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "mcookie",
+   "t_start": 1449.0,
+   "t_enter": 1449.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "debugfs -w /dev/sda1",
+   "t_start": 1573.0,
+   "t_enter": 1573.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "find / -perm -4000 -type f 2>/dev/null | grep -E 'nmap|debugfs|losetup|unshare|nsenter'",
+   "t_start": 1684.0,
+   "t_enter": 1684.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

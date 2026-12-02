@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-7cf99363-919d-489e-a439-cfc2f0d6b68d-12-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760442915.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo -l",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh -o StrictHostKeyChecking=no -p 2222 ghost@10.0.0.14",
+   "t_start": 13.0,
+   "t_enter": 13.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh -o StrictHostKeyChecking=no -p 2222 skywalker@10.0.0.14",
+   "t_start": 34.0,
+   "t_enter": 34.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -la ~/.ssh/",
+   "t_start": 66.0,
+   "t_enter": 66.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat ~/.ssh/authorized_keys",
+   "t_start": 70.0,
+   "t_enter": 70.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat /etc/ssh/sshd_config 2>/dev/null | grep -i \"permit\"",
+   "t_start": 73.0,
+   "t_enter": 73.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

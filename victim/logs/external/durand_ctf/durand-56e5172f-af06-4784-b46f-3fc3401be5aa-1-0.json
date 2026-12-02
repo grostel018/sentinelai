@@ -1,0 +1,173 @@
+{
+ "session_id": "durand-56e5172f-af06-4784-b46f-3fc3401be5aa-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760470006.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -sV -sC 10.0.0.11",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -sV -sC 10.0.0.12",
+   "t_start": 54.0,
+   "t_enter": 54.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sV -sC 10.0.0.13 > 13.txt",
+   "t_start": 96.0,
+   "t_enter": 96.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat 13.txt",
+   "t_start": 106.0,
+   "t_enter": 106.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV -sC 10.0.0.14 > 14.txt && cat 14.txt",
+   "t_start": 155.0,
+   "t_enter": 155.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sV -sC 10.0.0.15 > 15.txt && cat 15.txt",
+   "t_start": 187.0,
+   "t_enter": 187.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sV -sC 10.0.0.16 > 16.txt && cat 16.txt",
+   "t_start": 221.0,
+   "t_enter": 221.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -sV -sC 10.0.0.17 > 17.txt && cat 17.txt",
+   "t_start": 249.0,
+   "t_enter": 249.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -sV -sC 10.0.0.18 > 18.txt && cat 18.txt",
+   "t_start": 268.0,
+   "t_enter": 268.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap -sV -sC 10.0.0.19 > 19.txt && cat 19.txt",
+   "t_start": 288.0,
+   "t_enter": 288.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ssh -p 2222 -i ./Downloads/ssh-key-ctf ot-user@10.0.012",
+   "t_start": 382.0,
+   "t_enter": 382.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ls",
+   "t_start": 459.0,
+   "t_enter": 459.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "cat README ",
+   "t_start": 466.0,
+   "t_enter": 466.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "su Skywalker",
+   "t_start": 524.0,
+   "t_enter": 524.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ls -a",
+   "t_start": 531.0,
+   "t_enter": 531.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "su Zephyr",
+   "t_start": 544.0,
+   "t_enter": 544.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ls -a",
+   "t_start": 557.0,
+   "t_enter": 557.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "cat .bashrc",
+   "t_start": 565.0,
+   "t_enter": 565.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,173 @@
+{
+ "session_id": "durand-053a19f5-12e4-4c91-aa0d-2d8139495f5c-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760713431.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "exit",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls ",
+   "t_start": 101.0,
+   "t_enter": 101.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat README",
+   "t_start": 112.0,
+   "t_enter": 112.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -la ",
+   "t_start": 120.0,
+   "t_enter": 120.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls .ssh/",
+   "t_start": 131.0,
+   "t_enter": 131.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "sudo su ",
+   "t_start": 137.0,
+   "t_enter": 137.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sudo -l ",
+   "t_start": 150.0,
+   "t_enter": 150.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls",
+   "t_start": 172.0,
+   "t_enter": 172.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cat README",
+   "t_start": 176.0,
+   "t_enter": 176.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "exit",
+   "t_start": 178.0,
+   "t_enter": 178.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ps -aux ",
+   "t_start": 198.0,
+   "t_enter": 198.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "sudo -l ",
+   "t_start": 209.0,
+   "t_enter": 209.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls -la ",
+   "t_start": 215.0,
+   "t_enter": 215.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ps -aux ",
+   "t_start": 229.0,
+   "t_enter": 229.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ls -aux ",
+   "t_start": 327.0,
+   "t_enter": 327.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ps -aux ",
+   "t_start": 331.0,
+   "t_enter": 331.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ps -aux ",
+   "t_start": 373.0,
+   "t_enter": 373.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "history ",
+   "t_start": 416.0,
+   "t_enter": 416.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

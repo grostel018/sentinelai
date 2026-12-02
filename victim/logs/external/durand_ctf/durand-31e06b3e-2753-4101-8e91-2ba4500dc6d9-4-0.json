@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-31e06b3e-2753-4101-8e91-2ba4500dc6d9-4-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760819885.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 10.0.0.11-19",
+   "t_start": 4.0,
+   "t_enter": 4.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cd /tmp",
+   "t_start": 120.0,
+   "t_enter": 120.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "echo > foo.py",
+   "t_start": 136.0,
+   "t_enter": 136.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat > foo.py",
+   "t_start": 141.0,
+   "t_enter": 141.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "python3 foo.py 127.0.0.1 -p 2222",
+   "t_start": 163.0,
+   "t_enter": 163.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,137 @@
+{
+ "session_id": "durand-cd8183a7-c266-4ba7-8914-1e796606ef29-6-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760702834.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ps aux",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cd ../../../../appdrones",
+   "t_start": 18.0,
+   "t_enter": 18.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls",
+   "t_start": 19.0,
+   "t_enter": 19.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd ../../../../app/drones",
+   "t_start": 25.0,
+   "t_enter": 25.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 26.0,
+   "t_enter": 26.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls -la",
+   "t_start": 29.0,
+   "t_enter": 29.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cd",
+   "t_start": 32.0,
+   "t_enter": 32.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls",
+   "t_start": 32.0,
+   "t_enter": 32.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cd ../..",
+   "t_start": 36.0,
+   "t_enter": 36.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cd",
+   "t_start": 44.0,
+   "t_enter": 44.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "cd ../..",
+   "t_start": 48.0,
+   "t_enter": 48.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ls",
+   "t_start": 69.0,
+   "t_enter": 69.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls -la",
+   "t_start": 71.0,
+   "t_enter": 71.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "find / -perm u=s 2>/dev/null",
+   "t_start": 139.0,
+   "t_enter": 139.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

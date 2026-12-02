@@ -1,0 +1,56 @@
+{
+ "session_id": "durand-938a2f89-968c-40c1-afa2-54969e3cf2a4-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761001992.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cat /etc/os-release",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "id",
+   "t_start": 12.0,
+   "t_enter": 12.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "whoami",
+   "t_start": 14.0,
+   "t_enter": 14.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "pwd",
+   "t_start": 18.0,
+   "t_enter": 18.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ip a",
+   "t_start": 26.0,
+   "t_enter": 26.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

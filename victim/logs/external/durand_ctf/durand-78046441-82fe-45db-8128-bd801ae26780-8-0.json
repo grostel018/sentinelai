@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-78046441-82fe-45db-8128-bd801ae26780-8-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761065767.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ss -tln",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ps aux | egrep 'alert|lobby|honeypot|backdoor|cowrie|kippo' || ps aux | head -n 40",
+   "t_start": 16.0,
+   "t_enter": 16.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

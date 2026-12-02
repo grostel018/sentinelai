@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-40ee9325-b89f-46c0-aa43-d3c295aeb384-5-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760483236.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh-keyscan -p 2222 10.0.0.{11..19}",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "bash",
+   "t_start": 166.0,
+   "t_enter": 166.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

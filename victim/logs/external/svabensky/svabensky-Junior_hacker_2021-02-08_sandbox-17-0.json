@@ -1,0 +1,146 @@
+{
+ "session_id": "svabensky-Junior_hacker_2021-02-08_sandbox-17-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1613144715.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "Fcrackzip -u -D -P /usr/share/wordlists/fasttrackt.txt invoices2019.zip",
+   "t_start": 230.0,
+   "t_enter": 230.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "fcrackzip",
+   "t_start": 255.0,
+   "t_enter": 255.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "fcrackzip --help",
+   "t_start": 273.0,
+   "t_enter": 273.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "exit",
+   "t_start": 299.0,
+   "t_enter": 299.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "exit",
+   "t_start": 396.0,
+   "t_enter": 396.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "exit",
+   "t_start": 499.0,
+   "t_enter": 499.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "pdw",
+   "t_start": 529.0,
+   "t_enter": 529.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "pwd",
+   "t_start": 531.0,
+   "t_enter": 531.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ls",
+   "t_start": 533.0,
+   "t_enter": 533.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "scp root@10.0.2.15:/root /home/admin/invoices2019.zip",
+   "t_start": 572.0,
+   "t_enter": 572.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "scp root@10.0.2.15:/root /home/admin/invoices2019.zip",
+   "t_start": 926.0,
+   "t_enter": 926.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "exit",
+   "t_start": 949.0,
+   "t_enter": 949.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "scp root@10.0.2.15:/root /home/admin/invoices2019.zip",
+   "t_start": 1198.0,
+   "t_enter": 1198.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "exit",
+   "t_start": 1249.0,
+   "t_enter": 1249.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

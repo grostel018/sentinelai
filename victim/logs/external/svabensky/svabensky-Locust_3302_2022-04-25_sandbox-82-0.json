@@ -1,0 +1,83 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-25_sandbox-82-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1650885149.442,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ip a",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 51.378000020980835,
+   "t_enter": 51.378000020980835,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sv 172.18.1.5",
+   "t_start": 66.00300002098083,
+   "t_enter": 66.00300002098083,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -s 172.18.1.5",
+   "t_start": 85.62199997901917,
+   "t_enter": 85.62199997901917,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap 172.18.1.5",
+   "t_start": 91.37100005149841,
+   "t_enter": 91.37100005149841,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -p0-65535 172.18.1.5",
+   "t_start": 159.34899997711182,
+   "t_enter": 159.34899997711182,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh 172.18.1.5",
+   "t_start": 181.8970000743866,
+   "t_enter": 181.8970000743866,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "msfconsole",
+   "t_start": 414.6820001602173,
+   "t_enter": 414.6820001602173,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

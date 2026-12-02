@@ -1,0 +1,155 @@
+{
+ "session_id": "durand-3672aacb-db7c-4ca5-91eb-3ed8ab2c1b2a-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760522698.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ps aux",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat /app/lobby/alert.py ",
+   "t_start": 12.0,
+   "t_enter": 12.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat /app/lobby/start.py ",
+   "t_start": 19.0,
+   "t_enter": 19.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd /app/",
+   "t_start": 22.0,
+   "t_enter": 22.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 22.0,
+   "t_enter": 22.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd session-id ",
+   "t_start": 24.0,
+   "t_enter": 24.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cat session-id ",
+   "t_start": 27.0,
+   "t_enter": 27.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cd lobby/",
+   "t_start": 29.0,
+   "t_enter": 29.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls",
+   "t_start": 29.0,
+   "t_enter": 29.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cat Dockerfile ",
+   "t_start": 32.0,
+   "t_enter": 32.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls -la",
+   "t_start": 35.0,
+   "t_enter": 35.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "./warn",
+   "t_start": 56.0,
+   "t_enter": 56.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "warning",
+   "t_start": 67.0,
+   "t_enter": 67.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "cat warning",
+   "t_start": 71.0,
+   "t_enter": 71.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ssh -p 2222 ot-user@127.0.0.1",
+   "t_start": 588.0,
+   "t_enter": 588.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ifconfig",
+   "t_start": 755.0,
+   "t_enter": 755.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-d20abb76-431e-48cd-8db1-f5e717d8da56-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761000888.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "exit",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sshpass",
+   "t_start": 44.0,
+   "t_enter": 44.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "myshell *auto-alert*",
+   "t_start": 68.0,
+   "t_enter": 68.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,83 @@
+{
+ "session_id": "durand-4f4e4f5a-d6c3-4609-a321-e9a486dbd4b5-6-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761089766.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "BANS=/tmp/ssh_banners.txt",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "> \"$BANS\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "while read -r H; do   L=$(timeout 0.7 bash -c \"exec 3<>/dev/tcp/$H/22; head -n1 <&3; exec 3>&- 2>/dev/null\" 2>/dev/null);   [ -n \"$L\" ] && printf \"%-15s %s\\n\" \"$H\" \"$L\" | tee -a \"$BANS\"; done < /tmp/ssh_hosts.txt",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "echo; echo \"[*] Bannières trouvées:\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "column -t \"$BANS\" 2>/dev/null || cat \"$BANS\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cut -d' ' -f2- \"$BANS\" | sort | uniq -c | sort -nr",
+   "t_start": 13.0,
+   "t_enter": 13.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "# Puis retrouve l’IP correspondante:",
+   "t_start": 14.0,
+   "t_enter": 14.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "while read -r CNT SIG; do   grep -F \"$SIG\" \"$BANS\"; done < <(cut -d' ' -f2- \"$BANS\" | sort | uniq -c | sort -nr | tail -n +1) | sed -n '1,50p'",
+   "t_start": 14.0,
+   "t_enter": 14.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

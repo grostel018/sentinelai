@@ -1,0 +1,101 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-152-3",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568989474.875163,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "msfconsole",
+   "t_start": 76.09954500198364,
+   "t_enter": 76.09954500198364,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ip addr show",
+   "t_start": 1062.3879458904266,
+   "t_enter": 1062.3879458904266,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "mfsconsole",
+   "t_start": 1078.7023978233337,
+   "t_enter": 1078.7023978233337,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "msfconsole",
+   "t_start": 1090.7864999771118,
+   "t_enter": 1090.7864999771118,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh 172.18.1.5",
+   "t_start": 2293.464267015457,
+   "t_enter": 2293.464267015457,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh 172.18.1.5",
+   "t_start": 2337.244398832321,
+   "t_enter": 2337.244398832321,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -A 172.18.1.5",
+   "t_start": 2464.008255958557,
+   "t_enter": 2464.008255958557,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "mfsconsole",
+   "t_start": 2555.1126079559326,
+   "t_enter": 2555.1126079559326,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfconsole",
+   "t_start": 2561.132385969162,
+   "t_enter": 2561.132385969162,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

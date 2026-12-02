@@ -1,0 +1,263 @@
+{
+ "session_id": "durand-f27ca4bf-5523-4f18-a288-d0701c4b9f5b-4-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760636595.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 10.0.0.11-19 -Pn -n",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "exit",
+   "t_start": 8.0,
+   "t_enter": 8.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la",
+   "t_start": 182.0,
+   "t_enter": 182.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -la ..",
+   "t_start": 190.0,
+   "t_enter": 190.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -la ../ot-admin",
+   "t_start": 197.0,
+   "t_enter": 197.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls -la ../ubuntu",
+   "t_start": 201.0,
+   "t_enter": 201.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "whoami -a",
+   "t_start": 203.0,
+   "t_enter": 203.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "whoami --help",
+   "t_start": 205.0,
+   "t_enter": 205.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "whoami",
+   "t_start": 207.0,
+   "t_enter": 207.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "id -a",
+   "t_start": 216.0,
+   "t_enter": 216.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "id -G",
+   "t_start": 219.0,
+   "t_enter": 219.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ls -la",
+   "t_start": 220.0,
+   "t_enter": 220.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls -la ..",
+   "t_start": 222.0,
+   "t_enter": 222.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ps -ef",
+   "t_start": 223.0,
+   "t_enter": 223.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ls -la /app",
+   "t_start": 225.0,
+   "t_enter": 225.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ls -la /app/drones",
+   "t_start": 238.0,
+   "t_enter": 238.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ls -la /app/ssh",
+   "t_start": 242.0,
+   "t_enter": 242.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "sudo -V",
+   "t_start": 246.0,
+   "t_enter": 246.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "cd /tmp",
+   "t_start": 250.0,
+   "t_enter": 250.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "exit",
+   "t_start": 255.0,
+   "t_enter": 255.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "cd /tmp",
+   "t_start": 281.0,
+   "t_enter": 281.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ls -la",
+   "t_start": 282.0,
+   "t_enter": 282.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "./sudo-chwoot.sh ",
+   "t_start": 285.0,
+   "t_enter": 285.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "sudo -l",
+   "t_start": 295.0,
+   "t_enter": 295.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "cat /etc/hosts",
+   "t_start": 316.0,
+   "t_enter": 316.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ps -ef",
+   "t_start": 318.0,
+   "t_enter": 318.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "ls -la /",
+   "t_start": 327.0,
+   "t_enter": 327.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "wget",
+   "t_start": 341.0,
+   "t_enter": 341.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

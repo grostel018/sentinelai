@@ -1,0 +1,146 @@
+{
+ "session_id": "durand-f4da56a4-f98c-41ef-8e0a-9a8be67d8103-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760897533.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -sn 10.0.0.1/24",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls /tmp/",
+   "t_start": 17.0,
+   "t_enter": 17.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -larth /tmp/",
+   "t_start": 21.0,
+   "t_enter": 21.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -larth /app/",
+   "t_start": 28.0,
+   "t_enter": 28.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -larth /app/session-id ",
+   "t_start": 30.0,
+   "t_enter": 30.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls -larth /app/lobby/",
+   "t_start": 34.0,
+   "t_enter": 34.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -larth /app/lobby/ssh-key-ctf.pub ",
+   "t_start": 39.0,
+   "t_enter": 39.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls -larth /app/lobby/ssh-key-drone ",
+   "t_start": 43.0,
+   "t_enter": 43.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cat /app/lobby/ssh-key-drone ",
+   "t_start": 58.0,
+   "t_enter": 58.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cat /app/lobby/start.sh ",
+   "t_start": 66.0,
+   "t_enter": 66.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls /tmp",
+   "t_start": 74.0,
+   "t_enter": 74.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "sh -p 2222 ot-user@10.0.0.5",
+   "t_start": 98.0,
+   "t_enter": 98.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap 10.0.0.5",
+   "t_start": 118.0,
+   "t_enter": 118.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh ot-user@10.0.0.5 -p 2222",
+   "t_start": 137.0,
+   "t_enter": 137.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ssh ot-user@10.0.0.5 -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null",
+   "t_start": 166.0,
+   "t_enter": 166.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

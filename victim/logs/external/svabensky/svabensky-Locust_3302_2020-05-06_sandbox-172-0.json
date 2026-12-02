@@ -1,0 +1,101 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-05-06_sandbox-172-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1588784501.358029,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -A 172.18.1.5",
+   "t_start": 82.41293621063232,
+   "t_enter": 82.41293621063232,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "clear",
+   "t_start": 176.10449814796448,
+   "t_enter": 176.10449814796448,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -A 172.18.1.5",
+   "t_start": 202.60588121414185,
+   "t_enter": 202.60588121414185,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 434.2655131816864,
+   "t_enter": 434.2655131816864,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "docker-compose up -d",
+   "t_start": 918.2526950836182,
+   "t_enter": 918.2526950836182,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls",
+   "t_start": 978.0168101787567,
+   "t_enter": 978.0168101787567,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "mfconsole",
+   "t_start": 1028.5216882228851,
+   "t_enter": 1028.5216882228851,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "mfs",
+   "t_start": 1031.436917066574,
+   "t_enter": 1031.436917066574,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfconsole",
+   "t_start": 1533.7508780956268,
+   "t_enter": 1533.7508780956268,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

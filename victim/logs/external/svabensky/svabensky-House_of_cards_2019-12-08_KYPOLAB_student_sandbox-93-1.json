@@ -1,0 +1,254 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-12-08_KYPOLAB_student_sandbox-93-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1575835851.69216,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -sV -p- 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "msfdb init",
+   "t_start": 384.47578620910645,
+   "t_enter": 384.47578620910645,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "msfdb",
+   "t_start": 389.6718981266022,
+   "t_enter": 389.6718981266022,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "msfdb start",
+   "t_start": 397.97920203208923,
+   "t_enter": 397.97920203208923,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "msfdb run",
+   "t_start": 404.5434641838074,
+   "t_enter": 404.5434641838074,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ss -lntp | grep post",
+   "t_start": 516.1833291053772,
+   "t_enter": 516.1833291053772,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ss -lntp | grep post",
+   "t_start": 516.2058670520782,
+   "t_enter": 516.2058670520782,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ss -lntp",
+   "t_start": 524.0504159927368,
+   "t_enter": 524.0504159927368,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "service postgresql restart",
+   "t_start": 676.2940900325775,
+   "t_enter": 676.2940900325775,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfdb reinit",
+   "t_start": 684.3806021213531,
+   "t_enter": 684.3806021213531,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ss -ant",
+   "t_start": 869.6763670444489,
+   "t_enter": 869.6763670444489,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "msfdb reinit",
+   "t_start": 930.7196350097656,
+   "t_enter": 930.7196350097656,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "msfdb",
+   "t_start": 953.8254730701447,
+   "t_enter": 953.8254730701447,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "msfdb run",
+   "t_start": 957.8507671356201,
+   "t_enter": 957.8507671356201,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ssh 172.18.1.5",
+   "t_start": 1612.9724750518799,
+   "t_enter": 1612.9724750518799,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 1620.6684691905975,
+   "t_enter": 1620.6684691905975,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "msfdb",
+   "t_start": 1910.462954044342,
+   "t_enter": 1910.462954044342,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "msfdb run",
+   "t_start": 1913.8091781139374,
+   "t_enter": 1913.8091781139374,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2633.296065092087,
+   "t_enter": 2633.296065092087,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2646.2835590839386,
+   "t_enter": 2646.2835590839386,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2660.450185060501,
+   "t_enter": 2660.450185060501,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 3737.3202152252197,
+   "t_enter": 3737.3202152252197,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 3862.5280451774597,
+   "t_enter": 3862.5280451774597,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 4216.046012163162,
+   "t_enter": 4216.046012163162,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 4458.110874176025,
+   "t_enter": 4458.110874176025,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 4470.821276187897,
+   "t_enter": 4470.821276187897,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 6011.813295125961,
+   "t_enter": 6011.813295125961,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

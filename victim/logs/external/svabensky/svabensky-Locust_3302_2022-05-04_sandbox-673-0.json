@@ -1,0 +1,83 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-673-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651659422.04,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -sL",
+   "t_start": 103.64100003242493,
+   "t_enter": 103.64100003242493,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sS",
+   "t_start": 112.85899996757507,
+   "t_enter": 112.85899996757507,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ifconfig",
+   "t_start": 240.32299995422363,
+   "t_enter": 240.32299995422363,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "arp -a",
+   "t_start": 257.5789999961853,
+   "t_enter": 257.5789999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sS 192.168.128.74",
+   "t_start": 381.49500012397766,
+   "t_enter": 381.49500012397766,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sp 192.168.128.74",
+   "t_start": 462.60400009155273,
+   "t_enter": 462.60400009155273,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 604.0720000267029,
+   "t_enter": 604.0720000267029,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

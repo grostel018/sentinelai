@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-8ccbeacb-e936-49d4-a6de-1d652936b629-8-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760708753.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "mkfifo /tmp/f",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "echo 'f=$(find / -type f -iname \"*flag*\" 2>/dev/null | head -n1); cp \"$f\" /tmp/flag.txt; exit' > /tmp/f",
+   "t_start": 7.0,
+   "t_enter": 7.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

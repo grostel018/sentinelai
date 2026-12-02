@@ -1,0 +1,155 @@
+{
+ "session_id": "svabensky-Junior_hacker_adaptive_2020-12-04_sandbox-74-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1607073162.417,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "history",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls",
+   "t_start": 437.9519999027252,
+   "t_enter": 437.9519999027252,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cd personal/",
+   "t_start": 440.57099986076355,
+   "t_enter": 440.57099986076355,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls",
+   "t_start": 441.36899995803833,
+   "t_enter": 441.36899995803833,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -la",
+   "t_start": 453.3369998931885,
+   "t_enter": 453.3369998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "history",
+   "t_start": 497.30099987983704,
+   "t_enter": 497.30099987983704,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cd Croatia\\ 2019/",
+   "t_start": 535.3880000114441,
+   "t_enter": 535.3880000114441,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls",
+   "t_start": 535.856999874115,
+   "t_enter": 535.856999874115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cd ../Italy\\ 2018/",
+   "t_start": 540.8869998455048,
+   "t_enter": 540.8869998455048,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ls",
+   "t_start": 541.2960000038147,
+   "t_enter": 541.2960000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "cd ..",
+   "t_start": 545.6039998531342,
+   "t_enter": 545.6039998531342,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cat Mydata.xlsx",
+   "t_start": 548.5650000572205,
+   "t_enter": 548.5650000572205,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls",
+   "t_start": 550.8840000629425,
+   "t_enter": 550.8840000629425,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "clear",
+   "t_start": 558.5650000572205,
+   "t_enter": 558.5650000572205,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "history",
+   "t_start": 563.1229999065399,
+   "t_enter": 563.1229999065399,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ls -la",
+   "t_start": 802.8269999027252,
+   "t_enter": 802.8269999027252,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,56 @@
+{
+ "session_id": "durand-f383ec54-e2b6-4cfc-9582-7051b5b9ce75-19-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760531408.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nobody1@bastion:~$ nmap 10.0.0.11-19nobody1@bastion:~$ nmap 10.0.0.11-19nobody1@bastion:~$ nmap 10.0.0.11-19",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nobody1@bastion:~$ nmap 10.0.0.11-19nobody1@bastion:~$ nmap 10.0.0.11-19nobody1@bastion:~$ nmap 10.0.0.11-19nobody1@bastion:~$ nmap 10.0.0.11-19",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 10.0.0.11-19",
+   "t_start": 16.0,
+   "t_enter": 16.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ll",
+   "t_start": 117.0,
+   "t_enter": 117.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ll /home",
+   "t_start": 122.0,
+   "t_enter": 122.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

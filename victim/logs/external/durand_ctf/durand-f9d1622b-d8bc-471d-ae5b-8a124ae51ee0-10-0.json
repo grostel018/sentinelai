@@ -1,0 +1,110 @@
+{
+ "session_id": "durand-f9d1622b-d8bc-471d-ae5b-8a124ae51ee0-10-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760526901.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh ot-user@10.0.0.11 -p 2222",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh ot-user@10.0.0.12 -p 2222",
+   "t_start": 19.0,
+   "t_enter": 19.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh ot-user@10.0.0.13 -p 2222",
+   "t_start": 36.0,
+   "t_enter": 36.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh ot-user@10.0.0.12 -p 2222",
+   "t_start": 58.0,
+   "t_enter": 58.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh ot-user@10.0.0.14 -p 2222",
+   "t_start": 95.0,
+   "t_enter": 95.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh ot-user@10.0.0.15 -p 2222",
+   "t_start": 114.0,
+   "t_enter": 114.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh ot-user@10.0.0.16 -p 2222",
+   "t_start": 126.0,
+   "t_enter": 126.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh ot-user@10.0.0.17 -p 2222",
+   "t_start": 137.0,
+   "t_enter": 137.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh ot-user@10.0.0.18 -p 2222",
+   "t_start": 154.0,
+   "t_enter": 154.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh ot-user@10.0.0.19 -p 2222",
+   "t_start": 167.0,
+   "t_enter": 167.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "myshell *auto-alert*",
+   "t_start": 1067.0,
+   "t_enter": 1067.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

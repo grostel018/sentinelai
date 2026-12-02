@@ -1,0 +1,155 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-644-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651646770.162,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 58.29200005531311,
+   "t_enter": 58.29200005531311,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -help",
+   "t_start": 112.60899996757507,
+   "t_enter": 112.60899996757507,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap 172.18.1.5 -sV",
+   "t_start": 209.77699995040894,
+   "t_enter": 209.77699995040894,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 228.04299998283386,
+   "t_enter": 228.04299998283386,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 363.9450001716614,
+   "t_enter": 363.9450001716614,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 617.4279999732971,
+   "t_enter": 617.4279999732971,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh 172.18.1.5 -p 10000",
+   "t_start": 799.9460000991821,
+   "t_enter": 799.9460000991821,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh 172.18.1.5 -p 10000",
+   "t_start": 999.3819999694824,
+   "t_enter": 999.3819999694824,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfconsole --help",
+   "t_start": 1270.0030000209808,
+   "t_enter": 1270.0030000209808,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "msfconsole --help",
+   "t_start": 1279.6920001506805,
+   "t_enter": 1279.6920001506805,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "msfconsole --help",
+   "t_start": 1279.9049999713898,
+   "t_enter": 1279.9049999713898,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "msf > search",
+   "t_start": 1594.8860001564026,
+   "t_enter": 1594.8860001564026,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "msfconsole > search",
+   "t_start": 1656.5670001506805,
+   "t_enter": 1656.5670001506805,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "msfconsole > search webmin",
+   "t_start": 1896.2200000286102,
+   "t_enter": 1896.2200000286102,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "mfsconsole",
+   "t_start": 1914.7050001621246,
+   "t_enter": 1914.7050001621246,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

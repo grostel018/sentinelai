@@ -1,0 +1,110 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-25_sandbox-85-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1650885600.19,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -T4 -A -v 172.18.1.5",
+   "t_start": 122.55900001525879,
+   "t_enter": 122.55900001525879,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 192.168.131.*",
+   "t_start": 1062.8209998607635,
+   "t_enter": 1062.8209998607635,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap 192.168.131.*/17",
+   "t_start": 1092.8689999580383,
+   "t_enter": 1092.8689999580383,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap 172.18.1.*",
+   "t_start": 1143.3680000305176,
+   "t_enter": 1143.3680000305176,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap 192.168.131.*",
+   "t_start": 1222.4759998321533,
+   "t_enter": 1222.4759998321533,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap 10.1.0.*",
+   "t_start": 1301.875,
+   "t_enter": 1301.875,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap 172.18.*",
+   "t_start": 1352.0739998817444,
+   "t_enter": 1352.0739998817444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap 172.18.*.*",
+   "t_start": 1357.6050000190735,
+   "t_enter": 1357.6050000190735,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap -T4 -A -v 172.18.1.*",
+   "t_start": 1516.8680000305176,
+   "t_enter": 1516.8680000305176,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap -T4 -A -v 192.168.131.*",
+   "t_start": 1672.9789998531342,
+   "t_enter": 1672.9789998531342,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

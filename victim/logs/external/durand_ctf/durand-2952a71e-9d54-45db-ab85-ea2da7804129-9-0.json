@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-2952a71e-9d54-45db-ab85-ea2da7804129-9-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760988821.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -sT --top-ports 10000 -T3 --open 10.0.0.11-19",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "id ot-admin",
+   "t_start": 338.0,
+   "t_enter": 338.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "id zephyr",
+   "t_start": 382.0,
+   "t_enter": 382.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "id ot-user",
+   "t_start": 395.0,
+   "t_enter": 395.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "getent group 1001",
+   "t_start": 464.0,
+   "t_enter": 464.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "find / -group 1001 -type f -writable -ls 2>/dev/null",
+   "t_start": 525.0,
+   "t_enter": 525.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

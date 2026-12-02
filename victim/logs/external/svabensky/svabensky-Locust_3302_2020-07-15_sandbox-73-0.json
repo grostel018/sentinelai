@@ -1,0 +1,47 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-07-15_sandbox-73-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1594797732.877574,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -A 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "msf",
+   "t_start": 307.57424807548523,
+   "t_enter": 307.57424807548523,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "metasploit",
+   "t_start": 315.78933095932007,
+   "t_enter": 315.78933095932007,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "msfconsole",
+   "t_start": 459.7072961330414,
+   "t_enter": 459.7072961330414,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

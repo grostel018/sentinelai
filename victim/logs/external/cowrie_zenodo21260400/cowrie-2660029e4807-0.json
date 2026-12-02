@@ -1,0 +1,92 @@
+{
+ "session_id": "cowrie-2660029e4807-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1751051621.551919,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "/ip cloud print",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ifconfig",
+   "t_start": 1.2212920188903809,
+   "t_enter": 1.2212920188903809,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "uname -a",
+   "t_start": 2.356502056121826,
+   "t_enter": 2.356502056121826,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat /proc/cpuinfo",
+   "t_start": 3.606511116027832,
+   "t_enter": 3.606511116027832,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ps | grep '[Mm]iner'",
+   "t_start": 4.803904056549072,
+   "t_enter": 4.803904056549072,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ps -ef | grep '[Mm]iner'",
+   "t_start": 5.956303119659424,
+   "t_enter": 5.956303119659424,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -la ~/.local/share/TelegramDesktop/tdata /home/*/.local/share/TelegramDesktop/tdata /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* /var/log/smsd.log /etc/smsd.conf* /usr/bin/qmuxd /var/qmux_connect_socket /etc/config/simman /dev/modem* /var/config/sms/*",
+   "t_start": 7.12985897064209,
+   "t_enter": 7.12985897064209,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "locate D877F783D5D3EF8Cs",
+   "t_start": 8.28531789779663,
+   "t_enter": 8.28531789779663,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "echo Hi | cat -n",
+   "t_start": 9.552088975906372,
+   "t_enter": 9.552088975906372,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}

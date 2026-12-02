@@ -1,0 +1,38 @@
+{
+ "session_id": "cowrie-88984a243e04-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1751027741.751258,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "echo \"test\" > test",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat test ",
+   "t_start": 2.375291109085083,
+   "t_enter": 2.375291109085083,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "exit",
+   "t_start": 27.6043701171875,
+   "t_enter": 27.6043701171875,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}

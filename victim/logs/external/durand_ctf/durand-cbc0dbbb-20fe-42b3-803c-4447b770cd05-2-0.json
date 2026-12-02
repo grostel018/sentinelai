@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-cbc0dbbb-20fe-42b3-803c-4447b770cd05-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760547785.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cat /etc/shadow",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh 10.0.0.11",
+   "t_start": 48.0,
+   "t_enter": 48.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

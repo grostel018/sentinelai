@@ -1,0 +1,119 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-28_sandbox-68-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651131095.409,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo nmap 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 100.100.100.159",
+   "t_start": 59.63900017738342,
+   "t_enter": 59.63900017738342,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh 100.100.100.159",
+   "t_start": 69.15200018882751,
+   "t_enter": 69.15200018882751,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ipconfig",
+   "t_start": 116.95500016212463,
+   "t_enter": 116.95500016212463,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ifconfig",
+   "t_start": 120.27900004386902,
+   "t_enter": 120.27900004386902,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap 100.100.100.159 -p-",
+   "t_start": 286.539999961853,
+   "t_enter": 286.539999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap 172.18.1.5 -p-",
+   "t_start": 303.36500000953674,
+   "t_enter": 303.36500000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap",
+   "t_start": 350.74500012397766,
+   "t_enter": 350.74500012397766,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 488.15499997138977,
+   "t_enter": 488.15499997138977,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap -sC --script=http* 172.18.1.5 -p 10000",
+   "t_start": 668.0199999809265,
+   "t_enter": 668.0199999809265,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap -sC --script-name=http* 172.18.1.5 -p 10000",
+   "t_start": 686.3470001220703,
+   "t_enter": 686.3470001220703,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ncat -lvnp -p 4444",
+   "t_start": 1103.5230000019073,
+   "t_enter": 1103.5230000019073,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

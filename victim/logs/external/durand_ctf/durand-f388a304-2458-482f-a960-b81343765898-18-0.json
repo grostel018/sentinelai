@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-f388a304-2458-482f-a960-b81343765898-18-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760640305.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "clear",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat /app/lobby/warning 2>/dev/null || echo \"fichier illisible ou inexistant\"",
+   "t_start": 8.0,
+   "t_enter": 8.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

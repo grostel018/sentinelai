@@ -1,0 +1,164 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-691-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651673021.39,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "vim id_rsa",
+   "t_start": 33.87599992752075,
+   "t_enter": 33.87599992752075,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "msfconsole",
+   "t_start": 122.49000000953674,
+   "t_enter": 122.49000000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls",
+   "t_start": 129.91899991035461,
+   "t_enter": 129.91899991035461,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nano id_rsa2",
+   "t_start": 164.5349998474121,
+   "t_enter": 164.5349998474121,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "vim id_rsa3",
+   "t_start": 187.2759997844696,
+   "t_enter": 187.2759997844696,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "vim id_rsa4",
+   "t_start": 200.09899997711182,
+   "t_enter": 200.09899997711182,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "vim id_rsa4",
+   "t_start": 214.28799986839294,
+   "t_enter": 214.28799986839294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cat id_rsa4",
+   "t_start": 219.56299996376038,
+   "t_enter": 219.56299996376038,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "python ssh2john.py id_rsa4 > id_rsa.hash",
+   "t_start": 244.39699983596802,
+   "t_enter": 244.39699983596802,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls",
+   "t_start": 269.7389998435974,
+   "t_enter": 269.7389998435974,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cat /usr/share/wordlists",
+   "t_start": 279.30799984931946,
+   "t_enter": 279.30799984931946,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls /urs/share/wordlists/",
+   "t_start": 288.970999956131,
+   "t_enter": 288.970999956131,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ls /urs/share/wordlists",
+   "t_start": 298.6749999523163,
+   "t_enter": 298.6749999523163,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ls /usr/share/wordlists",
+   "t_start": 305.117999792099,
+   "t_enter": 305.117999792099,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt id_rsa.hash",
+   "t_start": 372.1119999885559,
+   "t_enter": 372.1119999885559,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "nano id_rsa",
+   "t_start": 1359.8219997882843,
+   "t_enter": 1359.8219997882843,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

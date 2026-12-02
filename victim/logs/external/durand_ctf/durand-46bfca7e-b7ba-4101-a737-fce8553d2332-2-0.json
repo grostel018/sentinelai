@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-46bfca7e-b7ba-4101-a737-fce8553d2332-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760362698.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "yes",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh -p 2222 ot-user@10.0.0.11",
+   "t_start": 14.0,
+   "t_enter": 14.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "myshell *auto-alert*",
+   "t_start": 95.0,
+   "t_enter": 95.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

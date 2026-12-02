@@ -1,0 +1,101 @@
+{
+ "session_id": "durand-5e414a13-12cd-47d6-bab9-478fc318393b-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760526822.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "timeout 2 cat < /dev/tcp/10.0.0.11/2222",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "timeout 2 cat < /dev/tcp/10.0.0.12/2222",
+   "t_start": 8.0,
+   "t_enter": 8.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "timeout 2 cat < /dev/tcp/10.0.0.13/2222",
+   "t_start": 13.0,
+   "t_enter": 13.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "timeout 2 cat < /dev/tcp/10.0.0.14/2222",
+   "t_start": 18.0,
+   "t_enter": 18.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "timeout 2 cat < /dev/tcp/10.0.0.15/2222",
+   "t_start": 24.0,
+   "t_enter": 24.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "timeout 2 cat < /dev/tcp/10.0.0.16/2222",
+   "t_start": 29.0,
+   "t_enter": 29.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "timeout 2 cat < /dev/tcp/10.0.0.17/2222",
+   "t_start": 34.0,
+   "t_enter": 34.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "timeout 2 cat < /dev/tcp/10.0.0.18/2222",
+   "t_start": 39.0,
+   "t_enter": 39.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "timeout 2 cat < /dev/tcp/10.0.0.19/2222",
+   "t_start": 44.0,
+   "t_enter": 44.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh-keyscan -p 2222 -t rsa 10.0.0.11 2>/dev/null | sha256sum",
+   "t_start": 90.0,
+   "t_enter": 90.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

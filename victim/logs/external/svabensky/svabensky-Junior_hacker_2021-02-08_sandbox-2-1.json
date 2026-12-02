@@ -1,0 +1,128 @@
+{
+ "session_id": "svabensky-Junior_hacker_2021-02-08_sandbox-2-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1612883611.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "fcrackzip --help",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -p- 10.1.26.4",
+   "t_start": 118.0,
+   "t_enter": 118.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -p- 10.1.26.9",
+   "t_start": 275.0,
+   "t_enter": 275.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh admin@10.1.26.9",
+   "t_start": 496.0,
+   "t_enter": 496.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 621.0,
+   "t_enter": 621.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls -l",
+   "t_start": 650.0,
+   "t_enter": 650.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "pwd",
+   "t_start": 724.0,
+   "t_enter": 724.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "scp admin@10.1.26.9:/home/admin/invoices2019.zip invoices2019.zip",
+   "t_start": 771.0,
+   "t_enter": 771.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls -l /usr/share/wordlists",
+   "t_start": 921.0,
+   "t_enter": 921.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "fcrackzip -D -p /usr/share/wordlists/fasttrack.txt -u /root/invoices2019.zip -v",
+   "t_start": 1147.0,
+   "t_enter": 1147.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "passwd admin",
+   "t_start": 1266.0,
+   "t_enter": 1266.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "passwd admin",
+   "t_start": 1274.0,
+   "t_enter": 1274.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "passwd admin",
+   "t_start": 1295.0,
+   "t_enter": 1295.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

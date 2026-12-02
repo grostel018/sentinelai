@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-f388a304-2458-482f-a960-b81343765898-13-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760639639.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "clear",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ps aux | grep '[s]sh' | sed -n '1,200p' || echo \"aucun process ssh visible\"",
+   "t_start": 1.0,
+   "t_enter": 1.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

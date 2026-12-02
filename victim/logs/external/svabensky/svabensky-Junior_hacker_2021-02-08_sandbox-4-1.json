@@ -1,0 +1,317 @@
+{
+ "session_id": "svabensky-Junior_hacker_2021-02-08_sandbox-4-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1612945281.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "--help",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "clear",
+   "t_start": 3.0,
+   "t_enter": 3.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap --help",
+   "t_start": 22.0,
+   "t_enter": 22.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "clear",
+   "t_start": 81.0,
+   "t_enter": 81.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "whoami",
+   "t_start": 92.0,
+   "t_enter": 92.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "clear",
+   "t_start": 136.0,
+   "t_enter": 136.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap --help",
+   "t_start": 156.0,
+   "t_enter": 156.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap 10.1.26.4",
+   "t_start": 182.0,
+   "t_enter": 182.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap 10.1.26.9",
+   "t_start": 189.0,
+   "t_enter": 189.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "shh admin@10.1.26.9",
+   "t_start": 230.0,
+   "t_enter": 230.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ssh admin@10.1.26.9",
+   "t_start": 237.0,
+   "t_enter": 237.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "whoami",
+   "t_start": 254.0,
+   "t_enter": 254.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls",
+   "t_start": 324.0,
+   "t_enter": 324.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "end",
+   "t_start": 394.0,
+   "t_enter": 394.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "exit",
+   "t_start": 397.0,
+   "t_enter": 397.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "scp admin@10.1.26.9:invoices2019.zip /home/Desktop",
+   "t_start": 476.0,
+   "t_enter": 476.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "scp admin@10.1.26.9:invoices2019.zip /root/Downloads",
+   "t_start": 521.0,
+   "t_enter": 521.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "fcrackzip",
+   "t_start": 596.0,
+   "t_enter": 596.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "fcrackzip --help",
+   "t_start": 600.0,
+   "t_enter": 600.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "fcrackzip -v -D -p /root/Desktop/fasttrack.txt /root/Desktop/invoices2019.zip",
+   "t_start": 728.0,
+   "t_enter": 728.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "fcrackzip -v -u -D -p /root/Desktop/fasttrack.txt /root/Desktop/invoices2019.zip",
+   "t_start": 740.0,
+   "t_enter": 740.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ssh 10.1.26.9",
+   "t_start": 795.0,
+   "t_enter": 795.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ssh admin@10.1.26.9",
+   "t_start": 806.0,
+   "t_enter": 806.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "passwd Beterwachtwoord123 admin",
+   "t_start": 890.0,
+   "t_enter": 890.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "passwd Beterwachtwoord123 admin",
+   "t_start": 974.0,
+   "t_enter": 974.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "passwd",
+   "t_start": 989.0,
+   "t_enter": 989.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "exit",
+   "t_start": 1125.0,
+   "t_enter": 1125.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ssh admin@10.1.26.9",
+   "t_start": 1131.0,
+   "t_enter": 1131.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "exit",
+   "t_start": 1138.0,
+   "t_enter": 1138.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "nmap -sP 10.1.26.0/24",
+   "t_start": 1652.0,
+   "t_enter": 1652.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "nmap --help",
+   "t_start": 1774.0,
+   "t_enter": 1774.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "nmap -sn 10.1.26.0/24",
+   "t_start": 1954.0,
+   "t_enter": 1954.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "ifonfig",
+   "t_start": 2236.0,
+   "t_enter": 2236.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "ifconfig",
+   "t_start": 2239.0,
+   "t_enter": 2239.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

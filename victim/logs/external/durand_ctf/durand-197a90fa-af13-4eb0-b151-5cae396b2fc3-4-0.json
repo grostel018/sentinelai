@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-197a90fa-af13-4eb0-b151-5cae396b2fc3-4-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760372161.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -p 33895 -i ./ssh-key-ctf nobody1@challenges.challenge-ecw.eu",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "for i in {13..19}; do echo \"Testing 10.0.0.$i\"; timeout 3 ssh -p 2222 ot-user@10.0.0.$i <<< \"exit\" 2>&1 | head -5; done",
+   "t_start": 12.0,
+   "t_enter": 12.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "for i in {13..19}; do echo \"=== 10.0.0.$i ===\"; timeout 2 sshpass -p 'p@ssword' ssh -o StrictHostKeyChecking=no -p 2222 ot-user@10.0.0.$i 'whoami' 2>&1 | grep -E \"(ot-user|denied|refused)\"; done",
+   "t_start": 216.0,
+   "t_enter": 216.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

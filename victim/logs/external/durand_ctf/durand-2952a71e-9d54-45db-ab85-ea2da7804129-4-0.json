@@ -1,0 +1,92 @@
+{
+ "session_id": "durand-2952a71e-9d54-45db-ab85-ea2da7804129-4-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760986481.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -sT --top-ports 20 -T3 --open 10.0.0.11-19",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -sT --top-ports 30 -T3 --open 10.0.0.11-19",
+   "t_start": 11.0,
+   "t_enter": 11.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sT --top-ports 40 -T3 --open 10.0.0.11-19",
+   "t_start": 17.0,
+   "t_enter": 17.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sT --top-ports 50 -T3 --open 10.0.0.11-19",
+   "t_start": 23.0,
+   "t_enter": 23.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sT --top-ports 100 -T3 --open 10.0.0.11-19",
+   "t_start": 42.0,
+   "t_enter": 42.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sT --top-ports 1000 -T3 --open 10.0.0.11-19",
+   "t_start": 64.0,
+   "t_enter": 64.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sT --top-ports 2000 -T3 --open 10.0.0.11-19",
+   "t_start": 80.0,
+   "t_enter": 80.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -sT --top-ports 5000 -T3 --open 10.0.0.11-19",
+   "t_start": 100.0,
+   "t_enter": 100.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "wget -q -O - \"http://10.0.0.11\"",
+   "t_start": 457.0,
+   "t_enter": 457.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

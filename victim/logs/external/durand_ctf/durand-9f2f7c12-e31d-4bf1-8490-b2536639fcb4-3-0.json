@@ -1,0 +1,56 @@
+{
+ "session_id": "durand-9f2f7c12-e31d-4bf1-8490-b2536639fcb4-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761094279.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sh ot-u",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh ot-user@10.0.0.11",
+   "t_start": 20.0,
+   "t_enter": 20.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh ot-user@10.0.0.11 -p 2222",
+   "t_start": 32.0,
+   "t_enter": 32.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "id",
+   "t_start": 92.0,
+   "t_enter": 92.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "find / -group temp -type f 2>/dev/null",
+   "t_start": 108.0,
+   "t_enter": 108.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

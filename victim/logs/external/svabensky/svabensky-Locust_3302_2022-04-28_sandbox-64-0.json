@@ -1,0 +1,74 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-28_sandbox-64-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651129731.185,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "Nmap",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -sS -Pn -sC -sV - -script -p- -T4 172.18.1.5",
+   "t_start": 31.078999996185303,
+   "t_enter": 31.078999996185303,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "sudo su",
+   "t_start": 46.753000020980835,
+   "t_enter": 46.753000020980835,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sS -Pn -sC -sV - -script -p- -T4 172.18.1.5",
+   "t_start": 62.706000089645386,
+   "t_enter": 62.706000089645386,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sS -Pn -sC -sV -T4 172.18.1.5",
+   "t_start": 81.39400005340576,
+   "t_enter": 81.39400005340576,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh 172.18.1.5",
+   "t_start": 648.7580001354218,
+   "t_enter": 648.7580001354218,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "webmin",
+   "t_start": 1116.736999988556,
+   "t_enter": 1116.736999988556,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

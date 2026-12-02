@@ -1,0 +1,83 @@
+{
+ "session_id": "durand-70a64d2e-7506-4349-8f02-d22d01cf87f8-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760509711.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap",
+   "t_start": 13.0,
+   "t_enter": 13.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sV -p 2222 10.0.0.11-19",
+   "t_start": 72.0,
+   "t_enter": 72.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sV -p 2222 10.0.0.1-19",
+   "t_start": 91.0,
+   "t_enter": 91.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV -p 2222 10.0.0.19-100",
+   "t_start": 128.0,
+   "t_enter": 128.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "clear",
+   "t_start": 181.0,
+   "t_enter": 181.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sV -p 2222 10.0.0.1-19",
+   "t_start": 186.0,
+   "t_enter": 186.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nc -vz 10.0.0.11 2222",
+   "t_start": 350.0,
+   "t_enter": 350.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,146 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-25_sandbox-90-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1650885977.224,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "amp",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.15",
+   "t_start": 31.183000087738037,
+   "t_enter": 31.183000087738037,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "namp 172.18.1.15",
+   "t_start": 113.21300005912781,
+   "t_enter": 113.21300005912781,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "namp 100.100.100.41",
+   "t_start": 157.6890001296997,
+   "t_enter": 157.6890001296997,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sudo su apt install namp",
+   "t_start": 181.79500007629395,
+   "t_enter": 181.79500007629395,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap",
+   "t_start": 185.9319999217987,
+   "t_enter": 185.9319999217987,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -A 172.18.1.15",
+   "t_start": 229.239000082016,
+   "t_enter": 229.239000082016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "namp -sV 172.18.1.5",
+   "t_start": 320.4609999656677,
+   "t_enter": 320.4609999656677,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -sV 172.18.1.15",
+   "t_start": 333.2590000629425,
+   "t_enter": 333.2590000629425,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "Pn 172.18.1.15",
+   "t_start": 369.67700004577637,
+   "t_enter": 369.67700004577637,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "namp -help",
+   "t_start": 564.6909999847412,
+   "t_enter": 564.6909999847412,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "namp --help",
+   "t_start": 588.8389999866486,
+   "t_enter": 588.8389999866486,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap",
+   "t_start": 597.5080001354218,
+   "t_enter": 597.5080001354218,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap -sV -sc 172.18.1.15",
+   "t_start": 622.5750000476837,
+   "t_enter": 622.5750000476837,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 684.8380000591278,
+   "t_enter": 684.8380000591278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

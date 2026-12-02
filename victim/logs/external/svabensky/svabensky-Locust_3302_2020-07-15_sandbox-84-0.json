@@ -1,0 +1,83 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-07-15_sandbox-84-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1594798097.299657,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 112.95866799354553,
+   "t_enter": 112.95866799354553,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls",
+   "t_start": 284.7338218688965,
+   "t_enter": 284.7338218688965,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "metasploit",
+   "t_start": 297.2081778049469,
+   "t_enter": 297.2081778049469,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "msf-console",
+   "t_start": 303.7887029647827,
+   "t_enter": 303.7887029647827,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "sudo service postgresql start",
+   "t_start": 448.866986989975,
+   "t_enter": 448.866986989975,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sudo msfdb init",
+   "t_start": 464.71836400032043,
+   "t_enter": 464.71836400032043,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "msfconsole",
+   "t_start": 514.1305768489838,
+   "t_enter": 514.1305768489838,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

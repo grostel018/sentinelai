@@ -1,0 +1,218 @@
+{
+ "session_id": "durand-39d48ac2-a3b6-4813-86db-945feaee2daa-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760463114.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cd /tmp",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "l",
+   "t_start": 2.0,
+   "t_enter": 2.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ll",
+   "t_start": 3.0,
+   "t_enter": 3.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "exit",
+   "t_start": 302.0,
+   "t_enter": 302.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "echo \"ça lague pas mal et régulièrement. Pretty anoying\"",
+   "t_start": 456.0,
+   "t_enter": 456.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "echo \"Hello from PIRAT\\'); team! I hope you logged this =) \"",
+   "t_start": 515.0,
+   "t_enter": 515.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cd /tmp/p",
+   "t_start": 597.0,
+   "t_enter": 597.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cd /tmp",
+   "t_start": 621.0,
+   "t_enter": 621.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls",
+   "t_start": 624.0,
+   "t_enter": 624.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "./stmap ",
+   "t_start": 629.0,
+   "t_enter": 629.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "./stmap -oA nmap_fromMachine 10.0.0.11-19 -p-",
+   "t_start": 659.0,
+   "t_enter": 659.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cd /tmp",
+   "t_start": 720.0,
+   "t_enter": 720.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap -oA nampBastion 10.0.0.11-19 -p-",
+   "t_start": 739.0,
+   "t_enter": 739.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "./stmap 10.0.0.18 -p 80 -A -oN nport80",
+   "t_start": 842.0,
+   "t_enter": 842.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "nmap 10.0.0.18 -p 80 -A -oN nport80",
+   "t_start": 874.0,
+   "t_enter": 874.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh -p 80 ot-user@10.0.0.12 ",
+   "t_start": 922.0,
+   "t_enter": 922.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ssh -p 80 ot-user@10.0.0.18",
+   "t_start": 946.0,
+   "t_enter": 946.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ps aux",
+   "t_start": 972.0,
+   "t_enter": 972.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "l",
+   "t_start": 1166.0,
+   "t_enter": 1166.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ls",
+   "t_start": 1186.0,
+   "t_enter": 1186.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "cat nmapBastion.nmap",
+   "t_start": 1220.0,
+   "t_enter": 1220.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "cat nampBastion.nmap",
+   "t_start": 1235.0,
+   "t_enter": 1235.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "nmap ssh5_c.honeynet",
+   "t_start": 1918.0,
+   "t_enter": 1918.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

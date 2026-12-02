@@ -1,0 +1,74 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-28_sandbox-64-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651132706.244,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -sS -Pn -sC -sV -T4",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ipdiscovery",
+   "t_start": 36.223000049591064,
+   "t_enter": 36.223000049591064,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ifconfig",
+   "t_start": 45.83500003814697,
+   "t_enter": 45.83500003814697,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "namp -sL 172.0.0.0/24",
+   "t_start": 63.74000000953674,
+   "t_enter": 63.74000000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "namp -sL 172.18.1.0/24",
+   "t_start": 73.6949999332428,
+   "t_enter": 73.6949999332428,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sL 172.18.1.0/24",
+   "t_start": 79.75800013542175,
+   "t_enter": 79.75800013542175,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sL 172.18.1.0/16",
+   "t_start": 95.21799993515015,
+   "t_enter": 95.21799993515015,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

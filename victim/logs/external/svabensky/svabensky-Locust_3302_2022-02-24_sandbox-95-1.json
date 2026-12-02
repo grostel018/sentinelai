@@ -1,0 +1,56 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-24_sandbox-95-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645719333.712,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cd /root/",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat WARNING-READ-ME.txt",
+   "t_start": 21.451000213623047,
+   "t_enter": 21.451000213623047,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "msfconsole",
+   "t_start": 47.985000133514404,
+   "t_enter": 47.985000133514404,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "~# chmod 0600 id_rsa",
+   "t_start": 778.8880000114441,
+   "t_enter": 778.8880000114441,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "chmod 0600 id_rsa",
+   "t_start": 795.353000164032,
+   "t_enter": 795.353000164032,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

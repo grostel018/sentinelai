@@ -1,0 +1,92 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-07-15_sandbox-42-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1594797701.557424,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap --help",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -p1-65535 172.18.1.5",
+   "t_start": 63.72906684875488,
+   "t_enter": 63.72906684875488,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "msfdb init",
+   "t_start": 501.9607799053192,
+   "t_enter": 501.9607799053192,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "msf",
+   "t_start": 1232.268177986145,
+   "t_enter": 1232.268177986145,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "apt-get install armitage",
+   "t_start": 1377.8710639476776,
+   "t_enter": 1377.8710639476776,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "apt-get update",
+   "t_start": 1396.150596857071,
+   "t_enter": 1396.150596857071,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "exit",
+   "t_start": 1404.2333118915558,
+   "t_enter": 1404.2333118915558,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "armitage",
+   "t_start": 1409.579556941986,
+   "t_enter": 1409.579556941986,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "msfconsole",
+   "t_start": 1596.4797580242157,
+   "t_enter": 1596.4797580242157,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

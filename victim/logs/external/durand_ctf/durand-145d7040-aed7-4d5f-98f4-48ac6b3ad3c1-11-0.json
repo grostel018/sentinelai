@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-145d7040-aed7-4d5f-98f4-48ac6b3ad3c1-11-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760440588.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "echo \"aGVsbG8K\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "echo \"aGVsbG8K\" | base64 -d",
+   "t_start": 5.0,
+   "t_enter": 5.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

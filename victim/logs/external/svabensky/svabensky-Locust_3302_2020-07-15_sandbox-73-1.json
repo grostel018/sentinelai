@@ -1,0 +1,1100 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-07-15_sandbox-73-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1594800923.381939,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "pwd",
+   "t_start": 22.13520097732544,
+   "t_enter": 22.13520097732544,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls",
+   "t_start": 41.69033217430115,
+   "t_enter": 41.69033217430115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls",
+   "t_start": 123.78429913520813,
+   "t_enter": 123.78429913520813,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat ssh2john.py",
+   "t_start": 129.77683997154236,
+   "t_enter": 129.77683997154236,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "python ssh2john.py",
+   "t_start": 210.26213717460632,
+   "t_enter": 210.26213717460632,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "touch r.txt",
+   "t_start": 402.8270151615143,
+   "t_enter": 402.8270151615143,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cp /tmp.r.txt rsa_d",
+   "t_start": 431.35917806625366,
+   "t_enter": 431.35917806625366,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls",
+   "t_start": 433.08827900886536,
+   "t_enter": 433.08827900886536,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "python ssh2john.py rsa_d",
+   "t_start": 443.8894679546356,
+   "t_enter": 443.8894679546356,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "python ssh2john.py rsa_d > john_rsa",
+   "t_start": 478.4233000278473,
+   "t_enter": 478.4233000278473,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "john john_rsa",
+   "t_start": 484.7658610343933,
+   "t_enter": 484.7658610343933,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "john rsa_d",
+   "t_start": 880.8815860748291,
+   "t_enter": 880.8815860748291,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "john john_rsa",
+   "t_start": 887.823557138443,
+   "t_enter": 887.823557138443,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "python ssh2john.py /tmp.k > rsa2",
+   "t_start": 1102.9328091144562,
+   "t_enter": 1102.9328091144562,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "cat rsa_d",
+   "t_start": 1110.5532970428467,
+   "t_enter": 1110.5532970428467,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "john ---h",
+   "t_start": 1131.0932521820068,
+   "t_enter": 1131.0932521820068,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "john -h",
+   "t_start": 1137.6496560573578,
+   "t_enter": 1137.6496560573578,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ls",
+   "t_start": 1161.608659029007,
+   "t_enter": 1161.608659029007,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ls Documents/m",
+   "t_start": 1173.217003107071,
+   "t_enter": 1173.217003107071,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ls Documents/",
+   "t_start": 1177.0011360645294,
+   "t_enter": 1177.0011360645294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ls Documents/ -laR",
+   "t_start": 1181.8242630958557,
+   "t_enter": 1181.8242630958557,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ls",
+   "t_start": 1229.0400969982147,
+   "t_enter": 1229.0400969982147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "john john_rsa --wordlist /usr/share/wordlists/rockyou.txt",
+   "t_start": 1272.8883819580078,
+   "t_enter": 1272.8883819580078,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "john --show",
+   "t_start": 1289.3395500183105,
+   "t_enter": 1289.3395500183105,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ls",
+   "t_start": 1293.420214176178,
+   "t_enter": 1293.420214176178,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "john rsa_d --show",
+   "t_start": 1306.9769110679626,
+   "t_enter": 1306.9769110679626,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ls",
+   "t_start": 1348.424527168274,
+   "t_enter": 1348.424527168274,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ls fasttrack.txt",
+   "t_start": 1357.0425050258636,
+   "t_enter": 1357.0425050258636,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "ls -l",
+   "t_start": 1363.2115020751953,
+   "t_enter": 1363.2115020751953,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "john john_rsa --wordlist /usr/share/wordlists/rockyou.txt.gz",
+   "t_start": 1388.0806920528412,
+   "t_enter": 1388.0806920528412,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "john john_rsa --wordlist /usr/share/wordlists/rockyou.txt",
+   "t_start": 1397.174880027771,
+   "t_enter": 1397.174880027771,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "tar -xvf rockyou.txt.gz",
+   "t_start": 1427.1419501304626,
+   "t_enter": 1427.1419501304626,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "head rockyou.txt",
+   "t_start": 1451.0194251537323,
+   "t_enter": 1451.0194251537323,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "john rsa2 --wordlist /usr/share/wordlists/rockyou.txt",
+   "t_start": 1510.8724620342255,
+   "t_enter": 1510.8724620342255,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "ls",
+   "t_start": 1556.9014980793,
+   "t_enter": 1556.9014980793,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "john john_rsa",
+   "t_start": 1705.4571089744568,
+   "t_enter": 1705.4571089744568,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "john john_rsa --wordlist /usr/share/wordlists/rockyou.txt",
+   "t_start": 1730.2052409648895,
+   "t_enter": 1730.2052409648895,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "john john_rsa --wordlist /usr/share/wordlists/rockyou.txt",
+   "t_start": 1778.334072113037,
+   "t_enter": 1778.334072113037,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "john",
+   "t_start": 1862.0590550899506,
+   "t_enter": 1862.0590550899506,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "john john_rsa --wordlist /usr/share/wordlists/rockyou.txt --show",
+   "t_start": 1868.822121143341,
+   "t_enter": 1868.822121143341,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "john john_rsa --wordlist /usr/share/wordlists/rockyou.txt --show=left",
+   "t_start": 1899.5448050498962,
+   "t_enter": 1899.5448050498962,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "john john_rsa --wordlist /usr/share/wordlists/rockyou.txt --show=right",
+   "t_start": 1907.0946781635284,
+   "t_enter": 1907.0946781635284,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "john john_rsa --show --wordlist /usr/share/wordlists/rockyou.txt",
+   "t_start": 1936.0348279476166,
+   "t_enter": 1936.0348279476166,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt john_rsa",
+   "t_start": 2008.856899023056,
+   "t_enter": 2008.856899023056,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt john_rsa --show",
+   "t_start": 2038.549740076065,
+   "t_enter": 2038.549740076065,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 46,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt john_rsa",
+   "t_start": 2048.5979709625244,
+   "t_enter": 2048.5979709625244,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 47,
+   "text": "less rockyou.txt",
+   "t_start": 2092.645015001297,
+   "t_enter": 2092.645015001297,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 48,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt john_rsa --format=SSH",
+   "t_start": 2182.7440969944,
+   "t_enter": 2182.7440969944,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 49,
+   "text": "ls",
+   "t_start": 2194.3822231292725,
+   "t_enter": 2194.3822231292725,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 50,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt rsa_d --format=SSH",
+   "t_start": 2214.591820001602,
+   "t_enter": 2214.591820001602,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 51,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt rsa2 --format=SSH",
+   "t_start": 2227.437534093857,
+   "t_enter": 2227.437534093857,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 52,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt rsa_d --format=SSH",
+   "t_start": 2287.4142429828644,
+   "t_enter": 2287.4142429828644,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 53,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt john_rsa --format=SSH",
+   "t_start": 2294.21542096138,
+   "t_enter": 2294.21542096138,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 54,
+   "text": "john --show",
+   "t_start": 2307.3518221378326,
+   "t_enter": 2307.3518221378326,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 55,
+   "text": "john --show john_rsa",
+   "t_start": 2314.652002096176,
+   "t_enter": 2314.652002096176,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 56,
+   "text": "python ssh2john.py r.txt > rsa3",
+   "t_start": 2371.7947731018066,
+   "t_enter": 2371.7947731018066,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 57,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt john_rsa --format=SSH --verbose",
+   "t_start": 2452.6143939495087,
+   "t_enter": 2452.6143939495087,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 58,
+   "text": "john",
+   "t_start": 2456.9782960414886,
+   "t_enter": 2456.9782960414886,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 59,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt john_rsa --format=SSH --verbose",
+   "t_start": 2555.1443090438843,
+   "t_enter": 2555.1443090438843,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 60,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt john_rsa --format=SS",
+   "t_start": 2561.5778720378876,
+   "t_enter": 2561.5778720378876,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 61,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt john_rsa --format=SSH",
+   "t_start": 2565.176969051361,
+   "t_enter": 2565.176969051361,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 62,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt john_rsa --format=SSH",
+   "t_start": 2576.5110840797424,
+   "t_enter": 2576.5110840797424,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 63,
+   "text": "less rockyou.txt",
+   "t_start": 2601.0174679756165,
+   "t_enter": 2601.0174679756165,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 64,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt john_rsa",
+   "t_start": 2867.546952009201,
+   "t_enter": 2867.546952009201,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 65,
+   "text": "show rsa_",
+   "t_start": 2879.0030121803284,
+   "t_enter": 2879.0030121803284,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 66,
+   "text": "show rsa_d",
+   "t_start": 2883.2882499694824,
+   "t_enter": 2883.2882499694824,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 67,
+   "text": "john --show rsa_d",
+   "t_start": 2892.316814184189,
+   "t_enter": 2892.316814184189,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 68,
+   "text": "python ssh2john.py /tmp/id_rsa hash",
+   "t_start": 3032.572571992874,
+   "t_enter": 3032.572571992874,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 69,
+   "text": "python ssh2john.py /tmp/id_rsa > hash",
+   "t_start": 3042.5359160900116,
+   "t_enter": 3042.5359160900116,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 70,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt hash",
+   "t_start": 3059.0988471508026,
+   "t_enter": 3059.0988471508026,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 71,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt hash --rules",
+   "t_start": 3082.7690980434418,
+   "t_enter": 3082.7690980434418,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 72,
+   "text": "john --show hash",
+   "t_start": 3102.1695470809937,
+   "t_enter": 3102.1695470809937,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 73,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt hash --rules",
+   "t_start": 3191.744639158249,
+   "t_enter": 3191.744639158249,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 74,
+   "text": "john --wordlist=all.lst hash",
+   "t_start": 3209.779412984848,
+   "t_enter": 3209.779412984848,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 75,
+   "text": "sudo john",
+   "t_start": 3272.2476511001587,
+   "t_enter": 3272.2476511001587,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 76,
+   "text": "john --show hash --format=SSH",
+   "t_start": 3294.2816059589386,
+   "t_enter": 3294.2816059589386,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 77,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt hash --rules",
+   "t_start": 3300.6463091373444,
+   "t_enter": 3300.6463091373444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 78,
+   "text": "john --show hash --format=SSH",
+   "t_start": 3307.0551431179047,
+   "t_enter": 3307.0551431179047,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 79,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt hash",
+   "t_start": 3315.922686100006,
+   "t_enter": 3315.922686100006,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 80,
+   "text": "john --show hash --format=SSH",
+   "t_start": 3343.153398990631,
+   "t_enter": 3343.153398990631,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 81,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt hash",
+   "t_start": 3362.7786581516266,
+   "t_enter": 3362.7786581516266,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 82,
+   "text": "ls",
+   "t_start": 3416.544221162796,
+   "t_enter": 3416.544221162796,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 83,
+   "text": "echo '!hellokitty!!' > wl.txt",
+   "t_start": 3429.1617209911346,
+   "t_enter": 3429.1617209911346,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 84,
+   "text": "john --wordlist wl.txt hash",
+   "t_start": 3448.7152020931244,
+   "t_enter": 3448.7152020931244,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 85,
+   "text": "ls",
+   "t_start": 3460.094521045685,
+   "t_enter": 3460.094521045685,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 86,
+   "text": "john --show hash",
+   "t_start": 3472.7396080493927,
+   "t_enter": 3472.7396080493927,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 87,
+   "text": "echo -n '!hellokitty!!' > wl.txt",
+   "t_start": 3585.030478000641,
+   "t_enter": 3585.030478000641,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 88,
+   "text": "john --wordlist wl.txt hash",
+   "t_start": 3591.0414090156555,
+   "t_enter": 3591.0414090156555,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 89,
+   "text": "john --show hash",
+   "t_start": 3604.027834177017,
+   "t_enter": 3604.027834177017,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 90,
+   "text": "john --show --format=SSH                             hash",
+   "t_start": 3652.649495124817,
+   "t_enter": 3652.649495124817,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 91,
+   "text": "cat /tmp/id_rsa",
+   "t_start": 3930.964884996414,
+   "t_enter": 3930.964884996414,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 92,
+   "text": "python ssh2john.py /tmp/id_rsa",
+   "t_start": 3975.0616290569305,
+   "t_enter": 3975.0616290569305,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 93,
+   "text": "ssh-add /tmp/id_rsa",
+   "t_start": 4127.238546133041,
+   "t_enter": 4127.238546133041,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 94,
+   "text": "ssh-add id_rsa",
+   "t_start": 4192.512959957123,
+   "t_enter": 4192.512959957123,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 95,
+   "text": "la",
+   "t_start": 4205.393697977066,
+   "t_enter": 4205.393697977066,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 96,
+   "text": "ls -la",
+   "t_start": 4208.6475920677185,
+   "t_enter": 4208.6475920677185,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 97,
+   "text": "python ssh2john.py id_rsa > hash",
+   "t_start": 4227.396142959595,
+   "t_enter": 4227.396142959595,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 98,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt",
+   "t_start": 4244.193437099457,
+   "t_enter": 4244.193437099457,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 99,
+   "text": "john --show id_rsa",
+   "t_start": 4281.029109954834,
+   "t_enter": 4281.029109954834,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 100,
+   "text": "john --show hash",
+   "t_start": 4288.9169890880585,
+   "t_enter": 4288.9169890880585,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 101,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt hash",
+   "t_start": 4301.980362176895,
+   "t_enter": 4301.980362176895,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 102,
+   "text": "john --show hash",
+   "t_start": 4313.677843093872,
+   "t_enter": 4313.677843093872,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 103,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt --fork 4 hash",
+   "t_start": 4334.676814079285,
+   "t_enter": 4334.676814079285,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 104,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt --fork=4 hash",
+   "t_start": 4356.1410319805145,
+   "t_enter": 4356.1410319805145,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 105,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt --fork=4 hash",
+   "t_start": 4385.901463031769,
+   "t_enter": 4385.901463031769,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 106,
+   "text": "ssh-add id_rsa",
+   "t_start": 4891.218358039856,
+   "t_enter": 4891.218358039856,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 107,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 4910.060276031494,
+   "t_enter": 4910.060276031494,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 108,
+   "text": "cp id_rsa .ssh/id_rsa",
+   "t_start": 5000.026767015457,
+   "t_enter": 5000.026767015457,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 109,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 5003.262310028076,
+   "t_enter": 5003.262310028076,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 110,
+   "text": "ls",
+   "t_start": 5013.741184949875,
+   "t_enter": 5013.741184949875,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 111,
+   "text": "ls -a",
+   "t_start": 5017.26092505455,
+   "t_enter": 5017.26092505455,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 112,
+   "text": "chown 0044",
+   "t_start": 5038.028288125992,
+   "t_enter": 5038.028288125992,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 113,
+   "text": "chown 0044 id_rsa",
+   "t_start": 5044.306463956833,
+   "t_enter": 5044.306463956833,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 114,
+   "text": "ssh-add id_rsa",
+   "t_start": 5050.310476064682,
+   "t_enter": 5050.310476064682,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 115,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 5064.029292106628,
+   "t_enter": 5064.029292106628,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 116,
+   "text": "ls",
+   "t_start": 5124.03317117691,
+   "t_enter": 5124.03317117691,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 117,
+   "text": "cd top-secret/",
+   "t_start": 5129.22998213768,
+   "t_enter": 5129.22998213768,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 118,
+   "text": "ls",
+   "t_start": 5131.033148050308,
+   "t_enter": 5131.033148050308,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 119,
+   "text": "cat flag",
+   "t_start": 5134.787497997284,
+   "t_enter": 5134.787497997284,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 120,
+   "text": "cat flag.txt",
+   "t_start": 5141.140228033066,
+   "t_enter": 5141.140228033066,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

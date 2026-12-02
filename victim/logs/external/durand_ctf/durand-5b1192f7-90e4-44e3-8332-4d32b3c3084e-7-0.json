@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-5b1192f7-90e4-44e3-8332-4d32b3c3084e-7-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760897725.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh ot-user@10.0.0.12 -p 2222",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "find /etc /usr/bin /usr/sbin -type f -exec md5sum {} +",
+   "t_start": 424.0,
+   "t_enter": 424.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "find /etc /usr/bin /usr/sbin -type f -exec md5sum {} +",
+   "t_start": 440.0,
+   "t_enter": 440.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat /etc/hosts",
+   "t_start": 676.0,
+   "t_enter": 676.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat /etc/hosts",
+   "t_start": 688.0,
+   "t_enter": 688.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "whoami",
+   "t_start": 746.0,
+   "t_enter": 746.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

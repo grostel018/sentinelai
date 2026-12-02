@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-62794b4c-177f-4b50-adb3-38e4b662d085-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760479990.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "no",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "exit",
+   "t_start": 35.0,
+   "t_enter": 35.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "which nmap nc netcat wget curl ssh",
+   "t_start": 67.0,
+   "t_enter": 67.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,218 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-24_sandbox-98-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645717096.599,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ip addr",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ipconfig /all",
+   "t_start": 112.40199995040894,
+   "t_enter": 112.40199995040894,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "172.18.1.5",
+   "t_start": 160.65400004386902,
+   "t_enter": 160.65400004386902,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap --help",
+   "t_start": 264.42199993133545,
+   "t_enter": 264.42199993133545,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sp 172.18.1.5",
+   "t_start": 352.10400009155273,
+   "t_enter": 352.10400009155273,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sp 172.18.1.5/24",
+   "t_start": 362.9979999065399,
+   "t_enter": 362.9979999065399,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sp 172.18.1.5",
+   "t_start": 430.6879999637604,
+   "t_enter": 430.6879999637604,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -sn 172.18.1.5",
+   "t_start": 508.3580000400543,
+   "t_enter": 508.3580000400543,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -sL 172.18.1.5",
+   "t_start": 613.1610000133514,
+   "t_enter": 613.1610000133514,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap -sF 172.18.1.5",
+   "t_start": 640.5329999923706,
+   "t_enter": 640.5329999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap -sN 172.18.1.5",
+   "t_start": 671.2630000114441,
+   "t_enter": 671.2630000114441,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap -sS 172.18.1.5",
+   "t_start": 761.2810001373291,
+   "t_enter": 761.2810001373291,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap -sT 172.18.1.5",
+   "t_start": 797.885999917984,
+   "t_enter": 797.885999917984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 871.1619999408722,
+   "t_enter": 871.1619999408722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "nmap -Pn --script vuln 172.18.1.5",
+   "t_start": 1211.0599999427795,
+   "t_enter": 1211.0599999427795,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "nmap -Pn --script vuln 10000 172.18.1.5",
+   "t_start": 1406.864000082016,
+   "t_enter": 1406.864000082016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "nmap --help",
+   "t_start": 1467.6819999217987,
+   "t_enter": 1467.6819999217987,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "nmap -Pn --script vuln 172.18.1.5/10000",
+   "t_start": 1564.8180000782013,
+   "t_enter": 1564.8180000782013,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "nmap -sV -Pn 172.18.1.5 -p 10000",
+   "t_start": 1703.220999956131,
+   "t_enter": 1703.220999956131,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "nmap -sV -Pn snet-sensor-mtg",
+   "t_start": 1796.837000131607,
+   "t_enter": 1796.837000131607,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nmap -sV -Pn snet-sensor-mgmt",
+   "t_start": 1807.2860000133514,
+   "t_enter": 1807.2860000133514,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "nmap -sV -Pn 172.18.1.5 -p 10000",
+   "t_start": 1857.2190001010895,
+   "t_enter": 1857.2190001010895,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "msf > help",
+   "t_start": 2711.1689999103546,
+   "t_enter": 2711.1689999103546,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

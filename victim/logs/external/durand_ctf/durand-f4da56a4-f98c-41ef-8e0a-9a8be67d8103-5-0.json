@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-f4da56a4-f98c-41ef-8e0a-9a8be67d8103-5-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760898116.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls /usr/root",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la /usr/bin/rootshell/myShell",
+   "t_start": 10.0,
+   "t_enter": 10.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

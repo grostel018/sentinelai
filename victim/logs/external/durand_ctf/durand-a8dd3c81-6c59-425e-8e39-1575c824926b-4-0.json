@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-a8dd3c81-6c59-425e-8e39-1575c824926b-4-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760913735.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "# Pour chaque IP, regarder la bannière SSH",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "for ip in {11..19}; do     echo \"=== Testing 10.0.0.$ip ===\";     timeout 3 nc 10.0.0.$ip 2222 2>/dev/null;     echo \"\"; done",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nc -v 10.0.0.11 2222",
+   "t_start": 23.0,
+   "t_enter": 23.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

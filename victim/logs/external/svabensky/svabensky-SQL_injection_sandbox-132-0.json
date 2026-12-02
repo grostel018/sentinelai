@@ -1,0 +1,92 @@
+{
+ "session_id": "svabensky-SQL_injection_sandbox-132-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1610615768.765,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap server",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "man",
+   "t_start": 315.14299988746643,
+   "t_enter": 315.14299988746643,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "man nmap",
+   "t_start": 327.1489999294281,
+   "t_enter": 327.1489999294281,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sC=http-sql-injection server",
+   "t_start": 440.2779998779297,
+   "t_enter": 440.2779998779297,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap --script=http-sql-injection server",
+   "t_start": 484.72199988365173,
+   "t_enter": 484.72199988365173,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sC http-sql-injection server",
+   "t_start": 510.4409999847412,
+   "t_enter": 510.4409999847412,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap --script=http-sql-injection server",
+   "t_start": 526.8149998188019,
+   "t_enter": 526.8149998188019,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh server webadmin",
+   "t_start": 2314.4829998016357,
+   "t_enter": 2314.4829998016357,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh webadmin@server",
+   "t_start": 2340.4429998397827,
+   "t_enter": 2340.4429998397827,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

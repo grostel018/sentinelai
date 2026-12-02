@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-f388a304-2458-482f-a960-b81343765898-6-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760638927.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "clear",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo find / -type f -name \"known_hosts\" 2>/dev/null | grep ssh",
+   "t_start": 74.0,
+   "t_enter": 74.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

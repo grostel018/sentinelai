@@ -1,0 +1,200 @@
+{
+ "session_id": "svabensky-Locust_3302_2021-04-22_sandbox-23-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1619101351.997,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ipconfig",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ifconfig",
+   "t_start": 7.676000118255615,
+   "t_enter": 7.676000118255615,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ip a",
+   "t_start": 92.5329999923706,
+   "t_enter": 92.5329999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "clear",
+   "t_start": 157.03999996185303,
+   "t_enter": 157.03999996185303,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap --help",
+   "t_start": 161.60800004005432,
+   "t_enter": 161.60800004005432,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap 172.18.1.5",
+   "t_start": 210.04399991035461,
+   "t_enter": 210.04399991035461,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap 172.18.1.5 -sV",
+   "t_start": 349.29900002479553,
+   "t_enter": 349.29900002479553,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -sV",
+   "t_start": 392.2430000305176,
+   "t_enter": 392.2430000305176,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 460.30800008773804,
+   "t_enter": 460.30800008773804,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "clear",
+   "t_start": 535.3440001010895,
+   "t_enter": 535.3440001010895,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 536.824000120163,
+   "t_enter": 536.824000120163,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 853.9809999465942,
+   "t_enter": 853.9809999465942,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "search vsftpd",
+   "t_start": 999.7170000076294,
+   "t_enter": 999.7170000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "msfconsole",
+   "t_start": 1067.9460000991821,
+   "t_enter": 1067.9460000991821,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "msfcli exploit/unix",
+   "t_start": 1502.7469999790192,
+   "t_enter": 1502.7469999790192,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "msfconsole -q",
+   "t_start": 1502.74799990654,
+   "t_enter": 1502.74799990654,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ls",
+   "t_start": 1502.74799990654,
+   "t_enter": 1502.74799990654,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "msfconsole",
+   "t_start": 1609.5599999427795,
+   "t_enter": 1609.5599999427795,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ls",
+   "t_start": 2595.776999950409,
+   "t_enter": 2595.776999950409,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "nano ssh2john.py",
+   "t_start": 2598.151999950409,
+   "t_enter": 2598.151999950409,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ls",
+   "t_start": 2612.621999979019,
+   "t_enter": 2612.621999979019,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,92 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-686-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651673254.859,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "msfconsole",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls",
+   "t_start": 6.021000146865845,
+   "t_enter": 6.021000146865845,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat id_rsa",
+   "t_start": 95.8140001296997,
+   "t_enter": 95.8140001296997,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat > id_rsa",
+   "t_start": 130.78999996185303,
+   "t_enter": 130.78999996185303,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat id_rsa",
+   "t_start": 138.71900010108948,
+   "t_enter": 138.71900010108948,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "python3 ssh2john.py id_rsa > hash",
+   "t_start": 167.4630000591278,
+   "t_enter": 167.4630000591278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "rm id_rsa",
+   "t_start": 336.9370000362396,
+   "t_enter": 336.9370000362396,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat > id_rsa",
+   "t_start": 365.9830000400543,
+   "t_enter": 365.9830000400543,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "python3 ssh2john.py id_rsa > hash",
+   "t_start": 372.15700006484985,
+   "t_enter": 372.15700006484985,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

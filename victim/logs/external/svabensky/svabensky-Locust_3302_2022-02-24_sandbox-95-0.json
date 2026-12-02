@@ -1,0 +1,56 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-24_sandbox-95-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645716719.893,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap --help",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap --help",
+   "t_start": 0.06200003623962402,
+   "t_enter": 0.06200003623962402,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "man nmap",
+   "t_start": 106.98700022697449,
+   "t_enter": 106.98700022697449,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "-sV",
+   "t_start": 116.70700001716614,
+   "t_enter": 116.70700001716614,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 552.0660002231598,
+   "t_enter": 552.0660002231598,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,83 @@
+{
+ "session_id": "durand-a8dd3c81-6c59-425e-8e39-1575c824926b-7-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760914029.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "hostname",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -al",
+   "t_start": 10.0,
+   "t_enter": 10.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat README ",
+   "t_start": 13.0,
+   "t_enter": 13.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls /",
+   "t_start": 22.0,
+   "t_enter": 22.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ext",
+   "t_start": 62.0,
+   "t_enter": 62.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh -p 2222 -o StrictHostKeyChecking=no ot-user@10.0.0.12",
+   "t_start": 64.0,
+   "t_enter": 64.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "# Script pour trouver les bonnes machines rapidement",
+   "t_start": 101.0,
+   "t_enter": 101.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "for ip in {12..19}; do     echo \"========== 10.0.0.$ip ==========\";     timeout 10 sshpass -p 'p@ssword' ssh -p 2222 -o StrictHostKeyChecking=no -o ConnectTimeout=3 ot-user@10.0.0.$ip \"hostname 2>&1\" 2>&1 | head -2;     echo \"\"; done",
+   "t_start": 101.0,
+   "t_enter": 101.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

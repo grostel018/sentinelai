@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-f383ec54-e2b6-4cfc-9582-7051b5b9ce75-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760525120.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ll",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "su -u",
+   "t_start": 12.0,
+   "t_enter": 12.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -p 2222 10.0.0.11-19",
+   "t_start": 42.0,
+   "t_enter": 42.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ll ../",
+   "t_start": 135.0,
+   "t_enter": 135.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ll ../ubuntu/",
+   "t_start": 145.0,
+   "t_enter": 145.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "passwd",
+   "t_start": 149.0,
+   "t_enter": 149.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

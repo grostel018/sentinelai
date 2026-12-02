@@ -1,0 +1,182 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-692-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651671657.355,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "msfconsole",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -sV 172.18.1.5 -p 10000",
+   "t_start": 24.727999925613403,
+   "t_enter": 24.727999925613403,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "msfconsole",
+   "t_start": 1701.7349998950958,
+   "t_enter": 1701.7349998950958,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "vi id_rsa",
+   "t_start": 1802.0469999313354,
+   "t_enter": 1802.0469999313354,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 1803.1879999637604,
+   "t_enter": 1803.1879999637604,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd /usr/share/wordlists",
+   "t_start": 1852.994999885559,
+   "t_enter": 1852.994999885559,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls",
+   "t_start": 1853.5220000743866,
+   "t_enter": 1853.5220000743866,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cd",
+   "t_start": 1867.9049999713898,
+   "t_enter": 1867.9049999713898,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls",
+   "t_start": 1869.0720000267029,
+   "t_enter": 1869.0720000267029,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "vi",
+   "t_start": 1879.5750000476837,
+   "t_enter": 1879.5750000476837,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "vi id_rsa",
+   "t_start": 1947.8940000534058,
+   "t_enter": 1947.8940000534058,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "vi",
+   "t_start": 1953.0699999332428,
+   "t_enter": 1953.0699999332428,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "vi id_rsa",
+   "t_start": 1987.5169999599457,
+   "t_enter": 1987.5169999599457,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ls",
+   "t_start": 1988.8229999542236,
+   "t_enter": 1988.8229999542236,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "cat id_rsa",
+   "t_start": 1992.7579998970032,
+   "t_enter": 1992.7579998970032,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "rm id_rsa",
+   "t_start": 2005.6280000209808,
+   "t_enter": 2005.6280000209808,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "vi id_rsa",
+   "t_start": 2024.4230000972748,
+   "t_enter": 2024.4230000972748,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "cat id_rsa",
+   "t_start": 2028.9470000267029,
+   "t_enter": 2028.9470000267029,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "python3 ssh2john.py id_rsa > hash",
+   "t_start": 2068.9719998836517,
+   "t_enter": 2068.9719998836517,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

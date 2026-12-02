@@ -1,0 +1,164 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-25_sandbox-87-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1650885734.026,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -v -A 172.18.1.5",
+   "t_start": 42.717000007629395,
+   "t_enter": 42.717000007629395,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -v -A 172.18.1.5 -p10000",
+   "t_start": 469.3789999485016,
+   "t_enter": 469.3789999485016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nikto -h 172.18.1.5 -p 10000",
+   "t_start": 586.356999874115,
+   "t_enter": 586.356999874115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 900.2279999256134,
+   "t_enter": 900.2279999256134,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh 172.18.1.5",
+   "t_start": 1195.526999950409,
+   "t_enter": 1195.526999950409,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "gobuster dir -u http://172.18.1.5/ -w /sips/sipssys/users/a/admin/user",
+   "t_start": 1572.2599999904633,
+   "t_enter": 1572.2599999904633,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "apt install gobuster",
+   "t_start": 1583.585000038147,
+   "t_enter": 1583.585000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "sudo su",
+   "t_start": 1591.6310000419617,
+   "t_enter": 1591.6310000419617,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "apt install gobuster",
+   "t_start": 1842.9649999141693,
+   "t_enter": 1842.9649999141693,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "gobuster dir -u http://172.18.1.5/ -w /sips/sipssys/users/a/admin/user",
+   "t_start": 2013.0460000038147,
+   "t_enter": 2013.0460000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "metasploit",
+   "t_start": 2477.7439999580383,
+   "t_enter": 2477.7439999580383,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "sudo msfdb init",
+   "t_start": 2521.1900000572205,
+   "t_enter": 2521.1900000572205,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "sudo msfdb",
+   "t_start": 2583.7709999084473,
+   "t_enter": 2583.7709999084473,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "sudo msfdb start",
+   "t_start": 2606.422999858856,
+   "t_enter": 2606.422999858856,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "sudo msfdb run",
+   "t_start": 2612.5149998664856,
+   "t_enter": 2612.5149998664856,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "msfconsole",
+   "t_start": 3066.537999868393,
+   "t_enter": 3066.537999868393,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

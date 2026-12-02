@@ -1,0 +1,38 @@
+{
+ "session_id": "cowrie-5176386941cc-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1751026194.429538,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh root@157.245.73.96",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "2",
+   "t_start": 6.6117448806762695,
+   "t_enter": 6.6117448806762695,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "exit",
+   "t_start": 12.051357984542847,
+   "t_enter": 12.051357984542847,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}

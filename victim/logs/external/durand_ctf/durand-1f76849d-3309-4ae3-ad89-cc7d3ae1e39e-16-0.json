@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-1f76849d-3309-4ae3-ad89-cc7d3ae1e39e-16-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760894070.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "find /home -name \"*key*\" -o -name \"*ssh*\" 2>/dev/null",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls /",
+   "t_start": 4.0,
+   "t_enter": 4.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls /var/",
+   "t_start": 7.0,
+   "t_enter": 7.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

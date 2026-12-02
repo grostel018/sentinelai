@@ -1,0 +1,92 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-152-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568891522.374809,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "metasploit",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "man msfconsole",
+   "t_start": 46.77951407432556,
+   "t_enter": 46.77951407432556,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "msfconsole",
+   "t_start": 221.6670160293579,
+   "t_enter": 221.6670160293579,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh 172.18.5.1 ",
+   "t_start": 862.9916439056396,
+   "t_enter": 862.9916439056396,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh 172.18.5.1:22",
+   "t_start": 1046.3063950538635,
+   "t_enter": 1046.3063950538635,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh 172.18.5.1",
+   "t_start": 1052.5328760147095,
+   "t_enter": 1052.5328760147095,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh 172.18.1.5",
+   "t_start": 1273.0197150707245,
+   "t_enter": 1273.0197150707245,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh 172.18.1.5",
+   "t_start": 1349.9501330852509,
+   "t_enter": 1349.9501330852509,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 1373.4309718608856,
+   "t_enter": 1373.4309718608856,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

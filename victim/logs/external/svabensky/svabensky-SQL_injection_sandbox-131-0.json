@@ -1,0 +1,29 @@
+{
+ "session_id": "svabensky-SQL_injection_sandbox-131-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1610615797.943,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap server",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -sV --script=http-sql-injection server",
+   "t_start": 846.8229999542236,
+   "t_enter": 846.8229999542236,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

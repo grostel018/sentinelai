@@ -1,0 +1,119 @@
+{
+ "session_id": "durand-1f76849d-3309-4ae3-ad89-cc7d3ae1e39e-13-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760893582.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls .ssh/",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat .ssh/authorized_keys ",
+   "t_start": 4.0,
+   "t_enter": 4.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat /proc/net/arp ",
+   "t_start": 19.0,
+   "t_enter": 19.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sn 10.0.0.1/24",
+   "t_start": 25.0,
+   "t_enter": 25.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "find / -name \"id_ed25519\" -o -name \"*ed25519*\"",
+   "t_start": 55.0,
+   "t_enter": 55.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat /etc/ssh/ssh_host_ed25519_key",
+   "t_start": 60.0,
+   "t_enter": 60.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cat /etc/ssh/ssh_host_ed25519_key.pub",
+   "t_start": 66.0,
+   "t_enter": 66.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls -la .ssh/",
+   "t_start": 163.0,
+   "t_enter": 163.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls -la .ssh/.*",
+   "t_start": 166.0,
+   "t_enter": 166.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ls -la .ssh/authorized_keys",
+   "t_start": 169.0,
+   "t_enter": 169.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ssh -i .ssh/id_ed25519 -o StrictHostKeyChecking=no m23dura2@10.0.0.11",
+   "t_start": 184.0,
+   "t_enter": 184.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "find / -name \"*.conf\" -o -name \"*.cfg\" 2>/dev/null | xargs grep -l \"ssh\\|key\" 2>/dev/null",
+   "t_start": 193.0,
+   "t_enter": 193.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

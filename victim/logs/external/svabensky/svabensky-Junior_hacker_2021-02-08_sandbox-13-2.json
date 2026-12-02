@@ -1,0 +1,101 @@
+{
+ "session_id": "svabensky-Junior_hacker_2021-02-08_sandbox-13-2",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1613126675.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "locate wordlist",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "fcrack -u -D -p /usr/share/wordlists/rockyou.txt /home/invoices2019.zip",
+   "t_start": 147.0,
+   "t_enter": 147.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "fcrack -u -D -p /usr/share/wordlists/rockyou.txt invoices2019.zip",
+   "t_start": 157.0,
+   "t_enter": 157.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "fcrackzip -u -D -p /usr/share/wordlists/rockyou.txt /home/invoices2019.zip",
+   "t_start": 170.0,
+   "t_enter": 170.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 198.0,
+   "t_enter": 198.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "locate wordlist",
+   "t_start": 211.0,
+   "t_enter": 211.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "fcrackzip -u -D -p /usr/share/wordlists/rockyou.txt.gz /home/invoices2019.zip",
+   "t_start": 238.0,
+   "t_enter": 238.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "fcrackzip -u -D -p /usr/share/wordlists/rockyou.txt.gz /home/invoices2019.zip",
+   "t_start": 251.0,
+   "t_enter": 251.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "fcrackzip -u -D -p /usr/share/wordlists/rockyou.txt.gz /home/invoices2019.zip",
+   "t_start": 301.0,
+   "t_enter": 301.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "fcrackzip -u -D -p /usr/share/wordlists/fasttrack.txt /home/invoices2019.zip",
+   "t_start": 328.0,
+   "t_enter": 328.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

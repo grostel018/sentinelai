@@ -1,0 +1,191 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-130-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568889036.203948,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 10.0.135.83",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nikto -h 10.0.135.83",
+   "t_start": 118.23788404464722,
+   "t_enter": 118.23788404464722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "man libssh",
+   "t_start": 141.46408486366272,
+   "t_enter": 141.46408486366272,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -v 10.0.135.83",
+   "t_start": 180.7974078655243,
+   "t_enter": 180.7974078655243,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "libssh",
+   "t_start": 230.32325387001038,
+   "t_enter": 230.32325387001038,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sV -p22 10.0.135.83",
+   "t_start": 364.58787298202515,
+   "t_enter": 364.58787298202515,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "libssh-scanner",
+   "t_start": 499.61829805374146,
+   "t_enter": 499.61829805374146,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cd /",
+   "t_start": 536.7534680366516,
+   "t_enter": 536.7534680366516,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cd ~",
+   "t_start": 540.1442098617554,
+   "t_enter": 540.1442098617554,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ll",
+   "t_start": 541.4053530693054,
+   "t_enter": 541.4053530693054,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls",
+   "t_start": 543.1610729694366,
+   "t_enter": 543.1610729694366,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "find / libsshscan",
+   "t_start": 618.678297996521,
+   "t_enter": 618.678297996521,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "find / -name \\",
+   "t_start": 674.2579250335693,
+   "t_enter": 674.2579250335693,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap -sV -p22 10.0.135.83",
+   "t_start": 820.3776218891144,
+   "t_enter": 820.3776218891144,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "msfconsole",
+   "t_start": 1449.4271988868713,
+   "t_enter": 1449.4271988868713,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh 172.18.1.5",
+   "t_start": 2135.884679079056,
+   "t_enter": 2135.884679079056,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2165.2508149147034,
+   "t_enter": 2165.2508149147034,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "searchsploit linux 3.16 -exclude \\",
+   "t_start": 2521.787765979767,
+   "t_enter": 2521.787765979767,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "searchsploit linux 3.16 -exclude=\\",
+   "t_start": 2549.6095640659332,
+   "t_enter": 2549.6095640659332,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "searchsploit linux 3.16 --exclude=\\",
+   "t_start": 2568.834440946579,
+   "t_enter": 2568.834440946579,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,65 @@
+{
+ "session_id": "durand-b7281188-bd45-4d8c-8247-d98cc34edfe7-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760955590.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "hostname",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -p- -sC -sV 10.0.0.11-19",
+   "t_start": 12.0,
+   "t_enter": 12.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "git clone https://github.com/platsecurity/CVE-2025-32433.git",
+   "t_start": 389.0,
+   "t_enter": 389.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "pwd",
+   "t_start": 428.0,
+   "t_enter": 428.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 430.0,
+   "t_enter": 430.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "which python",
+   "t_start": 515.0,
+   "t_enter": 515.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

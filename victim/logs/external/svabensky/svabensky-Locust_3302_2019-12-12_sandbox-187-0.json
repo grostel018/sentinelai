@@ -1,0 +1,137 @@
+{
+ "session_id": "svabensky-Locust_3302_2019-12-12_sandbox-187-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1576138656.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -h",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -sV -sC 172.18.1.5",
+   "t_start": 60.0,
+   "t_enter": 60.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap  172.18.1.5",
+   "t_start": 90.0,
+   "t_enter": 90.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -p",
+   "t_start": 227.0,
+   "t_enter": 227.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sC -sV -p 10000 172.18.1.5",
+   "t_start": 243.0,
+   "t_enter": 243.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -h",
+   "t_start": 259.0,
+   "t_enter": 259.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "vi xpl.sh",
+   "t_start": 408.0,
+   "t_enter": 408.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "searchsploit webmin",
+   "t_start": 443.0,
+   "t_enter": 443.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "exploits/multiple/remote/1997.php",
+   "t_start": 463.0,
+   "t_enter": 463.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfconsole ",
+   "t_start": 472.0,
+   "t_enter": 472.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "msfvenom exploits/multiple/remote/1997.php",
+   "t_start": 480.0,
+   "t_enter": 480.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "msfconsole ",
+   "t_start": 495.0,
+   "t_enter": 495.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "msfconsole ",
+   "t_start": 871.0,
+   "t_enter": 871.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "searchsploit webmin",
+   "t_start": 966.0,
+   "t_enter": 966.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

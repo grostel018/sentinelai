@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-7cf99363-919d-489e-a439-cfc2f0d6b68d-5-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760442603.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls -la /tmp /var/tmp",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "find /home/nobody1 -type f 2>/dev/null",
+   "t_start": 4.0,
+   "t_enter": 4.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

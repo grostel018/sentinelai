@@ -1,0 +1,83 @@
+{
+ "session_id": "durand-f437e135-ddda-461e-ba00-d41016005533-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760784419.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls -la",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls",
+   "t_start": 659.0,
+   "t_enter": 659.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cd /",
+   "t_start": 662.0,
+   "t_enter": 662.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd home",
+   "t_start": 663.0,
+   "t_enter": 663.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 664.0,
+   "t_enter": 664.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd cowrie/",
+   "t_start": 668.0,
+   "t_enter": 668.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -la",
+   "t_start": 672.0,
+   "t_enter": 672.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ip a",
+   "t_start": 684.0,
+   "t_enter": 684.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

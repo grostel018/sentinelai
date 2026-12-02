@@ -1,0 +1,290 @@
+{
+ "session_id": "durand-2952a71e-9d54-45db-ab85-ea2da7804129-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760985193.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh ot-user@10.0.0.11",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh ot-user@10.0.0.12",
+   "t_start": 27.0,
+   "t_enter": 27.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh ot-user@10.0.0.13",
+   "t_start": 32.0,
+   "t_enter": 32.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh ot-user@10.0.0.14",
+   "t_start": 35.0,
+   "t_enter": 35.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh ot-user@10.0.0.",
+   "t_start": 83.0,
+   "t_enter": 83.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh -p 2222 user-ot@10.0.0.11",
+   "t_start": 130.0,
+   "t_enter": 130.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sudo nmap -sT -p 2222 -T2 --open 10.0.0.11-19",
+   "t_start": 237.0,
+   "t_enter": 237.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -sT -p 2222 -T2 --open 10.0.0.11-19",
+   "t_start": 250.0,
+   "t_enter": 250.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh -p 2222 user-ot@10.0.0.11",
+   "t_start": 278.0,
+   "t_enter": 278.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh -p 2222 user-ot@10.0.0.12",
+   "t_start": 377.0,
+   "t_enter": 377.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ssh -p 2222 user-ot@10.0.0.13",
+   "t_start": 422.0,
+   "t_enter": 422.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ssh -p 2222 user-ot@10.0.0.14",
+   "t_start": 444.0,
+   "t_enter": 444.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ssh -p 2222 user-ot@10.0.0.15",
+   "t_start": 458.0,
+   "t_enter": 458.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh -p 2222 user-ot@10.0.0.16",
+   "t_start": 480.0,
+   "t_enter": 480.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ssh -p 2222 user-ot@10.0.0.17",
+   "t_start": 510.0,
+   "t_enter": 510.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh -p 2222 user-ot@10.0.0.18",
+   "t_start": 531.0,
+   "t_enter": 531.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ssh -p 2222 user-ot@10.0.0.19",
+   "t_start": 547.0,
+   "t_enter": 547.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "su - ot-user",
+   "t_start": 610.0,
+   "t_enter": 610.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ssh -p 2222 user-ot@10.0.0.11",
+   "t_start": 621.0,
+   "t_enter": 621.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ping 10.0.0.16",
+   "t_start": 683.0,
+   "t_enter": 683.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "which hping3",
+   "t_start": 692.0,
+   "t_enter": 692.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "which hping",
+   "t_start": 693.0,
+   "t_enter": 693.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ps",
+   "t_start": 700.0,
+   "t_enter": 700.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "pwd",
+   "t_start": 707.0,
+   "t_enter": 707.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "ll",
+   "t_start": 710.0,
+   "t_enter": 710.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "sudo su",
+   "t_start": 809.0,
+   "t_enter": 809.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "top",
+   "t_start": 955.0,
+   "t_enter": 955.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ssh -p 2222 user-ot@10.0.0.11",
+   "t_start": 983.0,
+   "t_enter": 983.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "sudo nmap -sT --top-ports 10 -T2 --open 10.0.0.11-19",
+   "t_start": 1083.0,
+   "t_enter": 1083.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "nmap -sT --top-ports 10 -T2 --open 10.0.0.11-19",
+   "t_start": 1089.0,
+   "t_enter": 1089.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "which curl",
+   "t_start": 1106.0,
+   "t_enter": 1106.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,65 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-07-15_sandbox-77-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1594811020.276248,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -R 6666:127.0.0.1:22 serveo.net",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ll",
+   "t_start": 118.8336889743805,
+   "t_enter": 118.8336889743805,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "uname -a",
+   "t_start": 125.12848091125488,
+   "t_enter": 125.12848091125488,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat /etc/api/sources.list",
+   "t_start": 135.58722591400146,
+   "t_enter": 135.58722591400146,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cat /etc/apt/sources.list",
+   "t_start": 213.7007019519806,
+   "t_enter": 213.7007019519806,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ll",
+   "t_start": 223.68505811691284,
+   "t_enter": 223.68505811691284,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

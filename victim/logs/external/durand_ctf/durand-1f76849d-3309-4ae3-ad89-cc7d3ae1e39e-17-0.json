@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-1f76849d-3309-4ae3-ad89-cc7d3ae1e39e-17-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760894665.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sh -p 2222 ot-user@10.0.0.11",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la /etc/cron.*",
+   "t_start": 131.0,
+   "t_enter": 131.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

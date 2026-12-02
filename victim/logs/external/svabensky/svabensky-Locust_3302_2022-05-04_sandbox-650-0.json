@@ -1,0 +1,128 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-650-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651647582.504,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 17.44099998474121,
+   "t_enter": 17.44099998474121,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 172.18.1.5 -p 22",
+   "t_start": 61.848999977111816,
+   "t_enter": 61.848999977111816,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 137.54800009727478,
+   "t_enter": 137.54800009727478,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV 172.18.1.5 -p 22",
+   "t_start": 142.38199996948242,
+   "t_enter": 142.38199996948242,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sV 172.18.1.5 -p 10000",
+   "t_start": 190.90900015830994,
+   "t_enter": 190.90900015830994,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "webmin_show_cgi_exec",
+   "t_start": 425.59299993515015,
+   "t_enter": 425.59299993515015,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "msfconsole",
+   "t_start": 439.46399998664856,
+   "t_enter": 439.46399998664856,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "msfconsole -h",
+   "t_start": 446.393000125885,
+   "t_enter": 446.393000125885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfvenom",
+   "t_start": 939.6089999675751,
+   "t_enter": 939.6089999675751,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "msfconsole -p cmd/unix/reverse_netcat lhost=172.18.1.5 lport=10000",
+   "t_start": 1125.4639999866486,
+   "t_enter": 1125.4639999866486,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "msfconsole -h",
+   "t_start": 1267.6879999637604,
+   "t_enter": 1267.6879999637604,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "msfconsole",
+   "t_start": 1299.348000049591,
+   "t_enter": 1299.348000049591,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

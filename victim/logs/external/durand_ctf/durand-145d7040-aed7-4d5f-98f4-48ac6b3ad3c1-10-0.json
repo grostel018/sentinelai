@@ -1,0 +1,56 @@
+{
+ "session_id": "durand-145d7040-aed7-4d5f-98f4-48ac6b3ad3c1-10-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760439876.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "env",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat /etc/os-release ",
+   "t_start": 25.0,
+   "t_enter": 25.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat /etc/os-release ",
+   "t_start": 491.0,
+   "t_enter": 491.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "gcc",
+   "t_start": 623.0,
+   "t_enter": 623.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "vi prog.c",
+   "t_start": 660.0,
+   "t_enter": 660.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

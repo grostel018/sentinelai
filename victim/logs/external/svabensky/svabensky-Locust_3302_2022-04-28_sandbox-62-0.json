@@ -1,0 +1,110 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-28_sandbox-62-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651129573.632,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ping 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 95.69700002670288,
+   "t_enter": 95.69700002670288,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sv 172.18.1.5",
+   "t_start": 108.7720000743866,
+   "t_enter": 108.7720000743866,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 123.28699994087219,
+   "t_enter": 123.28699994087219,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "msfconsole",
+   "t_start": 477.989000082016,
+   "t_enter": 477.989000082016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ifconfig",
+   "t_start": 748.4539999961853,
+   "t_enter": 748.4539999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "searchsploit webmin 1.920",
+   "t_start": 973.587000131607,
+   "t_enter": 973.587000131607,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cp /usr/share/exploitdb/exploits/linux/webapps/47293.sh /root/Desktop",
+   "t_start": 1067.0780000686646,
+   "t_enter": 1067.0780000686646,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "msfconsole",
+   "t_start": 1279.388000011444,
+   "t_enter": 1279.388000011444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap 172.18.1.0/24",
+   "t_start": 2312.9960000514984,
+   "t_enter": 2312.9960000514984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "msfconsole",
+   "t_start": 2401.146000146866,
+   "t_enter": 2401.146000146866,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

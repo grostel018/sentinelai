@@ -1,0 +1,56 @@
+{
+ "session_id": "durand-cbc0dbbb-20fe-42b3-803c-4447b770cd05-5-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760548037.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "exit",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "# buat direktori kerja sementara",
+   "t_start": 130.0,
+   "t_enter": 130.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "mkdir -p /tmp/sshkeys && cd /tmp/sshkeys",
+   "t_start": 130.0,
+   "t_enter": 130.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "# 2 address pertama — very low-noise",
+   "t_start": 130.0,
+   "t_enter": 130.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "for i in 11 12; do   echo \"=== 10.0.0.$i ===\" > 10.0.0.$i.key;   ssh-keyscan -p 2222 -T 3 10.0.0.$i 2>/dev/null >> 10.0.0.$i.key || echo \"NO-KEY\" >> 10.0.0.$i.key;   echo \"-- fingerprint --\";   ssh-keygen -lf 10.0.0.$i.key 2>/dev/null || cat 10.0.0.$i.key;   echo;   sleep 15; done",
+   "t_start": 130.0,
+   "t_enter": 130.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

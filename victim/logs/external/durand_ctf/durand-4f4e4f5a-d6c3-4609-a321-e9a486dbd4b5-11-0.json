@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-4f4e4f5a-d6c3-4609-a321-e9a486dbd4b5-11-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761094238.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "id",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo -r",
+   "t_start": 54.0,
+   "t_enter": 54.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "sudo -l 2>/dev/null",
+   "t_start": 132.0,
+   "t_enter": 132.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,308 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-07-15_sandbox-42-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1594802850.053672,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "openssh",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh",
+   "t_start": 1.6996228694915771,
+   "t_enter": 1.6996228694915771,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh -i /root/ssh",
+   "t_start": 75.94314384460449,
+   "t_enter": 75.94314384460449,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "dir",
+   "t_start": 84.26184701919556,
+   "t_enter": 84.26184701919556,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "dir desktop",
+   "t_start": 93.91095900535583,
+   "t_enter": 93.91095900535583,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "dir Desktop",
+   "t_start": 97.11619687080383,
+   "t_enter": 97.11619687080383,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh -i /root/desktop/ssh",
+   "t_start": 110.99559187889099,
+   "t_enter": 110.99559187889099,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "less /desktop/ssh",
+   "t_start": 133.86477303504944,
+   "t_enter": 133.86477303504944,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "pwd",
+   "t_start": 147.75569200515747,
+   "t_enter": 147.75569200515747,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "less /root/desktop/ssh",
+   "t_start": 162.99563694000244,
+   "t_enter": 162.99563694000244,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "less /root/Desktop/ssh",
+   "t_start": 168.9977719783783,
+   "t_enter": 168.9977719783783,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ssh -i /root/Desktop/ssh 10.1.17.4",
+   "t_start": 227.9230079650879,
+   "t_enter": 227.9230079650879,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ssh -i /root/Desktop/sshpub 10.1.17.4",
+   "t_start": 429.580060005188,
+   "t_enter": 429.580060005188,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh -i /root/Desktop/ssh 10.1.17.4",
+   "t_start": 548.9296519756317,
+   "t_enter": 548.9296519756317,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ssh",
+   "t_start": 566.6075868606567,
+   "t_enter": 566.6075868606567,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh -i /root/Desktop/ssh 10.1.17.4",
+   "t_start": 590.7051849365234,
+   "t_enter": 590.7051849365234,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ssh -i /etc/ssh/ssh_comp 10.1.17.4",
+   "t_start": 940.273185968399,
+   "t_enter": 940.273185968399,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "chmod 600 /etc/ssh/ssh_comp",
+   "t_start": 1045.4961228370667,
+   "t_enter": 1045.4961228370667,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ssh -i /etc/ssh/ssh_comp 10.1.17.4",
+   "t_start": 1051.8202550411224,
+   "t_enter": 1051.8202550411224,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "python ssh2john.py",
+   "t_start": 1879.5708599090576,
+   "t_enter": 1879.5708599090576,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "python ssh2john.py /etc/ssh/ssh_comp",
+   "t_start": 1907.458456993103,
+   "t_enter": 1907.458456993103,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "python ssh2john.py --help",
+   "t_start": 1967.2170798778534,
+   "t_enter": 1967.2170798778534,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "python ssh2john.py",
+   "t_start": 1985.8239998817444,
+   "t_enter": 1985.8239998817444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "python ssh2john.py",
+   "t_start": 2116.455668926239,
+   "t_enter": 2116.455668926239,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "python ssh2john.py /root/Desktop/ssh_comp",
+   "t_start": 2131.3602159023285,
+   "t_enter": 2131.3602159023285,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "john --wordlist rockyou.txt /root/Desktop/john",
+   "t_start": 2379.4453139305115,
+   "t_enter": 2379.4453139305115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "john --wordlist /root/Desktop/john",
+   "t_start": 2402.81719994545,
+   "t_enter": 2402.81719994545,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "john --wordlist /usr/share/wordlists/rockyou.txt /root/Desktop/john",
+   "t_start": 2676.7150559425354,
+   "t_enter": 2676.7150559425354,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ssh -i /etc/ssh/ssh_comp 10.1.17.4",
+   "t_start": 2731.063001871109,
+   "t_enter": 2731.063001871109,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "ssh -i /usr/Desktop/ssh_comp 10.1.17.4",
+   "t_start": 2781.834631919861,
+   "t_enter": 2781.834631919861,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "ssh -i /root/Desktop/ssh_comp 10.1.17.4",
+   "t_start": 2813.7436468601227,
+   "t_enter": 2813.7436468601227,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "chmod 600 /root/Desktop/ssh_comp",
+   "t_start": 2846.5333359241486,
+   "t_enter": 2846.5333359241486,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "ssh -i /root/Desktop/ssh_comp 10.1.17.4",
+   "t_start": 2850.1930298805237,
+   "t_enter": 2850.1930298805237,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

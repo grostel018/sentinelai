@@ -1,0 +1,119 @@
+{
+ "session_id": "svabensky-Junior_hacker_adaptive_2020-12-04_sandbox-70-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1607072329.595,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls ls /root/",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -l /root/",
+   "t_start": 0.0009999275207519531,
+   "t_enter": 0.0009999275207519531,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -la /root/",
+   "t_start": 0.0009999275207519531,
+   "t_enter": 0.0009999275207519531,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls /root/",
+   "t_start": 0.0009999275207519531,
+   "t_enter": 0.0009999275207519531,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls /root/",
+   "t_start": 0.0009999275207519531,
+   "t_enter": 0.0009999275207519531,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -la /root/hacking/",
+   "t_start": 0.0019998550415039062,
+   "t_enter": 0.0019998550415039062,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat ~/.bashrc",
+   "t_start": 32.89400005340576,
+   "t_enter": 32.89400005340576,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap --help",
+   "t_start": 1019.8919999599457,
+   "t_enter": 1019.8919999599457,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh admin@10.1.26.9",
+   "t_start": 1019.8929998874664,
+   "t_enter": 1019.8929998874664,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap 10.1.26.0/24",
+   "t_start": 1019.8929998874664,
+   "t_enter": 1019.8929998874664,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmapnnnnnnnn",
+   "t_start": 1019.8929998874664,
+   "t_enter": 1019.8929998874664,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

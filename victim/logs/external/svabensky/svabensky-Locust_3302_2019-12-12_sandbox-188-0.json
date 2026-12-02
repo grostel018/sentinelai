@@ -1,0 +1,218 @@
+{
+ "session_id": "svabensky-Locust_3302_2019-12-12_sandbox-188-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1576140081.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": ".nmap -sV 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 9.0,
+   "t_enter": 9.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sn 172.18.1.5",
+   "t_start": 76.0,
+   "t_enter": 76.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "metasploit --version",
+   "t_start": 1201.0,
+   "t_enter": 1201.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "clear",
+   "t_start": 1203.0,
+   "t_enter": 1203.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "metasploit",
+   "t_start": 1300.0,
+   "t_enter": 1300.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "search webmin",
+   "t_start": 1655.0,
+   "t_enter": 1655.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "clear",
+   "t_start": 1678.0,
+   "t_enter": 1678.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "mfsconsole",
+   "t_start": 1694.0,
+   "t_enter": 1694.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfconsole",
+   "t_start": 2570.0,
+   "t_enter": 2570.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls",
+   "t_start": 4221.0,
+   "t_enter": 4221.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ssh 10.1.17.4",
+   "t_start": 4295.0,
+   "t_enter": 4295.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 4309.0,
+   "t_enter": 4309.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh -i id_rsa eve@1.10.17.4",
+   "t_start": 4337.0,
+   "t_enter": 4337.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "man ssh",
+   "t_start": 4355.0,
+   "t_enter": 4355.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh -i id_rsa eve@1.10.17.4 -vvv",
+   "t_start": 4386.0,
+   "t_enter": 4386.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ping 10.1.17.4",
+   "t_start": 4407.0,
+   "t_enter": 4407.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ssh eve@1.10.17.4",
+   "t_start": 4451.0,
+   "t_enter": 4451.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ssh 1.10.17.4",
+   "t_start": 4461.0,
+   "t_enter": 4461.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ssh 1.10.17.4 -vvv",
+   "t_start": 4486.0,
+   "t_enter": 4486.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nmap 10.1.17.4 -p 22",
+   "t_start": 4501.0,
+   "t_enter": 4501.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 4520.0,
+   "t_enter": 4520.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ssh -i id_rsa eve@1.10.17.4 -vvv",
+   "t_start": 4530.0,
+   "t_enter": 4530.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

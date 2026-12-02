@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-458ee6ba-7655-4691-b817-3c833ee3b575-11-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760992750.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cd /logs/",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la",
+   "t_start": 36.0,
+   "t_enter": 36.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

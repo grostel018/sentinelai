@@ -1,0 +1,425 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-683-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651668395.65,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "whoami",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ifconfig",
+   "t_start": 39.11299991607666,
+   "t_enter": 39.11299991607666,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap  -sn  172.18.1.5",
+   "t_start": 97.35099983215332,
+   "t_enter": 97.35099983215332,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap --script nmap-vulners/ -sV  172.18.1.5",
+   "t_start": 201.30299997329712,
+   "t_enter": 201.30299997329712,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV --script nmap-vulners/  172.18.1.5",
+   "t_start": 270.86500000953674,
+   "t_enter": 270.86500000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd /usr/share/nmap/scripts/",
+   "t_start": 294.95499992370605,
+   "t_enter": 294.95499992370605,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cd /usr/share/nmap/scripts/",
+   "t_start": 294.9859998226166,
+   "t_enter": 294.9859998226166,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cd /usr/share/nmap/scripts/",
+   "t_start": 298.66799998283386,
+   "t_enter": 298.66799998283386,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "git clone https://github.com/vulnersCom/nmap-vulners.git",
+   "t_start": 306.7389998435974,
+   "t_enter": 306.7389998435974,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "git clone https://github.com/vulnersCom/nmap-vulners.git",
+   "t_start": 306.7739999294281,
+   "t_enter": 306.7739999294281,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap  -sn  172.18.1.5",
+   "t_start": 338.470999956131,
+   "t_enter": 338.470999956131,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap -sV --script vuln  172.18.1.5",
+   "t_start": 474.09699988365173,
+   "t_enter": 474.09699988365173,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap -sV --script vuln  172.ULNERABLE:",
+   "t_start": 563.5789999961853,
+   "t_enter": 563.5789999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "find . -name \"httpd\"",
+   "t_start": 634.7159998416901,
+   "t_enter": 634.7159998416901,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "find . -name \"httpd\"",
+   "t_start": 730.8929998874664,
+   "t_enter": 730.8929998874664,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "find . -name \"httpd\"",
+   "t_start": 732.9769999980927,
+   "t_enter": 732.9769999980927,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "nmap -sV -p 172.18.1.5",
+   "t_start": 803.6219999790192,
+   "t_enter": 803.6219999790192,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 864.1399998664856,
+   "t_enter": 864.1399998664856,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "nmap -sV -p 172.18.1.5",
+   "t_start": 923.9599997997284,
+   "t_enter": 923.9599997997284,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "netstat -a",
+   "t_start": 963.1619999408722,
+   "t_enter": 963.1619999408722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nmap -sV -p 172.18.1.5",
+   "t_start": 1014.7489998340607,
+   "t_enter": 1014.7489998340607,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "nmap -sV -p 5",
+   "t_start": 1122.0879998207092,
+   "t_enter": 1122.0879998207092,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "nmap -sV -p 5",
+   "t_start": 1132.8149998188019,
+   "t_enter": 1132.8149998188019,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "nmap -sV -p",
+   "t_start": 1152.6699998378754,
+   "t_enter": 1152.6699998378754,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "nmap -sV -p 172.18.1.5",
+   "t_start": 1162.1289999485016,
+   "t_enter": 1162.1289999485016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 1266.220999956131,
+   "t_enter": 1266.220999956131,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "nmap -sV -p 1000",
+   "t_start": 1283.1659998893738,
+   "t_enter": 1283.1659998893738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "nmap -sV -p 10000",
+   "t_start": 1312.4779999256134,
+   "t_enter": 1312.4779999256134,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "nmap -sV -p 10000",
+   "t_start": 1422.2889997959137,
+   "t_enter": 1422.2889997959137,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "nmap -sV --script=vulscan/vulscan.nse www.example.com 172.18.1.5",
+   "t_start": 1522.5049998760223,
+   "t_enter": 1522.5049998760223,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "ls",
+   "t_start": 1530.358999967575,
+   "t_enter": 1530.358999967575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "nmap -sV --script=vulners.nse 172.18.1.5",
+   "t_start": 1608.4389998912811,
+   "t_enter": 1608.4389998912811,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "nmap -sV --script=vulners.nse 172.18.1.5",
+   "t_start": 1641.3849999904633,
+   "t_enter": 1641.3849999904633,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "nmap -sV --script=vulners.nse 172.18.1.5",
+   "t_start": 1642.9279999732971,
+   "t_enter": 1642.9279999732971,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "nmap -sV --script=vulners.nse 172.18.1.5",
+   "t_start": 1704.4039998054504,
+   "t_enter": 1704.4039998054504,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "ls",
+   "t_start": 2211.1549999713898,
+   "t_enter": 2211.1549999713898,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "cd ..",
+   "t_start": 2245.513999938965,
+   "t_enter": 2245.513999938965,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "cd ..",
+   "t_start": 2249.5709998607635,
+   "t_enter": 2249.5709998607635,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "ls",
+   "t_start": 2251.0759999752045,
+   "t_enter": 2251.0759999752045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "cd metasploit-framework",
+   "t_start": 2283.8689999580383,
+   "t_enter": 2283.8689999580383,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "ls",
+   "t_start": 2285.287999868393,
+   "t_enter": 2285.287999868393,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "cd scripts",
+   "t_start": 2296.5839998722076,
+   "t_enter": 2296.5839998722076,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "ls",
+   "t_start": 2298.8669998645782,
+   "t_enter": 2298.8669998645782,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "meterpreter",
+   "t_start": 2351.119999885559,
+   "t_enter": 2351.119999885559,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "msfconsole -g",
+   "t_start": 2454.2889997959137,
+   "t_enter": 2454.2889997959137,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "msfconsole -q",
+   "t_start": 2475.763999938965,
+   "t_enter": 2475.763999938965,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

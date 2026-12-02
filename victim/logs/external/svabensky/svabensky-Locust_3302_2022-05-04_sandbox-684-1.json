@@ -1,0 +1,56 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-684-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651673342.856,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "vim textak.txt",
+   "t_start": 97.72099995613098,
+   "t_enter": 97.72099995613098,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "python3 ssh2john.py id_rsa > hash",
+   "t_start": 196.40199995040894,
+   "t_enter": 196.40199995040894,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "john --wordlist=/usr/share/wordlists/textak.txt hash",
+   "t_start": 224.96200013160706,
+   "t_enter": 224.96200013160706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 235.14400005340576,
+   "t_enter": 235.14400005340576,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

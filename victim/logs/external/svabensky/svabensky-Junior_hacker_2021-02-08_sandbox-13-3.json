@@ -1,0 +1,29 @@
+{
+ "session_id": "svabensky-Junior_hacker_2021-02-08_sandbox-13-3",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1613128866.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo root",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "passwd",
+   "t_start": 63.0,
+   "t_enter": 63.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

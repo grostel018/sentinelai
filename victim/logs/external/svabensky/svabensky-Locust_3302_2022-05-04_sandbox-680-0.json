@@ -1,0 +1,605 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-680-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651668403.46,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "man nmap",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -A -T4",
+   "t_start": 9.935999870300293,
+   "t_enter": 9.935999870300293,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -A -T4",
+   "t_start": 13.122999906539917,
+   "t_enter": 13.122999906539917,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ifconfig",
+   "t_start": 28.85699987411499,
+   "t_enter": 28.85699987411499,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -A -T4 192.168.0.1",
+   "t_start": 82.53799986839294,
+   "t_enter": 82.53799986839294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -A -T4 192.168.0.1/24",
+   "t_start": 106.73199987411499,
+   "t_enter": 106.73199987411499,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -A -T4 172.18.1.5",
+   "t_start": 141.57699990272522,
+   "t_enter": 141.57699990272522,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "sudo nmap 172.18.1.5",
+   "t_start": 145.50099992752075,
+   "t_enter": 145.50099992752075,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "sudo nmap 172.18.1.5",
+   "t_start": 175.2189998626709,
+   "t_enter": 175.2189998626709,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "sudo nmap 172.18.1.5",
+   "t_start": 175.7149999141693,
+   "t_enter": 175.7149999141693,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "sudo nmap 172.18.1.5",
+   "t_start": 176.7779998779297,
+   "t_enter": 176.7779998779297,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap 172.18.1.5",
+   "t_start": 229.3989999294281,
+   "t_enter": 229.3989999294281,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ifconfig",
+   "t_start": 275.15700006484985,
+   "t_enter": 275.15700006484985,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap -p- 172.18.1.5",
+   "t_start": 340.5409998893738,
+   "t_enter": 340.5409998893738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ssh  172.18.1.5",
+   "t_start": 425.09100008010864,
+   "t_enter": 425.09100008010864,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "telnet 172.18.1.5:10000",
+   "t_start": 451.49399995803833,
+   "t_enter": 451.49399995803833,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "nmap -p- 172.18.1.5",
+   "t_start": 512.7330000400543,
+   "t_enter": 512.7330000400543,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "nmap -sV  -p- 172.18.1.5",
+   "t_start": 626.8069999217987,
+   "t_enter": 626.8069999217987,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "nmap -sV  -p- 172.18.1.5",
+   "t_start": 650.0989999771118,
+   "t_enter": 650.0989999771118,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "nmap -sV  -p- 172.18.1.5",
+   "t_start": 650.9619998931885,
+   "t_enter": 650.9619998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ssh  172.18.1.5",
+   "t_start": 667.0329999923706,
+   "t_enter": 667.0329999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ssh  172.18.1.5",
+   "t_start": 675.2730000019073,
+   "t_enter": 675.2730000019073,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "nmap -p- 172.18.1.5",
+   "t_start": 684.6789999008179,
+   "t_enter": 684.6789999008179,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "man metaflac",
+   "t_start": 1177.4809999465942,
+   "t_enter": 1177.4809999465942,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "msf",
+   "t_start": 1180.1689999103546,
+   "t_enter": 1180.1689999103546,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "msfconsole",
+   "t_start": 1189.9140000343323,
+   "t_enter": 1189.9140000343323,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "man msfconsole",
+   "t_start": 1291.6329998970032,
+   "t_enter": 1291.6329998970032,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "man msfd",
+   "t_start": 1316.635999917984,
+   "t_enter": 1316.635999917984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ifconfig",
+   "t_start": 1921.2939999103546,
+   "t_enter": 1921.2939999103546,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "ls",
+   "t_start": 2432.319000005722,
+   "t_enter": 2432.319000005722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "nmap",
+   "t_start": 2449.7330000400543,
+   "t_enter": 2449.7330000400543,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "nmap",
+   "t_start": 2786.7519998550415,
+   "t_enter": 2786.7519998550415,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "msfconsole",
+   "t_start": 2794.580999851227,
+   "t_enter": 2794.580999851227,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "nmap  172.18.1.5 /24",
+   "t_start": 2807.3399999141693,
+   "t_enter": 2807.3399999141693,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "nmap  172.18.1.5/24",
+   "t_start": 2817.753000020981,
+   "t_enter": 2817.753000020981,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "nmap  172.18.1.5/24",
+   "t_start": 2857.6299998760223,
+   "t_enter": 2857.6299998760223,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "nmap  172.18.1.5/24",
+   "t_start": 2858.434000015259,
+   "t_enter": 2858.434000015259,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "nmap  172.18.1.5/16",
+   "t_start": 2931.5910000801086,
+   "t_enter": 2931.5910000801086,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDxoloLhr6z3ODwUs3yYJJGmybqUhTA9/OxJezxrMKTJvBaENHglDkzSDdolWDia7LTol0f2NFWgwAqL4W6W5xfmQ1gWVCCtsLxF6QuyPHfya/QZXl9dhBd2fuv994SUJ2NriZFJQ6iuJV/rr6T9sifTW",
+   "t_start": 3804.593999862671,
+   "t_enter": 3804.593999862671,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDxoloLhr6z3ODwUs3yYJJGmybqUhTA9/OxJezxrMKTJvBaENHglDkzSDdolWDia7LTol0f2NFWgwAqL4W6W5xfmQ1gWVCCtsLxF6QuyPHfya/QZXl9dhBd2fuv994SUJ2NriZFJQ6iuJV/rr6T9sifTW",
+   "t_start": 3804.6139998435974,
+   "t_enter": 3804.6139998435974,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "Do0TFcW7tIqLCr5mHorQ7u+Iw7uMeoSTVGpFI2H4aJ6q+MHyNxAEGUdmMwMcHQ9/WAzgM4T/RbPd4bzuqblMO2n2UsoF8yRqXiKT3AezX3X/87poSpU7hHVSTbbDKoZCMp6WmxH7KKnVjpGJhbbvxyQrj5kDcA+6W2v7bDaJFcCXd05txC+x+yANQkkHMH",
+   "t_start": 3804.7419998645782,
+   "t_enter": 3804.7419998645782,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "Do0TFcW7tIqLCr5mHorQ7u+Iw7uMeoSTVGpFI2H4aJ6q+MHyNxAEGUdmMwMcHQ9/WAzgM4T/RbPd4bzuqblMO2n2UsoF8yRqXiKT3AezX3X/87poSpU7hHVSTbbDKoZCMp6WmxH7KKnVjpGJhbbvxyQrj5kDcA+6W2v7bDaJFcCXd05txC+x+yANQkkHMH",
+   "t_start": 3804.774999856949,
+   "t_enter": 3804.774999856949,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "973siDqsbiqH8ntwCERySM+qsU9OzvWOd/h1xTgMLrYBLy2r3JC+t75Q/PfI55Z6KNaDK1nt4X4WpJWGysNVNRDCGK0rMBRBPJcpgcXMonD7jV8T7wB/MXwQQwIPBnTjh5MpmHeATJbEaHvZJ7zXbERPgjTl8YU6V5b/CN/M0miJDSVwhoWTZIHD64/6lV",
+   "t_start": 3804.90700006485,
+   "t_enter": 3804.90700006485,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "973siDqsbiqH8ntwCERySM+qsU9OzvWOd/h1xTgMLrYBLy2r3JC+t75Q/PfI55Z6KNaDK1nt4X4WpJWGysNVNRDCGK0rMBRBPJcpgcXMonD7jV8T7wB/MXwQQwIPBnTjh5MpmHeATJbEaHvZJ7zXbERPgjTl8YU6V5b/CN/M0miJDSVwhoWTZIHD64/6lV",
+   "t_start": 3804.9400000572205,
+   "t_enter": 3804.9400000572205,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "ilay8BRBQ+yaUxD/eZOVOlb4nCQ9lyICXg41iyMCe0jazNT/bsqxMSZeggJrfQ5aZZ83K7vBIb4MGlYLpqBgXNJDIHNy0409IShb8RJ5y1qX/Jy3YETww9sTC+jZxhFb6GEa2wnmXK6tLwurofmVtPuQ==",
+   "t_start": 3808.4270000457764,
+   "t_enter": 3808.4270000457764,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "nano key",
+   "t_start": 3833.7990000247955,
+   "t_enter": 3833.7990000247955,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 46,
+   "text": "nano key",
+   "t_start": 3834.190999984741,
+   "t_enter": 3834.190999984741,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 47,
+   "text": "nano key",
+   "t_start": 4262.914999961853,
+   "t_enter": 4262.914999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 48,
+   "text": "nano key",
+   "t_start": 4322.306999921799,
+   "t_enter": 4322.306999921799,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 49,
+   "text": "nano key",
+   "t_start": 4322.4909999370575,
+   "t_enter": 4322.4909999370575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 50,
+   "text": "nano key",
+   "t_start": 4334.102999925613,
+   "t_enter": 4334.102999925613,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 51,
+   "text": "cat key",
+   "t_start": 4335.550999879837,
+   "t_enter": 4335.550999879837,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 52,
+   "text": "nano key",
+   "t_start": 4432.171000003815,
+   "t_enter": 4432.171000003815,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 53,
+   "text": "ssh -i key 10.1.17.4",
+   "t_start": 4509.901000022888,
+   "t_enter": 4509.901000022888,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 54,
+   "text": "ssh -i key eve@10.1.17.4",
+   "t_start": 4584.296999931335,
+   "t_enter": 4584.296999931335,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 55,
+   "text": "ls",
+   "t_start": 4638.036000013351,
+   "t_enter": 4638.036000013351,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 56,
+   "text": "python ssh2john.py",
+   "t_start": 4646.486000061035,
+   "t_enter": 4646.486000061035,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 57,
+   "text": "python ssh2john.py key",
+   "t_start": 4649.9509999752045,
+   "t_enter": 4649.9509999752045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 58,
+   "text": "python ssh2john.py key > key.john",
+   "t_start": 4733.588000059128,
+   "t_enter": 4733.588000059128,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 59,
+   "text": "john key.john",
+   "t_start": 4927.800999879837,
+   "t_enter": 4927.800999879837,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 60,
+   "text": "john key.john",
+   "t_start": 4936.618000030518,
+   "t_enter": 4936.618000030518,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 61,
+   "text": "john key.john",
+   "t_start": 4937.421999931335,
+   "t_enter": 4937.421999931335,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 62,
+   "text": "john key.john",
+   "t_start": 4996.096999883652,
+   "t_enter": 4996.096999883652,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 63,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt key",
+   "t_start": 4999.388000011444,
+   "t_enter": 4999.388000011444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 64,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt key.john",
+   "t_start": 5008.177999973297,
+   "t_enter": 5008.177999973297,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 65,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt key.john",
+   "t_start": 5012.381999969482,
+   "t_enter": 5012.381999969482,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

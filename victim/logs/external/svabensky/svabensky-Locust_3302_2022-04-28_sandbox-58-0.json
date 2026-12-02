@@ -1,0 +1,209 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-28_sandbox-58-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651129482.364,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ipconfig /all",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ifconfig /all",
+   "t_start": 4.130999803543091,
+   "t_enter": 4.130999803543091,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -v -A -sV 172.18.1.5",
+   "t_start": 309.17899990081787,
+   "t_enter": 309.17899990081787,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "- nikto",
+   "t_start": 660.8869998455048,
+   "t_enter": 660.8869998455048,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "- Nikto ?",
+   "t_start": 683.800999879837,
+   "t_enter": 683.800999879837,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "- Nikto",
+   "t_start": 689.3229999542236,
+   "t_enter": 689.3229999542236,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "netdiscover -r 172.18.1.5",
+   "t_start": 915.8489999771118,
+   "t_enter": 915.8489999771118,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "sudo netdiscover -r 172.18.1.5",
+   "t_start": 925.5419998168945,
+   "t_enter": 925.5419998168945,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -A 172.18.1.5",
+   "t_start": 971.069000005722,
+   "t_enter": 971.069000005722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfconsole",
+   "t_start": 997.2639999389648,
+   "t_enter": 997.2639999389648,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap -A 172.18.1.5",
+   "t_start": 1087.2379999160767,
+   "t_enter": 1087.2379999160767,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "exploit",
+   "t_start": 1470.289999961853,
+   "t_enter": 1470.289999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "mfsconsole",
+   "t_start": 1518.0329999923706,
+   "t_enter": 1518.0329999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "sudo mfsconsole",
+   "t_start": 1529.4519999027252,
+   "t_enter": 1529.4519999027252,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "whoami",
+   "t_start": 1542.829999923706,
+   "t_enter": 1542.829999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "msfconsole",
+   "t_start": 1561.8079998493195,
+   "t_enter": 1561.8079998493195,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "whoami",
+   "t_start": 1969.0639998912811,
+   "t_enter": 1969.0639998912811,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "?",
+   "t_start": 1970.385999917984,
+   "t_enter": 1970.385999917984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "pwd",
+   "t_start": 1978.135999917984,
+   "t_enter": 1978.135999917984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "msfconsole",
+   "t_start": 2088.0759999752045,
+   "t_enter": 2088.0759999752045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ifconfig",
+   "t_start": 3286.4769999980927,
+   "t_enter": 3286.4769999980927,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "lhost",
+   "t_start": 3307.010999917984,
+   "t_enter": 3307.010999917984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

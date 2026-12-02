@@ -1,0 +1,209 @@
+{
+ "session_id": "durand-4aa2a170-5325-40aa-bdb1-f33d427aee73-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761072614.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -p 2222 ot-user@10.0.0.11",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh -p 2222 ot-user@10.0.0.18",
+   "t_start": 703.0,
+   "t_enter": 703.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la /etc/cron*",
+   "t_start": 946.0,
+   "t_enter": 946.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sudo -l",
+   "t_start": 1007.0,
+   "t_enter": 1007.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls /",
+   "t_start": 1031.0,
+   "t_enter": 1031.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls -al /",
+   "t_start": 1035.0,
+   "t_enter": 1035.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -al /home",
+   "t_start": 1041.0,
+   "t_enter": 1041.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat /home/todo.md",
+   "t_start": 1245.0,
+   "t_enter": 1245.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls -al /home/ot-user",
+   "t_start": 1284.0,
+   "t_enter": 1284.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cat /home/ot-user/REA",
+   "t_start": 1296.0,
+   "t_enter": 1296.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls -al /home/nota-bene",
+   "t_start": 1327.0,
+   "t_enter": 1327.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cat /home/nota-bene",
+   "t_start": 1335.0,
+   "t_enter": 1335.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls -al /home/ghost",
+   "t_start": 1359.0,
+   "t_enter": 1359.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ls -al /home/ot-user/.ssh",
+   "t_start": 1393.0,
+   "t_enter": 1393.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ls -al /home/ot-user/.cache",
+   "t_start": 1399.0,
+   "t_enter": 1399.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "cat /etc/sudoers",
+   "t_start": 1439.0,
+   "t_enter": 1439.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ll /etc/sudoers",
+   "t_start": 1459.0,
+   "t_enter": 1459.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ll /etc",
+   "t_start": 1470.0,
+   "t_enter": 1470.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ll /etc/update-motd.d/",
+   "t_start": 1529.0,
+   "t_enter": 1529.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ll /etc/sudoers.d/",
+   "t_start": 1555.0,
+   "t_enter": 1555.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "cat /etc/sudoers.d/README ",
+   "t_start": 1563.0,
+   "t_enter": 1563.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "getcap -r / 2>/dev/null",
+   "t_start": 1589.0,
+   "t_enter": 1589.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

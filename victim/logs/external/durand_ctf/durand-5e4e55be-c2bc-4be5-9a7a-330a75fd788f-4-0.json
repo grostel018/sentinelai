@@ -1,0 +1,47 @@
+{
+ "session_id": "durand-5e4e55be-c2bc-4be5-9a7a-330a75fd788f-4-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760984097.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "i=14            # change to the single last-octet you want to probe (11..19)",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "echo \"== probing 10.0.0.$i ==\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "keyline=$(ssh-keyscan -p 2222 10.0.0.$i 2>/dev/null | head -n1) &&   { printf \"%s\\n\" \"$keyline\"; printf \"%s\\n\" \"$keyline\" | ssh-keygen -lf /dev/stdin 2>/dev/null || echo \"fingerprint failed\"; }",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "# wait 6-8s before probing another IP",
+   "t_start": 4.0,
+   "t_enter": 4.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

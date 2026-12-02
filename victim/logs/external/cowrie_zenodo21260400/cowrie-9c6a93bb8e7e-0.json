@@ -1,0 +1,56 @@
+{
+ "session_id": "cowrie-9c6a93bb8e7e-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1751026037.004153,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "uname -a",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "test",
+   "t_start": 3.199147939682007,
+   "t_enter": 3.199147939682007,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "test",
+   "t_start": 4.820857048034668,
+   "t_enter": 4.820857048034668,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "touch test",
+   "t_start": 11.074662923812866,
+   "t_enter": 11.074662923812866,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "exit",
+   "t_start": 15.502336025238037,
+   "t_enter": 15.502336025238037,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}

@@ -1,0 +1,74 @@
+{
+ "session_id": "durand-f12ab041-7b3e-4963-84e2-ea9b859acb25-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760378037.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "getent hosts",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh 10.0.0.14",
+   "t_start": 192.0,
+   "t_enter": 192.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh ot-user@10.0.0.14",
+   "t_start": 203.0,
+   "t_enter": 203.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh ot-user@10.0.0.14:2222",
+   "t_start": 207.0,
+   "t_enter": 207.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh ot-user@10.0.0.15:2222",
+   "t_start": 227.0,
+   "t_enter": 227.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sV -p 2222 --reason --open 10.0.0.11-19",
+   "t_start": 498.0,
+   "t_enter": 498.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "pip install paramiko",
+   "t_start": 546.0,
+   "t_enter": 546.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

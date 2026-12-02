@@ -1,0 +1,263 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-684-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651668447.257,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ping 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "arp -a",
+   "t_start": 57.704999923706055,
+   "t_enter": 57.704999923706055,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ipconfig",
+   "t_start": 72.49600005149841,
+   "t_enter": 72.49600005149841,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ifconfig",
+   "t_start": 80.31299996376038,
+   "t_enter": 80.31299996376038,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sT -p- 172.18.1.5",
+   "t_start": 322.53600001335144,
+   "t_enter": 322.53600001335144,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -v --script vuln 172.18.1.5",
+   "t_start": 546.4130001068115,
+   "t_enter": 546.4130001068115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -v --script vuln 172.18.1.5",
+   "t_start": 753.4319999217987,
+   "t_enter": 753.4319999217987,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "netstat -b",
+   "t_start": 765.7560000419617,
+   "t_enter": 765.7560000419617,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "netstat",
+   "t_start": 774.2929999828339,
+   "t_enter": 774.2929999828339,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "netstat -an | find 172.18.1.5",
+   "t_start": 834.9700000286102,
+   "t_enter": 834.9700000286102,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "netstat -an | find \"172.18.1.5\"",
+   "t_start": 842.029000043869,
+   "t_enter": 842.029000043869,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "netstat -an | find \"172.18.1.5\"",
+   "t_start": 844.0880000591278,
+   "t_enter": 844.0880000591278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "netstat -an | find \"172.18.1.5\"",
+   "t_start": 844.3529999256134,
+   "t_enter": 844.3529999256134,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "netstat -an | find \"172.18.1.5\"",
+   "t_start": 844.5190000534058,
+   "t_enter": 844.5190000534058,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "netstat -an | find \"172.18.1.5\"",
+   "t_start": 844.6870000362396,
+   "t_enter": 844.6870000362396,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "netstat -an | find \"172.18.1.5\"",
+   "t_start": 844.8540000915527,
+   "t_enter": 844.8540000915527,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "netstat -an | find \"172.18.1.5\"",
+   "t_start": 845.0260000228882,
+   "t_enter": 845.0260000228882,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "netstat -an | find \"172.18.1.5\"",
+   "t_start": 845.2130000591278,
+   "t_enter": 845.2130000591278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "nmap -v --script vuln 172.18.1.5",
+   "t_start": 862.893000125885,
+   "t_enter": 862.893000125885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "nmap -sV 172.18.1.5 -p 1000",
+   "t_start": 922.8780000209808,
+   "t_enter": 922.8780000209808,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nmap -sV 172.18.1.5 -p 1000",
+   "t_start": 929.5160000324249,
+   "t_enter": 929.5160000324249,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "nmap -sV 172.18.1.5 -p 22",
+   "t_start": 934.3800001144409,
+   "t_enter": 934.3800001144409,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "nmap -help",
+   "t_start": 960.7060000896454,
+   "t_enter": 960.7060000896454,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 1015.2960000038147,
+   "t_enter": 1015.2960000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 1027.8429999351501,
+   "t_enter": 1027.8429999351501,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ssh 172.18.1.5",
+   "t_start": 1700.180999994278,
+   "t_enter": 1700.180999994278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "ssh 172.18.1.5",
+   "t_start": 1967.4750001430511,
+   "t_enter": 1967.4750001430511,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "msfconsole",
+   "t_start": 2452.9960000514984,
+   "t_enter": 2452.9960000514984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

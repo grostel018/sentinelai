@@ -1,0 +1,74 @@
+{
+ "session_id": "durand-9212b813-bbff-492a-8a1a-c0a921469728-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760636402.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo -n -l",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo-l",
+   "t_start": 8.0,
+   "t_enter": 8.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "sudo -l",
+   "t_start": 11.0,
+   "t_enter": 11.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sudo -n -l",
+   "t_start": 63.0,
+   "t_enter": 63.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sudo -l",
+   "t_start": 67.0,
+   "t_enter": 67.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "sudo -n -l",
+   "t_start": 80.0,
+   "t_enter": 80.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "for i in $(seq 11 19); do   ip=\"10.0.0.$i\";   echo \"=== $ip ===\";   ssh -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null       -o ConnectTimeout=3 ot-user@\"$ip\" 'sudo -n -l 2>&1 | head -n 20';   sleep 3; done",
+   "t_start": 247.0,
+   "t_enter": 247.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,47 @@
+{
+ "session_id": "durand-f388a304-2458-482f-a960-b81343765898-5-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760638812.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "clear",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat /home/nobody1/.ssh/authorized_keys || echo \"cannot read\"",
+   "t_start": 69.0,
+   "t_enter": 69.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la /home/nobody1",
+   "t_start": 77.0,
+   "t_enter": 77.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -la /home/ubuntu 2>/dev/null || echo \"no access to /home/ubuntu\"",
+   "t_start": 85.0,
+   "t_enter": 85.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

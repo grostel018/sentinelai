@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-78046441-82fe-45db-8128-bd801ae26780-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761065205.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ps aux --sort=-%cpu | head",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ss -tulpen || netstat -tulpen",
+   "t_start": 14.0,
+   "t_enter": 14.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

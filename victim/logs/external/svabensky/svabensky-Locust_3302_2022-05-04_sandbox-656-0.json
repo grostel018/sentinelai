@@ -1,0 +1,101 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-656-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651646753.137,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap --help",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 77.90399980545044,
+   "t_enter": 77.90399980545044,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sp 172.18.1.5",
+   "t_start": 136.8019998073578,
+   "t_enter": 136.8019998073578,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -v -sn 172.18.1.5",
+   "t_start": 187.64699983596802,
+   "t_enter": 187.64699983596802,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -v -sn http://10.1.135.83/",
+   "t_start": 248.13399982452393,
+   "t_enter": 248.13399982452393,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -v -sn 10.1.135.83",
+   "t_start": 257.60799980163574,
+   "t_enter": 257.60799980163574,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 343.6989998817444,
+   "t_enter": 343.6989998817444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 386.5869998931885,
+   "t_enter": 386.5869998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -p 22",
+   "t_start": 479.6339998245239,
+   "t_enter": 479.6339998245239,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap -sV 172.18.1.5 -p 22",
+   "t_start": 485.88899993896484,
+   "t_enter": 485.88899993896484,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

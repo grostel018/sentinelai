@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-7cf99363-919d-489e-a439-cfc2f0d6b68d-10-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760442860.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cat /etc/motd",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "for ip in 10.0.0.{11..19}; do   echo \"=== $ip ===\";   timeout 2 nc $ip 2222 2>/dev/null | head -1; done",
+   "t_start": 19.0,
+   "t_enter": 19.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

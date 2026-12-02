@@ -1,0 +1,92 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-05-06_sandbox-172-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1588789599.313747,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "msfconsole",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 904.160336971283,
+   "t_enter": 904.160336971283,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 912.2422649860382,
+   "t_enter": 912.2422649860382,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "mfsconsole",
+   "t_start": 956.8874101638794,
+   "t_enter": 956.8874101638794,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "mfs",
+   "t_start": 967.5365979671478,
+   "t_enter": 967.5365979671478,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "mfs",
+   "t_start": 971.6618461608887,
+   "t_enter": 971.6618461608887,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "clear",
+   "t_start": 981.0586149692535,
+   "t_enter": 981.0586149692535,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "msfconsole",
+   "t_start": 988.523805141449,
+   "t_enter": 988.523805141449,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "msfconsole",
+   "t_start": 1937.2536189556122,
+   "t_enter": 1937.2536189556122,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,182 @@
+{
+ "session_id": "durand-9b2d2c84-7546-4f18-a829-1e0f6a4646ad-11-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760816116.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 10.0.0.11-19",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "make -V",
+   "t_start": 9.0,
+   "t_enter": 9.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cd /tmp",
+   "t_start": 291.0,
+   "t_enter": 291.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "echo /** 7etsuo-regreSSHion.c",
+   "t_start": 297.0,
+   "t_enter": 297.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "echo > 7etsuo-regreSSHion.c",
+   "t_start": 445.0,
+   "t_enter": 445.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "echo >> 7etsuo-regreSSHion.c",
+   "t_start": 455.0,
+   "t_enter": 455.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cat > 7etsuo-regreSSHion.c",
+   "t_start": 515.0,
+   "t_enter": 515.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls",
+   "t_start": 522.0,
+   "t_enter": 522.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "gcc 7etsuo-regreSSHion.c -o exp -lpthread",
+   "t_start": 535.0,
+   "t_enter": 535.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap 10.0.0.11-19",
+   "t_start": 603.0,
+   "t_enter": 603.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "./exp 10.0.0.16 2222",
+   "t_start": 661.0,
+   "t_enter": 661.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "./exp 10.0.0.16 22",
+   "t_start": 684.0,
+   "t_enter": 684.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls",
+   "t_start": 694.0,
+   "t_enter": 694.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "./exp 10.0.0.16 22",
+   "t_start": 698.0,
+   "t_enter": 698.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "./exp 127.0.0.1 2222",
+   "t_start": 778.0,
+   "t_enter": 778.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "./exp 127.0.0.1 22",
+   "t_start": 780.0,
+   "t_enter": 780.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "./exp 127.0.0.1 2222",
+   "t_start": 796.0,
+   "t_enter": 796.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "cat > foo.py",
+   "t_start": 985.0,
+   "t_enter": 985.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "python3 foo.py 10.0.0.16",
+   "t_start": 1073.0,
+   "t_enter": 1073.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

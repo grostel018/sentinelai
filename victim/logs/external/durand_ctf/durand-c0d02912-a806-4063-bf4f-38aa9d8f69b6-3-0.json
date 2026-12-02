@@ -1,0 +1,146 @@
+{
+ "session_id": "durand-c0d02912-a806-4063-bf4f-38aa9d8f69b6-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761082117.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ps -aux",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ps -aux",
+   "t_start": 30.0,
+   "t_enter": 30.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh -p 2222 ot-user@10.0.0.14",
+   "t_start": 214.0,
+   "t_enter": 214.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh -p 2222 ot-user@10.0.0.15",
+   "t_start": 226.0,
+   "t_enter": 226.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ps -aux",
+   "t_start": 237.0,
+   "t_enter": 237.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh -p 2222 ot-user@10.0.0.16",
+   "t_start": 241.0,
+   "t_enter": 241.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ps -aux",
+   "t_start": 250.0,
+   "t_enter": 250.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh -p 2222 ot-user@10.0.0.17",
+   "t_start": 254.0,
+   "t_enter": 254.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ps -aux",
+   "t_start": 262.0,
+   "t_enter": 262.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh -p 2222 ot-user@10.0.0.18",
+   "t_start": 266.0,
+   "t_enter": 266.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ps -aux",
+   "t_start": 273.0,
+   "t_enter": 273.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ssh -p 2222 ot-user@10.0.0.19",
+   "t_start": 279.0,
+   "t_enter": 279.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ps -aux",
+   "t_start": 285.0,
+   "t_enter": 285.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ps -aux",
+   "t_start": 319.0,
+   "t_enter": 319.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "myshell *auto-alert*",
+   "t_start": 374.0,
+   "t_enter": 374.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

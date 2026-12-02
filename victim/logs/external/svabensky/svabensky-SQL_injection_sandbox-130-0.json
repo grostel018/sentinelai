@@ -1,0 +1,137 @@
+{
+ "session_id": "svabensky-SQL_injection_sandbox-130-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1610615905.74,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 100.100.100.4",
+   "t_start": 57.65899991989136,
+   "t_enter": 57.65899991989136,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap --help",
+   "t_start": 277.981999874115,
+   "t_enter": 277.981999874115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sS -sV -p 548 --script=afp-ls 100.100.100.4",
+   "t_start": 554.7430000305176,
+   "t_enter": 554.7430000305176,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap --script=http-sql-injection server",
+   "t_start": 750.3259999752045,
+   "t_enter": 750.3259999752045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls",
+   "t_start": 1581.7679998874664,
+   "t_enter": 1581.7679998874664,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cd /var/www/html/",
+   "t_start": 1600.5610001087189,
+   "t_enter": 1600.5610001087189,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls",
+   "t_start": 1602.9119999408722,
+   "t_enter": 1602.9119999408722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cd ~",
+   "t_start": 1607.1979999542236,
+   "t_enter": 1607.1979999542236,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh server",
+   "t_start": 3192.37299990654,
+   "t_enter": 3192.37299990654,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ssh webadmin@server",
+   "t_start": 3301.119999885559,
+   "t_enter": 3301.119999885559,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ssh webadmin@server",
+   "t_start": 4255.31299996376,
+   "t_enter": 4255.31299996376,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ssh webadmin@servere",
+   "t_start": 4609.223000049591,
+   "t_enter": 4609.223000049591,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh webadmin@server",
+   "t_start": 4611.708999872208,
+   "t_enter": 4611.708999872208,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

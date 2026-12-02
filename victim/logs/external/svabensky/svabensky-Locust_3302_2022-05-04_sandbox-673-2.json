@@ -1,0 +1,218 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-673-2",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651664031.402,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "python3 ssh2john.py id_rsa > hash",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 43.97099995613098,
+   "t_enter": 43.97099995613098,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls",
+   "t_start": 639.3650000095367,
+   "t_enter": 639.3650000095367,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd ..",
+   "t_start": 659.808000087738,
+   "t_enter": 659.808000087738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 662.6349999904633,
+   "t_enter": 662.6349999904633,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd ..",
+   "t_start": 669.0429999828339,
+   "t_enter": 669.0429999828339,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls",
+   "t_start": 670.3220000267029,
+   "t_enter": 670.3220000267029,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cd usr",
+   "t_start": 675.4679999351501,
+   "t_enter": 675.4679999351501,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls",
+   "t_start": 676.6389999389648,
+   "t_enter": 676.6389999389648,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cd share",
+   "t_start": 688.1119999885559,
+   "t_enter": 688.1119999885559,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls",
+   "t_start": 689.558000087738,
+   "t_enter": 689.558000087738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cd wordlists",
+   "t_start": 700.5240001678467,
+   "t_enter": 700.5240001678467,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls",
+   "t_start": 701.8949999809265,
+   "t_enter": 701.8949999809265,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "cat rockyou.xt",
+   "t_start": 714.4240000247955,
+   "t_enter": 714.4240000247955,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "cat rockyou.txt",
+   "t_start": 725.289999961853,
+   "t_enter": 725.289999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "cd ..",
+   "t_start": 763.8670001029968,
+   "t_enter": 763.8670001029968,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "cd ..",
+   "t_start": 765.5060000419617,
+   "t_enter": 765.5060000419617,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "cd",
+   "t_start": 772.3510000705719,
+   "t_enter": 772.3510000705719,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ls",
+   "t_start": 773.9270000457764,
+   "t_enter": 773.9270000457764,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "cd hashes",
+   "t_start": 778.7580001354218,
+   "t_enter": 778.7580001354218,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "cd hash",
+   "t_start": 783.3949999809265,
+   "t_enter": 783.3949999809265,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "cat hash",
+   "t_start": 789.7829999923706,
+   "t_enter": 789.7829999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ls -la",
+   "t_start": 799.8849999904633,
+   "t_enter": 799.8849999904633,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

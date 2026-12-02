@@ -1,0 +1,299 @@
+{
+ "session_id": "svabensky-Junior_hacker_2021-02-08_sandbox-7-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1612870619.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ipconfig",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ifconfig",
+   "t_start": 8.0,
+   "t_enter": 8.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 10.0.2.15",
+   "t_start": 174.0,
+   "t_enter": 174.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap 10.1.26.23",
+   "t_start": 191.0,
+   "t_enter": 191.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap 127.0.0.1",
+   "t_start": 416.0,
+   "t_enter": 416.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh 10.1.26.23",
+   "t_start": 430.0,
+   "t_enter": 430.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh 10.1.26.23",
+   "t_start": 494.0,
+   "t_enter": 494.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap",
+   "t_start": 577.0,
+   "t_enter": 577.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ifconfig",
+   "t_start": 736.0,
+   "t_enter": 736.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ifconfig /all",
+   "t_start": 744.0,
+   "t_enter": 744.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ifconfig all",
+   "t_start": 747.0,
+   "t_enter": 747.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap 10.0.2.15 -p",
+   "t_start": 765.0,
+   "t_enter": 765.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap -p 10.0.2.15",
+   "t_start": 772.0,
+   "t_enter": 772.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap 10.0.2.15",
+   "t_start": 791.0,
+   "t_enter": 791.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "nmap -h 10.0.2.15",
+   "t_start": 834.0,
+   "t_enter": 834.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "nmap -f 10.0.2.15",
+   "t_start": 880.0,
+   "t_enter": 880.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "nmap 127.0.0.1",
+   "t_start": 967.0,
+   "t_enter": 967.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ifconfig -a",
+   "t_start": 1021.0,
+   "t_enter": 1021.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "infconfig eth0",
+   "t_start": 1045.0,
+   "t_enter": 1045.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ifconfig eth0",
+   "t_start": 1051.0,
+   "t_enter": 1051.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ifconfig lo",
+   "t_start": 1059.0,
+   "t_enter": 1059.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "nmap -s -V",
+   "t_start": 1111.0,
+   "t_enter": 1111.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ifconfig",
+   "t_start": 1121.0,
+   "t_enter": 1121.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "nmap -sV 10.1.26.9",
+   "t_start": 1311.0,
+   "t_enter": 1311.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "ssh 10.1.26.9",
+   "t_start": 1463.0,
+   "t_enter": 1463.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ssh 10.1.26.9",
+   "t_start": 1492.0,
+   "t_enter": 1492.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "ssh 10.1.26.9",
+   "t_start": 1531.0,
+   "t_enter": 1531.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ssh 10.1.26.9",
+   "t_start": 1885.0,
+   "t_enter": 1885.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ssh 10.1.26.9",
+   "t_start": 2161.0,
+   "t_enter": 2161.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "ssh admin 10.1.26.9",
+   "t_start": 2913.0,
+   "t_enter": 2913.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "ssh admin@10.1.26.9",
+   "t_start": 2922.0,
+   "t_enter": 2922.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "ls",
+   "t_start": 3241.0,
+   "t_enter": 3241.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

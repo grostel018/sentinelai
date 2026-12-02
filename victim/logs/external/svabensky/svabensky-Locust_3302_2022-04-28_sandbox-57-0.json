@@ -1,0 +1,56 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-28_sandbox-57-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651130025.086,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -v -A -sV",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -v -A -sV 172.18.1.5",
+   "t_start": 23.621999979019165,
+   "t_enter": 23.621999979019165,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && \\\nchmod 755 msfinstall && \\\n./msfinstall",
+   "t_start": 866.4390001296997,
+   "t_enter": 866.4390001296997,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "/opt/metasploit-framework/bin/msfconsole",
+   "t_start": 1114.0339999198914,
+   "t_enter": 1114.0339999198914,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "/opt/metasploit-framework/bin/msfconsole",
+   "t_start": 2210.2960000038147,
+   "t_enter": 2210.2960000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,83 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-685-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651668254.774,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap --help",
+   "t_start": 31.66200017929077,
+   "t_enter": 31.66200017929077,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 109.78700017929077,
+   "t_enter": 109.78700017929077,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "metasploit --help",
+   "t_start": 193.12700009346008,
+   "t_enter": 193.12700009346008,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "msfcli",
+   "t_start": 313.4670000076294,
+   "t_enter": 313.4670000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "msfconsole",
+   "t_start": 777.8500001430511,
+   "t_enter": 777.8500001430511,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "msfcli",
+   "t_start": 782.4110000133514,
+   "t_enter": 782.4110000133514,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ip a",
+   "t_start": 1259.7320001125336,
+   "t_enter": 1259.7320001125336,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

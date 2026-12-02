@@ -1,0 +1,173 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-112-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568888988.517813,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -sP 192.168.0.0-100",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ifconfig",
+   "t_start": 69.56332206726074,
+   "t_enter": 69.56332206726074,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap --help",
+   "t_start": 87.83193898200989,
+   "t_enter": 87.83193898200989,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap 172.18.1.5",
+   "t_start": 136.62426495552063,
+   "t_enter": 136.62426495552063,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap --script vuln 172.18.1.5",
+   "t_start": 244.92507195472717,
+   "t_enter": 244.92507195472717,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sV 172.18.1.5 -A -v",
+   "t_start": 307.30980110168457,
+   "t_enter": 307.30980110168457,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sV -p22 172.18.1.5",
+   "t_start": 412.55090594291687,
+   "t_enter": 412.55090594291687,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -v -script vuln -p22 172.18.1.5",
+   "t_start": 564.8628530502319,
+   "t_enter": 564.8628530502319,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -v -script vulscan 172.18.1.5",
+   "t_start": 641.5608279705048,
+   "t_enter": 641.5608279705048,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap --script vuln 172.18.1.5",
+   "t_start": 714.1097600460052,
+   "t_enter": 714.1097600460052,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap --help",
+   "t_start": 795.6153831481934,
+   "t_enter": 795.6153831481934,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 879.1763610839844,
+   "t_enter": 879.1763610839844,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap -Pn --script vuln 172.18.1.5",
+   "t_start": 998.9128720760345,
+   "t_enter": 998.9128720760345,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "msf5 --help",
+   "t_start": 1263.1213240623474,
+   "t_enter": 1263.1213240623474,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ssh ",
+   "t_start": 1929.1454639434814,
+   "t_enter": 1929.1454639434814,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh 172.18.1.5 -l alice",
+   "t_start": 1937.0792291164398,
+   "t_enter": 1937.0792291164398,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "metasploit",
+   "t_start": 3151.3749380111694,
+   "t_enter": 3151.3749380111694,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "msfconsole",
+   "t_start": 3196.8194720745087,
+   "t_enter": 3196.8194720745087,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

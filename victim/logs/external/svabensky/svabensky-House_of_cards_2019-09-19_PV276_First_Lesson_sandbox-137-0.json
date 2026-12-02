@@ -1,0 +1,110 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-137-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568889111.195656,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": ".nmap -v 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -v 172.18.1.5",
+   "t_start": 5.397516965866089,
+   "t_enter": 5.397516965866089,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -vv 172.18.1.5",
+   "t_start": 249.69577884674072,
+   "t_enter": 249.69577884674072,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nikto -h 172.18.1.5",
+   "t_start": 517.5027840137482,
+   "t_enter": 517.5027840137482,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -vS 172.18.1.5",
+   "t_start": 822.3472669124603,
+   "t_enter": 822.3472669124603,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 836.4313428401947,
+   "t_enter": 836.4313428401947,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "msfconsole",
+   "t_start": 1051.3818159103394,
+   "t_enter": 1051.3818159103394,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "clear",
+   "t_start": 2025.3333158493042,
+   "t_enter": 2025.3333158493042,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh 172.15.1.5",
+   "t_start": 2042.6098899841309,
+   "t_enter": 2042.6098899841309,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh 172.18.1.5",
+   "t_start": 2064.486496925354,
+   "t_enter": 2064.486496925354,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2104.729567050934,
+   "t_enter": 2104.729567050934,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

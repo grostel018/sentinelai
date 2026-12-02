@@ -1,0 +1,272 @@
+{
+ "session_id": "durand-d03976bd-7b53-4e9c-8400-adca83e13629-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761051884.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "iaaaaaaap",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "$(echo \"iaaaaaaap\" | tr -d 'a')",
+   "t_start": 15.0,
+   "t_enter": 15.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "$(echo \"ibbbbbp a\" | tr -d 'b')",
+   "t_start": 38.0,
+   "t_enter": 38.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "$(echo \"sbbbsbbbh\" | tr -d 'b')",
+   "t_start": 65.0,
+   "t_enter": 65.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh",
+   "t_start": 68.0,
+   "t_enter": 68.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "$(echo \"sbbbsbbbh ot-user@10.0.0.11\" | tr -d 'b')",
+   "t_start": 112.0,
+   "t_enter": 112.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "$(echo \"sbbbsbbbh ot-user@10.0.0.12\" | tr -d 'b')",
+   "t_start": 130.0,
+   "t_enter": 130.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "$(echo \"sbbbsbbbh ot-user@10.0.0.13\" | tr -d 'b')",
+   "t_start": 134.0,
+   "t_enter": 134.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "$(echo \"ibbbbbbp\" | tr -d 'b')",
+   "t_start": 213.0,
+   "t_enter": 213.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "$(echo \"nbbbbmabbbp\" | tr -d 'b')",
+   "t_start": 235.0,
+   "t_enter": 235.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap",
+   "t_start": 240.0,
+   "t_enter": 240.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "sudo su",
+   "t_start": 301.0,
+   "t_enter": 301.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls",
+   "t_start": 313.0,
+   "t_enter": 313.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "cat README ",
+   "t_start": 316.0,
+   "t_enter": 316.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "cd ..",
+   "t_start": 322.0,
+   "t_enter": 322.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ls",
+   "t_start": 324.0,
+   "t_enter": 324.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "cd skywalker/",
+   "t_start": 335.0,
+   "t_enter": 335.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "cd zephyr",
+   "t_start": 342.0,
+   "t_enter": 342.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ls -l",
+   "t_start": 345.0,
+   "t_enter": 345.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ls -la",
+   "t_start": 347.0,
+   "t_enter": 347.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "cat nota-bene ",
+   "t_start": 350.0,
+   "t_enter": 350.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "cat todo.md ",
+   "t_start": 365.0,
+   "t_enter": 365.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ss",
+   "t_start": 421.0,
+   "t_enter": 421.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "git",
+   "t_start": 453.0,
+   "t_enter": 453.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "cd /etc",
+   "t_start": 457.0,
+   "t_enter": 457.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ls",
+   "t_start": 457.0,
+   "t_enter": 457.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "$(echo \"ubbbnabbbme -a\" | tr -d 'b')",
+   "t_start": 481.0,
+   "t_enter": 481.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "$(echo \"cat /etc/psswd\" | tr -d 'b')",
+   "t_start": 1139.0,
+   "t_enter": 1139.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "$(echo \"cat /etc/passwd\" | tr -d 'b')",
+   "t_start": 1146.0,
+   "t_enter": 1146.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

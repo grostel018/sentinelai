@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-59979c64-57a2-4809-8193-2350ddef81eb-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760910794.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls -la /logs",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "for i in {11..19}; do   echo -n \"10.0.0.$i:2222 -> \";   ssh-keyscan -p 2222 10.0.0.$i 2>/dev/null | ssh-keygen -lf - 2>/dev/null || echo \"closed/unreachable\"; done",
+   "t_start": 87.0,
+   "t_enter": 87.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

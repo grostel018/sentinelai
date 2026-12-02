@@ -1,0 +1,380 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-08-15_KYPO_Summer_School_sandbox-398-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1565797194.785738,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.5 -A",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "mtr 8.8.8.8",
+   "t_start": 20.500932931900024,
+   "t_enter": 20.500932931900024,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ping 8.8.8.8",
+   "t_start": 23.693905115127563,
+   "t_enter": 23.693905115127563,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap 172.18.1.5 -A -vv",
+   "t_start": 38.21568298339844,
+   "t_enter": 38.21568298339844,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "dig",
+   "t_start": 51.912163972854614,
+   "t_enter": 51.912163972854614,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "telnet 127.18.1.5 23",
+   "t_start": 76.649080991745,
+   "t_enter": 76.649080991745,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh root@172.18.1.5 -p 23",
+   "t_start": 171.0889871120453,
+   "t_enter": 171.0889871120453,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh root@172.18.1.5 -p 23",
+   "t_start": 178.28557205200195,
+   "t_enter": 178.28557205200195,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh root@172.18.1.5 -p 22",
+   "t_start": 179.6094880104065,
+   "t_enter": 179.6094880104065,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "telnet 127.18.1.5 23",
+   "t_start": 190.3163390159607,
+   "t_enter": 190.3163390159607,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap 172.18.1.5 -A -v -p1-65535",
+   "t_start": 444.78695702552795,
+   "t_enter": 444.78695702552795,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "telnet 127.18.1.5 22",
+   "t_start": 501.78357911109924,
+   "t_enter": 501.78357911109924,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "telnet 127.18.1.5 23",
+   "t_start": 506.23375701904297,
+   "t_enter": 506.23375701904297,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "asdasf",
+   "t_start": 511.3007171154022,
+   "t_enter": 511.3007171154022,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "asgasgaskjlaksjg",
+   "t_start": 511.337522983551,
+   "t_enter": 511.337522983551,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "aashgasgjasigsag",
+   "t_start": 511.3956959247589,
+   "t_enter": 511.3956959247589,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "msfconsole ",
+   "t_start": 894.0153651237488,
+   "t_enter": 894.0153651237488,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "telnet 127.18.1.5 23",
+   "t_start": 1075.49249792099,
+   "t_enter": 1075.49249792099,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ssh                                                                                                                                                                ",
+   "t_start": 1090.1518580913544,
+   "t_enter": 1090.1518580913544,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ssh root@172.18.1.5 -p 23",
+   "t_start": 1105.6549980640411,
+   "t_enter": 1105.6549980640411,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 1327.921277999878,
+   "t_enter": 1327.921277999878,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "msfconsole ",
+   "t_start": 1658.8584759235382,
+   "t_enter": 1658.8584759235382,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "curl www.exploit-db.com/exploits/45697",
+   "t_start": 2743.7912640571594,
+   "t_enter": 2743.7912640571594,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "sudo nano /etc/hosts",
+   "t_start": 2788.436975002289,
+   "t_enter": 2788.436975002289,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "top",
+   "t_start": 2795.8319170475006,
+   "t_enter": 2795.8319170475006,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "nano /etc/resolv.conf ",
+   "t_start": 2809.9881880283356,
+   "t_enter": 2809.9881880283356,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2856.3780839443207,
+   "t_enter": 2856.3780839443207,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 3377.8298449516296,
+   "t_enter": 3377.8298449516296,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 3793.048157930374,
+   "t_enter": 3793.048157930374,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 3807.5806210041046,
+   "t_enter": 3807.5806210041046,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "ssh alice@172.18.1.5 -p 23",
+   "t_start": 3813.7115290164948,
+   "t_enter": 3813.7115290164948,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "ssh target2@172.18.1.5",
+   "t_start": 3911.404144048691,
+   "t_enter": 3911.404144048691,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "ssh target2@172.18.1.5",
+   "t_start": 3913.1269450187683,
+   "t_enter": 3913.1269450187683,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "ssh target2@172.18.1.5",
+   "t_start": 3913.689174890518,
+   "t_enter": 3913.689174890518,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "ssh target2@172.18.1.5",
+   "t_start": 3914.0812680721283,
+   "t_enter": 3914.0812680721283,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "ssh target2@172.18.1.5",
+   "t_start": 3914.46822309494,
+   "t_enter": 3914.46822309494,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "ssh target2@172.18.1.5",
+   "t_start": 3914.945013999939,
+   "t_enter": 3914.945013999939,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "ssh target2@172.18.1.5",
+   "t_start": 3915.315701007843,
+   "t_enter": 3915.315701007843,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "ssh target2@172.18.1.5",
+   "t_start": 3915.67573595047,
+   "t_enter": 3915.67573595047,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "ssh target2@172.18.1.5",
+   "t_start": 3916.1151509284973,
+   "t_enter": 3916.1151509284973,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "ssh target2@172.18.1.5 -p 23",
+   "t_start": 3922.992599964142,
+   "t_enter": 3922.992599964142,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

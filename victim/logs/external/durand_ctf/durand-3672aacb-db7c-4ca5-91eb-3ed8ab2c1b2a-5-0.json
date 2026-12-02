@@ -1,0 +1,668 @@
+{
+ "session_id": "durand-3672aacb-db7c-4ca5-91eb-3ed8ab2c1b2a-5-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760523491.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo su",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "su ot-user",
+   "t_start": 17.0,
+   "t_enter": 17.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "sudo su ot-user",
+   "t_start": 22.0,
+   "t_enter": 22.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh ot-user@10.0.0.11 -p 2222",
+   "t_start": 77.0,
+   "t_enter": 77.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh -p 2222 ot-user@10.0.0.11",
+   "t_start": 772.0,
+   "t_enter": 772.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat README",
+   "t_start": 783.0,
+   "t_enter": 783.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -la",
+   "t_start": 798.0,
+   "t_enter": 798.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cd ../",
+   "t_start": 804.0,
+   "t_enter": 804.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls",
+   "t_start": 805.0,
+   "t_enter": 805.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cat todo.md ",
+   "t_start": 811.0,
+   "t_enter": 811.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls -la",
+   "t_start": 820.0,
+   "t_enter": 820.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cat nota-bene ",
+   "t_start": 828.0,
+   "t_enter": 828.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "cd admin/",
+   "t_start": 835.0,
+   "t_enter": 835.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ls",
+   "t_start": 837.0,
+   "t_enter": 837.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ls -l&",
+   "t_start": 839.0,
+   "t_enter": 839.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ls -la",
+   "t_start": 842.0,
+   "t_enter": 842.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "cd ../",
+   "t_start": 845.0,
+   "t_enter": 845.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "tree -la ./",
+   "t_start": 849.0,
+   "t_enter": 849.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ls -r -la ./",
+   "t_start": 858.0,
+   "t_enter": 858.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "cd zephyr-adm/",
+   "t_start": 865.0,
+   "t_enter": 865.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "cd ghost/",
+   "t_start": 881.0,
+   "t_enter": 881.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "cd admin/",
+   "t_start": 884.0,
+   "t_enter": 884.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ls",
+   "t_start": 885.0,
+   "t_enter": 885.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "cd ../",
+   "t_start": 889.0,
+   "t_enter": 889.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "cd hacker",
+   "t_start": 898.0,
+   "t_enter": 898.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ls",
+   "t_start": 900.0,
+   "t_enter": 900.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "cd ghost/",
+   "t_start": 903.0,
+   "t_enter": 903.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "cd ot-admin",
+   "t_start": 910.0,
+   "t_enter": 910.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "cd skywalker/",
+   "t_start": 913.0,
+   "t_enter": 913.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "cd ubuntu/",
+   "t_start": 915.0,
+   "t_enter": 915.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "cd user/",
+   "t_start": 917.0,
+   "t_enter": 917.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "ls",
+   "t_start": 918.0,
+   "t_enter": 918.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "ls -la",
+   "t_start": 919.0,
+   "t_enter": 919.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "cd ../",
+   "t_start": 921.0,
+   "t_enter": 921.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "cd zephyr",
+   "t_start": 923.0,
+   "t_enter": 923.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "cd zephyr-adm/",
+   "t_start": 927.0,
+   "t_enter": 927.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "ssh -p 2222 ot-user@10.0.0.12",
+   "t_start": 1037.0,
+   "t_enter": 1037.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "ls",
+   "t_start": 1048.0,
+   "t_enter": 1048.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "cat README",
+   "t_start": 1052.0,
+   "t_enter": 1052.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "cd ../",
+   "t_start": 1057.0,
+   "t_enter": 1057.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "ls",
+   "t_start": 1058.0,
+   "t_enter": 1058.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "cat nota-bene ",
+   "t_start": 1062.0,
+   "t_enter": 1062.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "cat todo.md ",
+   "t_start": 1064.0,
+   "t_enter": 1064.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "cd ghost/",
+   "t_start": 1084.0,
+   "t_enter": 1084.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "cd ot-admin/",
+   "t_start": 1088.0,
+   "t_enter": 1088.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "cd skywalker/",
+   "t_start": 1093.0,
+   "t_enter": 1093.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 46,
+   "text": "cd ubuntu/",
+   "t_start": 1101.0,
+   "t_enter": 1101.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 47,
+   "text": "cd zephyr",
+   "t_start": 1105.0,
+   "t_enter": 1105.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 48,
+   "text": "cd zephyr-adm/",
+   "t_start": 1109.0,
+   "t_enter": 1109.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 49,
+   "text": "cd admin",
+   "t_start": 1112.0,
+   "t_enter": 1112.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 50,
+   "text": "ssh -p 2222 ot-user@10.0.0.13",
+   "t_start": 1132.0,
+   "t_enter": 1132.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 51,
+   "text": "ls",
+   "t_start": 1138.0,
+   "t_enter": 1138.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 52,
+   "text": "cat README",
+   "t_start": 1140.0,
+   "t_enter": 1140.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 53,
+   "text": "cd ../",
+   "t_start": 1143.0,
+   "t_enter": 1143.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 54,
+   "text": "ls",
+   "t_start": 1144.0,
+   "t_enter": 1144.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 55,
+   "text": "cd ghost/",
+   "t_start": 1877.0,
+   "t_enter": 1877.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 56,
+   "text": "cd ot-admin/",
+   "t_start": 1881.0,
+   "t_enter": 1881.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 57,
+   "text": "cd ot-user/",
+   "t_start": 1884.0,
+   "t_enter": 1884.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 58,
+   "text": "ls -la",
+   "t_start": 1888.0,
+   "t_enter": 1888.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 59,
+   "text": "cd ../skywalker/",
+   "t_start": 1895.0,
+   "t_enter": 1895.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 60,
+   "text": "cd ../",
+   "t_start": 1908.0,
+   "t_enter": 1908.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 61,
+   "text": "cd ubuntu/",
+   "t_start": 1910.0,
+   "t_enter": 1910.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 62,
+   "text": "cd zephyr",
+   "t_start": 1913.0,
+   "t_enter": 1913.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 63,
+   "text": "cd zyphyr-adm",
+   "t_start": 1924.0,
+   "t_enter": 1924.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 64,
+   "text": "cd zephyr-adm",
+   "t_start": 1928.0,
+   "t_enter": 1928.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 65,
+   "text": "cat nota-bene ",
+   "t_start": 1933.0,
+   "t_enter": 1933.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 66,
+   "text": "cat todo.md ",
+   "t_start": 1934.0,
+   "t_enter": 1934.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 67,
+   "text": "rm -f /tmp/ssh_keys_10x && touch /tmp/ssh_keys_10x",
+   "t_start": 1969.0,
+   "t_enter": 1969.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 68,
+   "text": "for i in {11..19}; do   K=$(ssh-keyscan -p 2222 10.0.0.$i 2>/dev/null | ssh-keygen -lf - 2>/dev/null || echo \"NO_KEY\");   echo \"10.0.0.$i $K\" | tee -a /tmp/ssh_keys_10x; done",
+   "t_start": 1969.0,
+   "t_enter": 1969.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 69,
+   "text": "echo; echo \"---- résumé des empreintes ----\"",
+   "t_start": 2022.0,
+   "t_enter": 2022.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 70,
+   "text": "awk '{print $2}' /tmp/ssh_keys_10x | sort | uniq -c | sed 's/^/count: /'",
+   "t_start": 2022.0,
+   "t_enter": 2022.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 71,
+   "text": "echo; echo \"---- détail complet ----\"",
+   "t_start": 2022.0,
+   "t_enter": 2022.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 72,
+   "text": "cat /tmp/ssh_keys_10x",
+   "t_start": 2022.0,
+   "t_enter": 2022.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

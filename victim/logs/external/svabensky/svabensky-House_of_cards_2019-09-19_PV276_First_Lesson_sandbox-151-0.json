@@ -1,0 +1,191 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-151-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568888949.992664,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ping 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -p 1-30 172.18.1.5",
+   "t_start": 25.269258975982666,
+   "t_enter": 25.269258975982666,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -p 22 -sV 172.18.1.5",
+   "t_start": 129.41447401046753,
+   "t_enter": 129.41447401046753,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -p 22 -sV --version-all 172.18.1.5",
+   "t_start": 192.01328778266907,
+   "t_enter": 192.01328778266907,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "golismero ",
+   "t_start": 636.2323789596558,
+   "t_enter": 636.2323789596558,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "golismero --help",
+   "t_start": 658.1816458702087,
+   "t_enter": 658.1816458702087,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -p 22 -sV --version-all 172.18.1.5",
+   "t_start": 688.7679228782654,
+   "t_enter": 688.7679228782654,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap 00help",
+   "t_start": 714.7376689910889,
+   "t_enter": 714.7376689910889,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap --help",
+   "t_start": 719.6230359077454,
+   "t_enter": 719.6230359077454,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap  172.18.1.5",
+   "t_start": 1059.9018669128418,
+   "t_enter": 1059.9018669128418,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap -p 22 -sV --version-all -sC -A 172.18.1.5",
+   "t_start": 1480.608423948288,
+   "t_enter": 1480.608423948288,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap -p 1-9999 172.18.1.5",
+   "t_start": 1636.3535418510437,
+   "t_enter": 1636.3535418510437,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 1700.6113939285278,
+   "t_enter": 1700.6113939285278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap -p 23 -sV --version-all -sC -A 172.18.1.5",
+   "t_start": 1753.9456748962402,
+   "t_enter": 1753.9456748962402,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "nmap -p 23 -sV --version-all -sC -A 172.18.1.5",
+   "t_start": 1824.0776569843292,
+   "t_enter": 1824.0776569843292,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "nmap -p 23 -sV --version-all 172.18.1.5",
+   "t_start": 1830.9027428627014,
+   "t_enter": 1830.9027428627014,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2385.3110938072205,
+   "t_enter": 2385.3110938072205,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2409.138214826584,
+   "t_enter": 2409.138214826584,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 3076.3958117961884,
+   "t_enter": 3076.3958117961884,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "cat /etc/shadow",
+   "t_start": 3451.8878548145294,
+   "t_enter": 3451.8878548145294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

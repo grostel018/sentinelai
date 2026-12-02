@@ -1,0 +1,92 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-25_sandbox-89-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1650885659.503,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -v -A -sV 172.18.1.5",
+   "t_start": 182.481999874115,
+   "t_enter": 182.481999874115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sp 172.18.1.5",
+   "t_start": 385.7869999408722,
+   "t_enter": 385.7869999408722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "-cve",
+   "t_start": 828.912999868393,
+   "t_enter": 828.912999868393,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "./webmin-CVE-2019-15107.sh 10.10.73.185 'uname -a'",
+   "t_start": 1930.1099998950958,
+   "t_enter": 1930.1099998950958,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sC -sV -p 10000 172.18.1.5",
+   "t_start": 2010.885999917984,
+   "t_enter": 2010.885999917984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nc -lnvp 10000",
+   "t_start": 2098.1449999809265,
+   "t_enter": 2098.1449999809265,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "sudo su",
+   "t_start": 2336.8559999465942,
+   "t_enter": 2336.8559999465942,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "msfconsole",
+   "t_start": 2352.3359999656677,
+   "t_enter": 2352.3359999656677,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

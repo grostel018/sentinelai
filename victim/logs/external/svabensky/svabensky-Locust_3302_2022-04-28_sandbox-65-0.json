@@ -1,0 +1,209 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-28_sandbox-65-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651130085.873,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -p- 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -p 10000 -sV 127.18.1.5",
+   "t_start": 281.6980001926422,
+   "t_enter": 281.6980001926422,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -p 10000 -sV 172.18.1.5",
+   "t_start": 295.4340000152588,
+   "t_enter": 295.4340000152588,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "msfconsole",
+   "t_start": 471.5900001525879,
+   "t_enter": 471.5900001525879,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls",
+   "t_start": 644.2440001964569,
+   "t_enter": 644.2440001964569,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd Downloads",
+   "t_start": 646.1200001239777,
+   "t_enter": 646.1200001239777,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls",
+   "t_start": 646.5510001182556,
+   "t_enter": 646.5510001182556,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nano 47293.sh",
+   "t_start": 650.7420001029968,
+   "t_enter": 650.7420001029968,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nano 47293.ship a",
+   "t_start": 689.7960000038147,
+   "t_enter": 689.7960000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ip a",
+   "t_start": 693.9530000686646,
+   "t_enter": 693.9530000686646,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls",
+   "t_start": 959.9850001335144,
+   "t_enter": 959.9850001335144,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nano 47293.sh",
+   "t_start": 962.0480000972748,
+   "t_enter": 962.0480000972748,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "sh 47293.sh 172.18.1.15:10000",
+   "t_start": 1004.5540001392365,
+   "t_enter": 1004.5540001392365,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "rm 47293.sh",
+   "t_start": 1013.2900002002716,
+   "t_enter": 1013.2900002002716,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "sh 47293.sh 172.18.1.15:10000",
+   "t_start": 1029.042000055313,
+   "t_enter": 1029.042000055313,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "nano 47293.sh",
+   "t_start": 1040.6900000572205,
+   "t_enter": 1040.6900000572205,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "sh 47293.sh http://172.18.1.15:10000",
+   "t_start": 1082.8020000457764,
+   "t_enter": 1082.8020000457764,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "sh 47293.sh https://172.18.1.15:10000",
+   "t_start": 1087.688000202179,
+   "t_enter": 1087.688000202179,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "exit",
+   "t_start": 1089.930999994278,
+   "t_enter": 1089.930999994278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "cd Downloads",
+   "t_start": 2823.5970001220703,
+   "t_enter": 2823.5970001220703,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ls",
+   "t_start": 2823.9270000457764,
+   "t_enter": 2823.9270000457764,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "sh 47293.sh",
+   "t_start": 2826.050000190735,
+   "t_enter": 2826.050000190735,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

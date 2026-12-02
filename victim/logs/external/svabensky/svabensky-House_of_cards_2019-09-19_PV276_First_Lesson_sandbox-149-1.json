@@ -1,0 +1,74 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-149-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568929992.403221,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -p22 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo service ssh restart",
+   "t_start": 133.9728171825409,
+   "t_enter": 133.9728171825409,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh -p22 172.18.1.5",
+   "t_start": 147.77868914604187,
+   "t_enter": 147.77868914604187,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh 172.18.1.5",
+   "t_start": 158.68066906929016,
+   "t_enter": 158.68066906929016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh 172.18.1.5",
+   "t_start": 337.1330580711365,
+   "t_enter": 337.1330580711365,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh -help",
+   "t_start": 386.0354731082916,
+   "t_enter": 386.0354731082916,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 438.53737211227417,
+   "t_enter": 438.53737211227417,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

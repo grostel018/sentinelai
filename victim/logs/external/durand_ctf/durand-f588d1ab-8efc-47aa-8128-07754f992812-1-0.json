@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-f588d1ab-8efc-47aa-8128-07754f992812-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760717179.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "journalctl -n 200 --no-pager 2>/dev/null | tail -n 120",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "[ -r /var/log/auth.log ] && tail -n 120 /var/log/auth.log",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

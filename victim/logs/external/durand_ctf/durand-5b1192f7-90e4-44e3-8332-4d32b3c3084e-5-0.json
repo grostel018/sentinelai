@@ -1,0 +1,245 @@
+{
+ "session_id": "durand-5b1192f7-90e4-44e3-8332-4d32b3c3084e-5-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760895811.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -sS -T1 -f 10.0.0.11",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo nmap -sS -T1 -f 10.0.0.11",
+   "t_start": 9.0,
+   "t_enter": 9.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "sudo nmap -T1 -f 10.0.0.11",
+   "t_start": 36.0,
+   "t_enter": 36.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -T1 -f 10.0.0.11",
+   "t_start": 42.0,
+   "t_enter": 42.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -T1 10.0.0.11",
+   "t_start": 58.0,
+   "t_enter": 58.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -p 2222 -T1 10.0.0.11",
+   "t_start": 122.0,
+   "t_enter": 122.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -p 2222 -T1 10.0.0.12-19",
+   "t_start": 207.0,
+   "t_enter": 207.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -p 2222 -T1 10.0.0.11-19",
+   "t_start": 303.0,
+   "t_enter": 303.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -p 2222 -T1 -sV 10.0.0.11-19",
+   "t_start": 364.0,
+   "t_enter": 364.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh-keyscan -p 2222 10.0.0.11-19",
+   "t_start": 872.0,
+   "t_enter": 872.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ssh-keyscan -p 2222 10.0.0.11",
+   "t_start": 878.0,
+   "t_enter": 878.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ssh-keyscan -p 2222 10.0.0.12",
+   "t_start": 886.0,
+   "t_enter": 886.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ssh-keyscan -p 2222 10.0.0.13",
+   "t_start": 892.0,
+   "t_enter": 892.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh-keyscan -p 2222 10.0.0.14",
+   "t_start": 901.0,
+   "t_enter": 901.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ssh-keyscan -p 2222 10.0.0.15",
+   "t_start": 920.0,
+   "t_enter": 920.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh-keyscan -p 2222 10.0.0.16",
+   "t_start": 936.0,
+   "t_enter": 936.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ssh-keyscan -p 2222 10.",
+   "t_start": 951.0,
+   "t_enter": 951.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ssh-keyscan -p 2222 10.0.0.19",
+   "t_start": 968.0,
+   "t_enter": 968.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ssh-keyscan -p 2222 10.0.0.17",
+   "t_start": 1202.0,
+   "t_enter": 1202.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ssh ot-user@10.0.0.1 -p 2222",
+   "t_start": 1441.0,
+   "t_enter": 1441.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ssh ot-user:p@ssword@10.0.0.1 -p 2222",
+   "t_start": 1459.0,
+   "t_enter": 1459.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "sshpass",
+   "t_start": 1539.0,
+   "t_enter": 1539.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "whoami",
+   "t_start": 1572.0,
+   "t_enter": 1572.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "ls -lia /",
+   "t_start": 1642.0,
+   "t_enter": 1642.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "w",
+   "t_start": 1686.0,
+   "t_enter": 1686.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "history",
+   "t_start": 1696.0,
+   "t_enter": 1696.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

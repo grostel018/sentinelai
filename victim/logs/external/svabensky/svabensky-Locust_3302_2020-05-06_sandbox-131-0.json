@@ -1,0 +1,227 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-05-06_sandbox-131-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1588775369.777667,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "map -p  172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -p  172.18.1.5",
+   "t_start": 9.191882848739624,
+   "t_enter": 9.191882848739624,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -p- 172.18.1.5",
+   "t_start": 104.88967299461365,
+   "t_enter": 104.88967299461365,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "man nmap",
+   "t_start": 905.6750588417053,
+   "t_enter": 905.6750588417053,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV -p 10000 172.18.1.5",
+   "t_start": 978.6763179302216,
+   "t_enter": 978.6763179302216,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls",
+   "t_start": 1144.815635919571,
+   "t_enter": 1144.815635919571,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cd /root",
+   "t_start": 1171.6213970184326,
+   "t_enter": 1171.6213970184326,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls",
+   "t_start": 1175.4391510486603,
+   "t_enter": 1175.4391510486603,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cd /home/",
+   "t_start": 1184.214863061905,
+   "t_enter": 1184.214863061905,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ls",
+   "t_start": 1186.980365037918,
+   "t_enter": 1186.980365037918,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls debian/",
+   "t_start": 1199.3219058513641,
+   "t_enter": 1199.3219058513641,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cd /root",
+   "t_start": 1206.0637700557709,
+   "t_enter": 1206.0637700557709,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls Documents/",
+   "t_start": 1238.4085810184479,
+   "t_enter": 1238.4085810184479,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ls Downloads/",
+   "t_start": 1249.107029914856,
+   "t_enter": 1249.107029914856,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "man nmap",
+   "t_start": 1398.610923051834,
+   "t_enter": 1398.610923051834,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "man metasploit",
+   "t_start": 1684.169033050537,
+   "t_enter": 1684.169033050537,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "metasploit",
+   "t_start": 1745.9738230705261,
+   "t_enter": 1745.9738230705261,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "msf",
+   "t_start": 2483.764148950577,
+   "t_enter": 2483.764148950577,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "msf",
+   "t_start": 2838.954319000244,
+   "t_enter": 2838.954319000244,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "show exploits",
+   "t_start": 3162.1811900138855,
+   "t_enter": 3162.1811900138855,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "shooooooooooooow exploiiiiiiiiiiii2",
+   "t_start": 3278.2950160503387,
+   "t_enter": 3278.2950160503387,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "show exploits",
+   "t_start": 3408.0256559848785,
+   "t_enter": 3408.0256559848785,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "msfconsole",
+   "t_start": 3414.6091158390045,
+   "t_enter": 3414.6091158390045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "ls",
+   "t_start": 3642.9457409381866,
+   "t_enter": 3642.9457409381866,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

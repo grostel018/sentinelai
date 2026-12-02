@@ -1,0 +1,254 @@
+{
+ "session_id": "durand-f437e135-ddda-461e-ba00-d41016005533-4-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760787189.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh cowrie@10.0.0.17 -p 2222",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh cowrie@10.0.0.16 -p 2222",
+   "t_start": 270.0,
+   "t_enter": 270.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "#!/bin/bash",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "#A script to enumerate local information from a Linux host",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "version=\"version 0.982\"",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "#@rebootuser",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "#help function",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "usage ()  {  echo -e \"\\n\\e[00;31m#########################################################\\e[00m\" ; echo -e \"\\e[00;31m#\\e[00m\" \"\\e[00;33mLocal Linux Enumeration & Privilege Escalation Script\\e[00m\" \"\\e[00;31m#\\e[00m\"; echo -e \"\\e[00;31m#########################################################\\e[00m\"; echo -e \"\\e[00;33m# www.rebootuser.com | @rebootuser \\e[00m\"; echo -e \"\\e[00;33m# $version\\e[00m\\n\"; echo -e \"\\e[00;33m# Example: ./LinEnum.sh -k keyword -r report -e /tmp/ -t \\e[00m\\n\";  \t\techo \"OPTIONS:\"; \t\techo \"-k\tEnter keyword\"; \t\techo \"-e\tEnter export location\"; \t\techo \"-s \tSupply user password for sudo checks (INSECURE)\"; \t\techo \"-t\tInclude thorough (lengthy) tests\"; \t\techo \"-r\tEnter report name\" ; \t\techo \"-h\tDisplays this help text\"; \t\techo -e \"\\n\"; \t\techo \"Running with no options = limited scans/no output file\"; \t\t echo -e \"\\e[00;31m#########################################################\\e[00m\"\t\t; }",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "header() { echo -e \"\\n\\e[00;31m#########################################################\\e[00m\" ; echo -e \"\\e[00;31m#\\e[00m\" \"\\e[00;33mLocal Linux Enumeration & Privilege Escalation Script\\e[00m\" \"\\e[00;31m#\\e[00m\" ; echo -e \"\\e[00;31m#########################################################\\e[00m\" ; echo -e \"\\e[00;33m# www.rebootuser.com\\e[00m\" ; echo -e \"\\e[00;33m# $version\\e[00m\\n\" ;  }",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "debug_info() { echo \"[-] Debug Info\" ;  if [ \"$keyword\" ]; then  \techo \"[+] Searching for the keyword $keyword in conf, php, ini and log files\" ; fi;  if [ \"$report\" ]; then  \techo \"[+] Report name = $report\" ; fi;  if [ \"$export\" ]; then  \techo \"[+] Export location = $export\" ; fi;  if [ \"$thorough\" ]; then  \techo \"[+] Thorough tests = Enabled\" ; else  \techo -e \"\\e[00;33m[+] Thorough tests = Disabled\\e[00m\" ; fi;  sleep 2;  if [ \"$export\" ]; then   mkdir $export 2>/dev/null;   format=$export/LinEnum-export-`date +\"%d-%m-%y\"`;   mkdir $format 2>/dev/null; fi;  if [ \"$sudopass\" ]; then    read -s userpassword;   echo ; fi;  who=`whoami` 2>/dev/null ; echo -e \"\\n\" ;  echo -e \"\\e[00;33mScan started at:\"; date ; echo -e \"\\e[00m\\n\" ; }",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "# useful binaries (thanks to https://gtfobins.github.io/)",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "binarylist='aria2c\\|arp\\|ash\\|awk\\|base64\\|bash\\|busybox\\|cat\\|chmod\\|chown\\|cp\\|csh\\|curl\\|cut\\|dash\\|date\\|dd\\|diff\\|dmsetup\\|docker\\|ed\\|emacs\\|env\\|expand\\|expect\\|file\\|find\\|flock\\|fmt\\|fold\\|ftp\\|gawk\\|gdb\\|gimp\\|git\\|grep\\|head\\|ht\\|iftop\\|ionice\\|ip$\\|irb\\|jjs\\|jq\\|jrunscript\\|ksh\\|ld.so\\|ldconfig\\|less\\|logsave\\|lua\\|make\\|man\\|mawk\\|more\\|mv\\|mysql\\|nano\\|nawk\\|nc\\|netcat\\|nice\\|nl\\|nmap\\|node\\|od\\|openssl\\|perl\\|pg\\|php\\|pic\\|pico\\|python\\|readelf\\|rlwrap\\|rpm\\|rpmquery\\|rsync\\|ruby\\|run-parts\\|rvim\\|scp\\|script\\|sed\\|setarch\\|sftp\\|sh\\|shuf\\|socat\\|sort\\|sqlite3\\|ssh$\\|start-stop-daemon\\|stdbuf\\|strace\\|systemctl\\|tail\\|tar\\|taskset\\|tclsh\\|tee\\|telnet\\|tftp\\|time\\|timeout\\|ul\\|unexpand\\|uniq\\|unshare\\|vi\\|vim\\|watch\\|wget\\|wish\\|xargs\\|xxd\\|zip\\|zsh'",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "system_info() { echo -e \"\\e[00;33m### SYSTEM ##############################################\\e[00m\" ; ",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "user_info() { echo -e \"\\e[00;33m### USER/GROUP ##########################################\\e[00m\" ; ",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "environmental_info() { echo -e \"\\e[00;33m### ENVIRONMENTAL #######################################\\e[00m\" ; ",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "job_info() { echo -e \"\\e[00;33m### JOBS/TASKS ##########################################\\e[00m\" ; ",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "networking_info() { echo -e \"\\e[00;33m### NETWORKING  ##########################################\\e[00m\" ; ",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "services_info() { echo -e \"\\e[00;33m### SERVICES #############################################\\e[00m\" ; ",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "software_configs() { echo -e \"\\e[00;33m### SOFTWARE #############################################\\e[00m\" ; ",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "interesting_files() { echo -e \"\\e[00;33m### INTERESTING FILES ####################################\\e[00m\" ; ",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "docker_checks() {",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "lxc_container_checks() {",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "footer() { echo -e \"\\e[00;33m### SCAN COMPLETE ####################################\\e[00m\" ; }",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "call_each() {   header;   debug_info;   system_info;   user_info;   environmental_info;   job_info;   networking_info;   services_info;   software_configs;   interesting_files;   docker_checks;   lxc_container_checks;   footer; }",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "while getopts \"h:k:r:e:st\" option; do  case \"${option}\" in     k) keyword=${OPTARG};;     r) report=${OPTARG}\"-\"`date +\"%d-%m-%y\"`;;     e) export=${OPTARG};;     s) sudopass=1;;     t) thorough=1;;     h) usage; exit;;     *) usage; exit;;  esac; done",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "call_each | tee -a $report 2> /dev/null",
+   "t_start": 305.0,
+   "t_enter": 305.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "#EndOfScript",
+   "t_start": 340.0,
+   "t_enter": 340.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

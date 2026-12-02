@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-8d5030ff-c49d-478f-8e69-60660b990d4f-2-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760875953.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "for ip in {11..19}; do   printf \"%s\\n\" \"10.0.0.$ip: \" >> alive_port_2222.txt;   timeout 1 bash -c \"echo > /dev/tcp/10.0.0.$ip/2222\" && echo \"OPEN\" >> alive_port_2222.txt || echo \"CLOSED\" >> alive_port_2222.txt; done",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat alive_port_2222.txt",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

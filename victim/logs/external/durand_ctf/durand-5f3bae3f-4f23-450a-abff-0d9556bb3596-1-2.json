@@ -1,0 +1,56 @@
+{
+ "session_id": "durand-5f3bae3f-4f23-450a-abff-0d9556bb3596-1-2",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760439995.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -p 2222 ot-user@10.0.0.11",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "/app/drones/retrieve-pic.sh",
+   "t_start": 490.0,
+   "t_enter": 490.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la /app",
+   "t_start": 535.0,
+   "t_enter": 535.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls -laR /app",
+   "t_start": 544.0,
+   "t_enter": 544.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "python3 /app/ssh/update-date.py",
+   "t_start": 644.0,
+   "t_enter": 644.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

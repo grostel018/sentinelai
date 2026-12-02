@@ -1,0 +1,947 @@
+{
+ "session_id": "durand-9e2f2fcc-0c8e-4e66-9365-62280ddd5012-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760564090.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cd /tmp/",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "./linpeas.sh -a",
+   "t_start": 3.0,
+   "t_enter": 3.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la",
+   "t_start": 568.0,
+   "t_enter": 568.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd",
+   "t_start": 571.0,
+   "t_enter": 571.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -lz",
+   "t_start": 574.0,
+   "t_enter": 574.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ls -la",
+   "t_start": 576.0,
+   "t_enter": 576.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cd /var",
+   "t_start": 617.0,
+   "t_enter": 617.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls -la",
+   "t_start": 618.0,
+   "t_enter": 618.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "exit",
+   "t_start": 636.0,
+   "t_enter": 636.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cd /tm",
+   "t_start": 649.0,
+   "t_enter": 649.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "cd /tmp",
+   "t_start": 651.0,
+   "t_enter": 651.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ls -la",
+   "t_start": 652.0,
+   "t_enter": 652.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "./linpeas.sh > a.txt &",
+   "t_start": 662.0,
+   "t_enter": 662.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "exit",
+   "t_start": 665.0,
+   "t_enter": 665.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "cd /tmp/",
+   "t_start": 682.0,
+   "t_enter": 682.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "./linpeas.sh > a.txt &",
+   "t_start": 691.0,
+   "t_enter": 691.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "exit",
+   "t_start": 702.0,
+   "t_enter": 702.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "cd /tmp/",
+   "t_start": 713.0,
+   "t_enter": 713.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "./linpeas.sh > a.txt &",
+   "t_start": 720.0,
+   "t_enter": 720.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "exit",
+   "t_start": 722.0,
+   "t_enter": 722.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "cd /tmp && ./linpeas.sh > ./a.txt & ",
+   "t_start": 759.0,
+   "t_enter": 759.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "pwd",
+   "t_start": 765.0,
+   "t_enter": 765.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "exit",
+   "t_start": 769.0,
+   "t_enter": 769.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "cd /tmp && ./linpeas.sh > ./a.txt &",
+   "t_start": 783.0,
+   "t_enter": 783.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "cd /tmp && ./linpeas.sh > ./a.txt ",
+   "t_start": 789.0,
+   "t_enter": 789.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ls -la",
+   "t_start": 810.0,
+   "t_enter": 810.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "cat README ",
+   "t_start": 814.0,
+   "t_enter": 814.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ls -la ..",
+   "t_start": 826.0,
+   "t_enter": 826.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "exit",
+   "t_start": 839.0,
+   "t_enter": 839.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "cd /app",
+   "t_start": 852.0,
+   "t_enter": 852.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "ls -la",
+   "t_start": 853.0,
+   "t_enter": 853.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "tree",
+   "t_start": 857.0,
+   "t_enter": 857.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "ls -laR",
+   "t_start": 860.0,
+   "t_enter": 860.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "cd /tmp && ./linpeas.sh > ./a.txt &cd /tmp && ./linpeas.sh > ./a.txt &cd /tmp && ./linpeas.sh > ./a.txt &",
+   "t_start": 884.0,
+   "t_enter": 884.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "exit",
+   "t_start": 889.0,
+   "t_enter": 889.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "cd /tmp && ./linpeas.sh > ./a.txt &",
+   "t_start": 899.0,
+   "t_enter": 899.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "cd /tmp && ./linpeas.sh > ./a.txt &",
+   "t_start": 911.0,
+   "t_enter": 911.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "ls -la",
+   "t_start": 927.0,
+   "t_enter": 927.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "cat result.txt ",
+   "t_start": 930.0,
+   "t_enter": 930.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "exit",
+   "t_start": 963.0,
+   "t_enter": 963.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "ls -la",
+   "t_start": 973.0,
+   "t_enter": 973.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "cd /tm",
+   "t_start": 976.0,
+   "t_enter": 976.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "cd /tmp",
+   "t_start": 977.0,
+   "t_enter": 977.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "ls -la",
+   "t_start": 978.0,
+   "t_enter": 978.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "cat a.txt ",
+   "t_start": 981.0,
+   "t_enter": 981.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "cat /tmp/a.txt ",
+   "t_start": 1045.0,
+   "t_enter": 1045.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 46,
+   "text": "mv result.txt /tmp/a.txt",
+   "t_start": 1095.0,
+   "t_enter": 1095.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 47,
+   "text": "exit",
+   "t_start": 1096.0,
+   "t_enter": 1096.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 48,
+   "text": "ls -lé",
+   "t_start": 1172.0,
+   "t_enter": 1172.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 49,
+   "text": "ls -la",
+   "t_start": 1177.0,
+   "t_enter": 1177.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 50,
+   "text": "exit",
+   "t_start": 1241.0,
+   "t_enter": 1241.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 51,
+   "text": "ls -la",
+   "t_start": 1603.0,
+   "t_enter": 1603.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 52,
+   "text": "cat README ",
+   "t_start": 1609.0,
+   "t_enter": 1609.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 53,
+   "text": "cd /var/",
+   "t_start": 1633.0,
+   "t_enter": 1633.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 54,
+   "text": "ls -la",
+   "t_start": 1636.0,
+   "t_enter": 1636.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 55,
+   "text": "ls -laR /var/www/",
+   "t_start": 1711.0,
+   "t_enter": 1711.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 56,
+   "text": "cd /tmp/",
+   "t_start": 1794.0,
+   "t_enter": 1794.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 57,
+   "text": "ls -la",
+   "t_start": 1795.0,
+   "t_enter": 1795.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 58,
+   "text": "exit",
+   "t_start": 2687.0,
+   "t_enter": 2687.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 59,
+   "text": "cd /tmp/",
+   "t_start": 2737.0,
+   "t_enter": 2737.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 60,
+   "text": "ls -la",
+   "t_start": 2739.0,
+   "t_enter": 2739.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 61,
+   "text": "cd ",
+   "t_start": 2741.0,
+   "t_enter": 2741.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 62,
+   "text": "ls -la",
+   "t_start": 2743.0,
+   "t_enter": 2743.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 63,
+   "text": "cd /",
+   "t_start": 2745.0,
+   "t_enter": 2745.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 64,
+   "text": "ls -la",
+   "t_start": 2747.0,
+   "t_enter": 2747.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 65,
+   "text": "find / -type f -printf '%TY%Tm%Td %TT %p\\n' | sort -r\\n",
+   "t_start": 2817.0,
+   "t_enter": 2817.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 66,
+   "text": "cd ../..",
+   "t_start": 2915.0,
+   "t_enter": 2915.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 67,
+   "text": "ls -la",
+   "t_start": 2917.0,
+   "t_enter": 2917.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 68,
+   "text": "cd etc",
+   "t_start": 2922.0,
+   "t_enter": 2922.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 69,
+   "text": "find /etc -type f -printf '%TY%Tm%Td %TT %p\\n' | sort -r\\n",
+   "t_start": 2927.0,
+   "t_enter": 2927.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 70,
+   "text": "cd ..",
+   "t_start": 3078.0,
+   "t_enter": 3078.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 71,
+   "text": "ls -la",
+   "t_start": 3083.0,
+   "t_enter": 3083.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 72,
+   "text": "find /var -type f -printf '%TY%Tm%Td %TT %p\\n' | sort -r\\n",
+   "t_start": 3109.0,
+   "t_enter": 3109.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 73,
+   "text": "ls -la",
+   "t_start": 3252.0,
+   "t_enter": 3252.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 74,
+   "text": "cd mnt/",
+   "t_start": 3318.0,
+   "t_enter": 3318.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 75,
+   "text": "ls -la",
+   "t_start": 3319.0,
+   "t_enter": 3319.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 76,
+   "text": "cd ..",
+   "t_start": 3321.0,
+   "t_enter": 3321.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 77,
+   "text": "find /app -type f -printf '%TY%Tm%Td %TT %p\\n' | sort -r\\n",
+   "t_start": 3337.0,
+   "t_enter": 3337.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 78,
+   "text": "strace -p 52 2>&1 | head -50 ",
+   "t_start": 3417.0,
+   "t_enter": 3417.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 79,
+   "text": "exit",
+   "t_start": 3474.0,
+   "t_enter": 3474.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 80,
+   "text": "ls -la",
+   "t_start": 3490.0,
+   "t_enter": 3490.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 81,
+   "text": "cd ..",
+   "t_start": 3517.0,
+   "t_enter": 3517.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 82,
+   "text": "ls -la",
+   "t_start": 3518.0,
+   "t_enter": 3518.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 83,
+   "text": "cat nota-bene ",
+   "t_start": 3522.0,
+   "t_enter": 3522.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 84,
+   "text": "cd ..",
+   "t_start": 3551.0,
+   "t_enter": 3551.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 85,
+   "text": "ls -la",
+   "t_start": 3555.0,
+   "t_enter": 3555.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 86,
+   "text": "ls -la logs",
+   "t_start": 3562.0,
+   "t_enter": 3562.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 87,
+   "text": "ls -lah logs",
+   "t_start": 3571.0,
+   "t_enter": 3571.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 88,
+   "text": "exit",
+   "t_start": 3578.0,
+   "t_enter": 3578.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 89,
+   "text": "ls -la",
+   "t_start": 3685.0,
+   "t_enter": 3685.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 90,
+   "text": "cd /",
+   "t_start": 3690.0,
+   "t_enter": 3690.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 91,
+   "text": "ls -la",
+   "t_start": 3692.0,
+   "t_enter": 3692.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 92,
+   "text": "find /etc -type f -printf '%TY%Tm%Td %TT %p\\n' | sort -r\\n",
+   "t_start": 3716.0,
+   "t_enter": 3716.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 93,
+   "text": "ls -la",
+   "t_start": 3922.0,
+   "t_enter": 3922.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 94,
+   "text": "sudo -l",
+   "t_start": 3924.0,
+   "t_enter": 3924.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 95,
+   "text": "ls -la .ssh",
+   "t_start": 3937.0,
+   "t_enter": 3937.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 96,
+   "text": "ls -la .cache",
+   "t_start": 3949.0,
+   "t_enter": 3949.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 97,
+   "text": "cat .cache/motd.legal-displayed ",
+   "t_start": 3956.0,
+   "t_enter": 3956.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 98,
+   "text": "exit",
+   "t_start": 3969.0,
+   "t_enter": 3969.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 99,
+   "text": "cd /",
+   "t_start": 4008.0,
+   "t_enter": 4008.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 100,
+   "text": "ls -la",
+   "t_start": 4010.0,
+   "t_enter": 4010.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 101,
+   "text": "find /app/ -type f -printf '%TY%Tm%Td %TT %p\\n' | sort -r\\n",
+   "t_start": 4036.0,
+   "t_enter": 4036.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 102,
+   "text": "find /app/ -type f -printf '%TY%Tm%Td %TT %p\\n' | sort -r\\nexit",
+   "t_start": 4133.0,
+   "t_enter": 4133.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 103,
+   "text": "find / -name \"*.py\" 2>/dev/null",
+   "t_start": 4258.0,
+   "t_enter": 4258.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

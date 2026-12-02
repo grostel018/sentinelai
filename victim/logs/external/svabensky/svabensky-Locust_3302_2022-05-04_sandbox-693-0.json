@@ -1,0 +1,155 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-693-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651668533.292,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -sL 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5, 100-102",
+   "t_start": 70.96000003814697,
+   "t_enter": 70.96000003814697,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 172.18.1.5, 100-102",
+   "t_start": 182.83500003814697,
+   "t_enter": 182.83500003814697,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap 172.18.1.5",
+   "t_start": 196.29499983787537,
+   "t_enter": 196.29499983787537,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -p 10000 172.18.1.5",
+   "t_start": 306.55099987983704,
+   "t_enter": 306.55099987983704,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sC 172.18.1.5 -p 10000",
+   "t_start": 462.2449998855591,
+   "t_enter": 462.2449998855591,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "msfconsole --help",
+   "t_start": 1665.6789999008179,
+   "t_enter": 1665.6789999008179,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "msfconsole --help",
+   "t_start": 1665.707999944687,
+   "t_enter": 1665.707999944687,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "msfconsole --help",
+   "t_start": 1665.7409999370575,
+   "t_enter": 1665.7409999370575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfconsole",
+   "t_start": 2981.8689999580383,
+   "t_enter": 2981.8689999580383,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "msfconsole",
+   "t_start": 3226.007999897003,
+   "t_enter": 3226.007999897003,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "msfconsole",
+   "t_start": 4503.342000007629,
+   "t_enter": 4503.342000007629,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls",
+   "t_start": 4504.825000047684,
+   "t_enter": 4504.825000047684,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nano key.txt",
+   "t_start": 4595.52999997139,
+   "t_enter": 4595.52999997139,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ls",
+   "t_start": 4672.917999982834,
+   "t_enter": 4672.917999982834,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "python3 ssh2john.py key.txt > hash",
+   "t_start": 4719.5019998550415,
+   "t_enter": 4719.5019998550415,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

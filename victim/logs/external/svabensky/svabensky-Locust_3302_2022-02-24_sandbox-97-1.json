@@ -1,0 +1,119 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-24_sandbox-97-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645720625.261,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "msfconsole -q",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nano id_rsa",
+   "t_start": 25.617000102996826,
+   "t_enter": 25.617000102996826,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "python ssh2john.py",
+   "t_start": 175.68200016021729,
+   "t_enter": 175.68200016021729,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "python ssh2john.py id_rsa > hash",
+   "t_start": 212.08899998664856,
+   "t_enter": 212.08899998664856,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "john -help",
+   "t_start": 225.48200011253357,
+   "t_enter": 225.48200011253357,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 428.9100000858307,
+   "t_enter": 428.9100000858307,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "chmod 600 id_rsa",
+   "t_start": 777.0050001144409,
+   "t_enter": 777.0050001144409,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh -i id_rsa 10.1.17.4",
+   "t_start": 869.2510001659393,
+   "t_enter": 869.2510001659393,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls",
+   "t_start": 905.6240000724792,
+   "t_enter": 905.6240000724792,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cd top-secret/",
+   "t_start": 910.4680001735687,
+   "t_enter": 910.4680001735687,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls -la",
+   "t_start": 913.680999994278,
+   "t_enter": 913.680999994278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cat flag.txt",
+   "t_start": 919.4730000495911,
+   "t_enter": 919.4730000495911,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

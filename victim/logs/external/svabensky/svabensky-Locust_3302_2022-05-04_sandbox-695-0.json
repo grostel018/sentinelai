@@ -1,0 +1,578 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-695-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651668473.619,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap ^[[200~",
+   "t_start": 87.76800012588501,
+   "t_enter": 87.76800012588501,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 172.18.1.5",
+   "t_start": 111.7739999294281,
+   "t_enter": 111.7739999294281,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap 172.18.1.5/22",
+   "t_start": 233.875,
+   "t_enter": 233.875,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh 172.18.1.5",
+   "t_start": 303.789999961853,
+   "t_enter": 303.789999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh 172.18.1.5/22",
+   "t_start": 313.92700004577637,
+   "t_enter": 313.92700004577637,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh 172.18.1.5:22",
+   "t_start": 323.989000082016,
+   "t_enter": 323.989000082016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh 172.18.1.5:22/tcp",
+   "t_start": 331.0329999923706,
+   "t_enter": 331.0329999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh 172.18.1.5/22/tcp",
+   "t_start": 335.7260000705719,
+   "t_enter": 335.7260000705719,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap -h",
+   "t_start": 368.0220000743866,
+   "t_enter": 368.0220000743866,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap 172.18.1.5/22",
+   "t_start": 424.00600004196167,
+   "t_enter": 424.00600004196167,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap 172.18.1.5/1000",
+   "t_start": 442.9579999446869,
+   "t_enter": 442.9579999446869,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ssh ignite@172.18.1.5",
+   "t_start": 715.0260000228882,
+   "t_enter": 715.0260000228882,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap -h",
+   "t_start": 920.7070000171661,
+   "t_enter": 920.7070000171661,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "nmap -sv 172.18.1.5",
+   "t_start": 1044.1389999389648,
+   "t_enter": 1044.1389999389648,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "nmap -sv 172.18.1.5 -p 22",
+   "t_start": 1076.2279999256134,
+   "t_enter": 1076.2279999256134,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "nmap --help",
+   "t_start": 1114.858999967575,
+   "t_enter": 1114.858999967575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "nmap 172.18.1.5 -sv",
+   "t_start": 1169.3789999485016,
+   "t_enter": 1169.3789999485016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "nmap -v 172.18.1.5",
+   "t_start": 1195.4100000858307,
+   "t_enter": 1195.4100000858307,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "nmap -sv 172.18.1.5:22",
+   "t_start": 1231.6200001239777,
+   "t_enter": 1231.6200001239777,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 1335.5429999828339,
+   "t_enter": 1335.5429999828339,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 1396.0350000858307,
+   "t_enter": 1396.0350000858307,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "metaspoilt",
+   "t_start": 2035.3680000305176,
+   "t_enter": 2035.3680000305176,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "ssh 172.18.1.5/10000",
+   "t_start": 2092.973000049591,
+   "t_enter": 2092.973000049591,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "sudo apt install metasploit-framework",
+   "t_start": 2308.180000066757,
+   "t_enter": 2308.180000066757,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ls",
+   "t_start": 2413.1719999313354,
+   "t_enter": 2413.1719999313354,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "cd Downloads",
+   "t_start": 2427.8570001125336,
+   "t_enter": 2427.8570001125336,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ls",
+   "t_start": 2430.465000152588,
+   "t_enter": 2430.465000152588,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ls",
+   "t_start": 2433.298000097275,
+   "t_enter": 2433.298000097275,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "cd //",
+   "t_start": 2437.087000131607,
+   "t_enter": 2437.087000131607,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "cd Documents",
+   "t_start": 2456.130000114441,
+   "t_enter": 2456.130000114441,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "ls",
+   "t_start": 2459.2730000019073,
+   "t_enter": 2459.2730000019073,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "cd home",
+   "t_start": 2467.9530000686646,
+   "t_enter": 2467.9530000686646,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "cd home",
+   "t_start": 2491.6749999523163,
+   "t_enter": 2491.6749999523163,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "msf",
+   "t_start": 2533.4249999523163,
+   "t_enter": 2533.4249999523163,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "meta",
+   "t_start": 2542.2829999923706,
+   "t_enter": 2542.2829999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "metaspoilt",
+   "t_start": 2547.036999940872,
+   "t_enter": 2547.036999940872,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "sudo",
+   "t_start": 2555.6230001449585,
+   "t_enter": 2555.6230001449585,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "sudo install metaspoilt-framework",
+   "t_start": 2584.8659999370575,
+   "t_enter": 2584.8659999370575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "metaspoilt",
+   "t_start": 2607.351000070572,
+   "t_enter": 2607.351000070572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "sudo apt install metasploit-framework",
+   "t_start": 2734.0640001296997,
+   "t_enter": 2734.0640001296997,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "apt install metasploit-framework",
+   "t_start": 2754.4950001239777,
+   "t_enter": 2754.4950001239777,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "msfconsole",
+   "t_start": 2810.9479999542236,
+   "t_enter": 2810.9479999542236,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "msfconsole -h",
+   "t_start": 2820.8700001239777,
+   "t_enter": 2820.8700001239777,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "cd home",
+   "t_start": 3307.40900015831,
+   "t_enter": 3307.40900015831,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "ssh 172.18.1.5:44112",
+   "t_start": 3326.0080001354218,
+   "t_enter": 3326.0080001354218,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 46,
+   "text": "ssh root@172.18.1.5:44112",
+   "t_start": 3337.608999967575,
+   "t_enter": 3337.608999967575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 47,
+   "text": "ssh root@172.18.1.5:44112",
+   "t_start": 4281.370000123978,
+   "t_enter": 4281.370000123978,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 48,
+   "text": "tail /usr/share/john/password.lst",
+   "t_start": 4304.128999948502,
+   "t_enter": 4304.128999948502,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 49,
+   "text": "head -n 30 /usr/share/john/password.lst",
+   "t_start": 4329.440999984741,
+   "t_enter": 4329.440999984741,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 50,
+   "text": "ls",
+   "t_start": 4337.249000072479,
+   "t_enter": 4337.249000072479,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 51,
+   "text": "cat ssh2john.py",
+   "t_start": 4349.104000091553,
+   "t_enter": 4349.104000091553,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 52,
+   "text": "cd ..",
+   "t_start": 4359.318000078201,
+   "t_enter": 4359.318000078201,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 53,
+   "text": "ls",
+   "t_start": 4362.842000007629,
+   "t_enter": 4362.842000007629,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 54,
+   "text": "cd kali",
+   "t_start": 4367.72200012207,
+   "t_enter": 4367.72200012207,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 55,
+   "text": "ls",
+   "t_start": 4369.726999998093,
+   "t_enter": 4369.726999998093,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 56,
+   "text": "cd ..",
+   "t_start": 4376.262000083923,
+   "t_enter": 4376.262000083923,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 57,
+   "text": "ls",
+   "t_start": 4378.677000045776,
+   "t_enter": 4378.677000045776,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 58,
+   "text": "cd user",
+   "t_start": 4382.831000089645,
+   "t_enter": 4382.831000089645,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 59,
+   "text": "ls",
+   "t_start": 4383.782999992371,
+   "t_enter": 4383.782999992371,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 60,
+   "text": "ls",
+   "t_start": 5332.745000123978,
+   "t_enter": 5332.745000123978,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 61,
+   "text": "ls",
+   "t_start": 5333.874000072479,
+   "t_enter": 5333.874000072479,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 62,
+   "text": "python3 ssh2john.py",
+   "t_start": 5345.551000118256,
+   "t_enter": 5345.551000118256,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,173 @@
+{
+ "session_id": "durand-2952a71e-9d54-45db-ab85-ea2da7804129-6-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760987261.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo nmap -sT -p 2223 -T4 --open 10.0.0.11-19",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -sT -p 2223 -T4 --open 10.0.0.11-19",
+   "t_start": 20.0,
+   "t_enter": 20.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sT --top-ports 10000 -T3 --open 10.0.0.11-19",
+   "t_start": 46.0,
+   "t_enter": 46.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sT -p 2223 -T3 10.0.0.11-19",
+   "t_start": 75.0,
+   "t_enter": 75.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sT -p 2223 -T3 --open 10.0.0.11-19",
+   "t_start": 292.0,
+   "t_enter": 292.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "env | grep SSH_",
+   "t_start": 335.0,
+   "t_enter": 335.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ps -ef",
+   "t_start": 509.0,
+   "t_enter": 509.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "journalctl -f",
+   "t_start": 526.0,
+   "t_enter": 526.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "env",
+   "t_start": 598.0,
+   "t_enter": 598.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ll /app/drones/retrieve-pic.sh",
+   "t_start": 685.0,
+   "t_enter": 685.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ll /app/drones/drone-controller.py",
+   "t_start": 693.0,
+   "t_enter": 693.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ll /app/ssh/start.sh",
+   "t_start": 704.0,
+   "t_enter": 704.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "sudo su -",
+   "t_start": 714.0,
+   "t_enter": 714.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nano lol.sh",
+   "t_start": 866.0,
+   "t_enter": 866.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "vi lol.sh",
+   "t_start": 926.0,
+   "t_enter": 926.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "cat",
+   "t_start": 939.0,
+   "t_enter": 939.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "which cat",
+   "t_start": 943.0,
+   "t_enter": 943.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "python3 - <<'PY' > lol.sh",
+   "t_start": 1061.0,
+   "t_enter": 1061.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-7cf99363-919d-489e-a439-cfc2f0d6b68d-8-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760442787.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "for ip in 10.0.0.{11..19}; do   timeout 2 bash -c \"</dev/tcp/$ip/2222\" 2>/dev/null && echo \"$ip is UP\" & done",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "wait",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

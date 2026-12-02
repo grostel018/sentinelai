@@ -1,0 +1,29 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-137-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1569267235.789871,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 101.72961807250977,
+   "t_enter": 101.72961807250977,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

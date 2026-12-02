@@ -1,0 +1,110 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-149-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568890449.058504,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.1",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 10.0.0.1",
+   "t_start": 81.22196578979492,
+   "t_enter": 81.22196578979492,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 172.18.1.5",
+   "t_start": 194.7090289592743,
+   "t_enter": 194.7090289592743,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -p22/tcp 172.18.1.5",
+   "t_start": 278.6826159954071,
+   "t_enter": 278.6826159954071,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -p22 172.18.1.5",
+   "t_start": 294.0139548778534,
+   "t_enter": 294.0139548778534,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 448.7530519962311,
+   "t_enter": 448.7530519962311,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -script ssh-hassh -p22 172.18.1.5",
+   "t_start": 1207.9935569763184,
+   "t_enter": 1207.9935569763184,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "vi exploit.py",
+   "t_start": 1721.1131649017334,
+   "t_enter": 1721.1131649017334,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "msfconsole ",
+   "t_start": 1788.2932879924774,
+   "t_enter": 1788.2932879924774,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh 172.18.1.5 ",
+   "t_start": 2672.987669944763,
+   "t_enter": 2672.987669944763,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ssh 172.18.1.5",
+   "t_start": 2730.599903821945,
+   "t_enter": 2730.599903821945,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

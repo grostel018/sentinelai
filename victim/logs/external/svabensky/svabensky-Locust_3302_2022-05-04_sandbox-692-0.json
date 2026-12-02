@@ -1,0 +1,209 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-692-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651668311.169,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "pwd",
+   "t_start": 3.552000045776367,
+   "t_enter": 3.552000045776367,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "head ssh2john.py",
+   "t_start": 27.15499997138977,
+   "t_enter": 27.15499997138977,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat ssh2john.py",
+   "t_start": 33.753000020980835,
+   "t_enter": 33.753000020980835,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ifconfig -a",
+   "t_start": 149.04700016975403,
+   "t_enter": 149.04700016975403,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sP 192.168.100.0/24",
+   "t_start": 303.6360001564026,
+   "t_enter": 303.6360001564026,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sudo nmap -sn 192.168.4.0/24",
+   "t_start": 632.6570000648499,
+   "t_enter": 632.6570000648499,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -sV 192.168.4.0/24",
+   "t_start": 746.3670001029968,
+   "t_enter": 746.3670001029968,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ip config",
+   "t_start": 805.8560001850128,
+   "t_enter": 805.8560001850128,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap 172.18.1.5",
+   "t_start": 826.5780000686646,
+   "t_enter": 826.5780000686646,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ip addr",
+   "t_start": 869.9900000095367,
+   "t_enter": 869.9900000095367,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap -sV",
+   "t_start": 906.3940000534058,
+   "t_enter": 906.3940000534058,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap -sV",
+   "t_start": 922.8870000839233,
+   "t_enter": 922.8870000839233,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap -sV",
+   "t_start": 922.9140000343323,
+   "t_enter": 922.9140000343323,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 972.3450000286102,
+   "t_enter": 972.3450000286102,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "nmap -sV 172.18.1.5 -p 10000",
+   "t_start": 1062.5659999847412,
+   "t_enter": 1062.5659999847412,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "nmap -sV 172.18.1.5 -p 22",
+   "t_start": 1111.4020001888275,
+   "t_enter": 1111.4020001888275,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ls",
+   "t_start": 1152.7009999752045,
+   "t_enter": 1152.7009999752045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "cat ssh2john.py",
+   "t_start": 1160.1050000190735,
+   "t_enter": 1160.1050000190735,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ls",
+   "t_start": 1190.7980000972748,
+   "t_enter": 1190.7980000972748,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nmap -sV 172.18.1.5 -p 22",
+   "t_start": 1212.1579999923706,
+   "t_enter": 1212.1579999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "nmap -sV 172.18.1.5 -p 10000",
+   "t_start": 1260.0410001277924,
+   "t_enter": 1260.0410001277924,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

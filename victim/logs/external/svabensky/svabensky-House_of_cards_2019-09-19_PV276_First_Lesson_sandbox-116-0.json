@@ -1,0 +1,155 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-116-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568889023.154227,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ping 172.18.1.5",
+   "t_start": 597.4594719409943,
+   "t_enter": 597.4594719409943,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "db_nmap -v -sV 172.18.1.5",
+   "t_start": 762.8801910877228,
+   "t_enter": 762.8801910877228,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "mfconsole",
+   "t_start": 861.2072539329529,
+   "t_enter": 861.2072539329529,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "mfsconsole",
+   "t_start": 913.7096951007843,
+   "t_enter": 913.7096951007843,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "msfconsole",
+   "t_start": 922.5184230804443,
+   "t_enter": 922.5184230804443,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sudo service postgresql start",
+   "t_start": 1092.389986038208,
+   "t_enter": 1092.389986038208,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "sudo service metasploit start",
+   "t_start": 1156.5840010643005,
+   "t_enter": 1156.5840010643005,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "set RHOST 172.18.1.5",
+   "t_start": 1344.5359320640564,
+   "t_enter": 1344.5359320640564,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "set RPORT ~",
+   "t_start": 1367.1181049346924,
+   "t_enter": 1367.1181049346924,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "set RPORT 23",
+   "t_start": 1371.7336158752441,
+   "t_enter": 1371.7336158752441,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "run",
+   "t_start": 1373.0218369960785,
+   "t_enter": 1373.0218369960785,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ssh 172.18.1.5",
+   "t_start": 2529.577394962311,
+   "t_enter": 2529.577394962311,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 2599.4862060546875,
+   "t_enter": 2599.4862060546875,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2653.3120970726013,
+   "t_enter": 2653.3120970726013,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 4183.505466938019,
+   "t_enter": 4183.505466938019,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

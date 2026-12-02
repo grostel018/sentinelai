@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-ff07d36f-86fc-47d1-bbf4-b26b7215ea14-9-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760450078.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "'ec''ho' \"salut\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat 'et''c/p''ass''word'",
+   "t_start": 29.0,
+   "t_enter": 29.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat 'et''c/p''ass''wd'",
+   "t_start": 33.0,
+   "t_enter": 33.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

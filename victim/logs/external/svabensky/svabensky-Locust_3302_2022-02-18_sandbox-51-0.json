@@ -1,0 +1,884 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-18_sandbox-51-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645193777.286,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "vague -help",
+   "t_start": 98.11199998855591,
+   "t_enter": 98.11199998855591,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "vague",
+   "t_start": 149.8289999961853,
+   "t_enter": 149.8289999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "vague",
+   "t_start": 160.49399995803833,
+   "t_enter": 160.49399995803833,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "vague",
+   "t_start": 235.83100008964539,
+   "t_enter": 235.83100008964539,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "netstat -a | grep 10000",
+   "t_start": 302.2039999961853,
+   "t_enter": 302.2039999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "netstat -a",
+   "t_start": 310.960000038147,
+   "t_enter": 310.960000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "netstat -a",
+   "t_start": 336.2630000114441,
+   "t_enter": 336.2630000114441,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "lsof -i :10000 -S",
+   "t_start": 365.960000038147,
+   "t_enter": 365.960000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "netstat -lpn | grep 10000",
+   "t_start": 466.0639998912811,
+   "t_enter": 466.0639998912811,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "sudo netstat -lpn | grep 10000",
+   "t_start": 476.64599990844727,
+   "t_enter": 476.64599990844727,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "man nmap",
+   "t_start": 520.664999961853,
+   "t_enter": 520.664999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 570.0609998703003,
+   "t_enter": 570.0609998703003,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "python",
+   "t_start": 1030.4189999103546,
+   "t_enter": 1030.4189999103546,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "vim script.py",
+   "t_start": 1223.981999874115,
+   "t_enter": 1223.981999874115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "vim script.py 10.1.125.83   172.18.1.5",
+   "t_start": 1340.3109998703003,
+   "t_enter": 1340.3109998703003,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "python",
+   "t_start": 1353.4179999828339,
+   "t_enter": 1353.4179999828339,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "python",
+   "t_start": 1415.614000082016,
+   "t_enter": 1415.614000082016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "vim script.py",
+   "t_start": 1485.6970000267029,
+   "t_enter": 1485.6970000267029,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "python script.py",
+   "t_start": 1494.4159998893738,
+   "t_enter": 1494.4159998893738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "vim script.py",
+   "t_start": 1511.6989998817444,
+   "t_enter": 1511.6989998817444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "python script.py",
+   "t_start": 1514.9140000343323,
+   "t_enter": 1514.9140000343323,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "vim script.py",
+   "t_start": 1529.1280000209808,
+   "t_enter": 1529.1280000209808,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "python script.py",
+   "t_start": 1645.5469999313354,
+   "t_enter": 1645.5469999313354,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "ls",
+   "t_start": 1647.039999961853,
+   "t_enter": 1647.039999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "vim script.pyc",
+   "t_start": 1655.5680000782013,
+   "t_enter": 1655.5680000782013,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "vim script.py",
+   "t_start": 1739.1440000534058,
+   "t_enter": 1739.1440000534058,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "python script.py",
+   "t_start": 1742.8090000152588,
+   "t_enter": 1742.8090000152588,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "vim script.py",
+   "t_start": 1825.0880000591278,
+   "t_enter": 1825.0880000591278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "python script.py",
+   "t_start": 1827.8250000476837,
+   "t_enter": 1827.8250000476837,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "vim script.py",
+   "t_start": 1941.2579998970032,
+   "t_enter": 1941.2579998970032,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "python script.py",
+   "t_start": 1982.425999879837,
+   "t_enter": 1982.425999879837,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "vim script.py",
+   "t_start": 2013.5520000457764,
+   "t_enter": 2013.5520000457764,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "python script.py",
+   "t_start": 2015.8320000171661,
+   "t_enter": 2015.8320000171661,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "vim script.py",
+   "t_start": 2076.265000104904,
+   "t_enter": 2076.265000104904,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "python script.py",
+   "t_start": 2247.572000026703,
+   "t_enter": 2247.572000026703,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "ls",
+   "t_start": 2249.8359999656677,
+   "t_enter": 2249.8359999656677,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "wget https://prdownloads.sourceforge.net/webadmin/webmin-1.890.tar.gz",
+   "t_start": 2390.5439999103546,
+   "t_enter": 2390.5439999103546,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "tar xf webmin-1.890.tar.gz",
+   "t_start": 2420.707000017166,
+   "t_enter": 2420.707000017166,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "cd webmin-1.890",
+   "t_start": 2424.5889999866486,
+   "t_enter": 2424.5889999866486,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "ls",
+   "t_start": 2425.928999900818,
+   "t_enter": 2425.928999900818,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "vim ./setup.sh",
+   "t_start": 2450.7850000858307,
+   "t_enter": 2450.7850000858307,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "cd ..",
+   "t_start": 2476.9530000686646,
+   "t_enter": 2476.9530000686646,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "rm -rf webmin-1.890",
+   "t_start": 2484.055999994278,
+   "t_enter": 2484.055999994278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "ls",
+   "t_start": 2485.0620000362396,
+   "t_enter": 2485.0620000362396,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "rm webmin-1.890.tar.gz",
+   "t_start": 2488.7030000686646,
+   "t_enter": 2488.7030000686646,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 46,
+   "text": "ls",
+   "t_start": 2489.694000005722,
+   "t_enter": 2489.694000005722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 47,
+   "text": "ls",
+   "t_start": 2492.7460000514984,
+   "t_enter": 2492.7460000514984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 48,
+   "text": "nmap 172.18.1.5",
+   "t_start": 2566.0250000953674,
+   "t_enter": 2566.0250000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 49,
+   "text": "vim script.py",
+   "t_start": 2743.2379999160767,
+   "t_enter": 2743.2379999160767,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 50,
+   "text": "python script.py",
+   "t_start": 2751.6640000343323,
+   "t_enter": 2751.6640000343323,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 51,
+   "text": "vim script.py",
+   "t_start": 3103.4500000476837,
+   "t_enter": 3103.4500000476837,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 52,
+   "text": "vim script.py",
+   "t_start": 3108.308000087738,
+   "t_enter": 3108.308000087738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 53,
+   "text": "python script.py https://172.18.1.5:10000 cmd",
+   "t_start": 3146.3629999160767,
+   "t_enter": 3146.3629999160767,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 54,
+   "text": "python script.py http://172.18.1.5:10000 cmd",
+   "t_start": 3170.954999923706,
+   "t_enter": 3170.954999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 55,
+   "text": "ssh 172.18.1.5",
+   "t_start": 3312.065999984741,
+   "t_enter": 3312.065999984741,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 56,
+   "text": "msf",
+   "t_start": 3354.984999895096,
+   "t_enter": 3354.984999895096,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 57,
+   "text": "msfconsole",
+   "t_start": 3809.5650000572205,
+   "t_enter": 3809.5650000572205,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 58,
+   "text": "msfconsole",
+   "t_start": 4227.8259999752045,
+   "t_enter": 4227.8259999752045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 59,
+   "text": "msfconsole",
+   "t_start": 4344.020999908447,
+   "t_enter": 4344.020999908447,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 60,
+   "text": "python",
+   "t_start": 4982.355999946594,
+   "t_enter": 4982.355999946594,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 61,
+   "text": "ls",
+   "t_start": 4985.973000049591,
+   "t_enter": 4985.973000049591,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 62,
+   "text": "cd Documents",
+   "t_start": 4988.503999948502,
+   "t_enter": 4988.503999948502,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 63,
+   "text": "ls",
+   "t_start": 4989.855999946594,
+   "t_enter": 4989.855999946594,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 64,
+   "text": "python script.py",
+   "t_start": 4996.772000074387,
+   "t_enter": 4996.772000074387,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 65,
+   "text": "python script.py",
+   "t_start": 5097.4690001010895,
+   "t_enter": 5097.4690001010895,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 66,
+   "text": "python",
+   "t_start": 5948.933000087738,
+   "t_enter": 5948.933000087738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 67,
+   "text": "ls",
+   "t_start": 5951.164000034332,
+   "t_enter": 5951.164000034332,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 68,
+   "text": "python ssh2john.py",
+   "t_start": 5961.443000078201,
+   "t_enter": 5961.443000078201,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 69,
+   "text": "vim script.py",
+   "t_start": 6063.721999883652,
+   "t_enter": 6063.721999883652,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 70,
+   "text": "python ssh2john.py key",
+   "t_start": 6075.424999952316,
+   "t_enter": 6075.424999952316,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 71,
+   "text": "python ssh2john.py",
+   "t_start": 6090.12700009346,
+   "t_enter": 6090.12700009346,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 72,
+   "text": "vim ssh2john.py",
+   "t_start": 6112.065999984741,
+   "t_enter": 6112.065999984741,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 73,
+   "text": "python ssh2john.py ./key",
+   "t_start": 6131.9400000572205,
+   "t_enter": 6131.9400000572205,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 74,
+   "text": "python ssh2john.py",
+   "t_start": 6152.539000034332,
+   "t_enter": 6152.539000034332,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 75,
+   "text": "ls",
+   "t_start": 6157.601999998093,
+   "t_enter": 6157.601999998093,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 76,
+   "text": "python ssh2john.py key",
+   "t_start": 6166.269000053406,
+   "t_enter": 6166.269000053406,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 77,
+   "text": "john",
+   "t_start": 6194.885999917984,
+   "t_enter": 6194.885999917984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 78,
+   "text": "ls",
+   "t_start": 6198.671000003815,
+   "t_enter": 6198.671000003815,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 79,
+   "text": "john -wordlist /usr/share/wordlists key",
+   "t_start": 6341.75,
+   "t_enter": 6341.75,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 80,
+   "text": "john -wordlist /usr/share/wordlists.txt key",
+   "t_start": 6353.173000097275,
+   "t_enter": 6353.173000097275,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 81,
+   "text": "john -wordlist /usr/share/wordlists/rockyou.txt  key",
+   "t_start": 6367.332000017166,
+   "t_enter": 6367.332000017166,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 82,
+   "text": "python ssh2john.py ./key",
+   "t_start": 6403.888000011444,
+   "t_enter": 6403.888000011444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 83,
+   "text": "ls",
+   "t_start": 6419.424999952316,
+   "t_enter": 6419.424999952316,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 84,
+   "text": "vim ssh2john.py",
+   "t_start": 6470.785000085831,
+   "t_enter": 6470.785000085831,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 85,
+   "text": "john -wordlist /usr/share/wordlists/rockyou.txt  key_data",
+   "t_start": 6480.6050000190735,
+   "t_enter": 6480.6050000190735,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 86,
+   "text": "john --format=SSH -wordlist /usr/share/wordlists/rockyou.txt  key_data",
+   "t_start": 6508.142999887466,
+   "t_enter": 6508.142999887466,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 87,
+   "text": "john  -wordlist=/usr/share/wordlists/rockyou.txt  key_data",
+   "t_start": 6589.003999948502,
+   "t_enter": 6589.003999948502,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 88,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 6849.940999984741,
+   "t_enter": 6849.940999984741,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 89,
+   "text": "ssh -i key eve@10.1.17.4",
+   "t_start": 6898.981999874115,
+   "t_enter": 6898.981999874115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 90,
+   "text": "chmod 600 key",
+   "t_start": 6939.371000051498,
+   "t_enter": 6939.371000051498,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 91,
+   "text": "ls",
+   "t_start": 6960.326999902725,
+   "t_enter": 6960.326999902725,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 92,
+   "text": "cd top-secret/",
+   "t_start": 6965.4400000572205,
+   "t_enter": 6965.4400000572205,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 93,
+   "text": "ls",
+   "t_start": 6966.493999958038,
+   "t_enter": 6966.493999958038,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 94,
+   "text": "vim flag.txt",
+   "t_start": 6970.118999958038,
+   "t_enter": 6970.118999958038,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 95,
+   "text": "cat flag.txt",
+   "t_start": 6972.734999895096,
+   "t_enter": 6972.734999895096,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 96,
+   "text": "ssh -i key eve@10.1.17.4",
+   "t_start": 8175.99799990654,
+   "t_enter": 8175.99799990654,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

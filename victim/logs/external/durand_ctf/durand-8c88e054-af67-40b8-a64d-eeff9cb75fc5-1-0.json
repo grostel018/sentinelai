@@ -1,0 +1,47 @@
+{
+ "session_id": "durand-8c88e054-af67-40b8-a64d-eeff9cb75fc5-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760889655.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "# Scanner les hôtes pour trouver celle avec des ports différents",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "for i in 11 12 13 14 15 16 17 18 19; do    echo \"Host 10.0.0.$i:\";    nmap -p- --min-rate 5000 10.0.0.$i 2>&1 | grep -E 'open' | wc -l;  done",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "# La clé bastion est dans /tmp/bastion-key",
+   "t_start": 20.0,
+   "t_enter": 20.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh -i /tmp/bastion-key -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 ot-user@10.0.0.15 'whoami'",
+   "t_start": 20.0,
+   "t_enter": 20.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

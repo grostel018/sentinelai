@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-59979c64-57a2-4809-8193-2350ddef81eb-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760911016.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "# Test très court, affiche hostname, id, et sudo -l",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sshpass -p 'p@ssword' ssh -o StrictHostKeyChecking=no -o ConnectTimeout=6 -p 2222 ot-user@10.0.0.15 'printf \"HOST: $(hostname)\\nID: $(id)\\n\"; sudo -l'",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "apt install sshpass",
+   "t_start": 13.0,
+   "t_enter": 13.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

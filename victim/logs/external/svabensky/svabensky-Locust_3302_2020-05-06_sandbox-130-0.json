@@ -1,0 +1,101 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-05-06_sandbox-130-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1588775188.37834,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo nmap -sP -n 172.18.1.0",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo nmap -sP -n 172.18.1.0/24",
+   "t_start": 122.17337894439697,
+   "t_enter": 122.17337894439697,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "sudo nmap -sP -n -F 172.18.1.0/24",
+   "t_start": 235.4576849937439,
+   "t_enter": 235.4576849937439,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sudo nmap -sP -n 172.18.1.5",
+   "t_start": 267.55511498451233,
+   "t_enter": 267.55511498451233,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -p0-65535 172.18.1.0/24",
+   "t_start": 382.7449450492859,
+   "t_enter": 382.7449450492859,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -F 172.18.1.5",
+   "t_start": 491.60774993896484,
+   "t_enter": 491.60774993896484,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 993.9320330619812,
+   "t_enter": 993.9320330619812,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "python CVE_2019_15107.py https://10.10.20.166:10000 ls",
+   "t_start": 1730.8034908771515,
+   "t_enter": 1730.8034908771515,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "python CVE_2019_15107.py https://10.10.20.166:10000",
+   "t_start": 1775.6966860294342,
+   "t_enter": 1775.6966860294342,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "curl -L https://10.10.20.166:10000/password_change.cgi",
+   "t_start": 2346.907965898514,
+   "t_enter": 2346.907965898514,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

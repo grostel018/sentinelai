@@ -1,0 +1,92 @@
+{
+ "session_id": "cowrie-5e3ce4101a24-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1751062405.50846,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "/ip cloud print",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ifconfig",
+   "t_start": 2.0542678833007812,
+   "t_enter": 2.0542678833007812,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "uname -a",
+   "t_start": 4.1714630126953125,
+   "t_enter": 4.1714630126953125,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat /proc/cpuinfo",
+   "t_start": 6.168949842453003,
+   "t_enter": 6.168949842453003,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ps | grep '[Mm]iner'",
+   "t_start": 8.154727935791016,
+   "t_enter": 8.154727935791016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ps -ef | grep '[Mm]iner'",
+   "t_start": 10.189702033996582,
+   "t_enter": 10.189702033996582,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -la ~/.local/share/TelegramDesktop/tdata /home/*/.local/share/TelegramDesktop/tdata /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* /var/log/smsd.log /etc/smsd.conf* /usr/bin/qmuxd /var/qmux_connect_socket /etc/config/simman /dev/modem* /var/config/sms/*",
+   "t_start": 12.72532606124878,
+   "t_enter": 12.72532606124878,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "locate D877F783D5D3EF8Cs",
+   "t_start": 14.692080020904541,
+   "t_enter": 14.692080020904541,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "echo Hi | cat -n",
+   "t_start": 16.88953685760498,
+   "t_enter": 16.88953685760498,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}

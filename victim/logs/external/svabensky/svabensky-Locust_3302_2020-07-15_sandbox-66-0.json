@@ -1,0 +1,74 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-07-15_sandbox-66-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1594798160.211029,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ifconfig",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmao",
+   "t_start": 73.63614201545715,
+   "t_enter": 73.63614201545715,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap",
+   "t_start": 76.2306900024414,
+   "t_enter": 76.2306900024414,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap",
+   "t_start": 193.34271001815796,
+   "t_enter": 193.34271001815796,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ifconfig",
+   "t_start": 265.4917449951172,
+   "t_enter": 265.4917449951172,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -h",
+   "t_start": 777.4054489135742,
+   "t_enter": 777.4054489135742,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "curl",
+   "t_start": 1285.8816058635712,
+   "t_enter": 1285.8816058635712,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,173 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-95-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568889247.411279,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ping 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 52.124855041503906,
+   "t_enter": 52.124855041503906,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -p 22 172.18.1.5",
+   "t_start": 382.8549680709839,
+   "t_enter": 382.8549680709839,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh 172.18.1.5",
+   "t_start": 416.53793597221375,
+   "t_enter": 416.53793597221375,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV",
+   "t_start": 779.166533946991,
+   "t_enter": 779.166533946991,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh 172.18.1.5",
+   "t_start": 787.2908980846405,
+   "t_enter": 787.2908980846405,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 833.1937739849091,
+   "t_enter": 833.1937739849091,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "host 172.18.15.1",
+   "t_start": 1228.350086927414,
+   "t_enter": 1228.350086927414,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "host 172.18.5.1",
+   "t_start": 1232.4237639904022,
+   "t_enter": 1232.4237639904022,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "host 172.18.1.5",
+   "t_start": 1263.4584441184998,
+   "t_enter": 1263.4584441184998,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap --script ssh-hassh -p 22 172.18.1.5",
+   "t_start": 1986.5042130947113,
+   "t_enter": 1986.5042130947113,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "msf > loadpath",
+   "t_start": 2809.533170938492,
+   "t_enter": 2809.533170938492,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "msf > search name:libssh_auth_bypass",
+   "t_start": 2977.162696123123,
+   "t_enter": 2977.162696123123,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "msf > search name:libssh_auth_bypass",
+   "t_start": 2982.0433490276337,
+   "t_enter": 2982.0433490276337,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "msf",
+   "t_start": 2984.1338109970093,
+   "t_enter": 2984.1338109970093,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ls",
+   "t_start": 3002.440814971924,
+   "t_enter": 3002.440814971924,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "msf",
+   "t_start": 3021.8327779769897,
+   "t_enter": 3021.8327779769897,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "msfconsole ",
+   "t_start": 3062.1248409748077,
+   "t_enter": 3062.1248409748077,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

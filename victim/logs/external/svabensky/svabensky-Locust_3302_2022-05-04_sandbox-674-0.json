@@ -1,0 +1,578 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-674-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651659280.177,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ipconfig",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -sP 172.18.1.5",
+   "t_start": 57.11899995803833,
+   "t_enter": 57.11899995803833,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sTU -O 172.18.1.5",
+   "t_start": 156.23300004005432,
+   "t_enter": 156.23300004005432,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sudo nmap -sTU -O 172.18.1.5",
+   "t_start": 229.76399993896484,
+   "t_enter": 229.76399993896484,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sudo lsof -i -P -n | grep \"LISTEN\"",
+   "t_start": 252.19000005722046,
+   "t_enter": 252.19000005722046,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "sudo nmap -sTU -O 172.18.1.5",
+   "t_start": 351.646999835968,
+   "t_enter": 351.646999835968,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sudo nmap -sTU -O 172.18.1.5",
+   "t_start": 363.3439998626709,
+   "t_enter": 363.3439998626709,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap --help",
+   "t_start": 479.4539999961853,
+   "t_enter": 479.4539999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -v -sn 172.18.1.5",
+   "t_start": 496.4670000076294,
+   "t_enter": 496.4670000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap -sL 172.18.1.5",
+   "t_start": 560.7460000514984,
+   "t_enter": 560.7460000514984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap 172.18.1.5",
+   "t_start": 594.7159998416901,
+   "t_enter": 594.7159998416901,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "sudo nmap 172.18.1.5",
+   "t_start": 605.875,
+   "t_enter": 605.875,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "sudo nmap 172.18.1.5",
+   "t_start": 618.1419999599457,
+   "t_enter": 618.1419999599457,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap -p 80 172.18.1.5",
+   "t_start": 675.5789999961853,
+   "t_enter": 675.5789999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "nmap -F 172.18.1.5",
+   "t_start": 710.7149999141693,
+   "t_enter": 710.7149999141693,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "nmap -sT 172.18.1.5",
+   "t_start": 725.8409998416901,
+   "t_enter": 725.8409998416901,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "sudo nmap -sTU -O 172.18.1.5",
+   "t_start": 762.4630000591278,
+   "t_enter": 762.4630000591278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "nmap -sV -p 80 172.18.1.5",
+   "t_start": 787.675999879837,
+   "t_enter": 787.675999879837,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 797.1269998550415,
+   "t_enter": 797.1269998550415,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ll",
+   "t_start": 995.1010000705719,
+   "t_enter": 995.1010000705719,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "cd Documents",
+   "t_start": 1003.6610000133514,
+   "t_enter": 1003.6610000133514,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ll",
+   "t_start": 1005.9409999847412,
+   "t_enter": 1005.9409999847412,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "touch CVE-2019-15107.sh",
+   "t_start": 1073.8139998912811,
+   "t_enter": 1073.8139998912811,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "chmod +x CVE-2019-15107.sh",
+   "t_start": 1080.7590000629425,
+   "t_enter": 1080.7590000629425,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "vim CVE-2019-15107.sh",
+   "t_start": 1184.085000038147,
+   "t_enter": 1184.085000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "cat CVE-2019-15107.sh",
+   "t_start": 1189.9719998836517,
+   "t_enter": 1189.9719998836517,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "vim",
+   "t_start": 1197.1729998588562,
+   "t_enter": 1197.1729998588562,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "vim CVE-2019-15107.sh",
+   "t_start": 1211.016000032425,
+   "t_enter": 1211.016000032425,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ls",
+   "t_start": 1214.5520000457764,
+   "t_enter": 1214.5520000457764,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "sh CVE-2019-15107.sh https:172.18.1.5:10000",
+   "t_start": 1264.9319999217987,
+   "t_enter": 1264.9319999217987,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "sh CVE-2019-15107.sh http:172.18.1.5:10000",
+   "t_start": 1288.305999994278,
+   "t_enter": 1288.305999994278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 1335.5929999351501,
+   "t_enter": 1335.5929999351501,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "searchsploit webmin",
+   "t_start": 1586.7579998970032,
+   "t_enter": 1586.7579998970032,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "ls",
+   "t_start": 1719.848000049591,
+   "t_enter": 1719.848000049591,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "touch exploit",
+   "t_start": 1732.244999885559,
+   "t_enter": 1732.244999885559,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "vim exploit",
+   "t_start": 1746.3259999752045,
+   "t_enter": 1746.3259999752045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "cat exploit",
+   "t_start": 1751.7699999809265,
+   "t_enter": 1751.7699999809265,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "vim exploit",
+   "t_start": 1769.4649999141693,
+   "t_enter": 1769.4649999141693,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "vim exploit",
+   "t_start": 1837.6510000228882,
+   "t_enter": 1837.6510000228882,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "msfconsole",
+   "t_start": 2148.8420000076294,
+   "t_enter": 2148.8420000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "msfconsole",
+   "t_start": 2149.063999891281,
+   "t_enter": 2149.063999891281,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "touch exploit.py",
+   "t_start": 2156.529000043869,
+   "t_enter": 2156.529000043869,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "vim exploit.py",
+   "t_start": 2180.15700006485,
+   "t_enter": 2180.15700006485,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "vim exploit.py",
+   "t_start": 2242.74799990654,
+   "t_enter": 2242.74799990654,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "python exploit.py https://172.18.1.5:10000 cmd",
+   "t_start": 2295.9489998817444,
+   "t_enter": 2295.9489998817444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "python3 exploit.py https://172.18.1.5:10000 cmd",
+   "t_start": 2349.21799993515,
+   "t_enter": 2349.21799993515,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 46,
+   "text": "python exploit.py https://172.18.1.5:10000 cmd",
+   "t_start": 2357.7409999370575,
+   "t_enter": 2357.7409999370575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 47,
+   "text": "mv ~/Downloads/47230.rb .",
+   "t_start": 2464.4960000514984,
+   "t_enter": 2464.4960000514984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 48,
+   "text": "ll",
+   "t_start": 2467.1349999904633,
+   "t_enter": 2467.1349999904633,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 49,
+   "text": "ruby 47230.rb",
+   "t_start": 2496.9830000400543,
+   "t_enter": 2496.9830000400543,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 50,
+   "text": "ruby 47230.rb 172.18.1.5",
+   "t_start": 2512.016000032425,
+   "t_enter": 2512.016000032425,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 51,
+   "text": "msfconsole",
+   "t_start": 4080.2809998989105,
+   "t_enter": 4080.2809998989105,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 52,
+   "text": "msfconsole",
+   "t_start": 4104.3659999370575,
+   "t_enter": 4104.3659999370575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 53,
+   "text": "ls",
+   "t_start": 4158.237999916077,
+   "t_enter": 4158.237999916077,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 54,
+   "text": "touch eve_rsa",
+   "t_start": 4163.767999887466,
+   "t_enter": 4163.767999887466,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 55,
+   "text": "vim eve_rsa",
+   "t_start": 4170.695999860764,
+   "t_enter": 4170.695999860764,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 56,
+   "text": "vim eve_rsa",
+   "t_start": 4205.539999961853,
+   "t_enter": 4205.539999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 57,
+   "text": "python3 /home/kali/ssh2john.py eve_rsa > hash",
+   "t_start": 4356.217000007629,
+   "t_enter": 4356.217000007629,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 58,
+   "text": "ls",
+   "t_start": 4358.9800000190735,
+   "t_enter": 4358.9800000190735,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 59,
+   "text": "cat hash",
+   "t_start": 4362.358000040054,
+   "t_enter": 4362.358000040054,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 60,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 4387.4509999752045,
+   "t_enter": 4387.4509999752045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 61,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 4490.113999843597,
+   "t_enter": 4490.113999843597,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 62,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 4529.8369998931885,
+   "t_enter": 4529.8369998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

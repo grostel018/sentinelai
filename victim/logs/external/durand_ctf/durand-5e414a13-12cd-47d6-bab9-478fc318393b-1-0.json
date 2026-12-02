@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-5e414a13-12cd-47d6-bab9-478fc318393b-1-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760526651.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "id",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "hostname",
+   "t_start": 14.0,
+   "t_enter": 14.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "for i in {11..19}; do   echo \"--- Vérification de 10.0.0.$i ---\";   nc -w 2 10.0.0.$i 2222;   echo \"-----------------------------------\"; done",
+   "t_start": 116.0,
+   "t_enter": 116.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

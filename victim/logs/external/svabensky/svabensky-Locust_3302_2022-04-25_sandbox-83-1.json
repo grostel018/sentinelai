@@ -1,0 +1,101 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-25_sandbox-83-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1650887975.858,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "pwd",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la",
+   "t_start": 1.9839999675750732,
+   "t_enter": 1.9839999675750732,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "python3 ssh2john.py id_rsa > hash",
+   "t_start": 26.359999895095825,
+   "t_enter": 26.359999895095825,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 42.78499984741211,
+   "t_enter": 42.78499984741211,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh 10.1.17.4",
+   "t_start": 82.84599995613098,
+   "t_enter": 82.84599995613098,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 103.03200006484985,
+   "t_enter": 103.03200006484985,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh -i id_rsa eve@10.1.17.4",
+   "t_start": 179.55200004577637,
+   "t_enter": 179.55200004577637,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "chmod 0600 id_rsa",
+   "t_start": 188.25999999046326,
+   "t_enter": 188.25999999046326,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ssh -i id_rsa eve@10.1.17.4",
+   "t_start": 191.22899985313416,
+   "t_enter": 191.22899985313416,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cat top-secret/flag.txt",
+   "t_start": 205.45300006866455,
+   "t_enter": 205.45300006866455,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

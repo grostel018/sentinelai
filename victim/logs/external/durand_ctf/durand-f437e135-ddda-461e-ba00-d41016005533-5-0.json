@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-f437e135-ddda-461e-ba00-d41016005533-5-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760787189.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh cowrie@10.0.0.17 -p 2222",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh cowrie@10.0.0.16 -p 2222",
+   "t_start": 270.0,
+   "t_enter": 270.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh ot-user@10.0.0.16 -p 2222",
+   "t_start": 290.0,
+   "t_enter": 290.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

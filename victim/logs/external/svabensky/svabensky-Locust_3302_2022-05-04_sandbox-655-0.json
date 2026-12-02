@@ -1,0 +1,290 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-655-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651646558.936,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 10.610999822616577,
+   "t_enter": 10.610999822616577,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 91.617999792099,
+   "t_enter": 91.617999792099,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -p 0-65535 172.18.1.5",
+   "t_start": 129.9689998626709,
+   "t_enter": 129.9689998626709,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -p 0-65535 172.18.1.5",
+   "t_start": 293.9269998073578,
+   "t_enter": 293.9269998073578,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -p 0-65535 172.18.1.5",
+   "t_start": 310.3239998817444,
+   "t_enter": 310.3239998817444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nslookup 172.18.1.",
+   "t_start": 330.9099998474121,
+   "t_enter": 330.9099998474121,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nslookup 172.18.1.5",
+   "t_start": 334.84699988365173,
+   "t_enter": 334.84699988365173,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -p 0-65535 172.18.1.5",
+   "t_start": 354.17199993133545,
+   "t_enter": 354.17199993133545,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "curl http://172.18.1.5:10000",
+   "t_start": 423.82099986076355,
+   "t_enter": 423.82099986076355,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "curl http://172.18.1.5:10000 | less",
+   "t_start": 1017.1589999198914,
+   "t_enter": 1017.1589999198914,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 1062.5639998912811,
+   "t_enter": 1062.5639998912811,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "msf",
+   "t_start": 1290.5609998703003,
+   "t_enter": 1290.5609998703003,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "nmap -p 0-65535 172.18.1.5",
+   "t_start": 2342.1569998264313,
+   "t_enter": 2342.1569998264313,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "nmap -p 0-65535 172.18.1.5",
+   "t_start": 2399.7199997901917,
+   "t_enter": 2399.7199997901917,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "vi x",
+   "t_start": 2476.274999856949,
+   "t_enter": 2476.274999856949,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ls /usr/share",
+   "t_start": 2516.414999961853,
+   "t_enter": 2516.414999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ls /usr/share",
+   "t_start": 2523.0979998111725,
+   "t_enter": 2523.0979998111725,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "cd /usr/share/wordllists",
+   "t_start": 2530.723999977112,
+   "t_enter": 2530.723999977112,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "cd /usr/share/wordlists",
+   "t_start": 2535.036999940872,
+   "t_enter": 2535.036999940872,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ls",
+   "t_start": 2536.5969998836517,
+   "t_enter": 2536.5969998836517,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "find / -type f -name *ssh2john*",
+   "t_start": 2572.9989998340607,
+   "t_enter": 2572.9989998340607,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "cd",
+   "t_start": 2574.8650000095367,
+   "t_enter": 2574.8650000095367,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "ls",
+   "t_start": 2575.6699998378754,
+   "t_enter": 2575.6699998378754,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "ssh2john.py x",
+   "t_start": 2585.4299998283386,
+   "t_enter": 2585.4299998283386,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "./ssh2john.py x",
+   "t_start": 2591.915999889374,
+   "t_enter": 2591.915999889374,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "./ssh2john.py x | tee hash",
+   "t_start": 2598.3909997940063,
+   "t_enter": 2598.3909997940063,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "john --worldlist=/usr/share/wordlists/rockyou.txt",
+   "t_start": 2615.0739998817444,
+   "t_enter": 2615.0739998817444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "john --worldlist=/usr/share/wordlists/rockyou.txt has",
+   "t_start": 2618.632999897003,
+   "t_enter": 2618.632999897003,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "john --worldlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 2622.260999917984,
+   "t_enter": 2622.260999917984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 2634.1319999694824,
+   "t_enter": 2634.1319999694824,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,236 @@
+{
+ "session_id": "svabensky-Junior_hacker_adaptive_2020-12-04_sandbox-71-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1607075646.682,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh admin@10.1.26.9",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la",
+   "t_start": 10.065999984741211,
+   "t_enter": 10.065999984741211,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -la personal/",
+   "t_start": 20.276000022888184,
+   "t_enter": 20.276000022888184,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "pwd",
+   "t_start": 132.49100017547607,
+   "t_enter": 132.49100017547607,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "scp admin@10.1.26.9/home/admin/.invoices2019.zip /.",
+   "t_start": 217.03400015830994,
+   "t_enter": 217.03400015830994,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cat TAX1579659.txt",
+   "t_start": 1500.8029999732971,
+   "t_enter": 1500.8029999732971,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cat TAX15796249.txt",
+   "t_start": 1500.8029999732971,
+   "t_enter": 1500.8029999732971,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat TAX15796252.txt",
+   "t_start": 1500.8040001392365,
+   "t_enter": 1500.8040001392365,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cat TAX15796259.txt",
+   "t_start": 1500.8040001392365,
+   "t_enter": 1500.8040001392365,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "fcrackzip -b -V -u .invoices2019.zip",
+   "t_start": 1500.8040001392365,
+   "t_enter": 1500.8040001392365,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "fcrackzip -b -V --method .invoices2019.zip",
+   "t_start": 1500.8040001392365,
+   "t_enter": 1500.8040001392365,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "fcrackzip -b -u .invoices2019.zip",
+   "t_start": 1500.8050000667572,
+   "t_enter": 1500.8050000667572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "cd ..",
+   "t_start": 1500.8050000667572,
+   "t_enter": 1500.8050000667572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "fcrackzip -V -b .invoices2019.zip",
+   "t_start": 1500.8050000667572,
+   "t_enter": 1500.8050000667572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "fcrackzip -b -V -u .invoices2019.zip",
+   "t_start": 1500.8050000667572,
+   "t_enter": 1500.8050000667572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "fcrackzip -b -u .invoices2019.zip",
+   "t_start": 1500.8050000667572,
+   "t_enter": 1500.8050000667572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ls -la",
+   "t_start": 1689.6170001029968,
+   "t_enter": 1689.6170001029968,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "fcrackzip -b -v unzip .invoices2019.zip",
+   "t_start": 1951.3610000610352,
+   "t_enter": 1951.3610000610352,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "fcrack -b -v unzip .invoices2019.zip",
+   "t_start": 1951.3610000610352,
+   "t_enter": 1951.3610000610352,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ls",
+   "t_start": 1951.361999988556,
+   "t_enter": 1951.361999988556,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "fcrackzip -D hacking/wordlist.txt .invoices2019.zip",
+   "t_start": 1967.1930000782013,
+   "t_enter": 1967.1930000782013,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "fcrackzip -D -p  hacking/wordlist.txt .invoices2019.zip",
+   "t_start": 1996.172000169754,
+   "t_enter": 1996.172000169754,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "unzip .invoices2019.zip",
+   "t_start": 2077.6260001659393,
+   "t_enter": 2077.6260001659393,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "cd invoices2019/",
+   "t_start": 2093.7080001831055,
+   "t_enter": 2093.7080001831055,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "cat TAX15796249.txt",
+   "t_start": 2100.739000082016,
+   "t_enter": 2100.739000082016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,74 @@
+{
+ "session_id": "durand-5e414a13-12cd-47d6-bab9-478fc318393b-14-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760528694.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -p- --min-rate=1000 10.0.0.0/24",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -p 22,2222 -sV -Pn 10.0.0.0/24",
+   "t_start": 160.0,
+   "t_enter": 160.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "# hostkeys 2222 pour 10.0.0.11..19",
+   "t_start": 406.0,
+   "t_enter": 406.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "for ip in {11..19}; do   echo \"=== 10.0.0.$ip:2222 ===\";   ssh-keyscan -p 2222 10.0.0.$ip 2>/dev/null | ssh-keygen -lf - || echo \"no key\"; done",
+   "t_start": 406.0,
+   "t_enter": 406.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "# hostkey pour 10.0.0.14:22 également",
+   "t_start": 433.0,
+   "t_enter": 433.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "echo \"=== 10.0.0.14:22 ===\"",
+   "t_start": 433.0,
+   "t_enter": 433.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ssh-keyscan -p 22 10.0.0.14 2>/dev/null | ssh-keygen -lf - || echo \"no key\"",
+   "t_start": 433.0,
+   "t_enter": 433.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

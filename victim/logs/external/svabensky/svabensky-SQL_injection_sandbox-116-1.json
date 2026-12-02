@@ -1,0 +1,56 @@
+{
+ "session_id": "svabensky-SQL_injection_sandbox-116-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1610625314.711,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sqlmap -u server/login.php --form --dump",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sqlmap -u server/login.php --form --dump",
+   "t_start": 278.87000012397766,
+   "t_enter": 278.87000012397766,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls -a",
+   "t_start": 311.90499997138977,
+   "t_enter": 311.90499997138977,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "rm -rf .sqlmap",
+   "t_start": 336.9720001220703,
+   "t_enter": 336.9720001220703,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sqlmap -u server/login.php --form --dump",
+   "t_start": 345.364000082016,
+   "t_enter": 345.364000082016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

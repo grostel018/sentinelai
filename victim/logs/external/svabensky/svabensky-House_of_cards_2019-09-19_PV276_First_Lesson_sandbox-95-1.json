@@ -1,0 +1,65 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-95-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568996706.116245,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh 127.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ssh alice@127.18.1.5",
+   "t_start": 12.471999883651733,
+   "t_enter": 12.471999883651733,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "history",
+   "t_start": 184.1150300502777,
+   "t_enter": 184.1150300502777,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 196.928955078125,
+   "t_enter": 196.928955078125,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "mfsconsole",
+   "t_start": 235.5917088985443,
+   "t_enter": 235.5917088985443,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 405.1379120349884,
+   "t_enter": 405.1379120349884,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

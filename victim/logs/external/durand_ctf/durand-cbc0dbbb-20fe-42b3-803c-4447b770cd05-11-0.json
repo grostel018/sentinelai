@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-cbc0dbbb-20fe-42b3-803c-4447b770cd05-11-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760550001.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "( echo \"===WHO===\"; whoami; id; groups; echo; echo \"===SUDO-L===\"; sudo -l 2>/dev/null || echo \"no-sudo-or-no-permission\"; echo; echo \"===HOMES LIST===\"; ls -la /home; echo; echo \"===HOME .ssh===\"; for u in ghost ot-user ot-admin zephyr zephyr-adm skywalker ubuntu; do echo ---- $u ----; ls -la /home/$u/.ssh 2>/dev/null || echo \"[no .ssh or no-perm]\"; done; echo; echo \"===CAT README IN HOMES (if exists)===\"; for f in /home/*/README /home/*/README.* 2>/dev/null; do echo ---- $f ----; test -f \\\"$f\\\" && sed -n '1,200p' \\\"$f\\\" || true; done; echo; \\",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "echo \"===SUID BINARIES (top 100)===\"; find / -perm -4000 -type f -xdev -print 2>/dev/null | head -n 100; echo; echo \"===CRON & SYSTEMD TIMERS===\"; ls -la /etc/cron* 2>/dev/null || true; for u in ghost ot-user ot-admin zephyr zephyr-adm skywalker ubuntu; do echo '--- crontab for' $u; crontab -u $u -l 2>/dev/null || true; done; systemctl list-timers --all --no-legend 2>/dev/null || true; echo; echo \"===APP DIR (first 200 lines each small file)===\"; ls -la /app 2>/dev/null || echo '/app not present'; for f in /app/* 2>/dev/null; do echo ---- $f ----; test -f \\\"$f\\\" -a -s \\\"$f\\\" && sed -n '1,200p' \\\"$f\\\" || echo '[not-file-or-empty]'; done; echo; \\",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "echo \"===SEARCH LIKELY CREDENTIALS (grep shallow)===\"; grep -R --no-messages -iE 'pass(word)?|token|secret|key|pwd|credential' /home /etc /app 2>/dev/null | head -n 200; echo; echo \"===WORLD WRITABLE (important dirs)===\"; find / -xdev -type d -perm -002 -print 2>/dev/null | head -n 200; echo; echo \"===RECENT FILES IN /tmp & /var/tmp===\"; ls -la /tmp /var/tmp 2>/dev/null | head -n 200; echo; echo \"===BASH HISTORIES (if readable)===\"; for u in ghost ot-user ot-admin zephyr zephyr-adm skywalker ubuntu; do echo ---- /home/$u/.bash_history ----; sed -n '1,200p' /home/$u/.bash_history 2>/dev/null || echo '[no-file-or-no-perm]'; done; echo; ) 2>/dev/null",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

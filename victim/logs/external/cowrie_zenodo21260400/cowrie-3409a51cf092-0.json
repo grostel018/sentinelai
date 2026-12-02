@@ -1,0 +1,101 @@
+{
+ "session_id": "cowrie-3409a51cf092-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1751026808.157338,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cd ..",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls",
+   "t_start": 0.5799641609191895,
+   "t_enter": 0.5799641609191895,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cd ubuntu/",
+   "t_start": 3.782440185546875,
+   "t_enter": 3.782440185546875,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ls",
+   "t_start": 4.409240007400513,
+   "t_enter": 4.409240007400513,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "cd ..",
+   "t_start": 5.66693115234375,
+   "t_enter": 5.66693115234375,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd ..",
+   "t_start": 6.950995206832886,
+   "t_enter": 6.950995206832886,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls",
+   "t_start": 7.807164192199707,
+   "t_enter": 7.807164192199707,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cd etc/",
+   "t_start": 10.68167519569397,
+   "t_enter": 10.68167519569397,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cat group",
+   "t_start": 15.945142030715942,
+   "t_enter": 15.945142030715942,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "exit",
+   "t_start": 20.6209499835968,
+   "t_enter": 20.6209499835968,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}

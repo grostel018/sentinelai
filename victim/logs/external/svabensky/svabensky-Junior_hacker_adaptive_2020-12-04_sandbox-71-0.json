@@ -1,0 +1,227 @@
+{
+ "session_id": "svabensky-Junior_hacker_adaptive_2020-12-04_sandbox-71-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1607072438.767,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "pwd",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ls =la",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd Documents/",
+   "t_start": 33.79900002479553,
+   "t_enter": 33.79900002479553,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -la",
+   "t_start": 36.473000049591064,
+   "t_enter": 36.473000049591064,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd ..",
+   "t_start": 41.842000007629395,
+   "t_enter": 41.842000007629395,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -la Desktop/",
+   "t_start": 48.35899996757507,
+   "t_enter": 48.35899996757507,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls -la Downloads/",
+   "t_start": 56.187999963760376,
+   "t_enter": 56.187999963760376,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "ls -la Music/",
+   "t_start": 62.89300012588501,
+   "t_enter": 62.89300012588501,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ls -la Pictures/",
+   "t_start": 70.36300015449524,
+   "t_enter": 70.36300015449524,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls -la Public/",
+   "t_start": 79.4210000038147,
+   "t_enter": 79.4210000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ls -la Templates/",
+   "t_start": 87.31200003623962,
+   "t_enter": 87.31200003623962,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls -la Videos/",
+   "t_start": 153.9520001411438,
+   "t_enter": 153.9520001411438,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ls -la .local",
+   "t_start": 153.95300006866455,
+   "t_enter": 153.95300006866455,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ls -la .ssh",
+   "t_start": 153.9539999961853,
+   "t_enter": 153.9539999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ls -la .gnupg/",
+   "t_start": 162.88000011444092,
+   "t_enter": 162.88000011444092,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ls -la .config/",
+   "t_start": 176.70499992370605,
+   "t_enter": 176.70499992370605,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ls -la .cache",
+   "t_start": 181.26500010490417,
+   "t_enter": 181.26500010490417,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "ls -la hacking",
+   "t_start": 964.9650001525879,
+   "t_enter": 964.9650001525879,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "history",
+   "t_start": 964.9650001525879,
+   "t_enter": 964.9650001525879,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "svvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv#026#026#026#026",
+   "t_start": 964.9670000076294,
+   "t_enter": 964.9670000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "namap",
+   "t_start": 964.9670000076294,
+   "t_enter": 964.9670000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "nmap 10.1.26.0/24",
+   "t_start": 964.9670000076294,
+   "t_enter": 964.9670000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "history",
+   "t_start": 975.4880001544952,
+   "t_enter": 975.4880001544952,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,92 @@
+{
+ "session_id": "svabensky-Locust_3302_2020-05-06_sandbox-129-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1588776034.978581,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 224.55399107933044,
+   "t_enter": 224.55399107933044,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -p-  172.18.1.5",
+   "t_start": 290.696848154068,
+   "t_enter": 290.696848154068,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "~htop",
+   "t_start": 471.7546420097351,
+   "t_enter": 471.7546420097351,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "top",
+   "t_start": 475.63589215278625,
+   "t_enter": 475.63589215278625,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -p-  172.18.1.5",
+   "t_start": 1025.344831943512,
+   "t_enter": 1025.344831943512,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "mfsconsole",
+   "t_start": 2294.6384971141815,
+   "t_enter": 2294.6384971141815,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "mfsconsole",
+   "t_start": 2313.6068511009216,
+   "t_enter": 2313.6068511009216,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "msfconsole",
+   "t_start": 2390.28954410553,
+   "t_enter": 2390.28954410553,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

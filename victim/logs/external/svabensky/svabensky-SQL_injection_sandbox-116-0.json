@@ -1,0 +1,578 @@
+{
+ "session_id": "svabensky-SQL_injection_sandbox-116-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1610616938.66,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "root",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cd pwlist.txt",
+   "t_start": 15.11299991607666,
+   "t_enter": 15.11299991607666,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "dir",
+   "t_start": 130.08399987220764,
+   "t_enter": 130.08399987220764,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cd Downloads",
+   "t_start": 156.07799983024597,
+   "t_enter": 156.07799983024597,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "dir",
+   "t_start": 157.84699988365173,
+   "t_enter": 157.84699988365173,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "cd Documents",
+   "t_start": 170.82699990272522,
+   "t_enter": 170.82699990272522,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cd -",
+   "t_start": 203.82699990272522,
+   "t_enter": 203.82699990272522,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "dir",
+   "t_start": 207.0789999961853,
+   "t_enter": 207.0789999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cd -",
+   "t_start": 211.24499988555908,
+   "t_enter": 211.24499988555908,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "cd -",
+   "t_start": 220.46799993515015,
+   "t_enter": 220.46799993515015,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "dir",
+   "t_start": 223.39299988746643,
+   "t_enter": 223.39299988746643,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cd Documents",
+   "t_start": 230.64599990844727,
+   "t_enter": 230.64599990844727,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "dir",
+   "t_start": 232.65199995040894,
+   "t_enter": 232.65199995040894,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "cd /",
+   "t_start": 309.9069998264313,
+   "t_enter": 309.9069998264313,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "dir",
+   "t_start": 312.7119998931885,
+   "t_enter": 312.7119998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "cd root",
+   "t_start": 317.5019998550415,
+   "t_enter": 317.5019998550415,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "dir",
+   "t_start": 319.3029999732971,
+   "t_enter": 319.3029999732971,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "cd pwdlist.txt",
+   "t_start": 324.68099999427795,
+   "t_enter": 324.68099999427795,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "'pwdlist.txt'",
+   "t_start": 366.3369998931885,
+   "t_enter": 366.3369998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "\"pwdlist.txt\"",
+   "t_start": 380.02300000190735,
+   "t_enter": 380.02300000190735,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "cat pwdlist.txt",
+   "t_start": 422.49699997901917,
+   "t_enter": 422.49699997901917,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "cd sqlmap",
+   "t_start": 870.9809999465942,
+   "t_enter": 870.9809999465942,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "sqlmap",
+   "t_start": 885.3259999752045,
+   "t_enter": 885.3259999752045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "-h",
+   "t_start": 907.7059998512268,
+   "t_enter": 907.7059998512268,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "sqlmap -h",
+   "t_start": 912.4269998073578,
+   "t_enter": 912.4269998073578,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "sqlmap u- server/login.php --dumb",
+   "t_start": 1043.2219998836517,
+   "t_enter": 1043.2219998836517,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "sqlmap u- server/login.php --dump",
+   "t_start": 1060.9969999790192,
+   "t_enter": 1060.9969999790192,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "sqlmap -u  server/login.php --dump",
+   "t_start": 1084.7119998931885,
+   "t_enter": 1084.7119998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "sqlmap -u  server/login.php --dump /root/pwdlist.txt",
+   "t_start": 1184.957999944687,
+   "t_enter": 1184.957999944687,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "sqlmap -u  server/login.php --forms --crawl=2",
+   "t_start": 1290.3550000190735,
+   "t_enter": 1290.3550000190735,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "sqlmap -u  server/login.php --forms",
+   "t_start": 1330.6659998893738,
+   "t_enter": 1330.6659998893738,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "sqlmap -h",
+   "t_start": 1689.1219999790192,
+   "t_enter": 1689.1219999790192,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "sqlmap -u  server/login.php --forms -a",
+   "t_start": 1747.954999923706,
+   "t_enter": 1747.954999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "sqlmap -u  server/login.php --forms -a",
+   "t_start": 2200.159999847412,
+   "t_enter": 2200.159999847412,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "sqlmap -h",
+   "t_start": 2275.207999944687,
+   "t_enter": 2275.207999944687,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "sqlmap -u  server/login.php --forms --current-user",
+   "t_start": 2322.968999862671,
+   "t_enter": 2322.968999862671,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "sqlmap -u  server/login.php --forms -a",
+   "t_start": 2411.1159999370575,
+   "t_enter": 2411.1159999370575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "sqlmap -h",
+   "t_start": 2655.3529999256134,
+   "t_enter": 2655.3529999256134,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "sqlmap -hh",
+   "t_start": 2711.0569999217987,
+   "t_enter": 2711.0569999217987,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "sqlmap -u  server/login.php --forms -search",
+   "t_start": 2815.305999994278,
+   "t_enter": 2815.305999994278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "sqlmap -u  server/login.php --forms -search",
+   "t_start": 2842.8559999465942,
+   "t_enter": 2842.8559999465942,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "sqlmap -u  server/login.php --forms -a",
+   "t_start": 2909.7709999084473,
+   "t_enter": 2909.7709999084473,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "sqlmap -u  server/login.php --forms -search=FLAG",
+   "t_start": 3002.9329998493195,
+   "t_enter": 3002.9329998493195,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "sqlmap -h",
+   "t_start": 3065.3629999160767,
+   "t_enter": 3065.3629999160767,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "sqlmap -u  server/login.php --forms -tables",
+   "t_start": 3079.391000032425,
+   "t_enter": 3079.391000032425,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "sqlmap -u  server/login.php --forms --tables",
+   "t_start": 3089.565999984741,
+   "t_enter": 3089.565999984741,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 46,
+   "text": "sqlmap --h",
+   "t_start": 3154.6819999217987,
+   "t_enter": 3154.6819999217987,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 47,
+   "text": "sqlmap -hh",
+   "t_start": 3175.2969999313354,
+   "t_enter": 3175.2969999313354,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 48,
+   "text": "sqlmap -u  server/login.php --forms --colums",
+   "t_start": 3263.149999856949,
+   "t_enter": 3263.149999856949,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 49,
+   "text": "sqlmap -u  server/login.php --forms --columns",
+   "t_start": 3281.9429998397827,
+   "t_enter": 3281.9429998397827,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 50,
+   "text": "sqlmap -h",
+   "t_start": 3389.3650000095367,
+   "t_enter": 3389.3650000095367,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 51,
+   "text": "sqlmap -u  server/login.php --forms --current-db",
+   "t_start": 3418.5899999141693,
+   "t_enter": 3418.5899999141693,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 52,
+   "text": "sqlmap -h",
+   "t_start": 3538.536999940872,
+   "t_enter": 3538.536999940872,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 53,
+   "text": "sqlmap -u  server/login.php --forms --passwords",
+   "t_start": 3557.2329998016357,
+   "t_enter": 3557.2329998016357,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 54,
+   "text": "sqlmap -h",
+   "t_start": 3649.8929998874664,
+   "t_enter": 3649.8929998874664,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 55,
+   "text": "sqlmap -u  server/login.php --forms --dump",
+   "t_start": 3717.786999940872,
+   "t_enter": 3717.786999940872,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 56,
+   "text": "ssh",
+   "t_start": 4127.0609998703,
+   "t_enter": 4127.0609998703,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 57,
+   "text": "ssh server",
+   "t_start": 4148.7990000247955,
+   "t_enter": 4148.7990000247955,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 58,
+   "text": "ssh server",
+   "t_start": 4272.648999929428,
+   "t_enter": 4272.648999929428,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 59,
+   "text": "ssh server harden",
+   "t_start": 4285.702999830246,
+   "t_enter": 4285.702999830246,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 60,
+   "text": "harden@student",
+   "t_start": 4333.125999927521,
+   "t_enter": 4333.125999927521,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 61,
+   "text": "ssh harden@student",
+   "t_start": 4347.055999994278,
+   "t_enter": 4347.055999994278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 62,
+   "text": "ssh harden@server",
+   "t_start": 4358.118000030518,
+   "t_enter": 4358.118000030518,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

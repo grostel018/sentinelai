@@ -1,0 +1,335 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-08-15_KYPO_Summer_School_sandbox-396-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1565797219.345589,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -A -p 22 172.18.1.5",
+   "t_start": 15.124951124191284,
+   "t_enter": 15.124951124191284,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "service postgresql start",
+   "t_start": 368.0590121746063,
+   "t_enter": 368.0590121746063,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "msfdb init",
+   "t_start": 372.04611015319824,
+   "t_enter": 372.04611015319824,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "msfconsole",
+   "t_start": 375.2147431373596,
+   "t_enter": 375.2147431373596,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ssh 172.18.1.5",
+   "t_start": 574.965576171875,
+   "t_enter": 574.965576171875,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap --script nmal-vulners,vulscan --script-args vulscandb=scriptvuldb.csv -sV -p22 172.18.1.5",
+   "t_start": 902.8786790370941,
+   "t_enter": 902.8786790370941,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap --script nman-vulners,vulscan --script-args vulscandb=scriptvuldb.csv -sV -p22 172.18.1.5",
+   "t_start": 915.0824611186981,
+   "t_enter": 915.0824611186981,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap --script nman-vulners,vulnscan --script-args vulscandb=scriptvuldb.csv -sV -p22 172.18.1.5",
+   "t_start": 925.5100569725037,
+   "t_enter": 925.5100569725037,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap --script nman-vulners --script-args vulscandb=scriptvuldb.csv -sV -p22 172.18.1.5",
+   "t_start": 937.1381759643555,
+   "t_enter": 937.1381759643555,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "service postgresql status",
+   "t_start": 1410.5455331802368,
+   "t_enter": 1410.5455331802368,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "service postgresql restart",
+   "t_start": 1420.406681060791,
+   "t_enter": 1420.406681060791,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "service postgresql status",
+   "t_start": 1422.2476539611816,
+   "t_enter": 1422.2476539611816,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "service postgresql",
+   "t_start": 1449.9835500717163,
+   "t_enter": 1449.9835500717163,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "service postgresql reload",
+   "t_start": 1456.6710450649261,
+   "t_enter": 1456.6710450649261,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "service postgresql",
+   "t_start": 1459.266457080841,
+   "t_enter": 1459.266457080841,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "service postgresql status",
+   "t_start": 1461.2179811000824,
+   "t_enter": 1461.2179811000824,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "service postgresql stop",
+   "t_start": 1521.2722890377045,
+   "t_enter": 1521.2722890377045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "service postgresql start",
+   "t_start": 1525.5019700527191,
+   "t_enter": 1525.5019700527191,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "clear",
+   "t_start": 1532.6219890117645,
+   "t_enter": 1532.6219890117645,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ss -lntp | grep post",
+   "t_start": 1542.6124379634857,
+   "t_enter": 1542.6124379634857,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ss -lntp | grep post",
+   "t_start": 1542.6482331752777,
+   "t_enter": 1542.6482331752777,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ss -lntp | grep post",
+   "t_start": 1545.072380065918,
+   "t_enter": 1545.072380065918,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "ss -lntp | grep post",
+   "t_start": 1545.094573020935,
+   "t_enter": 1545.094573020935,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "systemctl daemon-reload",
+   "t_start": 1569.2645411491394,
+   "t_enter": 1569.2645411491394,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "systemctl restart postgresql",
+   "t_start": 1575.7485990524292,
+   "t_enter": 1575.7485990524292,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "service postgresql status",
+   "t_start": 1584.2093000411987,
+   "t_enter": 1584.2093000411987,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ss -lntp | grep post",
+   "t_start": 1596.6723811626434,
+   "t_enter": 1596.6723811626434,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ss -lntp | grep post",
+   "t_start": 1596.6877250671387,
+   "t_enter": 1596.6877250671387,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "systemctl list-dependencies postgresql",
+   "t_start": 1652.3882460594177,
+   "t_enter": 1652.3882460594177,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "msfconsole ",
+   "t_start": 1701.8984570503235,
+   "t_enter": 1701.8984570503235,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "ssh alice@172.18.1.15",
+   "t_start": 1912.9724400043488,
+   "t_enter": 1912.9724400043488,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "ssh -p 23 alice@172.18.1.15",
+   "t_start": 1923.3680939674377,
+   "t_enter": 1923.3680939674377,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 1932.0765011310577,
+   "t_enter": 1932.0765011310577,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2033.4434311389923,
+   "t_enter": 2033.4434311389923,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "msfconsole ",
+   "t_start": 2284.5366730690002,
+   "t_enter": 2284.5366730690002,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

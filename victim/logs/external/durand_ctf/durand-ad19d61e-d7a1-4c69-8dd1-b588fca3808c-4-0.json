@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-ad19d61e-d7a1-4c69-8dd1-b588fca3808c-4-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760551726.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "cp /usr/bin/rootshell/myShell /tmp/shell",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "chmod +x /tmp/shell",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,128 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-144-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568888969.895732,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "libssh",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ping 172.18.1.1",
+   "t_start": 15.558349132537842,
+   "t_enter": 15.558349132537842,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 172.18.1.1",
+   "t_start": 85.16063404083252,
+   "t_enter": 85.16063404083252,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sV",
+   "t_start": 200.68703413009644,
+   "t_enter": 200.68703413009644,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sV 172.18.1.1",
+   "t_start": 217.77418398857117,
+   "t_enter": 217.77418398857117,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "man libssh",
+   "t_start": 274.27490615844727,
+   "t_enter": 274.27490615844727,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sudo man libssh",
+   "t_start": 284.6753451824188,
+   "t_enter": 284.6753451824188,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "apt-get install libssh-devel",
+   "t_start": 542.4166359901428,
+   "t_enter": 542.4166359901428,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -sV 172.18.1.1",
+   "t_start": 659.7257151603699,
+   "t_enter": 659.7257151603699,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfconsole",
+   "t_start": 679.9736080169678,
+   "t_enter": 679.9736080169678,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 897.7578840255737,
+   "t_enter": 897.7578840255737,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "mfsconsole",
+   "t_start": 951.7724730968475,
+   "t_enter": 951.7724730968475,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "msfconsole",
+   "t_start": 958.7713170051575,
+   "t_enter": 958.7713170051575,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

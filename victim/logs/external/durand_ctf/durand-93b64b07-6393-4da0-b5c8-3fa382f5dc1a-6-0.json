@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-93b64b07-6393-4da0-b5c8-3fa382f5dc1a-6-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760543870.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "arp -a",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ip",
+   "t_start": 18.0,
+   "t_enter": 18.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

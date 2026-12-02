@@ -1,0 +1,191 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-08-15_KYPO_Summer_School_sandbox-397-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1565797167.135735,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ifconfig ",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ping 172.18.1.5",
+   "t_start": 50.28746700286865,
+   "t_enter": 50.28746700286865,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh 172.18.1.5",
+   "t_start": 60.15375900268555,
+   "t_enter": 60.15375900268555,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap 172.18.1.5",
+   "t_start": 68.5135600566864,
+   "t_enter": 68.5135600566864,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -A -vv 172.18.1.5",
+   "t_start": 85.80044388771057,
+   "t_enter": 85.80044388771057,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "msfconsole ",
+   "t_start": 99.83166694641113,
+   "t_enter": 99.83166694641113,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "msfconsole ",
+   "t_start": 583.4448609352112,
+   "t_enter": 583.4448609352112,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 892.2850489616394,
+   "t_enter": 892.2850489616394,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -A -vv 172.18.1.5CM",
+   "t_start": 1374.3302309513092,
+   "t_enter": 1374.3302309513092,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfconsole ",
+   "t_start": 1379.7479450702667,
+   "t_enter": 1379.7479450702667,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "searchsploit privilege",
+   "t_start": 2693.707216978073,
+   "t_enter": 2693.707216978073,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "searchsploit privilege | grep linux",
+   "t_start": 2698.0374550819397,
+   "t_enter": 2698.0374550819397,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "searchsploit privilege | grep linux",
+   "t_start": 2698.065808057785,
+   "t_enter": 2698.065808057785,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "searchsploit privilege | grep linux | grep display",
+   "t_start": 2704.686014890671,
+   "t_enter": 2704.686014890671,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "searchsploit privilege | grep linux | grep display",
+   "t_start": 2704.7133450508118,
+   "t_enter": 2704.7133450508118,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "searchsploit privilege | grep linux | grep display",
+   "t_start": 2704.7356090545654,
+   "t_enter": 2704.7356090545654,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "searchsploit privilege | grep display",
+   "t_start": 2710.1216189861298,
+   "t_enter": 2710.1216189861298,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "searchsploit privilege | grep display",
+   "t_start": 2710.142741918564,
+   "t_enter": 2710.142741918564,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "nano file",
+   "t_start": 4374.143385887146,
+   "t_enter": 4374.143385887146,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "cat file ",
+   "t_start": 4387.377716064453,
+   "t_enter": 4387.377716064453,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

@@ -1,0 +1,263 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-24_sandbox-92-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645711131.605,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "python ssh2john.py id_rsa_eve >hash",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat hash",
+   "t_start": 3.7330000400543213,
+   "t_enter": 3.7330000400543213,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "john --worldlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 50.21499991416931,
+   "t_enter": 50.21499991416931,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "john --worldlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 79.74600005149841,
+   "t_enter": 79.74600005149841,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "john --wordlist=/usr/share/wordlists/dirb/big.txt hash",
+   "t_start": 121.93499994277954,
+   "t_enter": 121.93499994277954,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "john --wordlist=/usr/share/wordlists/dirb/big.txt hash",
+   "t_start": 150.1340000629425,
+   "t_enter": 150.1340000629425,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "cat hash",
+   "t_start": 222.03399991989136,
+   "t_enter": 222.03399991989136,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "clear",
+   "t_start": 225.4119999408722,
+   "t_enter": 225.4119999408722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 246.63700008392334,
+   "t_enter": 246.63700008392334,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ssh 10.1.18.22",
+   "t_start": 426.7119998931885,
+   "t_enter": 426.7119998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "clear",
+   "t_start": 563.4869999885559,
+   "t_enter": 563.4869999885559,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "clear",
+   "t_start": 563.5369999408722,
+   "t_enter": 563.5369999408722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 730.6510000228882,
+   "t_enter": 730.6510000228882,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "clear",
+   "t_start": 870.3289999961853,
+   "t_enter": 870.3289999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 875.7139999866486,
+   "t_enter": 875.7139999866486,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 904.5569999217987,
+   "t_enter": 904.5569999217987,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 908.4359998703003,
+   "t_enter": 908.4359998703003,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 952.4630000591278,
+   "t_enter": 952.4630000591278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "john --wordlist=/usr/share/wordlists/rockyou.txt hash",
+   "t_start": 975.6310000419617,
+   "t_enter": 975.6310000419617,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 1025.3669998645782,
+   "t_enter": 1025.3669998645782,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 1065.9630000591278,
+   "t_enter": 1065.9630000591278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ssh eve@10.1.17.4",
+   "t_start": 1128.5460000038147,
+   "t_enter": 1128.5460000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ls",
+   "t_start": 1302.5069999694824,
+   "t_enter": 1302.5069999694824,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "chmod 0600 id_rsa_eve",
+   "t_start": 1316.6909999847412,
+   "t_enter": 1316.6909999847412,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "ls",
+   "t_start": 1385.7460000514984,
+   "t_enter": 1385.7460000514984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "cd top-secret/",
+   "t_start": 1390.7400000095367,
+   "t_enter": 1390.7400000095367,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "ls",
+   "t_start": 1391.4860000610352,
+   "t_enter": 1391.4860000610352,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "cat flag.txt",
+   "t_start": 1398.0599999427795,
+   "t_enter": 1398.0599999427795,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

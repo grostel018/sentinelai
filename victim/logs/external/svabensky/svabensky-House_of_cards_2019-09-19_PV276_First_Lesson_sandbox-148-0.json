@@ -1,0 +1,164 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-09-19_PV276_First_Lesson_sandbox-148-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1568889103.046234,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -v -sn 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 172.18.1.5",
+   "t_start": 79.93169403076172,
+   "t_enter": 79.93169403076172,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 172.18.1.5",
+   "t_start": 208.25566506385803,
+   "t_enter": 208.25566506385803,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ipconf",
+   "t_start": 378.30958819389343,
+   "t_enter": 378.30958819389343,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -p 1337-sV 172.18.1.5",
+   "t_start": 560.91299700737,
+   "t_enter": 560.91299700737,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -p 1337 -sV 172.18.1.5",
+   "t_start": 578.5020041465759,
+   "t_enter": 578.5020041465759,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "msf5",
+   "t_start": 780.542484998703,
+   "t_enter": 780.542484998703,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "msfconsole ",
+   "t_start": 957.8556201457977,
+   "t_enter": 957.8556201457977,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nc 172.18.1.5 22 ",
+   "t_start": 1173.9492671489716,
+   "t_enter": 1173.9492671489716,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nc 172.18.1.5 1337",
+   "t_start": 1191.6837270259857,
+   "t_enter": 1191.6837270259857,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 1212.5427050590515,
+   "t_enter": 1212.5427050590515,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap -sV 172.18.1.5 22",
+   "t_start": 1307.454017162323,
+   "t_enter": 1307.454017162323,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nc 172.18.1.5 22",
+   "t_start": 1318.3802020549774,
+   "t_enter": 1318.3802020549774,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "ssh alice@172.18.1.5",
+   "t_start": 2190.157522201538,
+   "t_enter": 2190.157522201538,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "NEWPASSWD='root:$1$xyz$NpfAWIDYQurUeFv80XTXr1:17861:0:99999:7:::'",
+   "t_start": 3912.9291710853577,
+   "t_enter": 3912.9291710853577,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "NEWPASSWD='root:$1$xyz$NpfAWIDYQurUeFv80XTXr1:17861:0:99999:7:::'",
+   "t_start": 4073.781545162201,
+   "t_enter": 4073.781545162201,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "echo $XDISPLAY",
+   "t_start": 4082.478758096695,
+   "t_enter": 4082.478758096695,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

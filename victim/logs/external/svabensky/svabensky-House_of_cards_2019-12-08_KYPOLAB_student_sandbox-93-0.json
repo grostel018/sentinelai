@@ -1,0 +1,326 @@
+{
+ "session_id": "svabensky-House_of_cards_2019-12-08_KYPOLAB_student_sandbox-93-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1575815501.334748,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -h",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap -sS 100.100.100.4",
+   "t_start": 22.85956597328186,
+   "t_enter": 22.85956597328186,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sS -p- 100.100.100.4",
+   "t_start": 68.8003420829773,
+   "t_enter": 68.8003420829773,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh 100.100.100.4",
+   "t_start": 99.28575706481934,
+   "t_enter": 99.28575706481934,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "systemctl start postgresql",
+   "t_start": 855.4883930683136,
+   "t_enter": 855.4883930683136,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "service postgresql start",
+   "t_start": 959.832897901535,
+   "t_enter": 959.832897901535,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "service metasploit start",
+   "t_start": 969.5480439662933,
+   "t_enter": 969.5480439662933,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "golismero.py scan 100.100.100.4",
+   "t_start": 1040.494019985199,
+   "t_enter": 1040.494019985199,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "golismero.py scan 100.100.100.4:22",
+   "t_start": 1057.0666530132294,
+   "t_enter": 1057.0666530132294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "golismero scan 100.100.100.4:22",
+   "t_start": 1064.4079990386963,
+   "t_enter": 1064.4079990386963,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "golismero scan 100.100.100.4",
+   "t_start": 1071.248204946518,
+   "t_enter": 1071.248204946518,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "lynis audit system remote 100.100.100.4",
+   "t_start": 1160.3872079849243,
+   "t_enter": 1160.3872079849243,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nikto -H",
+   "t_start": 1209.7819759845734,
+   "t_enter": 1209.7819759845734,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "dmitry 100.100.100.4",
+   "t_start": 2669.441123008728,
+   "t_enter": 2669.441123008728,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "ike-scan 100.100.100.4",
+   "t_start": 2724.9629480838776,
+   "t_enter": 2724.9629480838776,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ike-scan 100.100.100.4:22",
+   "t_start": 2734.3427469730377,
+   "t_enter": 2734.3427469730377,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "netdiscover 100.100.100.4",
+   "t_start": 2814.2472429275513,
+   "t_enter": 2814.2472429275513,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "netdiscover -i 100.100.100.4",
+   "t_start": 2826.6347708702087,
+   "t_enter": 2826.6347708702087,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "netdiscover -r 100.100.100.4",
+   "t_start": 2839.064216852188,
+   "t_enter": 2839.064216852188,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "golismero 100.100.100.4",
+   "t_start": 3040.6085488796234,
+   "t_enter": 3040.6085488796234,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nmap -sV",
+   "t_start": 3131.57448887825,
+   "t_enter": 3131.57448887825,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "nmap -sV 100.100.100.4",
+   "t_start": 3144.058242082596,
+   "t_enter": 3144.058242082596,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "nmap -sV 10.0.0.1",
+   "t_start": 3201.0327439308167,
+   "t_enter": 3201.0327439308167,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "nmap -sV 172.18.1.1",
+   "t_start": 3249.84095287323,
+   "t_enter": 3249.84095287323,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 3267.409292936325,
+   "t_enter": 3267.409292936325,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ssh 172.18.1.g:23",
+   "t_start": 3312.0247089862823,
+   "t_enter": 3312.0247089862823,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "ssh 172.18.1.5:23",
+   "t_start": 3315.947746992111,
+   "t_enter": 3315.947746992111,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "ssh 172.18.1.5 -p 23",
+   "t_start": 3351.4504408836365,
+   "t_enter": 3351.4504408836365,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "searchsploit",
+   "t_start": 3972.4876210689545,
+   "t_enter": 3972.4876210689545,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "searchsploit openssh 6.7p1 debian5",
+   "t_start": 4059.982701063156,
+   "t_enter": 4059.982701063156,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 4189.679208040237,
+   "t_enter": 4189.679208040237,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "searchsploit openssh 6.7p1",
+   "t_start": 4267.9750900268555,
+   "t_enter": 4267.9750900268555,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "searchsploit",
+   "t_start": 4273.272034883499,
+   "t_enter": 4273.272034883499,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 5123.16738986969,
+   "t_enter": 5123.16738986969,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "nmap -sV -p- 172.18.1.5",
+   "t_start": 5146.36491894722,
+   "t_enter": 5146.36491894722,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

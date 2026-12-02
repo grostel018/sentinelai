@@ -1,0 +1,326 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-04-25_sandbox-84-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1650885651.191,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -v -A -sV 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap --help",
+   "t_start": 337.47499990463257,
+   "t_enter": 337.47499990463257,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap -sS -sU -T4 -A -v 172.18.1.5",
+   "t_start": 389.27800011634827,
+   "t_enter": 389.27800011634827,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "sudo nmap -sS -sU -T4 -A -v 172.18.1.5",
+   "t_start": 407.67000007629395,
+   "t_enter": 407.67000007629395,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "sudo nmap -sV -A -v 172.18.1.5",
+   "t_start": 506.3900001049042,
+   "t_enter": 506.3900001049042,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "apt-get install nano",
+   "t_start": 1528.6219999790192,
+   "t_enter": 1528.6219999790192,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "sudo apt-get install nano",
+   "t_start": 1540.0950000286102,
+   "t_enter": 1540.0950000286102,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cd /home/downloads",
+   "t_start": 1581.1640000343323,
+   "t_enter": 1581.1640000343323,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cd /home/kali/Downloads",
+   "t_start": 1593.7699999809265,
+   "t_enter": 1593.7699999809265,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "ls",
+   "t_start": 1595.1800000667572,
+   "t_enter": 1595.1800000667572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nano CVE_2019_15107.c",
+   "t_start": 1600.0750000476837,
+   "t_enter": 1600.0750000476837,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "gcc CVE_2019_15107.c -o CVE_2019_15107 -lcurl",
+   "t_start": 1787.2960000038147,
+   "t_enter": 1787.2960000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "sudo apt-get install libcurl-dev",
+   "t_start": 1844.8090000152588,
+   "t_enter": 1844.8090000152588,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "sudo apt-get install libcurl4-openssl-dev",
+   "t_start": 1865.4790000915527,
+   "t_enter": 1865.4790000915527,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "gcc CVE_2019_15107.c -o CVE_2019_15107 -lcurl",
+   "t_start": 1887.2980000972748,
+   "t_enter": 1887.2980000972748,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ls",
+   "t_start": 1893.125,
+   "t_enter": 1893.125,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "./CVE_2019_15107",
+   "t_start": 1904.0550000667572,
+   "t_enter": 1904.0550000667572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "./CVE_2019_15107",
+   "t_start": 1913.5250000953674,
+   "t_enter": 1913.5250000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "gcc CVE_2019_15107.c -o CVE_2019_15107 -lcurl",
+   "t_start": 1930.7179999351501,
+   "t_enter": 1930.7179999351501,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "sudo ./CVE_2019_15107",
+   "t_start": 1940.5199999809265,
+   "t_enter": 1940.5199999809265,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "nano CVE_2019_15107.c",
+   "t_start": 1953.6559998989105,
+   "t_enter": 1953.6559998989105,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "gcc CVE_2019_15107.c -o CVE_2019_15107 -lcurl",
+   "t_start": 2154.7709999084473,
+   "t_enter": 2154.7709999084473,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "nano CVE_2019_15107.c",
+   "t_start": 2163.098999977112,
+   "t_enter": 2163.098999977112,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "gcc CVE_2019_15107.c -o CVE_2019_15107 -lcurl",
+   "t_start": 2169.7490000724792,
+   "t_enter": 2169.7490000724792,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "./CVE_2019_15107",
+   "t_start": 2174.6660001277924,
+   "t_enter": 2174.6660001277924,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "sudo ./CVE_2019_15107",
+   "t_start": 2187.0680000782013,
+   "t_enter": 2187.0680000782013,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "sudo curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && \\\nchmod 755 msfinstall && \\\n./msfinstall",
+   "t_start": 2492.326999902725,
+   "t_enter": 2492.326999902725,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "cd /usr/share/metasploit-framework",
+   "t_start": 2731.3470001220703,
+   "t_enter": 2731.3470001220703,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ls",
+   "t_start": 2732.2839999198914,
+   "t_enter": 2732.2839999198914,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "cd modules/",
+   "t_start": 2753.6879999637604,
+   "t_enter": 2753.6879999637604,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "ls",
+   "t_start": 2754.713000059128,
+   "t_enter": 2754.713000059128,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "nano webadmin_backdoor.rb",
+   "t_start": 2815.526000022888,
+   "t_enter": 2815.526000022888,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "nano test.rb",
+   "t_start": 2825.2709999084473,
+   "t_enter": 2825.2709999084473,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "sudo nano webadmin_backdoor",
+   "t_start": 2840.1480000019073,
+   "t_enter": 2840.1480000019073,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "sudo nano webadmin_backdoor.rb",
+   "t_start": 2856.4390001296997,
+   "t_enter": 2856.4390001296997,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

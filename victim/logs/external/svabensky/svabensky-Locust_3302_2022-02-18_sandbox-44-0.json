@@ -1,0 +1,524 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-02-18_sandbox-44-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1645193516.899,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ifconfig",
+   "t_start": 53.49000000953674,
+   "t_enter": 53.49000000953674,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ssh 172.18.1.5",
+   "t_start": 153.54100012779236,
+   "t_enter": 153.54100012779236,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 173.6800000667572,
+   "t_enter": 173.6800000667572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "^[[200~",
+   "t_start": 245.2480001449585,
+   "t_enter": 245.2480001449585,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "ifconfig",
+   "t_start": 261.085000038147,
+   "t_enter": 261.085000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap 172.18.1.5",
+   "t_start": 333.92000007629395,
+   "t_enter": 333.92000007629395,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "systemctl",
+   "t_start": 447.5499999523163,
+   "t_enter": 447.5499999523163,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "service --status-all",
+   "t_start": 470.1510000228882,
+   "t_enter": 470.1510000228882,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap -sP 172.18.1.5/24",
+   "t_start": 553.0700001716614,
+   "t_enter": 553.0700001716614,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ping 172.18.1.5/24",
+   "t_start": 682.8070001602173,
+   "t_enter": 682.8070001602173,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "ping 172.18.1.5",
+   "t_start": 701.9869999885559,
+   "t_enter": 701.9869999885559,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "netstat -tulpn",
+   "t_start": 747.4670000076294,
+   "t_enter": 747.4670000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "netstat -luntp",
+   "t_start": 851.4820001125336,
+   "t_enter": 851.4820001125336,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "services",
+   "t_start": 890.6480000019073,
+   "t_enter": 890.6480000019073,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "ipconfig",
+   "t_start": 897.8760001659393,
+   "t_enter": 897.8760001659393,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "ifconfig",
+   "t_start": 901.547000169754,
+   "t_enter": 901.547000169754,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "grep -w 22 /etc/services",
+   "t_start": 989.8380000591278,
+   "t_enter": 989.8380000591278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "grep -w 22 /etc/services",
+   "t_start": 1011.5360000133514,
+   "t_enter": 1011.5360000133514,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "sudo netstat -tulpn | grep LISTEN",
+   "t_start": 1112.4570000171661,
+   "t_enter": 1112.4570000171661,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ssh -b 172.18.1.5",
+   "t_start": 1252.465000152588,
+   "t_enter": 1252.465000152588,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "ssh -D 172.18.1.5",
+   "t_start": 1260.1470000743866,
+   "t_enter": 1260.1470000743866,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "ssh -L 172.18.1.5",
+   "t_start": 1277.9509999752045,
+   "t_enter": 1277.9509999752045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "ssh root@172.18.1.5/22",
+   "t_start": 1297.9379999637604,
+   "t_enter": 1297.9379999637604,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "ssh root@172.18.1.5",
+   "t_start": 1303.4479999542236,
+   "t_enter": 1303.4479999542236,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "ssh -L root@172.18.1.5",
+   "t_start": 1323.4420001506805,
+   "t_enter": 1323.4420001506805,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "ssh -L 172.18.1.5",
+   "t_start": 1329.5490000247955,
+   "t_enter": 1329.5490000247955,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "hostname -I",
+   "t_start": 1379.6070001125336,
+   "t_enter": 1379.6070001125336,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "systemctl --type=services",
+   "t_start": 1420.62700009346,
+   "t_enter": 1420.62700009346,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "systemctl --type=service",
+   "t_start": 1534.6310000419617,
+   "t_enter": 1534.6310000419617,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "netstat -a -p",
+   "t_start": 1540.8610000610352,
+   "t_enter": 1540.8610000610352,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "\\nnetstat",
+   "t_start": 1620.670000076294,
+   "t_enter": 1620.670000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "nestat -a -b",
+   "t_start": 1635.6490001678467,
+   "t_enter": 1635.6490001678467,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "nmap -sP",
+   "t_start": 1675.0380001068115,
+   "t_enter": 1675.0380001068115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "nmap -sP 172.18.1.5/24",
+   "t_start": 1696.226000070572,
+   "t_enter": 1696.226000070572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "nmap -sT 172.18.1.5/24",
+   "t_start": 1743.7070000171661,
+   "t_enter": 1743.7070000171661,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "nmap -sT -O 172.18.1.5/24",
+   "t_start": 1797.7450001239777,
+   "t_enter": 1797.7450001239777,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "nmap -sT -O root@172.18.1.5/24",
+   "t_start": 1807.9430000782013,
+   "t_enter": 1807.9430000782013,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "sudo nmap -sT -O 172.18.1.5/24",
+   "t_start": 1864.6870000362396,
+   "t_enter": 1864.6870000362396,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "nmap -A 172.18.1.5 -p 10000",
+   "t_start": 2055.614000082016,
+   "t_enter": 2055.614000082016,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "sudo nmap -sT -O 172.18.1.5/24",
+   "t_start": 2374.0060000419617,
+   "t_enter": 2374.0060000419617,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "systemctl systemctl -l status snet-sensor-mgmt",
+   "t_start": 2549.6360001564026,
+   "t_enter": 2549.6360001564026,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "systemctl  -l status snet-sensor-mgmt",
+   "t_start": 2559.4210000038147,
+   "t_enter": 2559.4210000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "cat /etc/webmin/miniserv.conf",
+   "t_start": 2908.545000076294,
+   "t_enter": 2908.545000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "sh CVE-2019-15107.sh 172.18.1.5",
+   "t_start": 3416.2430000305176,
+   "t_enter": 3416.2430000305176,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "sh CVE-2019-15107 172.18.1.5",
+   "t_start": 3423.3259999752045,
+   "t_enter": 3423.3259999752045,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 46,
+   "text": "sh CVE-2019-15107 172.18.1.5/10000",
+   "t_start": 3437.353000164032,
+   "t_enter": 3437.353000164032,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 47,
+   "text": "sh CVE-2019-15107.sh 172.18.1.5/10000",
+   "t_start": 3457.9430000782013,
+   "t_enter": 3457.9430000782013,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 48,
+   "text": "sudo apt-update webmin",
+   "t_start": 3662.3289999961853,
+   "t_enter": 3662.3289999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 49,
+   "text": "sudo apt-install metasploit-framework",
+   "t_start": 3739.6210000514984,
+   "t_enter": 3739.6210000514984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 50,
+   "text": "sudo apt install metasploit-framework",
+   "t_start": 3813.255000114441,
+   "t_enter": 3813.255000114441,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 51,
+   "text": "cd exploit/linux",
+   "t_start": 4332.120000123978,
+   "t_enter": 4332.120000123978,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 52,
+   "text": "cd /exploit/linux",
+   "t_start": 4336.834000110626,
+   "t_enter": 4336.834000110626,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 53,
+   "text": "nano exploit.txt",
+   "t_start": 4468.137000083923,
+   "t_enter": 4468.137000083923,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 54,
+   "text": "arp -a",
+   "t_start": 4843.381000041962,
+   "t_enter": 4843.381000041962,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 55,
+   "text": "sudo pacman -Syu nmap",
+   "t_start": 4976.226000070572,
+   "t_enter": 4976.226000070572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 56,
+   "text": "arp -a",
+   "t_start": 5084.50200009346,
+   "t_enter": 5084.50200009346,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

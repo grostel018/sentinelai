@@ -1,0 +1,29 @@
+{
+ "session_id": "durand-0904a931-c3ea-404f-b5f1-5f2deea37014-3-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761095636.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ssh -p 2222 ot-user@10.0.0.11   -o PreferredAuthentications=password   -o PubkeyAuthentication=no   -o KbdInteractiveAuthentication=no   -o GSSAPIAuthentication=no   -o IdentitiesOnly=yes   -o NumberOfPasswordPrompts=1   -o ConnectionAttempts=1   -o ConnectTimeout=3   -o StrictHostKeyChecking=accept-new   -o UserKnownHostsFile=/dev/null",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "# password: p@ssword",
+   "t_start": 8.0,
+   "t_enter": 8.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

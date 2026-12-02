@@ -1,0 +1,101 @@
+{
+ "session_id": "durand-4f4e4f5a-d6c3-4609-a321-e9a486dbd4b5-4-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761089714.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "# 1) Récupérer la ligne de route par défaut",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "read IFACE DEST GATEWAY MASK _ < <(awk '$2==\"00000000\" {print $1,$2,$3,$8; exit}' /proc/net/route)",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "# 2) Petite fonction pour passer HEX -> IPv4",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "hex2ip(){ printf \"%d.%d.%d.%d\\n\" \"0x${1:6:2}\" \"0x${1:4:2}\" \"0x${1:2:2}\" \"0x${1:0:2}\"; }",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "GW_IP=$(hex2ip \"$GATEWAY\")",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "MASK_IP=$(hex2ip \"$(printf '%08x\\n' \"$MASK\")\")",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "echo \"IFACE=$IFACE  GW=$GW_IP  MASK=$MASK_IP\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "# 3) On prend le /24 du gateway (suffisant dans 99% des labs)",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "NET_PREFIX=$(echo \"$GW_IP\" | cut -d. -f1-3)",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "echo \"NET_PREFIX=$NET_PREFIX\"",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

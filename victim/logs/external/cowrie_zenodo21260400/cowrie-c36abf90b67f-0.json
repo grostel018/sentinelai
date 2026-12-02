@@ -1,0 +1,29 @@
+{
+ "session_id": "cowrie-c36abf90b67f-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1751024216.225219,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "echo $((1+1))",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "(1+1",
+   "t_start": 0.0003809928894042969,
+   "t_enter": 0.0003809928894042969,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "script"
+}

@@ -1,0 +1,128 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-714-1",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651747969.591,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "msfconsole",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap",
+   "t_start": 15.99399995803833,
+   "t_enter": 15.99399995803833,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "ifconfig",
+   "t_start": 158.83699989318848,
+   "t_enter": 158.83699989318848,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -sn 10.1.135.83",
+   "t_start": 314.4189999103546,
+   "t_enter": 314.4189999103546,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -sP 10.1.135.83",
+   "t_start": 334.62800002098083,
+   "t_enter": 334.62800002098083,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap -sP 100.100.100.63",
+   "t_start": 379.8839998245239,
+   "t_enter": 379.8839998245239,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sn 100.100.100.63",
+   "t_start": 388.73099994659424,
+   "t_enter": 388.73099994659424,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "nmap -sn 100.100.100.63/24",
+   "t_start": 403.15199995040894,
+   "t_enter": 403.15199995040894,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "nmap -sV 100.100.100.75",
+   "t_start": 577.6059999465942,
+   "t_enter": 577.6059999465942,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "nmap -sn 10.1.135.83/24",
+   "t_start": 605.8639998435974,
+   "t_enter": 605.8639998435974,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "nmap -sn 172.18.1.5",
+   "t_start": 634.5839998722076,
+   "t_enter": 634.5839998722076,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "nmap -sn 172.18.1.5/24",
+   "t_start": 643.2349998950958,
+   "t_enter": 643.2349998950958,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "nmap -sV 172.18.1.1",
+   "t_start": 670.9900000095367,
+   "t_enter": 670.9900000095367,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

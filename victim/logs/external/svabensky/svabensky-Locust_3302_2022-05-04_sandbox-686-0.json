@@ -1,0 +1,65 @@
+{
+ "session_id": "svabensky-Locust_3302_2022-05-04_sandbox-686-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1651668557.135,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ifconfig",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nmap 10.1.135.83",
+   "t_start": 206.29699993133545,
+   "t_enter": 206.29699993133545,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 172.18.1.5",
+   "t_start": 307.11100006103516,
+   "t_enter": 307.11100006103516,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -A 172.18.1.5",
+   "t_start": 618.2760000228882,
+   "t_enter": 618.2760000228882,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ssh kali@172.18.1.5",
+   "t_start": 1214.643000125885,
+   "t_enter": 1214.643000125885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "search",
+   "t_start": 1541.805999994278,
+   "t_enter": 1541.805999994278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

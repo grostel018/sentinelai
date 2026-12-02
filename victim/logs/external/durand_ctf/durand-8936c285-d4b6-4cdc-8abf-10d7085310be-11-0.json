@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-8936c285-d4b6-4cdc-8abf-10d7085310be-11-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1760738216.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "myshell *auto-alert*",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la /logs",
+   "t_start": 420.0,
+   "t_enter": 420.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "cat /logs/command_history.log ",
+   "t_start": 426.0,
+   "t_enter": 426.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

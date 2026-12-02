@@ -1,0 +1,776 @@
+{
+ "session_id": "svabensky-Locust_3302_2021-04-22_sandbox-25-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1619101682.697,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "nmap -sp 172.18.1.5",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "sudo nmap 172.18.1.5",
+   "t_start": 158.4869999885559,
+   "t_enter": 158.4869999885559,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "nmap 172.18.1.5",
+   "t_start": 254.4319999217987,
+   "t_enter": 254.4319999217987,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "nmap -p 22 172.18.1.5",
+   "t_start": 302.17199993133545,
+   "t_enter": 302.17199993133545,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nmap -p 10000 172.18.1.5",
+   "t_start": 386.94799995422363,
+   "t_enter": 386.94799995422363,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "nmap 172.18.1.5",
+   "t_start": 593.9779999256134,
+   "t_enter": 593.9779999256134,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "nmap -sV 172.18.1.5",
+   "t_start": 863.1370000839233,
+   "t_enter": 863.1370000839233,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "msfconsole",
+   "t_start": 2046.5969998836517,
+   "t_enter": 2046.5969998836517,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "msfconsole",
+   "t_start": 2159.555999994278,
+   "t_enter": 2159.555999994278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "msfconsole",
+   "t_start": 2707.6529998779297,
+   "t_enter": 2707.6529998779297,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "ls",
+   "t_start": 3498.651999950409,
+   "t_enter": 3498.651999950409,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "cd /root/",
+   "t_start": 3505.576999902725,
+   "t_enter": 3505.576999902725,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "ls",
+   "t_start": 3510.776999950409,
+   "t_enter": 3510.776999950409,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 13,
+   "text": "cat flag.txt",
+   "t_start": 3524.1640000343323,
+   "t_enter": 3524.1640000343323,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 14,
+   "text": "nano ssh2john.py",
+   "t_start": 3548.7699999809265,
+   "t_enter": 3548.7699999809265,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 15,
+   "text": "nano ssh2john.py",
+   "t_start": 3638.496999979019,
+   "t_enter": 3638.496999979019,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 16,
+   "text": "cd /home/",
+   "t_start": 3715.84299993515,
+   "t_enter": 3715.84299993515,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 17,
+   "text": "ls",
+   "t_start": 3716.871999979019,
+   "t_enter": 3716.871999979019,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 18,
+   "text": "cd debian",
+   "t_start": 3725.861000061035,
+   "t_enter": 3725.861000061035,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 19,
+   "text": "ls",
+   "t_start": 3727.4049999713898,
+   "t_enter": 3727.4049999713898,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 20,
+   "text": "ls -a",
+   "t_start": 3756.0099999904633,
+   "t_enter": 3756.0099999904633,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 21,
+   "text": "nano .ssh",
+   "t_start": 3781.460000038147,
+   "t_enter": 3781.460000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 22,
+   "text": "cd .ssh",
+   "t_start": 3789.555999994278,
+   "t_enter": 3789.555999994278,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 23,
+   "text": "ls",
+   "t_start": 3790.5179998874664,
+   "t_enter": 3790.5179998874664,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 24,
+   "text": "nano authorized_keys",
+   "t_start": 3796.1180000305176,
+   "t_enter": 3796.1180000305176,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 25,
+   "text": "cd ..",
+   "t_start": 3803.2509999275208,
+   "t_enter": 3803.2509999275208,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 26,
+   "text": "nano .bashrc",
+   "t_start": 3810.101000070572,
+   "t_enter": 3810.101000070572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 27,
+   "text": "cd .config/",
+   "t_start": 3837.726000070572,
+   "t_enter": 3837.726000070572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 28,
+   "text": "ls",
+   "t_start": 3838.5789999961853,
+   "t_enter": 3838.5789999961853,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 29,
+   "text": "cd pulse/",
+   "t_start": 3869.3420000076294,
+   "t_enter": 3869.3420000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 30,
+   "text": "ls",
+   "t_start": 3871.922999858856,
+   "t_enter": 3871.922999858856,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 31,
+   "text": "nano cookie",
+   "t_start": 3875.773999929428,
+   "t_enter": 3875.773999929428,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 32,
+   "text": "cd ..",
+   "t_start": 3922.2200000286102,
+   "t_enter": 3922.2200000286102,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 33,
+   "text": "cd ..",
+   "t_start": 3923.8399999141693,
+   "t_enter": 3923.8399999141693,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 34,
+   "text": "nano .bash_history",
+   "t_start": 3941.976000070572,
+   "t_enter": 3941.976000070572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 35,
+   "text": "ls",
+   "t_start": 3944.665999889374,
+   "t_enter": 3944.665999889374,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 36,
+   "text": "ls -a",
+   "t_start": 3947.438999891281,
+   "t_enter": 3947.438999891281,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 37,
+   "text": "cd .ansible/",
+   "t_start": 3961.5920000076294,
+   "t_enter": 3961.5920000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 38,
+   "text": "ls",
+   "t_start": 3962.848999977112,
+   "t_enter": 3962.848999977112,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 39,
+   "text": "ls -a",
+   "t_start": 3964.984999895096,
+   "t_enter": 3964.984999895096,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 40,
+   "text": "cd tmp",
+   "t_start": 3968.3740000724792,
+   "t_enter": 3968.3740000724792,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 41,
+   "text": "ls",
+   "t_start": 3969.6150000095367,
+   "t_enter": 3969.6150000095367,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 42,
+   "text": "cd ..",
+   "t_start": 3972.582000017166,
+   "t_enter": 3972.582000017166,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 43,
+   "text": "cd ..",
+   "t_start": 3973.7269999980927,
+   "t_enter": 3973.7269999980927,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 44,
+   "text": "cd .bashrc",
+   "t_start": 4015.595999956131,
+   "t_enter": 4015.595999956131,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 45,
+   "text": "cd ..",
+   "t_start": 4020.1429998874664,
+   "t_enter": 4020.1429998874664,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 46,
+   "text": "ls -a",
+   "t_start": 4032.4960000514984,
+   "t_enter": 4032.4960000514984,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 47,
+   "text": "cd debian",
+   "t_start": 4037.7269999980927,
+   "t_enter": 4037.7269999980927,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 48,
+   "text": "cd .bashrc",
+   "t_start": 4044.9029998779297,
+   "t_enter": 4044.9029998779297,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 49,
+   "text": "nano .bashrc",
+   "t_start": 4057.1319999694824,
+   "t_enter": 4057.1319999694824,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 50,
+   "text": "history",
+   "t_start": 4118.3369998931885,
+   "t_enter": 4118.3369998931885,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 51,
+   "text": "ls -a /home/eve",
+   "t_start": 4175.667000055313,
+   "t_enter": 4175.667000055313,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 52,
+   "text": "ls -a /home/",
+   "t_start": 4179.786999940872,
+   "t_enter": 4179.786999940872,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 53,
+   "text": "less .bash_history",
+   "t_start": 4196.509999990463,
+   "t_enter": 4196.509999990463,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 54,
+   "text": "ls -a",
+   "t_start": 4230.03200006485,
+   "t_enter": 4230.03200006485,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 55,
+   "text": "less .bash_history",
+   "t_start": 4284.226000070572,
+   "t_enter": 4284.226000070572,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 56,
+   "text": "nano .bash_logout",
+   "t_start": 4460.085999965668,
+   "t_enter": 4460.085999965668,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 57,
+   "text": "nano .profile",
+   "t_start": 4478.231999874115,
+   "t_enter": 4478.231999874115,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 58,
+   "text": "nano .bashrc.original",
+   "t_start": 4496.75,
+   "t_enter": 4496.75,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 59,
+   "text": "nano .ssh",
+   "t_start": 4528.658999919891,
+   "t_enter": 4528.658999919891,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 60,
+   "text": "cd .ssh",
+   "t_start": 4534.713999986649,
+   "t_enter": 4534.713999986649,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 61,
+   "text": "ls",
+   "t_start": 4535.773999929428,
+   "t_enter": 4535.773999929428,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 62,
+   "text": "nano authorized_keys",
+   "t_start": 4539.940999984741,
+   "t_enter": 4539.940999984741,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 63,
+   "text": "cd ..",
+   "t_start": 4572.361000061035,
+   "t_enter": 4572.361000061035,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 64,
+   "text": "ls",
+   "t_start": 4574.445999860764,
+   "t_enter": 4574.445999860764,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 65,
+   "text": "ls -a",
+   "t_start": 4577.829999923706,
+   "t_enter": 4577.829999923706,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 66,
+   "text": "cd .config/",
+   "t_start": 4583.335000038147,
+   "t_enter": 4583.335000038147,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 67,
+   "text": "ls -a",
+   "t_start": 4586.1900000572205,
+   "t_enter": 4586.1900000572205,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 68,
+   "text": "cd pulse/",
+   "t_start": 4590.341000080109,
+   "t_enter": 4590.341000080109,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 69,
+   "text": "ls",
+   "t_start": 4591.3099999427795,
+   "t_enter": 4591.3099999427795,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 70,
+   "text": "nano cookie",
+   "t_start": 4598.644000053406,
+   "t_enter": 4598.644000053406,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 71,
+   "text": "cd ..",
+   "t_start": 4625.555000066757,
+   "t_enter": 4625.555000066757,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 72,
+   "text": "cd ..",
+   "t_start": 4626.750999927521,
+   "t_enter": 4626.750999927521,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 73,
+   "text": "cd .ssh/",
+   "t_start": 4630.410000085831,
+   "t_enter": 4630.410000085831,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 74,
+   "text": "ls -a",
+   "t_start": 4632.726999998093,
+   "t_enter": 4632.726999998093,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 75,
+   "text": "nano authorized_keys",
+   "t_start": 4636.295000076294,
+   "t_enter": 4636.295000076294,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 76,
+   "text": "cd ..",
+   "t_start": 4759.766999959946,
+   "t_enter": 4759.766999959946,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 77,
+   "text": "cd ..",
+   "t_start": 4761.609999895096,
+   "t_enter": 4761.609999895096,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 78,
+   "text": "cd ..",
+   "t_start": 4762.448999881744,
+   "t_enter": 4762.448999881744,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 79,
+   "text": "ls",
+   "t_start": 4763.375999927521,
+   "t_enter": 4763.375999927521,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 80,
+   "text": "cd root",
+   "t_start": 4768.991999864578,
+   "t_enter": 4768.991999864578,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 81,
+   "text": "ls",
+   "t_start": 4770.013000011444,
+   "t_enter": 4770.013000011444,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 82,
+   "text": "ls -a",
+   "t_start": 4772.213000059128,
+   "t_enter": 4772.213000059128,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 83,
+   "text": "msfconsole",
+   "t_start": 5227.542000055313,
+   "t_enter": 5227.542000055313,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 84,
+   "text": "msfconsole",
+   "t_start": 5423.621000051498,
+   "t_enter": 5423.621000051498,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

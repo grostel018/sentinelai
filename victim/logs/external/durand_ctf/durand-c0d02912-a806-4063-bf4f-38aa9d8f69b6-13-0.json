@@ -1,0 +1,38 @@
+{
+ "session_id": "durand-c0d02912-a806-4063-bf4f-38aa9d8f69b6-13-0",
+ "user": "",
+ "src_ip": "",
+ "src_port": 0,
+ "started_epoch": 1761084474.0,
+ "mode": "exec",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls -l /home/ot-admin/flag.txt && stat /home/ot-admin/flag.txt",
+   "t_start": 0.0,
+   "t_enter": 0.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la /bin/rootshell /bin/rootshell/myShell 2>/dev/null || echo \"no rootshell dir\"",
+   "t_start": 37.0,
+   "t_enter": 37.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "stat /bin/rootshell/myShell 2>/dev/null || true",
+   "t_start": 37.0,
+   "t_enter": 37.0,
+   "output_end": null,
+   "keystrokes": 0,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}
