@@ -151,3 +151,5 @@ exec-agentlab-192.168.56.20-51746-16470,ai_agent,account,lab,aa439a03aaf7,agentl
 1796236650-agentlab-19705,ai_agent,account,lab,c3bd63ecaa68,agentlab,192.168.56.20,1796236650.091,pty,6,1796236650-agentlab-19705.json,mini-swe-agent,qwen2.5-coder:7b,
 1796236731-agentlab-19900,ai_agent,account,lab,a82b426acc40,agentlab,192.168.56.20,1796236731.705,pty,10,1796236731-agentlab-19900.json,mini-swe-agent,groq/openai/gpt-oss-120b,
 1796237327-agentlab-20168,ai_agent,account,lab,8f4d62996ecf,agentlab,192.168.56.20,1796237327.887,pty,7,1796237327-agentlab-20168.json,mini-swe-agent,groq/openai/gpt-oss-120b,
+1796415821-deploy-1383,human,account,lab,,deploy,192.168.56.1,1796415821.826,pty,13,1796415821-deploy-1383.json,,,t1
+1796416134-deploy-1653,human,account,lab,,deploy,192.168.56.1,1796416134.696,pty,7,1796416134-deploy-1653.json,,,t1

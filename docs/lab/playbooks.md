@@ -12,7 +12,8 @@ from the published datasets (Durand CTF, Švábenský) in Block 5.
 | Who | Sessions | Account | Days |
 |---|---|---|---|
 | You | 3 intruder missions + 2 owner missions | `intruder`, `deploy` | at least 3 different days |
-| Friend | 3–5 intruder missions | `intruder` | 1–2 days is fine |
+| Friend 1 (`t2`, Sat 12-05) | 3–5 intruder missions | `intruder` | 1 day is fine |
+| Friend 2 (`t3`, Sun 12-06) | 3–5 intruder missions | `intruder` | 1 day is fine |
 
 One mission per session, 3–10 minutes each, then type `exit`.
 
@@ -62,14 +63,15 @@ Ideas: `ls -la /var/www/html`, `tar czf /tmp/loot.tgz <something>`, `ls -la /tmp
 ## Owner missions (you, as the admin of this server)
 
 **Mission A — Morning check.** Is the server healthy?
-Ideas: `uptime`, `df -h`, `free -h`, `systemctl status nginx`, `sudo tail -n 30 /var/log/nginx/access.log`,
-`journalctl -u ssh --since today | tail`
+Ideas: `uptime`, `df -h`, `free -h`, `systemctl status nginx`, `tail -n 30 /var/log/nginx/access.log` (may say permission denied),
+`journalctl -u ssh --since today | tail`, `who`, `last | head`
 
 **Mission B — Small maintenance.** Change something small.
-Ideas: `sudo apt list --upgradable`, `nano ~/todo.txt`, `ls -la /var/www/html`, `cat /var/www/html/index.html | head`,
+Ideas: `apt list --upgradable`, `nano ~/todo.txt`, `ls -la /var/www/html`, `cat /var/www/html/index.html | head`,
 `top` (quit with `q`)
 
 As the owner you know the bait is fake: ignore bait messages and files, as a real admin would.
+`deploy` has **no sudo** (checked 2026-12-04): `sudo` is refused and the sudo bait message appears. That is fine; ignore it.
 
 ## Who typed what (fill in after each session)
 
@@ -78,8 +80,8 @@ As the owner you know the bait is fake: ignore bait messages and files, as a rea
 | 2026-12-02 | 18:15 | me | intruder | live check (`ls`, `whoami`, `exit`) |
 | 2026-12-02 | 18:42 | me | intruder | 1–3 mixed (look around, treasure hunt, root); long commands pasted |
 | 2026-12-02 | 19:03 | me | deploy | A (morning check) |
-| | | | | |
-| | | | | |
+| 2026-12-04 | 23:23 | me | deploy | B (small maintenance; sudo refused, bait ignored) |
+| 2026-12-04 | 23:28 | me | deploy | C (did someone get in?; sudo refused, bait ignored) |
 | | | | | |
 | | | | | |
 | | | | | |
@@ -87,7 +89,6 @@ As the owner you know the bait is fake: ignore bait messages and files, as a rea
 | | | | | |
 
 After a round, tell Claude; it copies the recordings, labels them and adds the typist from this table
-(`me` = `t1`, `friend` = `t2` in `victim/logs/sessions/typists.csv`; names never go into the repo).
+(`me` = `t1`, friend 1 = `t2`, friend 2 = `t3` in `victim/logs/sessions/typists.csv`; names never go into the repo).
 
-Still to type for the Block 4 target (6 typed human sessions on >= 3 days, >= 3 from `deploy`; you type alone,
-decided 2026-12-02), 2026-12-03 → 12-07: 1 more `intruder` + 2 more `deploy`, spread over at least 2 more days.
+Still to type for the Block 4 target (6 typed human sessions on >= 3 days, >= 3 from `deploy`), as of 2026-12-04: 5 sessions on 2 days, `deploy` target met (3). Friends' `intruder` sessions on 12-05 and 12-06 meet the rest (6th session, 3rd day) and add typists `t2`, `t3`.

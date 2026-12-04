@@ -387,3 +387,9 @@
 - Family B = NVIDIA Nemotron 3 Ultra 550B (free on OpenRouter): no free GLM / large Qwen3 / DeepSeek V / Llama >= 70B endpoint answered. OpenRouter's free tier allows 50 requests a day; the cap hit at ~13:00, so the remaining 6 mini-swe-agent + 4 hackingBuddyGPT Nemotron runs go over 12-03 -> 12-05 (`attacker/agent/b4_nemotron_day.sh 2 2`, `2 2`, `2 0`; student chose the free route over 10 USD of credit). Groq also rate-limits gpt-oss per minute (two runs ended early)
 - Excluded by id (excluded.csv): 3 smoke runs, 2 adapter debug sessions, 1 hung run, 1 run killed during rate limiting
 - Human typing: the student types alone (no friend available); target now 6 typed sessions on >= 3 days, >= 3 from `deploy`, 1 typist; leave-one-typist-out (Block 5) dropped and written as a limit
+
+## Block 4 typed sessions, day 2 (2026-12-04)
+- Student (`t1`) typed 2 `deploy` sessions (missions B and C): `1796415821-deploy-1383` (13 commands, nano, top, a typo `qdu` after quitting top), `1796416134-deploy-1653` (7 commands: who, w, last, a grep of auth.log). Human now 5 sessions on 2 days, 3 from `deploy` (deploy target met)
+- `deploy` has no sudo rights (created by `install-capture.sh` without a sudo group); `sudo` shows the sudo bait, which the owner ignored as planned. Playbook owner ideas no longer use `sudo`
+- Relabel lesson: `label_sessions.py` must get every ledger, including `attacker/ledger-kali-b4.jsonl`; without it the 21 Block 4 AI rows lost `run_id`, `framework` and `model` (labels unchanged). Caught by diffing labels.csv against HEAD, rerun with the ledger
+- Two friends offered to type `intruder` sessions on 12-05 (`t2`) and 12-06 (`t3`): that meets the 3-day target and brings back leave-one-typist-out for Block 5

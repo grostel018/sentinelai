@@ -1,0 +1,74 @@
+{
+ "session_id": "1796416134-deploy-1653",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 51491,
+ "started_epoch": 1796416134.6960795,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "who",
+   "t_start": 1.3362239999999999,
+   "t_enter": 2.56797,
+   "output_end": 2.5806229999999997,
+   "keystrokes": 4,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "w",
+   "t_start": 12.735956999999999,
+   "t_enter": 13.095782999999999,
+   "output_end": 13.113974,
+   "keystrokes": 2,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "last | head -20",
+   "t_start": 23.127793,
+   "t_enter": 38.788048999999994,
+   "output_end": 38.80093199999999,
+   "keystrokes": 20,
+   "backspaces": 2
+  },
+  {
+   "index": 3,
+   "text": "sudo grep \"Failed password\" /var/log/auth.log | tail",
+   "t_start": 49.50357699999999,
+   "t_enter": 86.97671300000002,
+   "output_end": 86.99696900000002,
+   "keystrokes": 57,
+   "backspaces": 1
+  },
+  {
+   "index": 4,
+   "text": "cat /etc/passwd | grep bash",
+   "t_start": 96.46343800000002,
+   "t_enter": 111.35587199999998,
+   "output_end": 111.36886299999998,
+   "keystrokes": 28,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "uptime",
+   "t_start": 130.83883899999998,
+   "t_enter": 133.246537,
+   "output_end": 133.257838,
+   "keystrokes": 7,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "exit",
+   "t_start": 144.511116,
+   "t_enter": 147.90270699999996,
+   "output_end": 147.90770699999996,
+   "keystrokes": 7,
+   "backspaces": 1
+  }
+ ],
+ "label": "human"
+}

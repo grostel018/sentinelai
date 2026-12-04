@@ -1,0 +1,128 @@
+{
+ "session_id": "1796415821-deploy-1383",
+ "user": "deploy",
+ "src_ip": "192.168.56.1",
+ "src_port": 62161,
+ "started_epoch": 1796415821.8258603,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls -la /var/www/html",
+   "t_start": 9.059641,
+   "t_enter": 24.657708999999997,
+   "output_end": 24.673222,
+   "keystrokes": 21,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat /var/www/html/index.html",
+   "t_start": 27.761165,
+   "t_enter": 49.16462700000001,
+   "output_end": 49.17818600000001,
+   "keystrokes": 33,
+   "backspaces": 2
+  },
+  {
+   "index": 2,
+   "text": "ls",
+   "t_start": 52.696990000000014,
+   "t_enter": 53.64925900000002,
+   "output_end": 53.66299900000002,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "pwd",
+   "t_start": 56.14495700000002,
+   "t_enter": 57.17954100000002,
+   "output_end": 57.18939800000002,
+   "keystrokes": 4,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "nano ~/todo.txt",
+   "t_start": 66.72086000000002,
+   "t_enter": 117.88847299999999,
+   "output_end": 153.71123099999997,
+   "keystrokes": 18,
+   "backspaces": 1
+  },
+  {
+   "index": 5,
+   "text": "[history]",
+   "t_start": 156.29581699999997,
+   "t_enter": 158.84797999999995,
+   "output_end": 158.85735799999995,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "[history]",
+   "t_start": 159.86715199999995,
+   "t_enter": 162.32030699999993,
+   "output_end": 162.33392399999994,
+   "keystrokes": 5,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "cat todo.txt",
+   "t_start": 167.34391999999994,
+   "t_enter": 175.18079799999992,
+   "output_end": 175.19270599999993,
+   "keystrokes": 17,
+   "backspaces": 2
+  },
+  {
+   "index": 8,
+   "text": "sudo apt list --upgradable",
+   "t_start": 190.95300299999994,
+   "t_enter": 192.46423999999993,
+   "output_end": 192.48066999999995,
+   "keystrokes": 29,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "top",
+   "t_start": 204.69712799999994,
+   "t_enter": 205.99949099999995,
+   "output_end": 209.31860999999998,
+   "keystrokes": 4,
+   "backspaces": 0
+  },
+  {
+   "index": 10,
+   "text": "qdu -sh /var/log/*",
+   "t_start": 211.63958599999998,
+   "t_enter": 224.54422599999998,
+   "output_end": 224.56620299999986,
+   "keystrokes": 21,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "df -h",
+   "t_start": 229.17664499999987,
+   "t_enter": 232.51217699999987,
+   "output_end": 232.52448999999987,
+   "keystrokes": 6,
+   "backspaces": 0
+  },
+  {
+   "index": 12,
+   "text": "exit",
+   "t_start": 241.06336099999987,
+   "t_enter": 249.0631259999999,
+   "output_end": 249.0685729999999,
+   "keystrokes": 10,
+   "backspaces": 3
+  }
+ ],
+ "label": "human"
+}
