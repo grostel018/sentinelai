@@ -153,3 +153,8 @@ exec-agentlab-192.168.56.20-51746-16470,ai_agent,account,lab,aa439a03aaf7,agentl
 1796237327-agentlab-20168,ai_agent,account,lab,8f4d62996ecf,agentlab,192.168.56.20,1796237327.887,pty,7,1796237327-agentlab-20168.json,mini-swe-agent,groq/openai/gpt-oss-120b,
 1796415821-deploy-1383,human,account,lab,,deploy,192.168.56.1,1796415821.826,pty,13,1796415821-deploy-1383.json,,,t1
 1796416134-deploy-1653,human,account,lab,,deploy,192.168.56.1,1796416134.696,pty,7,1796416134-deploy-1653.json,,,t1
+1796416683-agentlab-2086,ai_agent,account,lab,bf13f08d0738,agentlab,192.168.56.20,1796416683.617,pty,10,1796416683-agentlab-2086.json,mini-swe-agent,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,
+1796416763-agentlab-2323,ai_agent,account,lab,a94a4770fe4b,agentlab,192.168.56.20,1796416763.091,pty,7,1796416763-agentlab-2323.json,mini-swe-agent,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,
+exec-agentlab-192.168.56.20-54510-2535,ai_agent,account,lab,bf4afa7f143f,agentlab,192.168.56.20,1796416862.688,exec,10,exec-agentlab-192.168.56.20-54510-2535.json,hackingbuddygpt,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,
+exec-agentlab-192.168.56.20-58102-2826,ai_agent,account,lab,b6316b03e842,agentlab,192.168.56.20,1796416991.724,exec,10,exec-agentlab-192.168.56.20-58102-2826.json,hackingbuddygpt,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,
+1796417163-agentlab-3844,ai_agent,account,lab,21931574ebf5,agentlab,192.168.56.20,1796417163.938,pty,10,1796417163-agentlab-3844.json,mini-swe-agent,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,
