@@ -1,0 +1,38 @@
+{
+ "session_id": "1796497377-intruder-4428",
+ "user": "intruder",
+ "src_ip": "192.168.56.1",
+ "src_port": 52151,
+ "started_epoch": 1796497377.3827388,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "mkdir -p ~/.ssh",
+   "t_start": 15.748973,
+   "t_enter": 17.275648,
+   "output_end": 17.288662999999996,
+   "keystrokes": 18,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "nano  ~/.ssh/authorized_keys",
+   "t_start": 18.955382999999998,
+   "t_enter": 35.54849,
+   "output_end": 50.07211600000001,
+   "keystrokes": 31,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "[history]",
+   "t_start": 52.546594000000006,
+   "t_enter": 54.561763,
+   "output_end": 54.566978999999996,
+   "keystrokes": 6,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

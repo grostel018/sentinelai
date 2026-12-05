@@ -1,0 +1,110 @@
+{
+ "session_id": "1796496410-intruder-3737",
+ "user": "intruder",
+ "src_ip": "192.168.56.1",
+ "src_port": 54606,
+ "started_epoch": 1796496410.9636676,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls",
+   "t_start": 202.58788900000002,
+   "t_enter": 204.834225,
+   "output_end": 204.847645,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "whoami",
+   "t_start": 426.171434,
+   "t_enter": 431.9874869999999,
+   "output_end": 432.00122199999987,
+   "keystrokes": 11,
+   "backspaces": 2
+  },
+  {
+   "index": 2,
+   "text": "id",
+   "t_start": 433.8801529999999,
+   "t_enter": 434.9490729999999,
+   "output_end": 434.96237199999985,
+   "keystrokes": 3,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "hostname",
+   "t_start": 437.9329529999998,
+   "t_enter": 444.63697299999984,
+   "output_end": 444.6475189999998,
+   "keystrokes": 11,
+   "backspaces": 1
+  },
+  {
+   "index": 4,
+   "text": "uname -a",
+   "t_start": 445.65144799999985,
+   "t_enter": 450.62947599999984,
+   "output_end": 450.6416209999999,
+   "keystrokes": 9,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "pwd",
+   "t_start": 453.70169899999985,
+   "t_enter": 458.0564789999999,
+   "output_end": 458.06532599999997,
+   "keystrokes": 4,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "ls -la",
+   "t_start": 459.42054599999994,
+   "t_enter": 463.56959600000005,
+   "output_end": 463.5848160000001,
+   "keystrokes": 7,
+   "backspaces": 0
+  },
+  {
+   "index": 7,
+   "text": "ls /home",
+   "t_start": 465.4949890000001,
+   "t_enter": 471.98456799999997,
+   "output_end": 472.000918,
+   "keystrokes": 9,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cat /etc/os-release",
+   "t_start": 473.795842,
+   "t_enter": 493.43213499999973,
+   "output_end": 493.4441999999997,
+   "keystrokes": 22,
+   "backspaces": 1
+  },
+  {
+   "index": 9,
+   "text": "ps aux | head",
+   "t_start": 497.0631229999997,
+   "t_enter": 519.3164269999997,
+   "output_end": 519.3373719999997,
+   "keystrokes": 18,
+   "backspaces": 2
+  },
+  {
+   "index": 10,
+   "text": "exit",
+   "t_start": 521.7188059999997,
+   "t_enter": 526.1262199999996,
+   "output_end": 526.1313169999996,
+   "keystrokes": 5,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

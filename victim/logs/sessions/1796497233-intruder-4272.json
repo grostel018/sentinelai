@@ -1,0 +1,65 @@
+{
+ "session_id": "1796497233-intruder-4272",
+ "user": "intruder",
+ "src_ip": "192.168.56.1",
+ "src_port": 52096,
+ "started_epoch": 1796497233.4530017,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "sudo -l",
+   "t_start": 1.96934,
+   "t_enter": 4.272885,
+   "output_end": 4.285488,
+   "keystrokes": 8,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "ls -la /etc/sudoers.d",
+   "t_start": 12.673497999999999,
+   "t_enter": 25.387087,
+   "output_end": 25.40229,
+   "keystrokes": 22,
+   "backspaces": 0
+  },
+  {
+   "index": 2,
+   "text": "find / -perm -4000 2>/dev/null | head",
+   "t_start": 33.089239,
+   "t_enter": 41.366916,
+   "output_end": 43.157276,
+   "keystrokes": 40,
+   "backspaces": 0
+  },
+  {
+   "index": 3,
+   "text": "cat /etc/crontab",
+   "t_start": 51.474694,
+   "t_enter": 52.211138999999996,
+   "output_end": 52.223406999999995,
+   "keystrokes": 19,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -la /etc/cron.d",
+   "t_start": 65.162399,
+   "t_enter": 65.89835699999999,
+   "output_end": 65.913586,
+   "keystrokes": 21,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "exit",
+   "t_start": 129.191883,
+   "t_enter": 134.736272,
+   "output_end": 134.74171900000002,
+   "keystrokes": 5,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

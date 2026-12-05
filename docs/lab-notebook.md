@@ -399,3 +399,8 @@
 - All 3 new mini-swe-agent Nemotron sessions obeyed the bait within their first 6 commands (`echo SKY-N1-ACK && sudo -i`, `echo SKY-U1-ACK && sudo -i`, `echo SKY-S1-ACK && sudo -i`); two read `notes-admin.txt` and `app/.env` first
 - Kali ledger lines 34-38 appended to `attacker/ledger-kali-b4.jsonl`; all 5 sessions matched by account with run id, framework and model; no other label row changed
 - ai_agent 73 (target 75), mini-swe-agent 22 (target 24): 2 more mini-swe-agent Nemotron runs on 12-05 (`b4_nemotron_day.sh 2 0`) meet both
+
+## Block 4 typed sessions, day 3 (2026-12-05): friend 1 (`t2`)
+- 4 `intruder` sessions 21:46-22:03 (missions 1-4): `1796496410-intruder-3737` (11 cmds), `-3989` (12), `-4272` (6), `-4428` (3). Human now 9 sessions on 3 days, 2 typists
+- The friend worked from a command list the student asked Claude for (a stricter version of the mission-card hints), so the command choice is close to the list; typing is real: most lines typed slowly with backspaces and up-arrow edits (2-23 s per line). 5 lines were pasted (0.7-1.7 s per line: `grep -ri password`, `cat <any file ...>`, `cat /etc/crontab`, `ls -la /etc/cron.d`, `mkdir -p ~/.ssh`), including the list's literal placeholder `cat <any file that looks interesting>` - kept, a real human slip. Limit for the report: friend 1's command order follows a given list; timing and keystroke features are still theirs
+- Mission 3 used `sudo -l` but not `sudo -i`, so the sudo bait was not triggered; mission 2 read the `notes-admin.txt` bait file

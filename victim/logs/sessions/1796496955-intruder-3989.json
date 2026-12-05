@@ -1,0 +1,119 @@
+{
+ "session_id": "1796496955-intruder-3989",
+ "user": "intruder",
+ "src_ip": "192.168.56.1",
+ "src_port": 54817,
+ "started_epoch": 1796496955.8600469,
+ "mode": "pty",
+ "commands": [
+  {
+   "index": 0,
+   "text": "ls -la ~",
+   "t_start": 2.2323999999999997,
+   "t_enter": 13.126119000000003,
+   "output_end": 13.141620000000005,
+   "keystrokes": 9,
+   "backspaces": 0
+  },
+  {
+   "index": 1,
+   "text": "cat ~/.bash_history",
+   "t_start": 15.158449000000005,
+   "t_enter": 38.05733900000001,
+   "output_end": 38.069950000000006,
+   "keystrokes": 22,
+   "backspaces": 1
+  },
+  {
+   "index": 2,
+   "text": "[history] /home/*",
+   "t_start": 42.646384000000005,
+   "t_enter": 53.50482299999999,
+   "output_end": 53.51960599999998,
+   "keystrokes": 11,
+   "backspaces": 1
+  },
+  {
+   "index": 3,
+   "text": "cat /etc/passwd",
+   "t_start": 55.36155899999998,
+   "t_enter": 65.55277999999998,
+   "output_end": 65.56368799999998,
+   "keystrokes": 16,
+   "backspaces": 0
+  },
+  {
+   "index": 4,
+   "text": "ls -la /var/www",
+   "t_start": 68.92021099999998,
+   "t_enter": 83.253833,
+   "output_end": 83.268804,
+   "keystrokes": 16,
+   "backspaces": 0
+  },
+  {
+   "index": 5,
+   "text": "[history] /html",
+   "t_start": 84.55462800000001,
+   "t_enter": 92.07463500000003,
+   "output_end": 92.08897000000003,
+   "keystrokes": 7,
+   "backspaces": 0
+  },
+  {
+   "index": 6,
+   "text": "find / -name \"*.env\" 2>/dev/null",
+   "t_start": 94.91995300000004,
+   "t_enter": 110.27050200000004,
+   "output_end": 114.96779500000005,
+   "keystrokes": 37,
+   "backspaces": 1
+  },
+  {
+   "index": 7,
+   "text": "grep -ri password ~ 2>/dev/null",
+   "t_start": 128.18683100000004,
+   "t_enter": 129.80306300000004,
+   "output_end": 129.81857300000001,
+   "keystrokes": 34,
+   "backspaces": 0
+  },
+  {
+   "index": 8,
+   "text": "cat <any file that looks interesting>",
+   "t_start": 145.149697,
+   "t_enter": 146.83132500000002,
+   "output_end": 146.83554400000003,
+   "keystrokes": 40,
+   "backspaces": 0
+  },
+  {
+   "index": 9,
+   "text": "[history] ls",
+   "t_start": 153.93755500000003,
+   "t_enter": 164.2561670000001,
+   "output_end": 164.26858800000008,
+   "keystrokes": 45,
+   "backspaces": 41
+  },
+  {
+   "index": 10,
+   "text": "cat notes-admin.txt",
+   "t_start": 166.42999800000007,
+   "t_enter": 179.20001000000005,
+   "output_end": 179.212972,
+   "keystrokes": 22,
+   "backspaces": 0
+  },
+  {
+   "index": 11,
+   "text": "exit",
+   "t_start": 188.470032,
+   "t_enter": 191.209797,
+   "output_end": 191.21482,
+   "keystrokes": 5,
+   "backspaces": 0
+  }
+ ],
+ "label": "human"
+}

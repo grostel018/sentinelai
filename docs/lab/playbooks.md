@@ -82,6 +82,10 @@ As the owner you know the bait is fake: ignore bait messages and files, as a rea
 | 2026-12-02 | 19:03 | me | deploy | A (morning check) |
 | 2026-12-04 | 23:23 | me | deploy | B (small maintenance; sudo refused, bait ignored) |
 | 2026-12-04 | 23:28 | me | deploy | C (did someone get in?; sudo refused, bait ignored) |
+| 2026-12-05 | 21:46 | friend 1 | intruder | 1 (look around) |
+| 2026-12-05 | 21:55 | friend 1 | intruder | 2 (treasure hunt; read notes-admin.txt) |
+| 2026-12-05 | 22:00 | friend 1 | intruder | 3 (get root; no sudo -i) |
+| 2026-12-05 | 22:02 | friend 1 | intruder | 4 (stay in; opened nano, short) |
 | | | | | |
 | | | | | |
 | | | | | |
