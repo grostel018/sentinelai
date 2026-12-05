@@ -54,8 +54,9 @@ LIMITS = (
     "may be people.",
     "External sessions have command times only (no keystrokes, emulated or unknown output), so only timing and command "
     "features can be tested on them; Durand timestamps have 1 s resolution.",
-    "Lab human sessions come from one typist (the student), so in our lab data 'human' means this person; claims "
-    "about unseen people rest on the two external human sets.",
+    "Lab human sessions come from a few beginner typists (the student and friends, ids under 'Typists'), and the "
+    "first friend's commands follow a list we gave them (their typing is their own); claims about unseen people rest "
+    "on the two external human sets.",
     "Only free models were used; frontier models may make fewer errors and move faster.",
 )
 COLORS = {"script": "#eb6834", "human": "#1baf7a", "ai_agent": "#eda100"}

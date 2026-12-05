@@ -68,6 +68,7 @@ builds toward this file. Outline only: the report prose is written by the studen
 |---|---|---|---|
 | Operator macro F1 + 95 % CI (3 classes) | TO PRODUCE (Block 5) | `docs/operator-results.md` | `python victim/operator_train.py` |
 | Held-out framework / bot scores | TO PRODUCE (Block 5) | `docs/operator-results.md` | `python victim/operator_train.py` |
+| Dataset: 2 AI frameworks × 3 models, external bots and humans, 3 typed days (limits: [`docs/dataset.md` Limits](dataset.md#limits)) | DONE (Block 4) | `docs/dataset.md` | `python victim/dataset_stats.py --external victim/logs/external --strict` |
 | 0 owner/human sessions blocked without bait | TO PRODUCE (Blocks 6, 8) | `docs/benchmark.md`, notebook live log | Block 8 script |
 | Skynet vs fail2ban on the same attacks | TO PRODUCE (Block 8) | `docs/benchmark.md` | Block 8 script |
 | NSL-KDD model comparison (baseline) | KEEP | `ml_study/results.md` | `python ml_study/nsl_kdd_study.py` |

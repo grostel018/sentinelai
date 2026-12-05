@@ -25,19 +25,19 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 ## 2. Issues list (25)
 
 ### A. Results claim more than the data shows
-1. **One AI framework.** All 47 ai_agent sessions are hackingBuddyGPT (`attacker/agent/run_agent.sh`), 46
+1. **FIXED 1e39a33, b6577a6, c90422d, 787f1cc (Block 4, data): mini-swe-agent 2.4.6 on a pty as a second framework, 24 sessions, crossed with the same models as hackingBuddyGPT; held-out scores in Block 5.** **One AI framework.** All 47 ai_agent sessions are hackingBuddyGPT (`attacker/agent/run_agent.sh`), 46
    as exec channels. The model may detect hackingBuddyGPT's harness, not "an AI". The held-out test only
    swaps the LLM, never the framework.
-2. **The bots are our own script.** `bot_session.py` (fixed/uniform delays, our command lists): script
+2. **FIXED 55e6f42, 5e4a837, 584165a (Block 4, data): external Cowrie bots (Zenodo 21260400) converted, held out by directory; held-out scores in Block 5.** **The bots are our own script.** `bot_session.py` (fixed/uniform delays, our command lists): script
    F1 0.98 measures our generator. Real bot data (public Cowrie/DShield logs) would be an honest test.
-3. **Mostly small local models.** 40 of 47 ai_agent sessions are qwen2.5-coder 3B/7B; frontier agents make
+3. **FIXED b6577a6, c90422d, 787f1cc (Block 4, data): gpt-oss-120b and Nemotron 3 Ultra 550B in both frameworks; frontier models remain a limit in `docs/dataset.md`; held-out scores in Block 5.** **Mostly small local models.** 40 of 47 ai_agent sessions are qwen2.5-coder 3B/7B; frontier agents make
    fewer errors and move faster.
 4. **Task 9 replay was partly in-sample** (deployed model was fitted on 75 % of the same sessions).
 5. **Bait weights are circular**: judged on the same data that inspired them; the bait text was written
    with hackingBuddyGPT's prompt style in mind.
 6. **"Best model" is a coin toss**: RF 0.930 vs DT 0.914, 95 % CIs overlap almost completely. Say "tree
    models tie".
-7. **Targets restated c28ba2d (Block 3: script 40+, human 20+ typed on ≥ 3 days, ≥ 5 from deploy, ai_agent 30+); sample size MOVED to blocks 4, 5.** **Small sample**: 129 sessions, 94 independent groups, 3 of 4 classes.
+7. **Targets restated c28ba2d (Block 3: script 40+, human 20+ typed on ≥ 3 days, ≥ 5 from deploy, ai_agent 30+); sample size MOVED to blocks 4, 5; FIXED d69a5b0, 1ae7807, 787f1cc (Block 4 part): 165 sessions, human 9 typed on 3 days from 2 typists (3 from deploy), ai_agent 75, all Block 4 targets met (`dataset_stats.py --strict`).** **Small sample**: 129 sessions, 94 independent groups, 3 of 4 classes.
 8. **DECIDED 7928157 (Block 2, claim DROPPED in `docs/story.md`); text removal MOVED to block 10.** **"57 % -> 100 % of attacks blocked"** (`docs/ai-impact.md`) is measured on synthetic data from `synth.py`,
    whose generators match the rules (the file itself says so). Must not be a headline.
 9. **FIXED 7928157, 4135517 (Block 2): operator study = main study, NSL-KDD = baseline.** **The course ML study (NSL-KDD) is unrelated to the system** (1999-era network flows vs SSH sessions).

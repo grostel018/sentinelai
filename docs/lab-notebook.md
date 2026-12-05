@@ -405,3 +405,10 @@
 - The friend worked from a command list the student asked Claude for (a stricter version of the mission-card hints), so the command choice is close to the list; typing is real: most lines typed slowly with backspaces and up-arrow edits (2-23 s per line). 5 lines were pasted (0.7-1.7 s per line: `grep -ri password`, `cat <any file ...>`, `cat /etc/crontab`, `ls -la /etc/cron.d`, `mkdir -p ~/.ssh`), including the list's literal placeholder `cat <any file that looks interesting>` - kept, a real human slip. Limit for the report: friend 1's command order follows a given list; timing and keystroke features are still theirs
 - Mission 3 used `sudo -l` but not `sudo -i`, so the sudo bait was not triggered; mission 2 read the `notes-admin.txt` bait file
 - 2026-12-05 14:06-14:10 (Kali clock): last 2 Nemotron mini-swe-agent runs (`b4_nemotron_day.sh 2 0`), sessions `1796497585-agentlab-4745`, `1796497675-agentlab-4998`. ai_agent 75, mini-swe-agent 24: every Block 4 target met
+
+## Block 4 result (2026-12-05)
+- Dataset: 165 labelled lab sessions: script 81, human 9 (t1 5 on 2 days incl. 3 `deploy`; t2 4 on 1 day; 3 days in all), ai_agent 75 (hackingBuddyGPT 51, mini-swe-agent 24; qwen2.5-coder:7b, gpt-oss-120b and Nemotron 3 Ultra 550B each in both frameworks). External held-out sets: Cowrie bots (Zenodo 21260400), Durand CTF and Švábenský humans. `dataset_stats.py --strict` exits 0
+- Deployed 787f1cc then the close commit to the victim: all checksums equal, victim suite green
+- Findings: I1, I2, I3 FIXED (data; held-out scores are Block 5's job), I7 FIXED for the Block 4 part. Limits rendered in `docs/dataset.md` "Limits" and linked from `docs/story.md`'s claim list
+- Changes from the plan: one typist planned 12-02, then two friends offered (t2 typed 12-05; t3 may type 12-06, which adds data but is not needed); friend 1 typed from a command list, written as a limit. Nemotron runs moved from 12-03/04/05 to 12-04/05 (lab off on 12-03)
+- For Block 5: leave-one-typist-out is possible again (t1 vs t2); `label_sessions.py` must always get `--ledger attacker/ledger-kali-b4.jsonl` or the Block 4 AI rows lose run id, framework and model
