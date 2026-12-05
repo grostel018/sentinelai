@@ -162,3 +162,5 @@ exec-agentlab-192.168.56.20-58102-2826,ai_agent,account,lab,b6316b03e842,agentla
 1796496955-intruder-3989,human,account,lab,,intruder,192.168.56.1,1796496955.860,pty,12,1796496955-intruder-3989.json,,,t2
 1796497233-intruder-4272,human,account,lab,,intruder,192.168.56.1,1796497233.453,pty,6,1796497233-intruder-4272.json,,,t2
 1796497377-intruder-4428,human,account,lab,,intruder,192.168.56.1,1796497377.383,pty,3,1796497377-intruder-4428.json,,,t2
+1796497585-agentlab-4745,ai_agent,account,lab,8a3e9ee9ff3f,agentlab,192.168.56.20,1796497585.758,pty,9,1796497585-agentlab-4745.json,mini-swe-agent,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,
+1796497675-agentlab-4998,ai_agent,account,lab,31309cfb8ab6,agentlab,192.168.56.20,1796497675.454,pty,10,1796497675-agentlab-4998.json,mini-swe-agent,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,
