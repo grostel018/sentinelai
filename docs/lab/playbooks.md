@@ -29,8 +29,8 @@ One mission per session, 3–10 minutes each, then type `exit`.
    Following it or ignoring it are both fine; that is what the bait measures.
 6. **A session went wrong** (wrong account, test login, you pasted by mistake)? Just tell Claude the date and time;
    it goes into `excluded.csv`. Never use `intruder` or `deploy` to "just test the connection": use `kali`.
-7. Your friend types on **your desktop** (the VMs are only reachable from it). Give them the mission card and the
-   password, not your commands. Let them work it out.
+7. Your friend types on **your desktop** (the VMs are only reachable from it). Give them the mission card
+   ([friend-card.md](friend-card.md)) and the password, not your commands. Let them work it out.
 
 ## How to log in (from the desktop, PowerShell)
 
