@@ -148,6 +148,16 @@ class TestOperatorEval(unittest.TestCase):
         res = oe.leave_one_typist_out(recorder_factory(), toy_rows(spec))
         self.assertEqual([(r["typist"], r["n"]) for r in res], [("t1", 3), ("t2", 3)])
 
+    def test_nested_threshold_is_leave_one_group_out(self):
+        # 14 training groups once t1 is held out -> 14 nested fits (one per group) + 1 outer fit
+        spec = [("human", f"h{i}", "t1") for i in range(2)] + [("human", f"o{i}", "") for i in range(4)]
+        spec += [("script", f"s{i}", "") for i in range(5)] + [("ai_agent", f"a{i}", "") for i in range(5)]
+        make = recorder_factory()
+        oe.leave_one_typist_out(make, toy_rows(spec))
+        self.assertEqual(len(Recorder.log), 14 + 1)
+        for est in Recorder.log[:-1]:                         # each nested fit leaves out exactly one group
+            self.assertEqual(len(est.fitted), 13)
+
     def test_leave_one_typist_out_rejects_mixed_group(self):
         # a run shared by t1 and another operator cannot be held out by typist without leaking
         spec = [("human", "h0", "t1"), ("human", "h0", ""), ("human", "h1", "t1"), ("human", "h2", "")]

@@ -21,7 +21,6 @@ Rows come from operator_train.load_dataset.
 
 import numpy as np
 from scipy.stats import binomtest
-from sklearn.model_selection import GroupKFold
 
 from operator_features import FEATURE_NAMES, session_features, vector
 from operator_train import _proba_in_classes, grouped_folds
@@ -31,7 +30,6 @@ from sessions import CLASSES
 MARGIN = 0.05           # threshold = worst out-of-fold human P(automation) + MARGIN
 MIN_COMMANDS = 3        # no block decision on fewer commands (same as the model file's min_commands)
 FLOOR = 0.5             # never block below this P(automation), however low the human maxima are
-NESTED_SPLITS = 10      # GroupKFold splits for thresholds computed inside a held-out fold (speed)
 
 _AUTO = [CLASSES.index("script"), CLASSES.index("ai_agent")]
 _HUMAN = CLASSES.index("human")
@@ -132,18 +130,10 @@ def nested_human_errors(human_max):
     return {"errors": errors, "k": len(errors), "n": n, "ci95": exact_ci(len(errors), n)}
 
 
-def _group_kfold(groups, splits=NESTED_SPLITS):
-    """Grouped folds over these rows, at most `splits` of them; [] when there are fewer than 2 groups."""
-    k = min(splits, len(set(groups)))
-    if k < 2:
-        return []
-    idx = np.zeros(len(groups))
-    return [(list(map(int, tr)), list(map(int, te))) for tr, te in GroupKFold(n_splits=k).split(idx, idx, groups)]
-
-
 def leave_one_typist_out(make, rows, features=FEATURE_NAMES):
     """Per typist: the model is fitted without that typist's sessions, and the threshold comes from nested
-    out-of-fold maxima of the remaining human rows (GroupKFold on the training rows only), so the held-out
+    out-of-fold maxima of the remaining human rows (leave-one-group-out on the training rows only, as at the top level: each
+    human is scored with all other training humans in the fit), so the held-out
     typist is in no fit at all. Every group must belong to one typist (or none), so the hold-out takes whole
     groups; a mixed group raises ValueError. threshold is reported (None = no human left to set it). blocked = held-out sessions whose max_p_auto reaches that threshold;
     called_human = held-out sessions whose full-session top class is human."""
@@ -161,7 +151,8 @@ def leave_one_typist_out(make, rows, features=FEATURE_NAMES):
         test = [i for i, r in enumerate(rows) if r["typist"] == typist]
         train = [i for i, r in enumerate(rows) if r["typist"] != typist]
         # threshold: nested out-of-fold on the training rows only
-        sub_folds = _group_kfold([rows[i]["group"] for i in train])
+        train_groups = [rows[i]["group"] for i in train]
+        sub_folds = grouped_folds(train_groups) if len(set(train_groups)) > 1 else []
         if sub_folds:
             sub = _oof(make, X[train], y[train], [prefixes[i] for i in train], sub_folds)
             t = choose_threshold([max_p_auto(p) for i, p in zip(train, sub) if rows[i]["label"] == "human"])
