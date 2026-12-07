@@ -327,7 +327,9 @@ class TestOperatorEval(unittest.TestCase):
         res = oe.held_out_frameworks(make, rows)
         self.assertEqual([(r["framework"], r["n"]) for r in res], [("fwA", 4), ("fwB", 4)])
         self.assertEqual(set(res[0]), {"framework", "n", "called_ai_agent", "called_automation", "blocked",
-                                       "ci95_called_ai_agent"})
+                                       "ci95_called_ai_agent", "threshold"})
+        self.assertAlmostEqual(res[0]["threshold"], 2 / 3 + oe.MARGIN)   # uniform 1/3 per class: P(auto) 2/3
+
         fw = {f: {key(r) for r in rows if r["framework"] == f} for f in ("fwA", "fwB")}
         # per framework: 12 nested fits (leave-one-group-out over the 12 training groups) + 1 outer fit
         self.assertEqual(len(Recorder.log), 2 * 13)

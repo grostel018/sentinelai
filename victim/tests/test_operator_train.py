@@ -183,7 +183,8 @@ class TestRun(unittest.TestCase):
         models["random_forest"] = lambda: RandomForestClassifier(n_estimators=10, class_weight="balanced_subsample",
                                                                  random_state=0)
         boot = ot.bootstrap_ci
-        with mock.patch.object(ot, "make_models", return_value=models),                 mock.patch.object(ot, "bootstrap_ci", lambda *a, **k: boot(*a, **dict(k, reps=50))):
+        with mock.patch.object(ot, "make_models", return_value=models), \
+                mock.patch.object(ot, "bootstrap_ci", lambda *a, **k: boot(*a, **dict(k, reps=50))):
             cls.res = ot.run(lab, cls.out, docs_dir=cls.docs, fixture_path=cls.fixture,
                              external={"toy_bots": bots, "toy_humans": humans}, typed_extra=(typed,))
         with open(os.path.join(cls.docs, "operator-results.md"), encoding="utf-8") as f:
@@ -249,6 +250,41 @@ class TestRun(unittest.TestCase):
         self.assertIn(f"rests on 6 typed sessions from 2 typists: {nested['k']} of {nested['n']} crossed",
                       self.md)
         self.assertNotIn("{", _section(self.md, "## 9.", "## Figures"))
+
+    def _variant(self, **change):
+        import copy
+        res = copy.deepcopy(self.json)
+        res.update(change)
+        return res
+
+    def test_null_framework_threshold_said_plainly(self):
+        res = self._variant()
+        res["held_out_framework"][0].update(threshold=None, blocked=0)
+        part = _section(ot.render(res), "## 4.", "## 5.")
+        row = next(l for l in part.splitlines() if l.startswith(f"| {res['held_out_framework'][0]['framework']} |"))
+        self.assertIn("never blocks on its own (threshold null)", row)
+        self.assertNotRegex(row.split("|")[-2], r"\b0/\d+")
+
+    def test_human_replay_zero_by_construction(self):
+        part = _section(self.md, "## 5.", "## 6.")
+        human = next(l for l in part.splitlines() if l.startswith("| human |"))
+        self.assertIn("0 by construction (threshold set on these sessions); see nested rate", human.split("|")[3])
+        script = next(l for l in part.splitlines() if l.startswith("| script |"))
+        self.assertRegex(script.split("|")[3], r"\d+/\d+ \[")
+
+    def test_external_counts_column_and_empty(self):
+        part = _section(self.md, "## 6.", "## 7.")
+        self.assertIn("Called script / human / ai_agent (counts, no CI)", part)
+        part = _section(ot.render(self._variant(external={})), "## 6.", "## 7.")
+        self.assertIn("No external sets found.", part)
+        self.assertFalse([l for l in part.splitlines() if l.startswith("|")])
+
+    def test_limits_without_humans(self):
+        res = self._variant(n_human=0, n_typists=0)
+        res["human_errors"] = dict(res["human_errors"], nested={"errors": [], "k": 0, "n": 0, "ci95": [None, None]})
+        lim = ot.limits(res)
+        self.assertEqual(lim[0], "No typed human sessions: the human error rate was not measured.")
+        self.assertEqual(len(lim), 5)
 
     def test_conformal_code_removed(self):
         for name in ("calibration_split", "conformal_qhat", "mondrian_qhat", "prediction_set", "qhat_json",

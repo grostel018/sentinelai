@@ -337,8 +337,10 @@ def _blocked_cell(k, n, t):
 def limits(res):
     h = res["human_errors"]["nested"]
     lo, hi = h["ci95"]
-    return [f"The human error rate rests on {res['n_human']} typed sessions from {res['n_typists']} typists: "
-            f"{h['k']} of {h['n']} crossed the threshold out of sample (95 % CI {_pct(lo)}–{_pct(hi)} %).",
+    first = ("No typed human sessions: the human error rate was not measured." if not h["n"] else
+             f"The human error rate rests on {res['n_human']} typed sessions from {res['n_typists']} typists: "
+             f"{h['k']} of {h['n']} crossed the threshold out of sample (95 % CI {_pct(lo)}–{_pct(hi)} %).")
+    return [first,
             "The threshold is set from our own typed sessions; a typist who is much faster or pastes most commands "
             "may score closer to automation.",
             "Typing features can be faked by an agent that types character by character with human-like delays; "
@@ -381,7 +383,7 @@ def _render_held_out(res):
           "| Framework | Sessions | Called ai_agent | Called automation | Blocked by the model |", "|---|---|---|---|---|"]
     for r in res["held_out_framework"]:
         L.append(f"| {r['framework']} | {r['n']} | {_prop(r['called_ai_agent'], r['n'], r['ci95_called_ai_agent'])} | "
-                 f"{_prop(r['called_automation'], r['n'])} | {_prop(r['blocked'], r['n'])} |")
+                 f"{_prop(r['called_automation'], r['n'])} | {_blocked_cell(r['blocked'], r['n'], r['threshold'])} |")
     return L + [""]
 
 
@@ -397,7 +399,10 @@ def _render_threshold(res):
           "|---|---|---|---|---|"]
     for c in CLASSES:
         r = rp[c]
-        L.append(f"| {c} | {r['n']} | {_blocked_cell(r['blocked_by_model'], r['n'], t) if r['n'] else 'no sessions'} | "
+        model = _blocked_cell(r["blocked_by_model"], r["n"], t) if r["n"] else "no sessions"
+        if c == "human" and r["n"] and t is not None:
+            model = "0 by construction (threshold set on these sessions); see nested rate"
+        L.append(f"| {c} | {r['n']} | {model} | "
                  f"{_prop(r['blocked_by_bait'], r['n'])} | {_prop(r['blocked_any'], r['n'], r['ci95_any'])} |")
     L += ["", "Typed human sessions (the threshold is set from these, so the error rate is the nested one below):", "",
           "| Session | Typist | Max out-of-fold P(automation), k >= 3 |", "|---|---|---|"]
@@ -424,8 +429,10 @@ def _render_external(res):
          "Bot sets are scored by the deployed kind on all features with the deployed threshold. Human sets have "
          "1 s command times and no keystrokes, so they are scored by the command-timing model with lab and "
          "external times both floored to 1 s, and its own out-of-fold threshold.", "",
-         "| Set | True class | Model | Threshold | Called true class | Called script / human / ai_agent | Would block |",
-         "|---|---|---|---|---|---|---|"]
+         "| Set | True class | Model | Threshold | Called true class | Called script / human / ai_agent (counts, no CI) "
+         "| Would block |", "|---|---|---|---|---|---|---|"]
+    if not res["external"]:
+        return L[:-2] + ["No external sets found.", ""]
     for name, e in res["external"].items():
         true = _prop(e["called_true"], e["n"], e["ci95_called_true"]) if e["called_true"] is not None else "–"
         L.append(f"| {name} | {e['true_class']} | {e['model']} | {_f(e['threshold'])} | {true} | "

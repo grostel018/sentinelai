@@ -257,8 +257,8 @@ def _called(P_row):
 
 def held_out_frameworks(make, rows, min_sessions=3):
     """Per AI framework with >= min_sessions ai_agent rows: fit on every other row, score that framework's
-    ai_agent sessions. The block threshold comes from leave-one-group-out out-of-fold human maxima of the
-    training rows only, so the held-out sessions are in no fit. A group holding a held-out row and any other
+    ai_agent sessions. The block threshold (reported as "threshold", None = the model never blocks) comes from
+    leave-one-group-out out-of-fold human maxima of the training rows only, so the held-out sessions are in no fit. A group holding a held-out row and any other
     row raises ValueError (the hold-out must take whole groups)."""
     X = _full_X(rows, FEATURE_NAMES)
     y = np.array([r["label"] for r in rows])
@@ -278,7 +278,7 @@ def held_out_frameworks(make, rows, min_sessions=3):
         out.append({"framework": fw, "n": len(test), "called_ai_agent": n_ai,
                     "called_automation": sum(c in ("script", "ai_agent") for c in called),
                     "blocked": sum(would_block(max_p_auto(P[i]), t) for i in test),
-                    "ci95_called_ai_agent": exact_ci(n_ai, len(test))})
+                    "ci95_called_ai_agent": exact_ci(n_ai, len(test)), "threshold": t})
     return out
 
 
