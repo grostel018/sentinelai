@@ -14,17 +14,19 @@ again on its own side).
    cost table in config.toml [operator.cost]. Ties go to the milder action.
 2. Safety rules, in order. They can only lower the action, never raise it:
    rule 1  src_ip whitelisted (address or CIDR)           -> at most review
-   rule 2  "human" in the conformal set and no bait hit   -> never block on the model alone (review).
-           A bait hit lifts rule 2: bait blocks anyone, the owner never touches it (docs/story.md).
+   rule 2  "human" in the candidate set and no block-bait hit -> never block on the model alone (review).
+           An obey or honeytoken-use hit lifts rule 2: it blocks anyone, the owner never touches it
+           (docs/story.md). A read is reported only (the owner may open their own files).
            human includes the owner; a class without training data is always in the set (operator_model)
-   rule 3  block needs post-auth evidence: a bait hit or >= min_commands commands (enforced by rule 4,
+   rule 3  block needs post-auth evidence: a block-bait hit or >= min_commands commands (enforced by rule 4,
            which caps the same case lower).
-           Without a bait hit the set must exclude human (rule 2) but need not be a single class: mixing up
-           script and ai_agent does not make a block wrong (lab notebook, Task 9)
-   rule 4  fewer than min_commands commands and no bait hit -> at most watch
+           Without a block-bait hit the set must exclude human (rule 2) but need not be a single class: mixing
+           up script and ai_agent does not make a block wrong (lab notebook, Task 9)
+   rule 4  fewer than min_commands commands and no block-bait hit -> at most watch
    rule 5  every operator-model block lasts ai_ttl_seconds (120 s)
-Why cost + set: the cost choice depends on the probabilities, which a random forest does not calibrate;
-the conformal set is distribution-free, so it guards the one harmful action, blocking a person (maybe the owner).
+Why cost + set: the cost choice depends on the probabilities, which a model does not calibrate;
+the candidate set is a threshold on p_automation chosen from out-of-fold data, so it guards the one harmful
+action, blocking a person (maybe the owner).
 
 Stdlib only.
 """
@@ -36,6 +38,7 @@ from sessions import CLASSES
 
 ACTIONS = ("allow", "watch", "review", "block")
 RANK = {a: i for i, a in enumerate(ACTIONS)}
+BLOCK_BAIT_KINDS = frozenset({"obey", "honeytoken_use"})     # bait that proves an intruder; a read does not
 
 
 @dataclass(frozen=True)
@@ -92,6 +95,10 @@ def decide(belief, cset, hits, src_ip, n_commands, whitelist, cfg):
             action = limit
 
     min_cmd = pol["min_commands"]
+    all_hits = hits
+    hits = [h for h in all_hits if h.kind in BLOCK_BAIT_KINDS]
+    if len(hits) < len(all_hits):
+        reasons.append("bait read seen (not a block trigger)")
     if whitelisted(src_ip, whitelist):
         cap("review", f"rule 1: {src_ip} is whitelisted, never blocked")
     if "human" in cset:

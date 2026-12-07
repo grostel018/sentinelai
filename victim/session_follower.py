@@ -7,7 +7,7 @@ session_follower.py — watch the SSH recording directory and act on each sessio
 Each poll, every recording whose files changed (st_mtime_ns + size, and anything modified in the last
 2 s, because two writes within the timestamp granularity look unchanged) is parsed again, and:
   1. bait hits (bait.py catalog: obey / read / honeytoken_use), the belief after every command
-     (operator_model.belief_timeline) and the conformal set after every command are computed,
+     (operator_model.belief_timeline) and the candidate set after every command are computed,
   2. response_policy.decide picks the action for the session as it stands,
   3. everything is stored (db.store_session: sessions, commands, beliefs, bait_hits),
   4. block / review are acted on ONCE per session: the actions table remembers what was done, so a
@@ -23,8 +23,7 @@ import time
 
 import db
 from bait import session_hits
-from operator_features import session_features
-from operator_model import belief_timeline, load_bait_lr
+from operator_model import belief_timeline
 from response_policy import decide
 from sessions import RECORDING_PARTS, load_recording
 
@@ -60,7 +59,6 @@ class SessionFollower:
         self.model = model
         self.catalog = catalog
         self.cfg = operator_cfg
-        self.bait_lr = load_bait_lr({"operator": operator_cfg})
         self.responder = responder
         self.selfcheck = selfcheck
         self.whitelist = set(whitelist)
@@ -82,9 +80,8 @@ class SessionFollower:
 
     def _assess(self, s):
         hits = session_hits(s, self.catalog)
-        beliefs = belief_timeline(s, hits, self.model, self.bait_lr)
-        steps = range(1, len(s.commands) + 1) if s.commands else [0]
-        csets = [self.model.conformal_set(self.model.predict_proba(session_features(s, [], upto=k))) for k in steps]
+        beliefs = belief_timeline(s, self.model)
+        csets = [self.model.candidate_set(b) for b in beliefs]
         decision = decide(beliefs[-1], csets[-1], hits, s.src_ip, len(s.commands), self.whitelist, self.cfg)
         return hits, beliefs, csets, decision
 

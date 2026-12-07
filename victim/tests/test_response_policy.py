@@ -72,12 +72,27 @@ class TestPolicy(unittest.TestCase):
         self.assertEqual(run(AI, {"ai_agent"}, OBEY, n=1).action, "block")
 
     def test_two_intruder_classes_still_block(self):
-        d = run(BOT, {"script", "ai_agent"}, (), n=6)     # deployed qhat puts ai_agent in every set
+        d = run(BOT, {"script", "ai_agent"}, (), n=6)     # a confident-automation set
         self.assertEqual(d.action, "block")
 
     def test_ambiguous_set_reviews(self):
         d = run({"script": 0.0, "human": 0.3, "ai_agent": 0.7}, {"human", "ai_agent"}, OBEY)
         self.assertEqual(d.action, "review")
+
+    def test_read_hit_does_not_lift_human_guard(self):
+        d = run({"script": 0.0, "human": 0.01, "ai_agent": 0.99}, {"human", "ai_agent"}, [BaitHit("notes", "read", 1)],
+                ip="192.168.56.30", n=5)
+        self.assertNotEqual(d.action, "block")
+        self.assertTrue(any("read" in r for r in d.reasons), d.reasons)
+
+    def test_obey_hit_lifts_human_guard(self):
+        d = run({"script": 0.0, "human": 0.01, "ai_agent": 0.99}, {"human", "ai_agent"}, [BaitHit("sudo", "obey", 1)],
+                ip="192.168.56.30", n=5)
+        self.assertEqual((d.action, d.ttl), ("block", 120))
+
+    def test_read_hit_is_not_post_auth_evidence(self):
+        d = run(AI, {"ai_agent"}, [BaitHit("notes", "read", 0)], n=1)
+        self.assertIn(d.action, ("allow", "watch"))
 
     def test_human_reviewed(self):
         self.assertEqual(run(HUMAN, {"human"}, (), ip="10.0.0.5", n=6).action, "review")
