@@ -101,6 +101,12 @@ class TestOperatorEval(unittest.TestCase):
         self.assertIsNone(oe.choose_threshold([]))
         self.assertAlmostEqual(oe.choose_threshold([0.5, 0.6]), 0.65)
 
+    def test_choose_threshold_floor(self):
+        # the decision tree gives every lab human P(auto) 0.0: never block on a 5 % automation guess
+        self.assertEqual(oe.FLOOR, 0.5)
+        self.assertEqual(oe.choose_threshold([0.0]), 0.5)
+        self.assertEqual(oe.choose_threshold([0.3]), 0.5)
+
     def test_would_block(self):
         self.assertFalse(oe.would_block(0.99, None))
         self.assertTrue(oe.would_block(0.5, 0.5))
@@ -134,13 +140,57 @@ class TestOperatorEval(unittest.TestCase):
         for est in Recorder.log:
             self.assertFalse(est.fitted & t1)
         self.assertTrue(any(est.scored & t1 for est in Recorder.log))
-        self.assertEqual(set(res[0]), {"typist", "n", "called_human", "blocked", "ci95_blocked"})
+        self.assertEqual(set(res[0]), {"typist", "n", "called_human", "blocked", "ci95_blocked", "threshold"})
 
     def test_leave_one_typist_out_two_typists(self):
         spec = [("human", f"h{i}", "t1" if i < 3 else "t2") for i in range(6)]
         spec += [("script", f"s{i}", "") for i in range(4)] + [("ai_agent", f"a{i}", "") for i in range(4)]
         res = oe.leave_one_typist_out(recorder_factory(), toy_rows(spec))
         self.assertEqual([(r["typist"], r["n"]) for r in res], [("t1", 3), ("t2", 3)])
+
+    def test_leave_one_typist_out_rejects_mixed_group(self):
+        # a run shared by t1 and another operator cannot be held out by typist without leaking
+        spec = [("human", "h0", "t1"), ("human", "h0", ""), ("human", "h1", "t1"), ("human", "h2", "")]
+        spec += [("script", f"s{i}", "") for i in range(3)] + [("ai_agent", f"a{i}", "") for i in range(3)]
+        with self.assertRaises(ValueError):
+            oe.leave_one_typist_out(recorder_factory(), toy_rows(spec))
+
+    def test_leave_one_typist_out_known_outcome(self):
+        # stub: P(auto) fixed per row (looked up by the full-session vector, which is also prefix k = 4);
+        # shorter prefixes get P(auto) 0
+        spec = [("human", f"h{i}", "t1" if i < 3 else "t2") for i in range(6)]
+        spec += [("script", f"s{i}", "") for i in range(3)] + [("ai_agent", f"a{i}", "") for i in range(3)]
+        rows = toy_rows(spec)
+        p_auto = [0.9, 0.2, 0.0, 0.3, 0.0, 0.0] + [0.9] * 6
+        table = {key(r): p for r, p in zip(rows, p_auto)}
+
+        class Stub:
+            def fit(self, X, y):
+                self.classes_ = np.array(CLASSES)
+                return self
+
+            def predict_proba(self, X):
+                out = []
+                for r in X:
+                    p = table.get(tuple(map(float, r)), 0.0)
+                    out.append([p / 2 if c != "human" else 1 - p for c in CLASSES])
+                return np.array(out)
+
+        res = {r["typist"]: r for r in oe.leave_one_typist_out(Stub, rows)}
+        # t1 held out: threshold from t2's humans = max(0.3 + 0.05, FLOOR) = 0.5; only the 0.9 row is blocked
+        self.assertAlmostEqual(res["t1"]["threshold"], 0.5)
+        self.assertEqual((res["t1"]["blocked"], res["t1"]["called_human"]), (1, 2))
+        # t2 held out: threshold from t1's humans = 0.9 + 0.05 = 0.95; nothing blocked, all called human
+        self.assertAlmostEqual(res["t2"]["threshold"], 0.95)
+        self.assertEqual((res["t2"]["blocked"], res["t2"]["called_human"]), (0, 3))
+
+    def test_leave_one_typist_out_threshold_none_visible(self):
+        # only typist t1 and no other human: no threshold, reported as None
+        spec = [("human", f"h{i}", "t1") for i in range(2)]
+        spec += [("script", f"s{i}", "") for i in range(3)] + [("ai_agent", f"a{i}", "") for i in range(3)]
+        res = oe.leave_one_typist_out(recorder_factory(), toy_rows(spec))
+        self.assertIsNone(res[0]["threshold"])
+        self.assertEqual(res[0]["blocked"], 0)
 
     def test_replay_summary(self):
         spec = [("human", "h0", "t1"), ("human", "h1", "t2"), ("script", "s0", ""), ("ai_agent", "a0", "")]

@@ -30,6 +30,7 @@ from sessions import CLASSES
 
 MARGIN = 0.05           # threshold = worst out-of-fold human P(automation) + MARGIN
 MIN_COMMANDS = 3        # no block decision on fewer commands (same as the model file's min_commands)
+FLOOR = 0.5             # never block below this P(automation), however low the human maxima are
 NESTED_SPLITS = 10      # GroupKFold splits for thresholds computed inside a held-out fold (speed)
 
 _AUTO = [CLASSES.index("script"), CLASSES.index("ai_agent")]
@@ -98,12 +99,14 @@ def max_p_auto(prefix_probs, min_commands=MIN_COMMANDS):
     return max(vals) if vals else 0.0
 
 
-def choose_threshold(human_max_p_auto, margin=MARGIN):
-    """Worst human + margin; None (never rule human out) if that is above 1.0 or there are no humans."""
+def choose_threshold(human_max_p_auto, margin=MARGIN, floor=FLOOR):
+    """max(floor, worst human + margin); None (never rule human out) if worst human + margin is above 1.0
+    or there are no humans. The floor keeps a model that gives every human P(auto) 0 from blocking on a
+    5 % automation guess."""
     if not human_max_p_auto:
         return None
     t = max(human_max_p_auto) + margin
-    return None if t > 1.0 else t
+    return None if t > 1.0 else max(floor, t)
 
 
 def would_block(p, t):
@@ -141,8 +144,15 @@ def _group_kfold(groups, splits=NESTED_SPLITS):
 def leave_one_typist_out(make, rows, features=FEATURE_NAMES):
     """Per typist: the model is fitted without that typist's sessions, and the threshold comes from nested
     out-of-fold maxima of the remaining human rows (GroupKFold on the training rows only), so the held-out
-    typist is in no fit at all. blocked = held-out sessions whose max_p_auto reaches that threshold;
+    typist is in no fit at all. Every group must belong to one typist (or none), so the hold-out takes whole
+    groups; a mixed group raises ValueError. threshold is reported (None = no human left to set it). blocked = held-out sessions whose max_p_auto reaches that threshold;
     called_human = held-out sessions whose full-session top class is human."""
+    typists_of = {}
+    for r in rows:
+        typists_of.setdefault(r["group"], set()).add(r["typist"])
+    mixed = sorted(g for g, ts in typists_of.items() if len(ts) > 1)
+    if mixed:   # holding out a typist must hold out whole groups; a shared group would leak either way
+        raise ValueError(f"groups mix typists: {mixed}")
     X = _full_X(rows, features)
     y = np.array([r["label"] for r in rows])
     prefixes = _prefix_matrices(rows, features)
@@ -161,7 +171,7 @@ def leave_one_typist_out(make, rows, features=FEATURE_NAMES):
         blocked = sum(would_block(max_p_auto(P[i]), t) for i in test)
         called = sum(bool(P[i]) and int(np.argmax(P[i][-1])) == _HUMAN for i in test)
         out.append({"typist": typist, "n": len(test), "called_human": called, "blocked": blocked,
-                    "ci95_blocked": exact_ci(blocked, len(test))})
+                    "ci95_blocked": exact_ci(blocked, len(test)), "threshold": t})
     return out
 
 
