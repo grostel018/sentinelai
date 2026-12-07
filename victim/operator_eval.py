@@ -17,6 +17,7 @@ never a fitted estimator, so a caller cannot hand in a model that was trained on
   held_out_frameworks(make, rows)         # an AI framework's sessions held out of the model and the threshold
   external_scores(make, lab, ext, feats, t)   # external sets scored by a model fitted on all lab rows
   timing_only_threshold(make, lab)        # threshold of the command-timing model on 1 s floored times
+  external_human_scores(make, lab, ext)   # external humans: timing-only model, both sides floored to 1 s
   bait_sensitivity(rows, P, t)            # plain bait rule vs the old likelihood ratios at x0.1 / x1 / x10
 
 The live system replays the model after every command (operator_model.belief_timeline), so the threshold
@@ -42,7 +43,6 @@ FLOOR = 0.5             # never block below this P(automation), however low the 
 SIMPLICITY = ("gaussian_nb", "decision_tree", "random_forest")   # deployable kinds, simplest first (knn never)
 
 _AUTO = [CLASSES.index("script"), CLASSES.index("ai_agent")]
-_HUMAN = CLASSES.index("human")
 
 
 def _cols(features):
@@ -152,8 +152,9 @@ def _train_threshold(make, rows, X, y, prefixes, train):
 
 def _whole_groups(rows, test, what):
     """Raise ValueError if a group of a test row also holds a row outside the test set (it would leak)."""
-    test_groups = {rows[i]["group"] for i in test}
-    shared = sorted({r["group"] for i, r in enumerate(rows) if r["group"] in test_groups and i not in set(test)})
+    test_set = set(test)
+    test_groups = {rows[i]["group"] for i in test_set}
+    shared = sorted({r["group"] for i, r in enumerate(rows) if r["group"] in test_groups and i not in test_set})
     if shared:
         raise ValueError(f"groups mix {what} with other rows: {shared}")
 
@@ -181,7 +182,7 @@ def leave_one_typist_out(make, rows, features=FEATURE_NAMES):
         t = _train_threshold(make, rows, X, y, prefixes, train)
         P = _oof(make, X, y, prefixes, [(train, test)], complete=False)
         blocked = sum(would_block(max_p_auto(P[i]), t) for i in test)
-        called = sum(bool(P[i]) and int(np.argmax(P[i][-1])) == _HUMAN for i in test)
+        called = sum(_called(P[i]) == "human" for i in test)
         out.append({"typist": typist, "n": len(test), "called_human": called, "blocked": blocked,
                     "ci95_blocked": exact_ci(blocked, len(test)), "threshold": t})
     return out
@@ -227,6 +228,8 @@ def pick_deployed(cv, oof, y, groups, present):
     ties = SIMPLICITY kinds whose paired CI of macroF1(best) - macroF1(kind) contains 0; the deployed kind is
     the simplest of ties + best."""
     kinds = [k for k in SIMPLICITY if k in cv]
+    if not kinds:
+        raise ValueError("no deployable model in cv")
     best = max(kinds, key=lambda k: cv[k]["f1_macro"])       # max keeps the first (simplest) of equals
     diff_ci = {k: paired_f1_diff_ci(y, oof[best], oof[k], groups, present) for k in kinds if k != best}
     ties = [k for k in kinds if k in diff_ci and diff_ci[k][0] <= 0.0 <= diff_ci[k][1]]
@@ -235,8 +238,14 @@ def pick_deployed(cv, oof, y, groups, present):
         lo, hi = diff_ci[kind]
         sentence = (f"{best} and {kind} tie within the 95 % CI of the macro-F1 difference ([{lo:.3f}, {hi:.3f}]); "
                     f"the simpler, {kind}, is deployed.")
+    elif ties:
+        cis = ", ".join(f"{k}: [{diff_ci[k][0]:.3f}, {diff_ci[k][1]:.3f}]" for k in ties)
+        sentence = (f"{best} has the best macro F1 and is the simplest; {', '.join(ties)} tie with it within the "
+                    f"95 % CI of the macro-F1 difference ({cis}); {best} is deployed.")
+    elif best != kinds[0]:
+        sentence = f"{best} is better than every other model (CI of the difference above 0); it is deployed."
     else:
-        sentence = f"{best} is better than every simpler model (CI of the difference above 0); it is deployed."
+        sentence = f"{best} is the simplest and best model; no model ties with it."
     return {"kind": kind, "best": best, "ties": ties, "diff_ci": diff_ci, "sentence": sentence}
 
 
@@ -259,7 +268,8 @@ def held_out_frameworks(make, rows, min_sessions=3):
         if len(test) < min_sessions:
             continue
         _whole_groups(rows, test, f"framework {fw}")
-        train = [i for i in range(len(rows)) if i not in set(test)]
+        test_set = set(test)
+        train = [i for i in range(len(rows)) if i not in test_set]
         t = _train_threshold(make, rows, X, y, prefixes, train)
         P = _oof(make, X, y, prefixes, [(train, test)], complete=False)
         called = [_called(P[i]) for i in test]
@@ -302,6 +312,15 @@ def floor_rows(rows, res=1.0):
         s = floor_times(r["session"], res)
         out.append(dict(r, session=s, x=vector(session_features(s, []))))
     return out
+
+
+def external_human_scores(make, lab_rows, ext_rows, t=None):
+    """external_scores for an external human set: the COMMAND_TIMING_FEATURES model with lab AND external times
+    floored to 1 s; t from timing_only_threshold(make, lab_rows) when None. Adds "threshold"."""
+    if t is None:
+        t = timing_only_threshold(make, lab_rows)
+    res = external_scores(make, floor_rows(lab_rows), floor_rows(ext_rows), COMMAND_TIMING_FEATURES, t)
+    return dict(res, threshold=t)
 
 
 def timing_only_threshold(make, lab_rows):

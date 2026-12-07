@@ -263,8 +263,37 @@ class TestOperatorEval(unittest.TestCase):
         self.assertEqual((pick["best"], pick["kind"], pick["ties"]), ("random_forest", "random_forest", []))
         self.assertEqual(set(pick["diff_ci"]), {"gaussian_nb", "decision_tree"})
         self.assertTrue(all(lo > 0 for lo, hi in pick["diff_ci"].values()))
-        self.assertEqual(pick["sentence"], "random_forest is better than every simpler model "
+        self.assertEqual(pick["sentence"], "random_forest is better than every other model "
                                            "(CI of the difference above 0); it is deployed.")
+
+    def test_pick_best_is_simplest_with_tie(self):
+        # the real-data shape: NB has the best macro F1, RF ties with it, DT is clearly worse
+        y = np.array([CLASSES[i % 3] for i in range(30)])
+        groups = [f"g{i}" for i in range(30)]
+        perfect, one = self._onehot(y), self._onehot(["script"] * 30)
+        cv = {"gaussian_nb": {"f1_macro": 1.0}, "decision_tree": {"f1_macro": 0.17},
+              "random_forest": {"f1_macro": 0.99}}
+        oof = {"gaussian_nb": perfect, "decision_tree": one, "random_forest": perfect.copy()}
+        pick = oe.pick_deployed(cv, oof, y, groups, list(CLASSES))
+        self.assertEqual((pick["best"], pick["kind"], pick["ties"]), ("gaussian_nb", "gaussian_nb", ["random_forest"]))
+        self.assertEqual(pick["sentence"], "gaussian_nb has the best macro F1 and is the simplest; random_forest "
+                                           "tie with it within the 95 % CI of the macro-F1 difference "
+                                           "(random_forest: [0.000, 0.000]); gaussian_nb is deployed.")
+
+    def test_pick_simplest_and_best_no_tie(self):
+        y = np.array([CLASSES[i % 3] for i in range(30)])
+        groups = [f"g{i}" for i in range(30)]
+        perfect, one = self._onehot(y), self._onehot(["script"] * 30)
+        cv = {"gaussian_nb": {"f1_macro": 1.0}, "decision_tree": {"f1_macro": 0.17},
+              "random_forest": {"f1_macro": 0.17}}
+        oof = {"gaussian_nb": perfect, "decision_tree": one, "random_forest": one.copy()}
+        pick = oe.pick_deployed(cv, oof, y, groups, list(CLASSES))
+        self.assertEqual((pick["kind"], pick["ties"]), ("gaussian_nb", []))
+        self.assertEqual(pick["sentence"], "gaussian_nb is the simplest and best model; no model ties with it.")
+
+    def test_pick_no_deployable_model(self):
+        with self.assertRaisesRegex(ValueError, "no deployable model in cv"):
+            oe.pick_deployed({"knn": {"f1_macro": 1.0}}, {}, np.array([]), [], list(CLASSES))
 
     def test_paired_diff_ci_zero_for_same_model(self):
         y = np.array([CLASSES[i % 3] for i in range(12)])
@@ -337,6 +366,21 @@ class TestOperatorEval(unittest.TestCase):
         self.assertEqual(feats["gap_mean"], 0.0)
         none_end = Session("y", "u", "", 0, 0.0, "exec", (Command(0, "id", 1.5, 1.5, None, 0, 0),), "human")
         self.assertIsNone(oe.floor_times(none_end).commands[0].output_end)
+
+    def test_external_human_scores_floor_both_sides(self):
+        lab = toy_rows([(CLASSES[i % 3], f"g{i}", "") for i in range(9)])
+        ext = toy_rows([("human", f"e{i}", "") for i in range(4)])
+        make = recorder_factory()
+        res = oe.external_human_scores(make, lab, ext)
+        self.assertEqual(res["n"], 4)
+        self.assertIn("threshold", res)
+        col = COMMAND_TIMING_FEATURES.index("gap_max")
+        self.assertTrue(Recorder.log)
+        for est in Recorder.log:
+            self.assertTrue(all(len(k) == len(COMMAND_TIMING_FEATURES) for k in est.fitted | est.scored))
+            self.assertTrue(all(float(k[col]).is_integer() for k in est.fitted | est.scored))
+        res = oe.external_human_scores(recorder_factory(), lab, ext, t=0.7)
+        self.assertEqual(res["threshold"], 0.7)
 
     def test_timing_only_model_uses_only_timing_features(self):
         rows = toy_rows([(CLASSES[i % 3], f"g{i}", "") for i in range(9)])
