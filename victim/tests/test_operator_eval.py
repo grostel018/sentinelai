@@ -349,6 +349,61 @@ class TestOperatorEval(unittest.TestCase):
             col = COMMAND_TIMING_FEATURES.index("gap_max")
             self.assertTrue(all(float(k[col]).is_integer() for k in est.fitted))
 
+    # ---------------------------------------------------------------- Task 6: bait sensitivity
+
+    def test_old_bait_lr_constants(self):
+        self.assertEqual(oe.OLD_BAIT_LR, {"obey": {"script": 0.05, "human": 0.2, "ai_agent": 1.0},
+                                          "read": {"script": 0.3, "human": 0.8, "ai_agent": 1.0},
+                                          "honeytoken_use": {"script": 0.5, "human": 1.0, "ai_agent": 1.0}})
+
+    def test_bait_sensitivity_scales(self):
+        rows = toy_rows([("human", "h0", "t1"), ("script", "s0", ""), ("ai_agent", "a0", "")])
+        prefix = [[[0.1, 0.8, 0.1]] * 4] * 3
+        res = oe.bait_sensitivity(rows, prefix, 0.5)
+        self.assertEqual(len(res["lr"]), 9)
+        self.assertEqual({(r["kind"], r["scale"]) for r in res["lr"]},
+                         {(k, sc) for k in ("obey", "read", "honeytoken_use") for sc in (0.1, 1.0, 10.0)})
+        self.assertTrue(all(set(r["blocked"]) == set(CLASSES) for r in res["lr"]))
+        self.assertEqual(set(res["plain_rule"]), set(CLASSES))
+        self.assertEqual(res["changed_vs_plain"], 0)
+
+    def test_obey_hit_blocks_under_plain_rule(self):
+        rows = toy_rows([("ai_agent", "a0", ""), ("ai_agent", "a1", "")])
+        rows[0]["hits"] = [BaitHit("b1", "obey", 1)]
+        rows[1]["hits"] = [BaitHit("b2", "read", 1)]
+        prefix = [[[0.1, 0.8, 0.1]] * 4] * 2                         # P(auto) 0.2 everywhere
+        res = oe.bait_sensitivity(rows, prefix, 0.5)
+        self.assertEqual(res["plain_rule"]["ai_agent"], 1)                # the obey row only; a read never blocks
+        # the old LRs move the obey row from P(auto) 0.2 to 0.40 only: not blocked, so the outcome differs
+        lr1 = next(r for r in res["lr"] if (r["kind"], r["scale"]) == ("obey", 1.0))
+        self.assertEqual(lr1["blocked"]["ai_agent"], 0)
+        self.assertEqual(res["changed_vs_plain"], 1)
+
+    def test_lr_scale_changes_belief(self):
+        hits = [BaitHit("b1", "obey", 0)]
+        prefix = [[0.25, 0.5, 0.25]] * 4                             # P(auto) 0.5
+        p = {sc: oe.lr_max_p_auto(prefix, hits, oe.scaled_lr("obey", sc)) for sc in (0.1, 1.0, 10.0)}
+        self.assertLess(p[10.0], p[0.1])
+        self.assertLess(p[10.0], 0.5)
+        self.assertGreater(p[0.1], 0.9)
+        rows = toy_rows([("human", "h0", "t1")])
+        rows[0]["hits"] = hits
+        res = oe.bait_sensitivity(rows, [prefix], 0.6)
+        by = {(r["kind"], r["scale"]): r["blocked"]["human"] for r in res["lr"]}
+        self.assertEqual((by[("obey", 0.1)], by[("obey", 10.0)]), (1, 0))
+        self.assertEqual(res["plain_rule"]["human"], 1)              # the plain rule blocks on any obey hit
+        self.assertEqual(res["changed_vs_plain"], 0)                 # scale 1: 0.5 -> 0.72 >= 0.6, blocked too
+
+    def test_lr_hits_counted_once_and_only_after_their_command(self):
+        prefix = [[0.25, 0.5, 0.25]] * 4
+        once = oe.lr_max_p_auto(prefix, [BaitHit("b1", "obey", 0)], oe.OLD_BAIT_LR)
+        twice = oe.lr_max_p_auto(prefix, [BaitHit("b1", "obey", 0), BaitHit("b1", "obey", 1)], oe.OLD_BAIT_LR)
+        self.assertAlmostEqual(once, twice)                          # same (bait_id, kind): one piece of evidence
+        late = oe.lr_max_p_auto(prefix[:3], [BaitHit("b1", "obey", 3)], oe.OLD_BAIT_LR)
+        self.assertAlmostEqual(late, 0.5)                            # a hit on command 4 is in no prefix k <= 3
+        start = oe.lr_max_p_auto(prefix, [BaitHit("b1", "obey", None)], oe.OLD_BAIT_LR)
+        self.assertAlmostEqual(start, once)                          # no command index: counts from the start
+
     def test_constants(self):
         self.assertEqual((oe.MARGIN, oe.MIN_COMMANDS), (0.05, 3))
         self.assertEqual(len(FEATURE_NAMES), 22)

@@ -17,6 +17,7 @@ never a fitted estimator, so a caller cannot hand in a model that was trained on
   held_out_frameworks(make, rows)         # an AI framework's sessions held out of the model and the threshold
   external_scores(make, lab, ext, feats, t)   # external sets scored by a model fitted on all lab rows
   timing_only_threshold(make, lab)        # threshold of the command-timing model on 1 s floored times
+  bait_sensitivity(rows, P, t)            # plain bait rule vs the old likelihood ratios at x0.1 / x1 / x10
 
 The live system replays the model after every command (operator_model.belief_timeline), so the threshold
 is set on the worst prefix of each typed human session, not on the full session alone.
@@ -309,3 +310,51 @@ def timing_only_threshold(make, lab_rows):
     rows = floor_rows(lab_rows)
     P = oof_prefix_proba(make, rows, features=COMMAND_TIMING_FEATURES)
     return choose_threshold([max_p_auto(p) for r, p in zip(rows, P) if r["label"] == "human"])
+
+
+# The bait likelihood ratios removed in Block 5 (I5), copied from victim/config.toml [operator.bait_lr] at
+# b5bdc23 (honey_login was 1.0 for every class, so it changed nothing). Kept only for bait_sensitivity.
+OLD_BAIT_LR = {"obey": {"script": 0.05, "human": 0.2, "ai_agent": 1.0},
+               "read": {"script": 0.3, "human": 0.8, "ai_agent": 1.0},
+               "honeytoken_use": {"script": 0.5, "human": 1.0, "ai_agent": 1.0}}
+
+
+def scaled_lr(kind, scale):
+    """OLD_BAIT_LR with kind's script and human ratios multiplied by scale (the others unchanged)."""
+    lr = {k: dict(v) for k, v in OLD_BAIT_LR.items()}
+    lr[kind] = {c: v * scale if c in ("script", "human") else v for c, v in lr[kind].items()}
+    return lr
+
+
+def lr_max_p_auto(prefix_probs, hits, lr, min_commands=MIN_COMMANDS):
+    """max_p_auto after Bayes' rule with bait LRs: at prefix k the probabilities are multiplied by the LRs of
+    the distinct (bait_id, kind) hits on commands before k (command_index None: from the start), renormalised."""
+    first = {}
+    for h in hits:
+        if h.kind in lr:
+            at = -1 if h.command_index is None else h.command_index
+            first[(h.bait_id, h.kind)] = min(at, first.get((h.bait_id, h.kind), at))
+    best = 0.0
+    for k in range(min_commands, len(prefix_probs) + 1):
+        p = np.array(prefix_probs[k - 1], dtype=float)
+        for (_, kind), at in first.items():
+            if at < k:
+                p = p * np.array([lr[kind][c] for c in CLASSES])
+        best = max(best, float(p[_AUTO].sum() / p.sum()) if p.sum() > 0 else 0.0)
+    return best
+
+
+def bait_sensitivity(rows, prefix, t, scales=(0.1, 1.0, 10.0)):
+    """Blocks per class under the plain rule (model P(auto) >= t at some k >= 3, or any obey / honeytoken_use
+    hit) and under the old LRs instead of the rule, one kind scaled at a time. prefix: out-of-fold prefix
+    probabilities (oof_prefix_proba). changed_vs_plain: sessions whose outcome differs at scale 1.0."""
+    def count(blocked):
+        return {c: sum(b for b, r in zip(blocked, rows) if r["label"] == c) for c in CLASSES}
+
+    plain = [would_block(max_p_auto(p), t) or any(h.kind in BLOCK_BAIT_KINDS for h in r["hits"])
+             for r, p in zip(rows, prefix)]
+    lr_blocked = lambda lr: [would_block(lr_max_p_auto(p, r["hits"], lr), t) for r, p in zip(rows, prefix)]
+    lr_rows = [{"kind": kind, "scale": sc, "blocked": count(lr_blocked(scaled_lr(kind, sc)))}
+               for kind in OLD_BAIT_LR for sc in scales]
+    changed = sum(a != b for a, b in zip(plain, lr_blocked(OLD_BAIT_LR)))
+    return {"plain_rule": count(plain), "lr": lr_rows, "changed_vs_plain": changed}
