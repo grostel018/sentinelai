@@ -142,7 +142,7 @@ ends with a "so what for us" line: that is where your own argument goes.
 ### N17. Zhu, Yang, Shan, Zheng, Zheng, Liu, Yu, Zhang & Lin (2026). Turing Test on Screen: A Benchmark for Mobile GUI Agent Humanization. arXiv preprint.
 - key: arxiv:2604.09574
 - theme: reverse-turing
-- verified: yes — 2026-12-07, arXiv abstract: v1 2026-02-24; detector vs agent framed as a min-max game; plain agents are easy to detect from touch kinematics, "humanized" agents much less
+- verified: partial — 2026-12-07, arXiv abstract (the v1 date noted in the check does not fit the id 2604, so open the abstract page again and copy the date): detector vs agent framed as a min-max game; plain agents are easy to detect from touch kinematics, "humanized" agents much less
 - For us: the arms race in one paper — today's agents are detectable, deliberately humanized ones may not be.
 
 ### N18. Pasquini, Kornaropoulos & Ateniese (2024). Hacking Back the AI-Hacker: Prompt Injection as a Defense Against LLM-driven Cyberattacks. arXiv preprint.
@@ -152,7 +152,7 @@ ends with a "so what for us" line: that is where your own argument goes.
 - Decoy services carry hidden prompt injections that make the attacking LLM stall or hack itself.
 - For us: our bait is the same idea used for detection, not counter-attack.
 
-### N19. Heckel & Weller (2024). Countering Autonomous Cyber Threats. MPhil thesis (University of Cambridge), arXiv.
+### N19. Heckel (2024). Countering Autonomous Cyber Threats. MPhil thesis (University of Cambridge; supervisor: Weller; arXiv lists both names), arXiv.
 - key: arxiv:2410.18312
 - theme: defensive-injection
 - verified: partial — 2026-12-07, arXiv abstract + HTML: defensive injection payloads disrupt a malicious agent; SSH banner used as a carrier; "agents ignored the injections" in some trials still to read in Sec 4.3
@@ -424,10 +424,12 @@ Questions for your discussion (answer them in your own words):
 
 ### X20. Durand et al. Deception Detected (HAL hal-05559426; NOMS 2026 per a search summary).
 - key: url:hal.science/hal-05559426
+- alias: hal-05559426, Deception Detected
 - verified: no — 2026-12-07, HAL blocks automated reading and search finds no NOMS 2026 entry; cite the dataset (D6) unless you open the HAL page and confirm title, authors and venue
 
 ### X21. sessionkind (GitHub kotivahdit/sessionkind).
 - key: url:github.com/kotivahdit/sessionkind
+- alias: sessionkind
 - verified: no — 2026-12-07, not found by search; do not cite
 
 ### X22. Kang, Jeong, Sheffey, Datta & Houmansadr (2026). Whose Agent Are You? Multi-Layer Fingerprinting and Attribution of Autonomous Web Agents.

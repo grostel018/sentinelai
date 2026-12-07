@@ -23,10 +23,12 @@ REVIEW_SECTION = "Review papers"
 ACADEMIC_HOSTS = ("repository.rit.edu", "projekter.aau.dk", "hal.science", "pmc.ncbi.nlm.nih.gov",
                   "cseweb.ucsd.edu", "air.unimi.it", "iacis.org", "ceur-ws.org", "www.eecis.udel.edu",
                   "peerj.com", "www.nature.com/articles", "link.springer.com",
-                  "reproducible.cs.princeton.edu", "github.com/kotivahdit")
+                  "reproducible.cs.princeton.edu", "github.com/kotivahdit", "www.usenix.org",
+                  "ieeexplore.ieee.org", "dl.acm.org", "openreview.net")
 _ARXIV = re.compile(r"(?:arxiv[^0-9\n]{0,40}?|alphaxiv\.org/abs/)(\d{4}\.\d{4,5})(?:v\d+)?", re.I)
 _DOI = re.compile(r"\b(10\.\d{4,9}/[^\s,;)\]>\"'`|]+)")
-_URL = re.compile(r"https?://(" + "|".join(re.escape(h) for h in ACADEMIC_HOSTS) + r")([^\s,;)\]>\"'`|?#]*)")
+_URL = re.compile(r"(?:https?://|(?<![\w.-]))(" + "|".join(re.escape(h) for h in ACADEMIC_HOSTS)
+                  + r")([^\s,;)\]>\"'`|?#\\…]*)", re.I)
 _ZENODO = re.compile(r"zenodo\.org/records?/(\d+)|Zenodo (\d{6,})")
 _TRAIL = ".,:;/"
 
@@ -36,7 +38,8 @@ def citation_keys(text):
     keys = {"arxiv:" + m.group(1) for m in _ARXIV.finditer(text)}
     keys |= {"doi:" + m.group(1).rstrip(_TRAIL).lower() for m in _DOI.finditer(text)}
     keys |= {"zenodo:" + (m.group(1) or m.group(2)) for m in _ZENODO.finditer(text)}
-    keys |= {"url:" + (m.group(1) + m.group(2)).rstrip(_TRAIL) for m in _URL.finditer(text)}
+    keys |= {"url:" + (m.group(1).lower() + m.group(2)).rstrip(_TRAIL) for m in _URL.finditer(text)
+             if m.group(2).rstrip(_TRAIL)}  # a bare host with no path names no source
     return keys
 
 
@@ -48,20 +51,33 @@ def parse_sources(text):
             section, cur = line[3:].strip(), None
         elif line.startswith("### "):
             cur = {"id": line[4:].split(".", 1)[0].strip(), "section": section, "keys": set(),
-                   "theme": None, "verified": None}
+                   "theme": None, "verified": None, "aliases": []}
             entries.append(cur)
         elif cur is not None:
-            m = re.match(r"\s*- (key|theme|verified):\s*(.*)", line)
+            m = re.match(r"\s*- (key|alias|theme|verified):\s*(.*)", line)
             if not m:
                 continue
             field, value = m.groups()
             if field == "key":
                 cur["keys"] |= {k.strip().strip("`") for k in value.split(",") if k.strip()}
+            elif field == "alias":
+                cur["aliases"] += [a.strip() for a in value.split(",") if a.strip()]
             elif field == "theme":
                 cur["theme"] = value.strip()
             else:
                 cur["verified"] = (value.split() or [None])[0]
     return entries
+
+
+def unverifiable_leaks(entries, text):
+    """{key or alias: entry id} for every `verified: no` entry that `text` cites by key or (any case) alias."""
+    keys, low = citation_keys(text), text.lower()
+    out = {}
+    for e in entries:
+        if e["verified"] == "no":
+            out.update({k: e["id"] for k in e["keys"] if k in keys})
+            out.update({a: e["id"] for a in e["aliases"] if a.lower() in low})
+    return out
 
 
 def missing_keys(docs, listed):
@@ -108,6 +124,24 @@ class CitationParsing(unittest.TestCase):
                          ("Review papers", "ai-honeypots", "partial"))
         self.assertEqual((s[1]["section"], s[1]["verified"]), ("Checked, not cited", "no"))
 
+    def test_bare_and_upper_case_hosts(self):
+        t = ("HTTPS://HAL.science/hal-05559426, www.usenix.org/conference/usenixsecurity22/presentation/arp and "
+             "https://ieeexplore.ieee.org/document/5504793 dl.acm.org/doi/x openreview.net/forum?id=1")
+        self.assertTrue({"url:hal.science/hal-05559426",
+                         "url:www.usenix.org/conference/usenixsecurity22/presentation/arp",
+                         "url:ieeexplore.ieee.org/document/5504793", "url:dl.acm.org/doi/x",
+                         "url:openreview.net/forum"} <= citation_keys(t), citation_keys(t))
+
+    def test_alias_of_unverifiable_source_is_caught(self):
+        s = parse_sources("## Checked, not cited\n### X21. K.\n- key: url:github.com/kotivahdit/sessionkind\n"
+                          "- alias: sessionkind, Deception Detected\n- verified: no — not found\n"
+                          "### X1. B.\n- key: arxiv:2410.13919\n- alias: Palisade\n- verified: yes — ok\n")
+        self.assertEqual(s[0]["aliases"], ["sessionkind", "Deception Detected"])
+        self.assertEqual(unverifiable_leaks(s, "As the SessionKind tool shows; Palisade too."),
+                         {"sessionkind": "X21"})
+        self.assertEqual(unverifiable_leaks(s, "github.com/kotivahdit/sessionkind"),
+                         {"url:github.com/kotivahdit/sessionkind": "X21", "sessionkind": "X21"})
+
     def test_unlisted_key_is_reported(self):
         self.assertEqual(missing_keys({"docs/x.md": "see arXiv 2410.13919 and arXiv 2611.12386"},
                                       {"arxiv:2410.13919"}),
@@ -144,12 +178,8 @@ class CitationRepo(unittest.TestCase):
 
     def test_unverifiable_not_in_report_docs(self):
         self.assertTrue(self.entries, "no entries parsed")
-        report = set()
-        for rel in REPORT_DOCS:
-            if os.path.exists(os.path.join(REPO, rel)):
-                report |= citation_keys(_read(rel))
-        leaked = {k: e["id"] for e in self.entries if e["verified"] == "no" for k in e["keys"] if k in report}
-        self.assertEqual(leaked, {})
+        report = "\n".join(_read(rel) for rel in REPORT_DOCS if os.path.exists(os.path.join(REPO, rel)))
+        self.assertEqual(unverifiable_leaks(self.entries, report), {})
 
 
 if __name__ == "__main__":

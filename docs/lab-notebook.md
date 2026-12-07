@@ -495,7 +495,7 @@
 - **Unverifiable**: github.com/kotivahdit/sessionkind (not found) → no; hal-05559426 Durand "Deception Detected" (HAL bot wall) → no until the student opens it in a browser; Iliou et al. WIRN 2017 (Crossref rate-limited) → dropped from the candidate list (no doc cites it with a key)
 
 ## Block 9 result (2026-12-07): literature rebuilt, citations checked
-- `docs/literature-sources.md`: 30 review papers — LLM-agent detection 8, AI honeypots 3, bot vs human 4, reverse Turing tests 3, defensive prompt injection 4 (22 new-theme) + 8 baseline (Denning, Sommer & Paxson, Arp, Alahmadi, Tavallaee, Breiman, Yin, Andalib & Vakili); plus 14 methods references, 6 datasets, 32 "checked, not cited" entries. 82 entries: 55 yes, 23 partial, 4 no. Ours-vs-theirs table with discussion questions
+- `docs/literature-sources.md`: 30 review papers — LLM-agent detection 8, AI honeypots 3, bot vs human 4, reverse Turing tests 3, defensive prompt injection 4 (22 new-theme) + 8 baseline (Denning, Sommer & Paxson, Arp, Alahmadi, Tavallaee, Breiman, Yin, Andalib & Vakili); plus 14 methods references, 6 datasets, 32 "checked, not cited" entries. 82 entries: 54 yes, 24 partial, 4 no (N17 moved to partial in the final fix pass). Ours-vs-theirs table with discussion questions
 - `victim/tests/test_citations.py` (9 tests): 20–30 review papers, ≥ 8 new-theme, a flag per source, every arXiv/DOI/Zenodo/academic-URL citation in `docs/**/*.md`, `ml_study/*.md` and external `SOURCE.md` files is listed, and no `no` source appears in report-bound docs. Suite `Ran 449 tests ... OK (skipped=22)`
 - **Corrections found (I18)** — use the source list, not the older notebook lines:
   - Palisade (2410.13919): agents reply within **1.7 s**, not 1.5 s (Block 2 research line); story.md corrected
