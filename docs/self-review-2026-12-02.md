@@ -55,9 +55,9 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 15. The new work is invisible: `dashboard.py` and `assistant.py` contain no session/operator code.
 16. Docs stale and contradicting: `project-guide.md`, `report.md`, `presentation.md` last changed 2026-10-24,
     `defense-prep.md` 2026-11-17; none mentions operator classification (weekly project-guide rule broken).
-17. Literature review mismatched: 26 sources on IDS / NSL-KDD / SSH brute force; nothing on LLM-agent
+17. **FIXED a7e7931, 0db4866 (Block 9): `literature-sources.md` rebuilt, 30 review papers (22 on LLM-agent detection, AI honeypots, bot vs human, reverse Turing tests, defensive injection; 8 baseline), ours-vs-theirs table.** Literature review mismatched: 26 sources on IDS / NSL-KDD / SSH brute force; nothing on LLM-agent
     detection, AI honeypots or reverse Turing tests (only notebook snippets).
-18. Several notebook citations (e.g. the arXiv 2607/2608 ones) come from search summaries, not papers read.
+18. **FIXED 9d56619, ed6ef7c, a7e7931 (Block 9): every citation key in the docs checked at the source and flagged yes/partial/no; `victim/tests/test_citations.py` fails on any unlisted citation or an unverifiable one in report-bound docs.** Several notebook citations (e.g. the arXiv 2607/2608 ones) come from search summaries, not papers read.
     Verify before they reach the report.
 
 ### C. Engineering and process
