@@ -147,6 +147,8 @@ class TestTrainingSet(unittest.TestCase):
             write_external("y", "script", to_sessions("v", [(0.0, "id"), (1.0, "ls")], "y"), os.path.join(lab, "external"))
             rows = ot.load_dataset(lab, [], load_catalog())
             self.assertEqual([r["session_id"] for r in rows], ["lab1"])
+            self.assertEqual(rows[0]["session"].session_id, "lab1")       # Block 5: operator_eval replays it
+            self.assertEqual((rows[0]["typist"], rows[0]["framework"], rows[0]["hits"]), ("", "", []))
         finally:
             shutil.rmtree(tmp)
 

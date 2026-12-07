@@ -1,0 +1,180 @@
+import inspect
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(__file__)
+sys.path.insert(0, os.path.join(HERE, ".."))
+from bait import BaitHit
+from operator_features import FEATURE_NAMES, session_features, vector
+from sessions import CLASSES, Command, Session
+
+try:
+    import numpy as np  # noqa: F401
+    import scipy  # noqa: F401
+    import sklearn  # noqa: F401
+    HAVE_STACK = True
+except ImportError:
+    HAVE_STACK = False
+if HAVE_STACK:
+    import operator_eval as oe          # outside the try: a missing module must fail, not skip
+
+
+def toy_session(sid, label, seed, n=4):
+    """n pty commands; seed makes every session's timing (so its feature vector) unique."""
+    cmds, t = [], 0.0
+    for i in range(n):
+        start = t
+        enter = start + 0.5 + 0.01 * seed + 0.1 * i
+        cmds.append(Command(i, "ls -la /tmp", start, enter, enter + 0.2, 12, 0))
+        t = enter + 1.0 + 0.03 * seed + 0.07 * i
+    return Session(sid, "u", "10.0.0.1", 5000 + seed, 1000.0, "pty", tuple(cmds), label)
+
+
+def toy_rows(spec):
+    """spec: list of (label, group, typist). One row per entry, shaped like operator_train.load_dataset."""
+    rows = []
+    for i, (label, group, typist) in enumerate(spec):
+        s = toy_session(f"s{i}", label, i)
+        rows.append({"session_id": s.session_id, "label": label, "group": group, "generator": "",
+                     "mode": s.mode, "x": vector(session_features(s, [])), "session": s,
+                     "typist": typist, "framework": "", "hits": []})
+    return rows
+
+
+class Recorder:
+    """Fits nothing; remembers the rows it was fitted on and the rows it scored. Uniform probabilities."""
+    log = []
+
+    def fit(self, X, y):
+        self.fitted = {tuple(map(float, r)) for r in X}
+        self.scored = set()
+        self.classes_ = np.array(sorted(set(y)))
+        Recorder.log.append(self)
+        return self
+
+    def predict_proba(self, X):
+        self.scored |= {tuple(map(float, r)) for r in X}
+        return np.full((len(X), len(self.classes_)), 1.0 / len(self.classes_))
+
+
+def recorder_factory():
+    Recorder.log = []
+    return Recorder
+
+
+def key(row):
+    return tuple(map(float, row["x"]))
+
+
+@unittest.skipUnless(HAVE_STACK, "sklearn/numpy/scipy not installed (expected on the victim)")
+class TestOperatorEval(unittest.TestCase):
+    def test_oof_prefix_never_sees_own_group(self):
+        spec = [(CLASSES[i % 3], f"g{i // 2}", "") for i in range(12)]   # 6 groups of 2
+        rows = toy_rows(spec)
+        make = recorder_factory()
+        P = oe.oof_prefix_proba(make, rows)
+        self.assertEqual(len(P), len(rows))
+        for r, p in zip(rows, P):
+            self.assertEqual(len(p), len(r["session"].commands))
+            self.assertTrue(all(len(v) == len(CLASSES) for v in p))
+        by_key = {key(r): r for r in rows}
+        scored_rows = 0
+        for est in Recorder.log:
+            fitted_groups = {by_key[k]["group"] for k in est.fitted}
+            for k in est.scored:
+                if k in by_key:                              # the full-session prefix (k = n) equals row x
+                    scored_rows += 1
+                    self.assertNotIn(by_key[k]["group"], fitted_groups)
+        self.assertEqual(scored_rows, len(rows))
+
+    def test_threshold_uses_worst_prefix(self):
+        prefix = [[0.1, 0.8, 0.1], [0.1, 0.7, 0.2], [0.4, 0.2, 0.4], [0.2, 0.6, 0.2]]   # P(auto) .2 .3 .8 .4
+        self.assertAlmostEqual(oe.max_p_auto(prefix), 0.8)
+        self.assertAlmostEqual(oe.choose_threshold([0.8]), 0.85)
+
+    def test_short_sessions_ignored(self):
+        self.assertEqual(oe.max_p_auto([[0.5, 0.0, 0.5], [0.5, 0.0, 0.5]]), 0.0)
+
+    def test_choose_threshold_null_above_one(self):
+        self.assertIsNone(oe.choose_threshold([0.97]))
+        self.assertIsNone(oe.choose_threshold([]))
+        self.assertAlmostEqual(oe.choose_threshold([0.5, 0.6]), 0.65)
+
+    def test_would_block(self):
+        self.assertFalse(oe.would_block(0.99, None))
+        self.assertTrue(oe.would_block(0.5, 0.5))
+        self.assertFalse(oe.would_block(0.49, 0.5))
+
+    def test_nested_human_errors(self):
+        res = oe.nested_human_errors({"a": .30, "b": .40, "c": .90})
+        self.assertEqual(res["errors"], ["c"])
+        self.assertEqual((res["k"], res["n"]), (1, 3))
+        self.assertEqual(len(res["ci95"]), 2)
+
+    def test_exact_ci_zero_of_nine(self):
+        lo, hi = oe.exact_ci(0, 9)
+        self.assertEqual(lo, 0.0)
+        self.assertAlmostEqual(hi, 0.336, places=3)
+        self.assertEqual(oe.exact_ci(0, 0), [None, None])
+
+    def test_leave_one_typist_out_excludes_typist(self):
+        # t1 is the only typist; the other humans have no typist, so EVERY fit (nested ones included) must
+        # be free of t1's rows
+        spec = [("human", f"h{i}", "t1") for i in range(3)]
+        spec += [("human", f"o{i}", "") for i in range(4)]
+        spec += [("script", f"s{i}", "") for i in range(4)] + [("ai_agent", f"a{i}", "") for i in range(4)]
+        rows = toy_rows(spec)
+        make = recorder_factory()
+        res = oe.leave_one_typist_out(make, rows)
+        self.assertEqual([r["typist"] for r in res], ["t1"])
+        self.assertEqual(res[0]["n"], 3)
+        t1 = {key(r) for r in rows if r["typist"] == "t1"}
+        self.assertGreater(len(Recorder.log), 1)
+        for est in Recorder.log:
+            self.assertFalse(est.fitted & t1)
+        self.assertTrue(any(est.scored & t1 for est in Recorder.log))
+        self.assertEqual(set(res[0]), {"typist", "n", "called_human", "blocked", "ci95_blocked"})
+
+    def test_leave_one_typist_out_two_typists(self):
+        spec = [("human", f"h{i}", "t1" if i < 3 else "t2") for i in range(6)]
+        spec += [("script", f"s{i}", "") for i in range(4)] + [("ai_agent", f"a{i}", "") for i in range(4)]
+        res = oe.leave_one_typist_out(recorder_factory(), toy_rows(spec))
+        self.assertEqual([(r["typist"], r["n"]) for r in res], [("t1", 3), ("t2", 3)])
+
+    def test_replay_summary(self):
+        spec = [("human", "h0", "t1"), ("human", "h1", "t2"), ("script", "s0", ""), ("ai_agent", "a0", "")]
+        rows = toy_rows(spec)
+        rows[3]["hits"] = [BaitHit("b1", "obey", 1)]
+        rows[2]["hits"] = [BaitHit("b2", "read", 1)]                  # a read does not block
+        low, high = [[0.1, 0.8, 0.1]] * 4, [[0.5, 0.0, 0.5]] * 4
+        prefix = [low, low, high, low]
+        s = oe.replay_summary(rows, prefix, 0.5)
+        self.assertEqual(s["source"], "out_of_fold")
+        self.assertEqual(s["script"]["blocked_by_model"], 1)
+        self.assertEqual(s["script"]["blocked_by_bait"], 0)
+        self.assertEqual(s["ai_agent"]["blocked_by_bait"], 1)
+        self.assertEqual(s["ai_agent"]["blocked_any"], 1)
+        self.assertEqual(s["human"]["n"], 2)
+        self.assertEqual(s["human"]["blocked_any"], 0)
+        self.assertEqual(len(s["human"]["ci95_any"]), 2)
+        self.assertEqual([h["typist"] for h in s["humans"]], ["t1", "t2"])
+        self.assertAlmostEqual(s["humans"][0]["max_p_auto"], 0.2)
+
+    def test_features_subset(self):
+        rows = toy_rows([(CLASSES[i % 3], f"g{i}", "") for i in range(6)])
+        make = recorder_factory()
+        oe.oof_prefix_proba(make, rows, features=("gap_mean", "typing_rate"))
+        self.assertTrue(all(len(k) == 2 for est in Recorder.log for k in est.fitted | est.scored))
+
+    def test_eval_does_not_take_a_fitted_model(self):
+        for fn in (oe.oof_prefix_proba, oe.leave_one_typist_out):
+            self.assertEqual(next(iter(inspect.signature(fn).parameters)), "make", fn.__name__)
+
+    def test_constants(self):
+        self.assertEqual((oe.MARGIN, oe.MIN_COMMANDS), (0.05, 3))
+        self.assertEqual(len(FEATURE_NAMES), 22)
+
+
+if __name__ == "__main__":
+    unittest.main()

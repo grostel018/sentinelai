@@ -122,10 +122,12 @@ def load_dataset(sessions_dir, ledger_paths, catalog):
                 continue
             # behaviour only: bait evidence enters once, as likelihood ratios in operator_model.belief_timeline
             f_ = session_features(s, [])
-            n_hits = len(session_hits(s, catalog))
+            hits = session_hits(s, catalog)          # kept for the bait rule in operator_eval, never in x
             rows.append({"session_id": s.session_id, "label": s.label, "group": group_of(row),
                          "generator": generator_family(tools.get(row.get("run_id", ""), "")),
-                         "mode": s.mode, "bait_hits": n_hits, "x": vector(f_)})
+                         "mode": s.mode, "bait_hits": len(hits), "x": vector(f_), "session": s,
+                         "typist": row.get("typist") or "", "framework": row.get("framework") or "",
+                         "hits": hits})
     return rows
 
 
