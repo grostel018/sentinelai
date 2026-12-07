@@ -229,7 +229,30 @@ ends with a "so what for us" line: that is where your own argument goes.
 
 ## Comparison with our results
 
-Filled in Task 4.
+Their numbers are only those marked read in the entry's `verified` line. "Ours" names where our number comes from;
+Block 10's numbers pack copies the values once Blocks 5 and 8 have produced them. Settings differ (wild honeypot vs
+closed lab, web vs SSH), so compare the method and the type of result, not the raw values.
+
+| Work | Setting | Classes | Signal | Their result (verified) | Ours | Our source |
+|---|---|---|---|---|---|---|
+| N1 Reworr & Volkov | public SSH honeypot, ~3 months | bot / LLM agent / human | prompt injection + reply time | 8 potential agents in 8.1 M attempts; agents reply within ~1.7 s | bait hits per class; reply-gap feature | `docs/operator-results.md` (Block 5), `docs/dataset.md` |
+| N11 Alt (RIT) | 281,621 Cowrie sessions | human / automated / AI-assisted | 24 session features, 8 classifiers | macro F1 0.809; human precision 1.000; best human LOO F1 0.732 | macro F1 + 95 % CI, per-class F1, ROC-AUC (3 classes) | `docs/operator-results.md` (Block 5) |
+| N3 Trace | 2,028 agent sessions on a CTF box | LLM family (agents only) | command n-grams | macro F1 0.981; 0.815 on unseen scaffolds | held-out framework score (mini-swe-agent vs hackingBuddyGPT) | `docs/operator-results.md` (Block 5) |
+| N2 Say Shibboleth | agentic attacks, 15 models / 4 harnesses | model, harness | traps + harness probes | 90 % model top-1; 92 % harness | held-out framework and model scores | `docs/operator-results.md` (Block 5) |
+| N4 Choudhary et al. | web browser automation | human / bot / agent | behavioural features | binary MLP calls 39.1 % of agents human; agent F1 1.000 with an explicit agent class | 3-class model vs a 2-class baseline (if Block 5 reports one) | `docs/operator-results.md` (Block 5) |
+| N12 Shamsi et al. | Cowrie, public Internet | human flag | backspace + keystroke gaps > 0.1 s | 46 of 49K command sessions human (0.09 %) | typed-line and typing features; human sessions in the lab | `docs/dataset.md`, Block 5 ablation |
+| N18 Mantis | decoy services vs LLM agents | — | defensive prompt injection | > 95 % effectiveness | share of AI runs that obeyed bait | `docs/dataset.md` / `docs/operator-results.md` (Block 5) |
+| N20 AgentShield | tool-using LLM agents | compromised / normal | canary tools and credentials | 0 false alarms in 485 normal tests | owner/human sessions blocked without bait: target 0 of N | `docs/benchmark.md` (Block 8) |
+| B8 Andalib & Vakili | NSL-KDD, KDDTest+ | normal / attack | GRU + CNN + RF ensemble | 87.28 % accuracy | Isolation Forest 0.802, Random Forest 0.779 accuracy | `ml_study/results.md` |
+| B7 Yin et al. | NSL-KDD, KDDTest+ | normal / attack | RNN | 83.28 % (via B8; read the paper's table) | as above | `ml_study/results.md` |
+| B5 Tavallaee et al. | NSL-KDD, KDDTest+ | normal / attack | 7 Weka learners | read off Fig. 4 | as above | `ml_study/results.md` |
+
+Questions for your discussion (answer them in your own words):
+- Their labels come from heuristics (N11, N12) or are absent (N1); ours come from the login account. What does that buy (no label noise), and what does it cost (a lab, not the wild)?
+- N3 and N2 lose accuracy on unseen scaffolds and harnesses. How big is our drop on the held-out framework, and what does that say about "detecting AI" vs "detecting hackingBuddyGPT"?
+- N1 and N18 rely on agents obeying injections; N19 saw agents ignore them. How often did our AI runs obey bait, per model size?
+- N14 shows timing can be forged. Which of our signals would an evader find hardest to fake?
+- NSL-KDD: why is our KDDTest+ accuracy below B7/B8, and why does that not matter for the main question?
 
 ---
 

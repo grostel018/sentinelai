@@ -13,12 +13,12 @@ Status key: ✅ done · 🟡 partial · ❌ not started
 ## A. Presentation content (8 required items)
 
 - [x] **1. Research question & aim** — the problem, the research question, the goal. ✅ *Can an AI agent analysing SSH logs and sessions recognise who an intruder is (human, script or AI agent) and choose a response for each — blocking automated attackers and bait-touching humans automatically — without ever locking out the legitimate owner?* Aim, claims and section map: [`story.md`](story.md).
-- [ ] **2. Literature review of 20–30 academic papers** — summarize their methods and findings. 🟡 **26 sources found and noted** in [`literature-sources.md`](literature-sources.md) (citations checked; ⚠️ numbers still to check in the PDFs). The student writes the review prose.
+- [ ] **2. Literature review of 20–30 academic papers** — summarize their methods and findings. 🟡 **30 sources checked (22 on the new themes, 8 baseline)**, notes in [`literature-sources.md`](literature-sources.md) with a verified flag each (Block 9; `partial` items still to read in the paper). Prose: the student.
 - [ ] **3. Algorithms used + why** — 🟡 moving to the operator study (Blocks 3–5): 3 classes human/script/ai_agent, decision tree / Naive Bayes / KNN / random forest. The NSL-KDD study (Random Forest, Logistic Regression, Linear SVM, Isolation Forest, `ml_study/`) stays as a baseline section.
 - [ ] **4. Dataset introduction** — 🟡 moving to the operator study (Blocks 3–4): our lab session dataset, `docs/dataset.md`. NSL-KDD stats (`ml_study/results.md`, `figures/`) stay as a baseline section.
 - [ ] **5. Model selection & parameters** — 🟡 moving to the operator study (Block 5, `docs/operator-results.md`). NSL-KDD hyperparameters stay in `ml_study/results.md` as a baseline section.
 - [ ] **6. Experimental results** — 🟡 moving to the operator study (Block 5): Accuracy/Precision/Recall/F1/ROC-AUC, out-of-sample. NSL-KDD results (`ml_study/`) stay as a baseline section.
-- [ ] **7. Comparison with literature** — compare our results to the reviewed papers. 🟡 Comparison tables (NSL-KDD numbers + design comparison) drafted in [`literature-sources.md`](literature-sources.md); the student writes the discussion.
+- [ ] **7. Comparison with literature** — compare our results to the reviewed papers. 🟡 Comparison table "ours vs theirs" in [`literature-sources.md`](literature-sources.md) (Block 9); our numbers from Blocks 5/8 (NSL-KDD rows already filled); the student writes the discussion.
 - [ ] **8. General evaluation & conclusion** — answer to the research question, key findings, strengths, limitations. 🟡 *(answer to the new question after Blocks 5, 6, 8)*
 
 ## B. Project report — academic structure (mandatory sections)

@@ -16,10 +16,11 @@ builds toward this file. Outline only: the report prose is written by the studen
   something good and impressive with it; no scope approval needed.
 - **Why it matters:** AI agents now run intrusions; fail2ban and similar tools see only failed logins, not who is
   typing after login.
-- **Closest work** (pending Block 9 verification): Palisade LLM Agent Honeypot (arXiv 2410.13919: bait separates
-  bots from agents, latency separates agents from humans); 2026 RIT thesis on classifying Cowrie sessions by
-  automation level (https://repository.rit.edu/theses/12605). Our difference: a live response that never blocks a
-  human, tested in a closed lab where every label is known.
+- **Closest work** (checked in Block 9, entries in `literature-sources.md`): N1 Palisade LLM Agent Honeypot (arXiv
+  2410.13919: injections separate bots from agents, reply time (~1.7 s) separates agents from humans); N11 RIT thesis
+  classifying Cowrie sessions by automation level (https://repository.rit.edu/theses/12605); N4 (arXiv 2607.26935)
+  for why three classes beat a binary bot detector. Our difference: a live response that never blocks a human,
+  tested in a closed lab where every label is known.
 
 ## Hero result
 
