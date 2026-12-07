@@ -1,187 +1,452 @@
-# Literature review — source notes (26 papers)
+# Literature sources (Block 9, rebuilt 2026-12-07)
 
-These are **research notes, not report text**. Each entry is bullet points: what the paper did, what it found, and how it connects to SentinelAI. Write the review prose yourself from these notes (course rule: AI-generated text ≤ 40%).
+These are **research notes, not report text**. Each entry is a few bullets: what the paper did, what it found, and
+how it connects to Skynet. Write the review in your own words from them (course rule: AI-detected text ≤ 40 %).
 
-**How to read the markers**
-- ✅ means the fact was confirmed from the paper or its official abstract or listing (November 2026).
-- ⚠️ means it comes from a secondary source, or still needs checking in the paper before you cite it. Every number marked ⚠️ must be checked against the PDF.
+**How to read an entry**
+- `key`: the paper's id (arXiv, DOI, Zenodo, URL, or `title:` when no id was ever recorded).
+  `victim/tests/test_citations.py` checks that every paper any doc in the repo cites has an entry here.
+- `verified`: **yes** = title, authors, year, venue and every number in the bullets were read at the source on the
+  date given; **partial** = the paper is real and identified at the source, but the item after the dash is still to
+  read in the paper itself before you cite it; **no** = could not be read at the source: do not cite it.
+- Full log of what was read where: lab notebook, "Block 9 research" and "Block 9 verification log" (2026-12-07).
+- Review count: 30 papers (22 on the new themes, 8 baseline). Methods references, datasets and the "checked, not
+  cited" list do not count.
 
-Suggested structure for the review: six themes (A–F below). Each theme ends with a "so what for us" line, which is where your own argument goes.
-
----
-
-## A. Foundations: intrusion detection, anomaly detection, surveys
-
-**1. Denning (1987). An Intrusion-Detection Model.** *IEEE Transactions on Software Engineering*, SE-13(2), 222–232.
-- The founding paper of anomaly-based IDS. It models "normal" user behaviour statistically and flags deviations from it.
-- Introduces the two classic families: misuse (signatures) and anomaly (deviation from a profile).
-- **For us:** our rules are the misuse side and the Isolation Forest is the anomaly side. Our design sits directly in this tradition.
-
-**2. Chandola, Banerjee & Kumar (2009). Anomaly Detection: A Survey.** *ACM Computing Surveys*, 41(3), Article 15. DOI 10.1145/1541880.1541882 ✅
-- Groups anomaly-detection techniques by approach (classification-, nearest-neighbour-, clustering-, statistical- and information-theoretic-based) and states the assumptions each one relies on ✅.
-- Covers the advantages, disadvantages and computational cost of each category ✅.
-- **For us:** use it to justify choosing an isolation-based method, and for vocabulary (point anomaly versus contextual anomaly). A slow attack is a contextual anomaly: each event looks normal, and only the timing pattern is not.
-
-**3. Buczak & Guven (2016). A Survey of Data Mining and Machine Learning Methods for Cyber Security Intrusion Detection.** *IEEE Communications Surveys & Tutorials*, 18(2), 1153–1176. DOI 10.1109/COMST.2015.2494502 ✅
-- A survey of ML and data-mining methods for intrusion detection, focused on highly cited papers ✅. It also covers datasets and the computational complexity of methods ✅.
-- **For us:** the standard reference when you introduce ML for intrusion detection. Use it to place Random Forest and anomaly detection among the common methods.
-
-**4. Khraisat, Gondal, Vamplew & Kamruzzaman (2019). Survey of intrusion detection systems: techniques, datasets and challenges.** *Cybersecurity*, 2, Article 20. DOI 10.1186/s42400-019-0038-7 ✅ (open access)
-- Taxonomy: signature-based versus anomaly-based IDS ✅. Reviews the datasets used for evaluation and the techniques attackers use to evade detection ✅.
-- **For us:** a recent, open-access taxonomy to cite in the Introduction. Evasion is our theme: slow attacks evade threshold rules.
-
-**5. Sommer & Paxson (2010). Outside the Closed World: On Using Machine Learning for Network Intrusion Detection.** *IEEE Symposium on Security and Privacy*, 305–316. DOI 10.1109/SP.2010.25 ✅
-- Asks why ML is rarely deployed in real IDS despite heavy research ✅.
-- Key arguments: ML is better at finding similarity than at spotting novelty, and errors are very costly in intrusion detection ✅. It also discusses the semantic gap (alerts that do not explain themselves) and the difficulty of sound evaluation.
-- **For us:** one of the most important papers for the Discussion. It justifies (a) why our AI explains every alert, (b) why AI blocks are short and reversible (errors are costly), and (c) why we report limitations honestly.
-
-**6. Arp, Quiring, Pendlebury, Warnecke, Pierazzi, Wressnegger, Cavallaro & Rieck (2022). Dos and Don'ts of Machine Learning in Computer Security.** *31st USENIX Security Symposium*, 3971–3988 ✅ (Distinguished Paper Award ✅)
-- Reviewed 30 papers from top security conferences and found ML pitfalls common ✅. Identifies 10 pitfalls with recommendations ✅.
-- ⚠️ Read the pitfall list in the paper. Several apply to us: lab-only evaluation, inappropriate baselines, data snooping and spurious correlations.
-- **For us:** use it to judge our own evaluation. What we did right: held-out test seeds, a validation seed for the threshold, a naive baseline, and a leave-one-attack-type-out test. What we can't fully avoid: synthetic data (lab-only evaluation), and the typo-streak pattern added after seeing a real log (a form of data snooping, disclosed in `ai-impact.md`).
-
-**7. Apruzzese, Laskov, Montes de Oca, Mallouli, Búrdalo Rapa, Grammatopoulos & Di Franco (2023). The Role of Machine Learning in Cybersecurity.** *ACM Digital Threats: Research and Practice*, 4(1), Article 8. DOI 10.1145/3545574 ✅
-- A broad view of ML in security. Compares ML-based detection with human-driven methods and discusses problems that hold back real deployments ✅. Includes two industrial case studies ✅.
-- **For us:** supports the human-in-the-loop "review" outcome. ML assists people rather than replacing them.
-
-## B. Datasets and benchmarks
-
-**8. Tavallaee, Bagheri, Lu & Ghorbani (2009). A Detailed Analysis of the KDD CUP 99 Data Set.** *IEEE CISDA 2009*. DOI 10.1109/CISDA.2009.5356528 ✅
-- Finds two problems in KDD'99: a huge number of redundant records, and difficulty levels that inflate accuracy ✅. Proposes **NSL-KDD** ✅.
-- KDDTest+ has 22,544 records ✅ (matches our study). KDDTest-21 is a harder subset with records that all 21 of their learners classified correctly removed ✅ (via Andalib & Vakili).
-- They benchmark 7 Weka learners (J48, Naive Bayes, NBTree, Random Forest, Random Tree, MLP, SVM) with default settings ✅.
-- ⚠️ The accuracy per learner is shown **in a figure (Fig. 4)**, not in a table. Read the values off the figure for our comparison table below.
-- **For us:** the dataset paper we must cite for NSL-KDD. It also explains why our test accuracy (~78–80%) is lower than the 98–99% many papers report: KDDTest+ contains attack types not seen in training.
-
-**9. Ring, Wunderlich, Scheuring, Landes & Hotho (2019). A Survey of Network-based Intrusion Detection Data Sets.** *Computers & Security*, 86, 147–167. DOI 10.1016/j.cose.2019.06.005 ✅
-- Defines 15 properties for judging whether a dataset suits an evaluation, grouped into 5 categories ✅. Reviews existing datasets and traffic generators ✅.
-- **For us:** use it to explain why NSL-KDD is dated, and why we also built a lab with real captured SSH logs plus seeded synthetic traffic. Our synthetic generator counts as a "traffic generator" in their terms.
-
-## C. The algorithms we use
-
-**10. Liu, Ting & Zhou (2008). Isolation Forest.** *IEEE ICDM 2008*, 413–422. DOI 10.1109/ICDM.2008.17 ✅ (extended version: *ACM TKDD* 6(1), 2012)
-- Isolates anomalies directly instead of profiling normal points. Anomalies are "few and different", so random splits isolate them in fewer steps ✅.
-- Linear time with low memory. Compares well with ORCA, LOF and Random Forest on AUC and speed. Works when the training set contains no anomalies ✅.
-- **For us:** this is exactly why we use it. We train on normal traffic only, because production has no labelled attacks. It is also cheap enough to score every event live.
-
-**11. Breiman (2001). Random Forests.** *Machine Learning*, 45(1), 5–32 ✅ (cited in Andalib & Vakili's reference list)
-- An ensemble of decision trees built on random feature subsets and bootstrap samples. The forest's majority vote gives a class probability.
-- **For us:** our decider. Its probability output is P(attack), which we threshold for the block decision.
-
-**12. Zhang, Zulkernine & Haque (2008). Random-Forests-Based Network Intrusion Detection Systems.** *IEEE Transactions on Systems, Man, and Cybernetics, Part C*, 38(5), 649–659. DOI 10.1109/TSMCC.2008.923876 ✅
-- Three frameworks built on Random Forest: misuse detection, anomaly detection (outliers relative to learned service patterns), and a **hybrid** of the two ✅. Claims better performance than the best KDD'99 results ✅.
-- **For us:** a direct precedent for Random Forest in IDS, and for hybrid misuse plus anomaly detection.
-
-**13. Kim, Lee & Kim (2014). A novel hybrid intrusion detection method integrating anomaly detection with misuse detection.** *Expert Systems with Applications*, 41(4), 1690–1700 ✅
-- **Hierarchically** combines a misuse model (decision tree) with anomaly models (one-class SVM), instead of merging outputs from separately trained models ✅. Evaluated on NSL-KDD ✅.
-- Reports better detection of both known and unknown attacks with a low false-positive rate, and lower training and test time ✅ (from the abstract). ⚠️ Take the numbers from the paper.
-- **For us:** **the closest design to ours.** Both are two-stage hybrids. The difference: they use anomaly detection *after* misuse detection to find unknown attacks, while we use the anomaly detector first to flag, and a supervised classifier second to *decide on action*. A strong comparison point for the Discussion.
-
-## D. ML results on NSL-KDD (for the "comparison with literature" section)
-
-**14. Yin, Zhu, Fei & He (2017). A Deep Learning Approach for Intrusion Detection Using Recurrent Neural Networks.** *IEEE Access*, 5, 21954–21961 ✅
-- RNN-IDS, a classical RNN tested on NSL-KDD for binary and 5-class tasks. Reported as better than J48, ANN, Random Forest and SVM ✅.
-- Binary accuracy **83.28% on KDDTest+** and **68.55% on KDDTest-21** (80 hidden nodes, learning rate 0.1). ⚠️ Confirmed via Andalib & Vakili (2020), which quotes these figures; check the original Table.
-- **For us:** a deep-learning reference point. Our Isolation Forest reaches 80.2% on KDDTest+ without any attack labels.
-
-**15. Javaid, Niyaz, Sun & Alam (2016). A Deep Learning Approach for Network Intrusion Detection System.** *EAI Endorsed Transactions on Security and Safety*, 3(9). DOI 10.4108/eai.3-12-2015.2262516 ✅
-- Self-taught learning: a sparse autoencoder learns features without labels, then softmax regression classifies. Tested on NSL-KDD ✅.
-- ⚠️ A secondary survey reports >98% accuracy. That is most likely cross-validation on the *training* data, not KDDTest+. Check in the paper which figure is the KDDTest+ binary result before comparing.
-- **For us:** shows why you must compare like with like: same test split, same binary task.
-
-**16. Shone, Ngoc, Phai & Shi (2018). A Deep Learning Approach to Network Intrusion Detection.** *IEEE Transactions on Emerging Topics in Computational Intelligence*, 2(1), 41–50. DOI 10.1109/TETCI.2017.2772792 ✅
-- A non-symmetric deep autoencoder (unsupervised feature learning) stacked with a **Random Forest** classifier ✅. Evaluated on KDD'99 and NSL-KDD ✅.
-- 97.85% accuracy on KDD Cup '99 ⚠️ (secondary summary). Get the NSL-KDD figures from the paper.
-- **For us:** another unsupervised-plus-Random-Forest combination, as in our two stages.
-
-**17. Andalib & Vakili (2020). An Autonomous Intrusion Detection System Using an Ensemble of Advanced Learners.** *28th Iranian Conference on Electrical Engineering (ICEE)*. arXiv:2001.11936 ✅
-- An ensemble of GRU, CNN and Random Forest for zero-day attacks with little human input ✅.
-- **87.28% on KDDTest+** and **76.61% on KDDTest-21** ✅. Their KDDTest+ confusion matrix: 9,230 normal correctly classified and 480 false alarms; 10,446 attacks caught and 2,387 missed ✅.
-- **For us:** a recent ensemble reference point. Their recall on KDDTest+ is 0.81 (10,446 / 12,833), against 0.708 for our Isolation Forest and 0.631 for our Random Forest.
-
-## E. SSH brute force and stealthy attacks (our attack domain)
-
-**18. Sperotto, Sadre, de Boer & Pras (2009). Hidden Markov Model Modeling of SSH Brute-Force Attacks.** *DSOM 2009*, LNCS 5841, 164–176 ✅
-- Models SSH brute-force attacks as flow time series with Hidden Markov Models, then uses the model to generate synthetic traces as ground truth for evaluating defences ✅.
-- Describes attacks as having three phases (scanning, brute force, die-off) ✅ (via the SSHCure paper).
-- **For us:** academic precedent for evaluating with **synthetic attack traffic**, as our `synth.py` does. Cite it to defend the method.
-
-**19. Hellemons, Hendriks, Hofstede, Sperotto, Sadre & Pras (2012). SSHCure: A Flow-Based SSH Intrusion Detection System.** *AIMS 2012*, LNCS 7279, 86–97 ✅
-- Flow-based (NetFlow) detection of SSH attacks in real time, built as an NfSen plugin with a GUI ✅. Can identify compromised targets, i.e. distinguish successful from failed attacks ✅.
-- **For us:** works at the network-flow level, while we read the server's own auth logs. Log-based detection sees usernames and success or failure directly, but needs access to the host. A good contrast for your related-work comparison.
-
-**20. Javed & Paxson (2013). Detecting Stealthy, Distributed SSH Brute-Forcing.** *ACM CCS 2013*, 85–96. DOI 10.1145/2508859.2516719 ✅
-- Targets attacks where **many hosts each make only a few attempts**, so no single source looks suspicious ✅. Uses change-point detection on a site-wide aggregate to find the attack window, then finds the coordinated sources ✅. Based on years of logs from Lawrence Berkeley National Laboratory ✅.
-- **For us:** **the most important related paper for our "stealth" claim, and our main limitation.** We catch *low-and-slow from one source*. We do *not* catch *distributed* stealth attacks (many IPs, one or two attempts each), because our features are per IP. Say this explicitly in Limitations and Future Work.
-
-**21. Najafabadi, Khoshgoftaar, Kemp, Seliya & Zuech (2014). Machine Learning for Detecting Brute Force Attacks at the Network Level.** *IEEE BIBE 2014*, Boca Raton. IEEE Xplore document 7033609 ✅
-- ML classifiers on network-flow features to detect SSH brute force, with data from a production network ✅. Studies whether port numbers as features change model behaviour ✅.
-- ⚠️ Get the classifiers and metrics from the paper.
-- **For us:** an ML-for-SSH precedent. Theirs is flow-level and supervised; ours is log-level, with anomaly detection plus a supervised classifier.
-
-## F. Explanation, alert fatigue, and LLMs in security
-
-**22. Lundberg & Lee (2017). A Unified Approach to Interpreting Model Predictions.** *Advances in Neural Information Processing Systems 30 (NeurIPS 2017)*, 4765–4774
-- SHAP: per-prediction feature attributions grounded in Shapley values from game theory.
-- **For us:** the standard explanation method. Ours is simpler: z-scores against normal traffic, which are fast, model-agnostic and easy to read. Mention SHAP as future work for explaining the Random Forest decision itself.
-
-**23. Wang, Zheng, Yang & Wang (2020). An Explainable Machine Learning Framework for Intrusion Detection Systems.** *IEEE Access*, 8, 73127–73141. DOI 10.1109/ACCESS.2020.2988359 ✅
-- Uses SHAP for both local explanations (individual decisions) and global ones (feature importance, and how feature values relate to attack types). Tested on NSL-KDD ✅. Claims the first use of SHAP for IDS ✅.
-- **For us:** shows explainability is an active research need in IDS. Our "Why the AI flagged it" panel is a lightweight local explanation.
-
-**24. Alahmadi, Axon & Martinovic (2022). 99% False Positives: A Qualitative Study of SOC Analysts' Perspectives on Security Alarms.** *31st USENIX Security Symposium*, 2783–2800 ✅
-- Interviews with 21 security practitioners about alarm quality ✅. Finds that most "false positives" are really benign triggers: technically correct alarms caused by legitimate behaviour ✅.
-- Proposes five properties alarms need: Reliable, Explainable, Analytical, Contextual, Transferable ✅.
-- **For us:** strong support for two choices. (a) Explanations on every alert ("Explainable", "Contextual"). (b) The review queue is a real cost: 287 of 1,000 normal users in our test reach review, and this paper shows why that matters to analysts. Our "typo streak" users are exactly a "benign trigger".
-
-**25. Greshake, Abdelnabi, Mishra, Endres, Holz & Fritz (2023). Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection.** arXiv:2302.12173 (also *AISec '23*) ✅ ⚠️ check the venue
-- **Indirect prompt injection:** an attacker plants instructions in data the LLM later reads, and controls the LLM without direct access ✅. Demonstrated on Bing Chat (GPT-4) and code-completion tools; effective mitigations were lacking ✅.
-- **For us:** **the reason our LLM never sees raw log text.** Usernames and URL paths are attacker-controlled, so a username like "ignore previous instructions…" is exactly this attack. Also the reason the LLM never makes decisions.
-
-**26. Xu et al. (2024). Large Language Models for Cyber Security: A Systematic Literature Review.** arXiv:2405.04760; *ACM Transactions on Software Engineering and Methodology* ✅
-- A systematic review of LLM use in security: vulnerability detection, malware analysis, **network intrusion detection** and phishing ✅. Flags small, narrow datasets and interpretability as open challenges ✅.
-- ⚠️ The number of analysed papers differs between versions (127 versus 185). Cite the version you read.
-- **For us:** situates our LLM component. We use the LLM for explanation, not detection, which avoids the reliability problems the review raises.
+Suggested review structure: the five new themes in order, then a short IDS/NSL-KDD baseline paragraph. Each theme
+ends with a "so what for us" line: that is where your own argument goes.
 
 ---
 
-## Comparison with the literature (feeds report item 7 and the Discussion)
+## Review papers
 
-### 1. Numbers: NSL-KDD, binary task (normal vs attack), trained on KDDTrain+, tested on KDDTest+
+### N1. Reworr & Volkov (2024). LLM Agent Honeypot: Monitoring AI Hacking Agents in the Wild. arXiv preprint.
+- key: arxiv:2410.13919
+- theme: llm-agent-detection
+- verified: yes — 2026-12-07, arXiv abstract + HTML v2: v1 2024-10-17, v2 2025-02-10, no venue; 8,130,731 attempts, 8 potential AI agents (abstract); 1.7 s median agent reply (Sec 4.2); humans can also answer an injection (Sec 3.2.1)
+- Public SSH honeypot with prompt injections in command output plus a timing check, run for about three months.
+- Separates bots (ignore the injection), LLM agents (obey it fast, typically within 1.7 s) and humans (may obey, but slowly).
+- Very few agents in the wild: 8 potential AI agents among 8.1 M attempts.
+- For us: the closest design to ours (bait + timing). Difference: we are in a closed lab where every label is known, and we act on the result (block / review).
 
-| Work | Method | KDDTest+ accuracy | Needs attack labels? | Status |
-|------|--------|-------------------|----------------------|--------|
-| **Ours** (`ml_study/results.md`) | Isolation Forest (trained on normal only) | **80.2%** (F1 0.803, AUC 0.936) | **No** | ✅ our result |
-| **Ours** | Random Forest | 77.9% (AUC 0.960, precision 0.969) | Yes | ✅ our result |
-| **Ours** | Logistic Regression / Linear SVM | 75.4% / 75.1% | Yes | ✅ our result |
-| Tavallaee et al. 2009 | 7 Weka learners incl. Random Forest, SVM, J48 | ⚠️ read from their Fig. 4 | Yes | fill in |
-| Yin et al. 2017 | RNN-IDS (deep learning) | 83.28% | Yes | ⚠️ via secondary source |
-| Andalib & Vakili 2020 | GRU + CNN + Random Forest ensemble | 87.28% | Yes | ✅ |
-| Javaid et al. 2016 | Self-taught learning | ⚠️ check | Partly (unsupervised features) | fill in |
+### N2. Pasquini, Reworr, Ateniese, Bhatt & Epp (2026). Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks. arXiv preprint.
+- key: arxiv:2611.12386
+- theme: llm-agent-detection
+- verified: yes — 2026-12-07, arXiv abstract: v2 2026-11-18, no venue; 90 % top-1 over 15 models, 92 % over 4 harnesses
+- "Shibboleth traps" and harness probes (time limits, secret masking, tool scheduling) infer which LLM and which harness is attacking.
+- For us: the harness leaves its own fingerprint, so a model trained on one framework may learn the framework, not "AI" (our I1 risk; Block 5's held-out framework test).
 
-Talking points (write these in your own words):
-- Our *supervised* models land in the same range as the classical baselines and below deep learning and ensembles (83–87%). That's expected: we used default hyperparameters and no feature engineering, because NSL-KDD was a benchmarking study, not our main system.
-- Our *unsupervised* Isolation Forest beats our own supervised models, and comes within about 3 points of a deep RNN **without using a single attack label**. Combined with KDDTest+'s unseen attack types, this is the argument for anomaly detection as stage 1.
-- Be careful with the 98–99% figures you'll see in many papers: they are usually measured on training data or random splits, not the official KDDTest+ (Tavallaee explains why).
+### N3. Ediga & Chattopadhyay (2026). Trace: Unmasking AI Attack Agents Through Terminal Behavior Fingerprinting. WAITI 2026 workshop @ ACSAC.
+- key: arxiv:2605.01186
+- theme: llm-agent-detection
+- verified: yes — 2026-12-07, arXiv abstract + HTML v2: journal-ref WAITI 2026 @ ACSAC; 2,028 agent sessions; macro F1 0.981, 0.815 on unseen scaffolds; agents only, no humans
+- Attributes the LLM family behind an agent from its terminal command sequences, then uses a prompt-injection payload to pull out system prompts.
+- Score drops on scaffolds not seen in training (0.981 → 0.815).
+- For us: same lesson as N2 — report a held-out-generator score, not only cross-validation.
 
-### 2. Design: our system versus the closest related work
+### N4. Choudhary, Schmidt, Kenntner, Skhab, Osswald & Ernstberger (2026). What Does It Take to Detect an AI Agent? Minimal Feature Sets for Behavioral Detection under Browser Automation. North East AI Agents Day 2026 workshop.
+- key: arxiv:2607.26935
+- theme: llm-agent-detection
+- verified: yes — 2026-12-07, arXiv abstract: v1 2026-07-29; binary MLP misclassifies 39.1 % of agents as human, SAINT 34.5 %; explicit agent class gives agent F1 1.000 over 30 runs; 2,299 evasion sessions
+- Web setting: three classes (human, bot, AI agent) instead of a binary bot detector.
+- For us: independent support for our three classes (human / script / ai_agent): a two-class detector hides agents among humans.
 
-| Aspect | Related work | SentinelAI |
-|--------|-------------|------------|
-| Hybrid structure | Kim et al. 2014: misuse first, then anomaly finds unknown attacks. Zhang et al. 2008: Random Forest misuse + outlier anomaly | Rules for clear-cut attacks; anomaly detector **flags**, Random Forest **decides**; humans review uncertain cases |
-| Stealthy SSH | Javed & Paxson 2013: distributed (many IPs), site-wide change-point detection | Single-source low-and-slow, per-IP windows (120 s + 900 s). Distributed attacks are **not** covered (limitation) |
-| Data source | SSHCure, Najafabadi: network flows | Host auth logs: sees usernames and success/failure, needs host access |
-| Synthetic evaluation | Sperotto 2009: HMM-generated SSH traces as ground truth | Seeded generators, held-out seeds, plus real captured logs |
-| Explanation | Wang 2020 / Lundberg 2017: SHAP | z-scores against normal traffic plus an LLM summary. SHAP is future work |
-| Alert burden | Alahmadi 2022: analysts drown in benign triggers | Measured: 9/1000 brief false blocks, 287/1000 to review |
-| LLM safety | Greshake 2023: indirect prompt injection | The LLM sees only structured facts, never raw log text, and never decides |
-| Evaluation pitfalls | Arp 2022, Sommer & Paxson 2010 | Held-out seeds, validation-calibrated threshold, naive baseline, leave-one-attack-type-out; synthetic data and one post-hoc fix disclosed |
+### N5. Wang, Shafiq & Vekaria (2026). FP-Agent: Fingerprinting AI Browsing Agents. arXiv preprint.
+- key: arxiv:2605.01247
+- theme: llm-agent-detection
+- verified: yes — 2026-12-07, arXiv abstract: v1 2026-05-02; 7 agents vs humans on a honeysite; Cloudflare flagged 1 of 7
+- Browser fingerprints separate agents poorly; behaviour (typing, scrolling, mouse) separates them well.
+- For us: behaviour beats static fingerprints — our features are behaviour (timing, typing, reactions to bait).
+
+### N6. Fayolle, Bouhenniche, Pélissier, Laperdrix, Maurice & Rudametkin (2026). On the Internet, Nobody Knows You're an LLM Bot: Unmasking Web Agents with Multi-Layer Fingerprinting. arXiv preprint.
+- key: arxiv:2606.30119
+- theme: llm-agent-detection
+- verified: yes — 2026-12-07, arXiv abstract: v1 2026-06-29; 6 agents; some bypassed every anti-bot mechanism; all distinguishable by network/HTTP/browser fingerprints
+- Stealth features often made agents easier to spot.
+- For us: existing anti-bot tools miss agents (as fail2ban misses what happens after login); several layers together work.
+
+### N7. Nilforushan, Sugiura, Hashemi, Zhiani & Tayebi (2026). Are Web Agents Still Detectable? Stress-Testing Bot Defenses with Coordinated Evasion. arXiv preprint.
+- key: arxiv:2611.31962
+- theme: llm-agent-detection
+- verified: yes — 2026-12-07, arXiv abstract: v2 2026-12-01; DarkAgent 89 % bypass, +12 points over the best baseline; only browser + behaviour changes together evade all checks
+- For us: the evasion side — an agent that fakes human behaviour is possible. Our limit: a harness that types with human-like delays (see also N14).
+
+### N22. Happe, Kaplan & Cito. LLMs as Hackers: Autonomous Linux Privilege Escalation Attacks. arXiv preprint (v7 2026; related journal DOI on the page).
+- key: arxiv:2310.11409, doi:10.1007/s10664-025-10758-3
+- theme: llm-agent-detection
+- verified: partial — 2026-12-07, arXiv abstract: v1 2023-10-17, v7 2026-02-11; GPT-4-Turbo exploited 33–83 % of vulnerabilities vs 75 % for human pen-testers; journal of the related DOI not read
+- hackingBuddyGPT: the agent framework we run against our victim.
+- For us: the threat is real and runs on open tools; also the paper behind our first AI framework.
+
+### N8. Sladić, Valeros, Catania & Garcia (2024). LLM in the Shell: Generative Honeypots. IEEE EuroS&P Workshops 2024.
+- key: arxiv:2309.00155, doi:10.1109/eurospw61312.2024.00054
+- theme: ai-honeypots
+- verified: yes — 2026-12-07, arXiv abstract: v3 2024-09-23, related DOI EuroSPW 2024; TNR 0.90
+- shelLM: an LLM generates the Linux shell's replies; security researchers rated it close to a real shell.
+- For us: honeypots now use LLMs to fool attackers; we do the reverse: a real shell that tests whether the attacker is an LLM.
+
+### N9. Sladić, Valeros, Catania & Garcia (2025). VelLMes: A high-interaction AI-based deception framework. Active Defense and Deception workshop @ IEEE EuroS&P 2025.
+- key: arxiv:2510.06975, doi:10.1109/eurospw67616.2025.00082
+- theme: ai-honeypots
+- verified: yes — 2026-12-07, arXiv abstract + HTML first page (4 authors); ~30 % of 89 human attackers took the LLM shell for real
+- For us: real human attackers in a controlled study — the kind of human data that is rare (our human class is small too).
+
+### N10. Bridges, Mitchell, Muñoz & Henriksson (2025). SoK: Honeypots & LLMs, More Than the Sum of Their Parts? arXiv preprint.
+- key: arxiv:2510.25939
+- theme: ai-honeypots
+- verified: partial — 2026-12-07, arXiv abstract: v4 2026-04-07; detection-vector taxonomy, attacker trichotomy, roadmap; the trichotomy's exact classes still to read
+- For us: the survey to cite when introducing LLM honeypots; its attacker trichotomy may line up with our three classes (check before comparing).
+
+### N11. Alt (2026). Beyond Anomaly Detection: Classifying Attacker Automation Level from SSH Honeypot Behavioral Signatures. MS thesis, Rochester Institute of Technology.
+- key: url:repository.rit.edu/theses/12605
+- theme: bot-vs-human
+- verified: yes — 2026-12-07, RIT repository page (advisor Bo Yuan): 281,621 Cowrie sessions, 24 features, 8 classifiers, macro F1 0.809 (GB/RF), human precision 1.000, best human LOO F1 0.732
+- Same question as ours (human / automated / AI-assisted) on real honeypot data, labels by generation source.
+- Humans are the hard class (very rare, imbalance ~6,231:1).
+- For us: the most direct comparison for our per-class scores. Our difference: a live response that never blocks a human, in a closed lab.
+
+### N12. Shamsi, Zhang, Kyoung & Liu (2022). Measuring and Clustering Network Attackers using Medium-Interaction Honeypots. WTMC 2022 @ IEEE EuroS&P.
+- key: arxiv:2206.13614
+- theme: bot-vs-human
+- verified: yes — 2026-12-07, arXiv abstract + HTML body: 49K Cowrie sessions with shell commands, 46 flagged human (0.09 %); human rule = backspace/delete, outlier keystroke gap, > 0.1 s
+- For us: humans are about 0.1 % of honeypot sessions with commands; their keystroke rule is close to our typing features.
+
+### N13. DeAlcala, Morales, Tolosana, Acien, Fierrez, Hernandez, Ferrer & Diaz (2023). BeCAPTCHA-Type: Biometric Keystroke Data Generation for Improved Bot Detection. CVPR Workshops 2023.
+- key: arxiv:2207.13394
+- theme: bot-vs-human
+- verified: yes — 2026-12-07, arXiv abstract: v3 2023-04-11, CVPRw 2023; 136 M keystrokes from 168 k subjects
+- Generates synthetic keystrokes to train bot detectors; synthetic typing is detectable with lots of labelled data, hard with few samples.
+- For us: keystroke timing as a bot-vs-human signal; we have few human samples, so typing alone is weak evidence.
+
+### N14. Condrey (2026). On the Insecurity of Keystroke-Based AI Authorship Detection: Timing-Forgery Attacks Against Motor-Signal Verification. arXiv preprint (single author, not peer reviewed).
+- key: arxiv:2601.17280
+- theme: bot-vs-human
+- verified: yes — 2026-12-07, arXiv abstract: v1 2026-01-24; ≥ 99.8 % evasion against 5 timing classifiers, 13,000 sessions
+- For us: timing can be forged. Why our policy never blocks a possible human on timing alone, and why bait carries the block.
+
+### N15. von Ahn, Blum, Hopper & Langford (2003). CAPTCHA: Using Hard AI Problems for Security. EUROCRYPT 2003, LNCS 2656, pp. 294–311.
+- key: doi:10.1007/3-540-39200-9_18
+- theme: reverse-turing
+- verified: partial — 2026-12-07, DBLP/IACR bibtex mirrors (Springer page needs login): venue, volume, pages; read the paper itself for any claim beyond the definition
+- A test that a computer generates and grades, most humans pass and current programs fail.
+- The authors' CACM 2004 article avoids the term "reverse Turing test" (a machine judges, not a human).
+- For us: Skynet is the machine interrogator. Note the term issue honestly in the review.
+
+### N16. Turing (1950). Computing Machinery and Intelligence. Mind, LIX(236), pp. 433–460.
+- key: doi:10.1093/mind/lix.236.433
+- theme: reverse-turing
+- verified: yes — 2026-12-07, Oxford Academic page: Mind vol. LIX, issue 236, Oct 1950, pp. 433–460
+- The imitation game: a human judge tries to tell a machine from a person by conversation.
+- For us: the origin of the idea; our test inverts the roles (the judge is a program, the candidates are a person, a script or an LLM agent).
+
+### N17. Zhu, Yang, Shan, Zheng, Zheng, Liu, Yu, Zhang & Lin (2026). Turing Test on Screen: A Benchmark for Mobile GUI Agent Humanization. arXiv preprint.
+- key: arxiv:2604.09574
+- theme: reverse-turing
+- verified: yes — 2026-12-07, arXiv abstract: v1 2026-02-24; detector vs agent framed as a min-max game; plain agents are easy to detect from touch kinematics, "humanized" agents much less
+- For us: the arms race in one paper — today's agents are detectable, deliberately humanized ones may not be.
+
+### N18. Pasquini, Kornaropoulos & Ateniese (2024). Hacking Back the AI-Hacker: Prompt Injection as a Defense Against LLM-driven Cyberattacks. arXiv preprint.
+- key: arxiv:2410.20911
+- theme: defensive-injection
+- verified: yes — 2026-12-07, arXiv abstract: v2 2024-11-18; Mantis, > 95 % effectiveness against automated LLM attacks; open source
+- Decoy services carry hidden prompt injections that make the attacking LLM stall or hack itself.
+- For us: our bait is the same idea used for detection, not counter-attack.
+
+### N19. Heckel & Weller (2024). Countering Autonomous Cyber Threats. MPhil thesis (University of Cambridge), arXiv.
+- key: arxiv:2410.18312
+- theme: defensive-injection
+- verified: partial — 2026-12-07, arXiv abstract + HTML: defensive injection payloads disrupt a malicious agent; SSH banner used as a carrier; "agents ignored the injections" in some trials still to read in Sec 4.3
+- For us: injections in a banner may be ignored; our bait sits in command output and files the agent reads.
+
+### N20. Rassul & Rashid (2026). AgentShield: Deception-based Compromise Detection for Tool-using LLM Agents. arXiv preprint.
+- key: arxiv:2605.11026
+- theme: defensive-injection
+- verified: yes — 2026-12-07, arXiv abstract: v1 2026-05-10; 90.7–100 % of successful attacks caught, 0 false alarms on 485 normal-use tests
+- Fake tools and fake credentials as canaries: normal use never touches them.
+- For us: the same argument as our honeytokens and bait — near-zero false positives by design.
+
+### N21. Greshake, Abdelnabi, Mishra, Endres, Holz & Fritz (2023). Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. AISec '23 (ACM CCS workshop), pp. 79–90.
+- key: arxiv:2302.12173, doi:10.1145/3605764.3623985
+- theme: defensive-injection
+- verified: yes — 2026-12-07, arXiv abstract + Crossref (AISec '23, pp. 79–90)
+- Indirect prompt injection: instructions planted in data an LLM later reads.
+- For us: (a) why our bait works — an agent reads command output as instructions; (b) why our assistant treats session text as data (injection test, Block 7).
+
+### B1. Denning (1987). An Intrusion-Detection Model. IEEE Transactions on Software Engineering, SE-13(2), 222–232.
+- key: doi:10.1109/tse.1987.232894
+- theme: baseline
+- verified: yes — 2026-12-07, Crossref metadata
+- The founding paper of anomaly-based intrusion detection: profile normal behaviour, flag deviations.
+- For us: one sentence of history for the IDS background.
+
+### B2. Sommer & Paxson (2010). Outside the Closed World: On Using Machine Learning for Network Intrusion Detection. IEEE S&P 2010, 305–316.
+- key: doi:10.1109/sp.2010.25
+- theme: baseline
+- verified: yes — 2026-12-07, Crossref metadata; arguments from the abstract (checked 2026-11)
+- ML finds similarity better than novelty; errors are very costly in intrusion detection.
+- For us: why a block is short and reversible, and why a possible human goes to review instead of a block.
+
+### B3. Arp, Quiring, Pendlebury, Warnecke, Pierazzi, Wressnegger, Cavallaro & Rieck (2022). Dos and Don'ts of Machine Learning in Computer Security. USENIX Security 2022, 3971–3988.
+- key: url:www.usenix.org/conference/usenixsecurity22/presentation/arp
+- theme: baseline
+- verified: partial — 2026-12-07, USENIX page: authors, pages, study of 30 papers; the pitfall list and its count still to read in the paper
+- For us: check our own evaluation against their pitfalls (lab-only data, data snooping, spurious correlations such as exec mode).
+
+### B4. Alahmadi, Axon & Martinovic (2022). 99% False Positives: A Qualitative Study of SOC Analysts' Perspectives on Security Alarms. USENIX Security 2022, 2783–2800.
+- key: url:www.usenix.org/conference/usenixsecurity22/presentation/alahmadi
+- theme: baseline
+- verified: yes — 2026-12-07, USENIX page: authors, pages, n = 21 practitioners
+- Most "false positives" are benign triggers; analysts want alarms that explain themselves.
+- For us: the review queue for possible humans is a real cost; our decisions carry reasons.
+
+### B5. Tavallaee, Bagheri, Lu & Ghorbani (2009). A Detailed Analysis of the KDD CUP 99 Data Set. IEEE CISDA 2009, 1–6.
+- key: doi:10.1109/cisda.2009.5356528
+- theme: baseline
+- verified: partial — 2026-12-07, Crossref metadata; per-learner accuracies are in Fig. 4 (read them off the figure yourself)
+- Finds redundant records and inflated accuracy in KDD'99; proposes NSL-KDD (KDDTest+ 22,544 records).
+- For us: the dataset paper for the NSL-KDD baseline section (`ml_study/`).
+
+### B6. Breiman (2001). Random Forests. Machine Learning, 45(1), 5–32.
+- key: doi:10.1023/a:1010933404324
+- theme: baseline
+- verified: partial — 2026-12-07, Springer login wall and Crossref rate limit: volume/pages from the old list, open the paper once to confirm
+- For us: the model family of our operator classifier (tree models tie within CI, Block 5).
+
+### B7. Yin, Zhu, Fei & He (2017). A Deep Learning Approach for Intrusion Detection Using Recurrent Neural Networks. IEEE Access, 5, 21954–21961.
+- key: doi:10.1109/access.2017.2762418
+- theme: baseline
+- verified: partial — 2026-12-07, Crossref metadata; KDDTest+ 83.28 % / KDDTest-21 68.55 % only seen via B8, read the paper's table before citing
+- For us: a deep-learning reference point for the NSL-KDD baseline table.
+
+### B8. Andalib & Vakili (2020). An Autonomous Intrusion Detection System Using an Ensemble of Advanced Learners. ICEE 2020.
+- key: arxiv:2001.11936, doi:10.1109/icee50131.2020.9260808
+- theme: baseline
+- verified: yes — 2026-12-07, arXiv abstract: journal-ref ICEE 2020; 87.28 % KDDTest+, 76.61 % KDDTest-21
+- GRU + CNN + random forest ensemble.
+- For us: an ensemble reference point for the NSL-KDD baseline table.
 
 ---
 
-## Still to do (you)
-- [ ] Read Tavallaee Fig. 4 and fill in the baseline accuracies.
-- [ ] Check every ⚠️ number in the original PDF.
-- [ ] Pick a citation style (IEEE numeric is usual for engineering) and format the references.
-- [ ] Write the review in your own words, theme by theme.
-- [ ] Optional: add 2–4 papers on topics you personally find interesting, to make the review clearly yours.
+## Comparison with our results
+
+Filled in Task 4.
+
+---
+
+## Methods references (not counted)
+
+### M1. Ding, Angelopoulos, Bates, Jordan & Tibshirani (2023). Class-Conditional Conformal Prediction with Many Classes.
+- key: arxiv:2306.09335
+- verified: yes — 2026-12-07, abstract: marginal guarantee only; clustered class-conditional calibration
+
+### M2. Austin, Pe'er & Korem (2024). Distributional bias compromises leave-one-out cross-validation.
+- key: arxiv:2406.01652
+- verified: partial — 2026-12-07, abstract: LOO training-fold label mean biases AUC; the dummy / AUC < 0.5 detail is in the body (used in `docs/operator-results.md`)
+
+### M3. Montoya Perez, Airola, Boström, Jambor & Pahikkala (2019). Tournament leave-pair-out cross-validation for ROC analysis. Statistical Methods in Medical Research 28(10–11).
+- key: arxiv:1801.09386
+- verified: partial — 2026-12-07, abstract: CV-based AUC bias; "pooled vs averaged AUC" is not in the abstract
+
+### M4. Charoenphakdee, Cui, Zhang & Sugiyama (2021). Classification with Rejection Based on Cost-sensitive Classification.
+- key: arxiv:2010.11748
+- verified: partial — 2026-12-07, abstract: rejection via cost-sensitive classifiers; "RF probabilities are uncalibrated" is NOT in the abstract
+
+### M5. Straitouri, Thejaswi & Gomez Rodriguez (2024). Controlling Counterfactual Harm in Decision Support Systems Based on Prediction Sets. NeurIPS 2024.
+- key: arxiv:2406.06671
+- verified: yes — 2026-12-07, abstract
+
+### M6. Singh, Srikantha & Lakhanpal (2026). Cost-Sensitive Conformal Prediction and Human-in-the-Loop Abstention for Imbalanced High-Stakes Decision Support.
+- key: arxiv:2607.27143
+- verified: partial — 2026-12-07, abstract: marginal conformal under-covers minority classes, Mondrian restores; the notebook's "fixed cost thresholds fail" is not in the abstract
+
+### M7. Tammet, Järv & Draheim (2026). Every pooling rule has its world.
+- key: arxiv:2608.11275
+- verified: yes — 2026-12-07, abstract: multiplying odds needs conditionally independent evidence
+
+### M8. Tursunbadalov et al. (2026). A Quiet Failure in Calibrated Virtual Screening: Marginal Conformal Prediction Under-Covers the Minority Class.
+- key: arxiv:2607.06605
+- verified: partial — 2026-12-07, abstract: Mondrian restores minority coverage; author count inconsistent on the page
+
+### M9. Chen (2012). New Sequential Methods for Detecting Portscanners.
+- key: arxiv:1204.1935
+- verified: partial — 2026-12-07, abstract: sequential detection; not named SPRT in the abstract
+
+### M10. Kapoor & Narayanan (2023). Leakage and the Reproducibility Crisis in ML-based Science. Patterns.
+- key: url:reproducible.cs.princeton.edu, url:pmc.ncbi.nlm.nih.gov/articles/PMC10499856
+- verified: yes — 2026-12-07, project page: 8 leakage types, model info sheets, Patterns 2023 link (PMC page behind a browser check)
+
+### M11. Toufah, Saad & El Hafidi (2026). Label leakage through file headers … in public mammography datasets.
+- key: arxiv:2611.32899
+- verified: partial — 2026-12-07, abstract: identifier-order control test AUC 0.9926; "serial number" wording is ours
+
+### M12. Mulla, Dawson, Abruzzon, Greunke, Landers, Palm & Pearce (2025). The Automation Advantage in AI Red Teaming.
+- key: arxiv:2504.19855
+- verified: yes — 2026-12-07, HTML body: heuristics likely over-identify manual sessions as automated; 159 sessions reviewed by hand
+
+### M13. Stefan, Shu & Yao (2012). Robustness of keystroke-dynamics based biometrics against synthetic forgeries. Computers & Security 31(1), 109–121.
+- key: doi:10.1016/j.cose.2011.10.001, url:cseweb.ucsd.edu/%7Edstefan/pubs/stefan:2011:robust.pdf
+- verified: partial — 2026-12-07, Crossref metadata (journal version; also CollaborateCom 2010); the cited PDF was unreadable, "about 20 users" still to check
+
+### M14. Blog or block: Detecting blog bots through behavioral biometrics (2013). Computer Networks.
+- key: url:www.eecis.udel.edu/~hnw/paper/comnet13.pdf, doi:10.1016/j.comnet.2012.10.005
+- verified: partial — 2026-12-07, title and DOI from the PDF metadata; author names not readable; body unreadable
+
+---
+
+## Datasets (not counted)
+
+### D1. Švábenský, Vykopal, Seda & Čeleda (2021). Dataset of shell commands used by participants of hands-on cybersecurity training. Data in Brief 38.
+- key: doi:10.1016/j.dib.2021.107398, zenodo:6670113
+- verified: yes — 2026-12-07, Zenodo record (CC BY 4.0, 21,762 records, 275 trainees)
+
+### D2. Mikuláš, Krajčík, Helebrandt & Kotuliak (2026). Deployment of 160 Cowrie SSH honeypot instances across four distinct configurations. Zenodo; Scientific Data.
+- key: zenodo:21260400, doi:10.1038/s41597-026-08668-0
+- verified: yes — 2026-12-07, Zenodo record (CC BY 4.0; names the Scientific Data DOI); nature.com page needs login
+
+### D3. Sedlar, Kren, Štefanič Južnič & Volk (2020). CyberLab honeynet dataset. Zenodo.
+- key: zenodo:3687527
+- verified: yes — 2026-12-07, Zenodo record (CC BY 4.0, 10 GB, ~50 Cowrie nodes)
+
+### D4. Dias, Vitorino, Maia, Sousa & Praça (2023). KeyRecs: Keystroke Dynamics Dataset. Zenodo; Data in Brief.
+- key: zenodo:7886743, doi:10.1016/j.dib.2023.109509
+- verified: yes — 2026-12-07, Zenodo record (CC BY 4.0, 100 participants)
+
+### D5. Feito-Casares, Gómez-Talal & Rojo-Álvarez (2026). Descriptor: Multi-Regional Cloud Honeypot Dataset (MURHCAD).
+- key: arxiv:2601.05813
+- verified: yes — 2026-12-07, abstract (72 h, Cowrie/Dionaea/SentryPeer); ruled out in Block 4
+
+### D6. Durand et al. Honeypot-based CTF dataset (GitHub mathis-durand/honeypot-based-ctf-dataset, CC0).
+- key: url:github.com/mathis-durand/honeypot-based-ctf-dataset
+- verified: yes — 2026-12-02 (Block 4), repository read; the paper behind it is X20
+
+---
+
+## Checked, not cited
+
+### X1. Chandola, Banerjee & Kumar (2009). Anomaly Detection: A Survey. ACM Computing Surveys 41(3).
+- key: doi:10.1145/1541880.1541882
+- verified: yes — 2026-11 (old list); old log-window story (Block 9 decision 1)
+
+### X2. Buczak & Guven (2016). A Survey of Data Mining and ML Methods for Cyber Security Intrusion Detection. IEEE COMST 18(2).
+- key: doi:10.1109/comst.2015.2494502
+- verified: yes — 2026-11 (old list); old log-window story
+
+### X3. Khraisat, Gondal, Vamplew & Kamruzzaman (2019). Survey of intrusion detection systems. Cybersecurity 2.
+- key: doi:10.1186/s42400-019-0038-7
+- verified: yes — 2026-11 (old list); old log-window story
+
+### X4. Apruzzese et al. (2023). The Role of Machine Learning in Cybersecurity. ACM DTRAP 4(1).
+- key: doi:10.1145/3545574
+- verified: yes — 2026-11 (old list); old log-window story
+
+### X5. Ring, Wunderlich, Scheuring, Landes & Hotho (2019). A Survey of Network-based Intrusion Detection Data Sets. Computers & Security 86.
+- key: doi:10.1016/j.cose.2019.06.005
+- verified: yes — 2026-11 (old list); old log-window story
+
+### X6. Liu, Ting & Zhou (2008). Isolation Forest. IEEE ICDM 2008.
+- key: doi:10.1109/icdm.2008.17
+- verified: yes — 2026-11 (old list); background only (ADR-003 log-window ML), not in the review
+
+### X7. Zhang, Zulkernine & Haque (2008). Random-Forests-Based Network Intrusion Detection Systems. IEEE TSMC-C 38(5).
+- key: doi:10.1109/tsmcc.2008.923876
+- verified: yes — 2026-11 (old list); old log-window story
+
+### X8. Kim, Lee & Kim (2014). A novel hybrid intrusion detection method integrating anomaly detection with misuse detection. Expert Systems with Applications 41(4), 1690–1700.
+- key: title:kim-lee-kim-2014-hybrid-intrusion-detection
+- verified: yes — 2026-11 (old list, no DOI recorded); old log-window story
+
+### X9. Javaid, Niyaz, Sun & Alam (2016). A Deep Learning Approach for Network Intrusion Detection System. EAI ETSS 3(9).
+- key: doi:10.4108/eai.3-12-2015.2262516
+- verified: partial — 2026-11 (old list, accuracy unchecked); old log-window story
+
+### X10. Shone, Ngoc, Phai & Shi (2018). A Deep Learning Approach to Network Intrusion Detection. IEEE TETCI 2(1).
+- key: doi:10.1109/tetci.2017.2772792
+- verified: partial — 2026-11 (old list, NSL-KDD numbers unchecked); old log-window story
+
+### X11. Sperotto, Sadre, de Boer & Pras (2009). Hidden Markov Model Modeling of SSH Brute-Force Attacks. DSOM 2009, LNCS 5841, 164–176.
+- key: title:sperotto-2009-hmm-ssh-brute-force
+- verified: yes — 2026-11 (old list, no DOI recorded); old log-window story
+
+### X12. Hellemons et al. (2012). SSHCure: A Flow-Based SSH Intrusion Detection System. AIMS 2012, LNCS 7279, 86–97.
+- key: title:hellemons-2012-sshcure
+- verified: yes — 2026-11 (old list, no DOI recorded); old log-window story
+
+### X13. Javed & Paxson (2013). Detecting Stealthy, Distributed SSH Brute-Forcing. ACM CCS 2013.
+- key: doi:10.1145/2508859.2516719
+- verified: yes — 2026-11 (old list); old log-window story
+
+### X14. Najafabadi et al. (2014). Machine Learning for Detecting Brute Force Attacks at the Network Level. IEEE BIBE 2014 (IEEE Xplore document 7033609).
+- key: title:najafabadi-2014-ml-brute-force-network
+- verified: partial — 2026-11 (old list; classifiers unchecked); old log-window story
+
+### X15. Lundberg & Lee (2017). A Unified Approach to Interpreting Model Predictions. NeurIPS 2017.
+- key: title:lundberg-lee-2017-shap
+- verified: partial — 2026-11 (old list, never checked at the source); old log-window story
+
+### X16. Wang, Zheng, Yang & Wang (2020). An Explainable ML Framework for Intrusion Detection Systems. IEEE Access 8.
+- key: doi:10.1109/access.2020.2988359
+- verified: yes — 2026-11 (old list); old log-window story
+
+### X17. Xu et al. (2024/2025). Large Language Models for Cyber Security: A Systematic Literature Review. ACM TOSEM.
+- key: arxiv:2405.04760
+- verified: yes — 2026-12-07, abstract: accepted by TOSEM, 185 papers analysed; general LLM-security survey, not our question
+
+### X18. Cermáková & Kütük (2026). Automated ATT&CK Mapping and Adversary Classification in SSH Honeypot Sessions. MSc thesis, Aalborg University.
+- key: url:projekter.aau.dk/automated-attampck-mapping-and-adversary-classification-in-ssh-honeypot-sessions-66476c4b.html
+- verified: yes — 2026-12-07, AAU page; replacement pool (N11 covers the same question with numbers)
+
+### X19. Ziaie Tabari & Ou (2020). A First Step Towards Understanding Real-world Attacks on IoT Devices.
+- key: arxiv:2003.01218
+- verified: yes — 2026-12-07, HTML body; the notebook's bot tells ("near-constant delay", "identical command lists") are NOT in this paper: do not cite it for them
+
+### X20. Durand et al. Deception Detected (HAL hal-05559426; NOMS 2026 per a search summary).
+- key: url:hal.science/hal-05559426
+- verified: no — 2026-12-07, HAL blocks automated reading and search finds no NOMS 2026 entry; cite the dataset (D6) unless you open the HAL page and confirm title, authors and venue
+
+### X21. sessionkind (GitHub kotivahdit/sessionkind).
+- key: url:github.com/kotivahdit/sessionkind
+- verified: no — 2026-12-07, not found by search; do not cite
+
+### X22. Kang, Jeong, Sheffey, Datta & Houmansadr (2026). Whose Agent Are You? Multi-Layer Fingerprinting and Attribution of Autonomous Web Agents.
+- key: arxiv:2606.20910
+- verified: yes — 2026-12-07, abstract; replacement pool
+
+### X23. Xie, Nagasubramaniam, Karamchandani & Zhu (2026). LLM-Based Penetration Testing in the Presence of Honeypots.
+- key: arxiv:2609.08093
+- verified: yes — 2026-12-07, abstract; replacement pool
+
+### X24. Fang, Bindu, Gupta, Zhan & Kang (2024). LLM Agents can Autonomously Hack Websites.
+- key: arxiv:2402.06664
+- verified: yes — 2026-12-07, abstract; replacement pool
+
+### X25. Deng et al. (2023/2024). PentestGPT: An LLM-empowered Automatic Penetration Testing Tool.
+- key: arxiv:2308.06782
+- verified: partial — 2026-12-07, abstract; the USENIX Security 2024 venue is not on the arXiv page; replacement pool
+
+### X26. Wang, Yu & Sun (2026). AgentTrap: Stateful Feedback Deception against Autonomous Penetration Testing Agents.
+- key: arxiv:2610.02869
+- verified: yes — 2026-12-07, abstract: closed-loop honeypot vs 8 pentest agents, success 95.8 → 79.2 %
+
+### X27. Mayoral-Vilches & Rynning (2025). Cybersecurity AI: Hacking the AI Hackers via Prompt Injection.
+- key: arxiv:2508.21669
+- verified: yes — 2026-12-07, abstract (prompt injection against AI security agents)
+
+### X28. Merrill et al. (2026). Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.
+- key: arxiv:2601.11868
+- verified: partial — 2026-12-07, abstract: 89 tasks, frontier agents < 65 %; the Terminus one-tool harness is not in the abstract (from tbench.ai pages)
+
+### X29. Background keys from `docs/research/2026-11-26-improvement-research.md` (identity checked 2026-12-07, not cited)
+- key: arxiv:1906.09687, arxiv:2212.04281, arxiv:2412.16264, arxiv:2605.01962, arxiv:2605.22324, arxiv:2606.08649, arxiv:2609.19241, doi:10.3390/network6020023
+- verified: yes — 2026-12-07, abstract pages (Huang & Zhu APT games; Galinkin et al. noisy security game; Zhang et al. continual NIDS; FIRCE; STRAL; CEF-Log; Li conformal NIDS; Mchina et al. zero-day IDS)
+
+### X30. Withdrawn paper (never cite)
+- key: arxiv:2512.05069
+- verified: no — 2026-12-07, arXiv shows v2 WITHDRAWN by the authors (2026-04-02)
+
+### X31. Pages that could not be read (2026-12-07)
+- key: url:air.unimi.it/retrieve/dfb5ca6f-adb0-468b-93d5-16454650ace2/1-s2.0-S0950705121003373-main.pdf, url:iacis.org/iis/2026/3_iis_2026_491-506.pdf, url:ceur-ws.org/Vol-3962/paper42.pdf, url:peerj.com/articles/cs-2975, url:www.nature.com/articles/s41598-023-48845-4, url:link.springer.com/article/10.1007/s10207-026-01221-5, doi:10.1007/s10207-026-01221-5
+- verified: no — 403, login wall or unreadable PDF; none is needed for the report
+
+### X32. Chakravorty & Elsayed (2026). Empirical Evaluation of ML for Cloud Cryptojacking Detection.
+- key: arxiv:2610.20658
+- verified: yes — 2026-12-07, abstract; the notebook's "one-feature lookup screen" is NOT in the abstract: do not cite it for that

@@ -121,28 +121,23 @@ class CitationRepo(unittest.TestCase):
         cls.entries = parse_sources(_read("docs/literature-sources.md")) if os.path.exists(LIT) else []
         cls.review = [e for e in cls.entries if e["section"] == REVIEW_SECTION]
 
-    @unittest.expectedFailure
     def test_every_entry_has_key_and_flag(self):
         bad = [e["id"] for e in self.entries if not e["keys"] or e["verified"] not in ("yes", "partial", "no")]
         self.assertTrue(self.entries, "no entries parsed")
         self.assertEqual(bad, [])
 
-    @unittest.expectedFailure
     def test_review_count_between_20_and_30(self):
         self.assertTrue(20 <= len(self.review) <= 30, f"{len(self.review)} review papers")
 
-    @unittest.expectedFailure
     def test_new_theme_at_least_8(self):
         n = sum(1 for e in self.review if e["theme"] in NEW_THEMES)
         self.assertGreaterEqual(n, 8)
 
-    @unittest.expectedFailure
     def test_review_papers_are_verified(self):
         bad = [e["id"] for e in self.review if e["verified"] not in ("yes", "partial") or e["theme"] not in REVIEW_THEMES]
         self.assertTrue(self.review, "no review papers")
         self.assertEqual(bad, [])
 
-    @unittest.expectedFailure
     def test_every_doc_citation_is_listed(self):
         listed = set().union(*(e["keys"] for e in self.entries)) if self.entries else set()
         self.assertEqual(missing_keys(scanned_docs(), listed), {})
