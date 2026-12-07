@@ -231,6 +231,48 @@ class TestOperatorEval(unittest.TestCase):
         for fn in (oe.oof_prefix_proba, oe.leave_one_typist_out):
             self.assertEqual(next(iter(inspect.signature(fn).parameters)), "make", fn.__name__)
 
+    # ---------------------------------------------------------------- Task 4: model choice
+
+    @staticmethod
+    def _onehot(labels):
+        return np.array([[1.0 if c == l else 0.0 for c in CLASSES] for l in labels])
+
+    def test_pick_simplest_on_tie(self):
+        y = np.array([CLASSES[i % 3] for i in range(30)])
+        groups = [f"g{i}" for i in range(30)]
+        P = self._onehot([CLASSES[(i + (i % 5 == 0)) % 3] for i in range(30)])   # same mistakes in both
+        cv = {"gaussian_nb": {"f1_macro": 0.80}, "random_forest": {"f1_macro": 0.82}}
+        pick = oe.pick_deployed(cv, {"gaussian_nb": P, "random_forest": P.copy()}, y, groups, list(CLASSES))
+        self.assertEqual(pick["best"], "random_forest")
+        self.assertEqual(pick["kind"], "gaussian_nb")
+        self.assertEqual(pick["ties"], ["gaussian_nb"])
+        self.assertEqual(pick["diff_ci"]["gaussian_nb"], [0.0, 0.0])
+        self.assertIn("tie", pick["sentence"])
+        self.assertTrue(pick["sentence"].endswith("the simpler, gaussian_nb, is deployed."))
+
+    def test_pick_best_when_clearly_better(self):
+        y = np.array([CLASSES[i % 3] for i in range(30)])
+        groups = [f"g{i}" for i in range(30)]
+        perfect, one = self._onehot(y), self._onehot(["script"] * 30)
+        cv = {"gaussian_nb": {"f1_macro": 0.17}, "decision_tree": {"f1_macro": 0.17},
+              "random_forest": {"f1_macro": 1.0}, "knn": {"f1_macro": 1.0}}     # knn is never deployed
+        oof = {"gaussian_nb": one, "decision_tree": one.copy(), "random_forest": perfect, "knn": perfect.copy()}
+        pick = oe.pick_deployed(cv, oof, y, groups, list(CLASSES))
+        self.assertEqual((pick["best"], pick["kind"], pick["ties"]), ("random_forest", "random_forest", []))
+        self.assertEqual(set(pick["diff_ci"]), {"gaussian_nb", "decision_tree"})
+        self.assertTrue(all(lo > 0 for lo, hi in pick["diff_ci"].values()))
+        self.assertEqual(pick["sentence"], "random_forest is better than every simpler model "
+                                           "(CI of the difference above 0); it is deployed.")
+
+    def test_paired_diff_ci_zero_for_same_model(self):
+        y = np.array([CLASSES[i % 3] for i in range(12)])
+        P = self._onehot([CLASSES[(i // 2) % 3] for i in range(12)])
+        groups = [f"g{i // 2}" for i in range(12)]
+        self.assertEqual(oe.paired_f1_diff_ci(y, P, P.copy(), groups, list(CLASSES), reps=200), [0.0, 0.0])
+
+    def test_simplicity_order(self):
+        self.assertEqual(oe.SIMPLICITY, ("gaussian_nb", "decision_tree", "random_forest"))
+
     def test_constants(self):
         self.assertEqual((oe.MARGIN, oe.MIN_COMMANDS), (0.05, 3))
         self.assertEqual(len(FEATURE_NAMES), 22)

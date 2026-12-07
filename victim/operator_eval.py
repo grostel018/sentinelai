@@ -13,6 +13,7 @@ never a fitted estimator, so a caller cannot hand in a model that was trained on
   nested_human_errors({id: m})            # each human judged by a threshold from the OTHER humans
   leave_one_typist_out(make, rows)        # a whole typist held out of the model and of the threshold
   replay_summary(rows, P, t)              # blocks per class: model, bait rule, either
+  pick_deployed(cv, oof, y, groups, present)  # the simplest model whose macro F1 ties with the best
 
 The live system replays the model after every command (operator_model.belief_timeline), so the threshold
 is set on the worst prefix of each typed human session, not on the full session alone.
@@ -21,6 +22,7 @@ Rows come from operator_train.load_dataset.
 
 import numpy as np
 from scipy.stats import binomtest
+from sklearn.metrics import f1_score
 
 from operator_features import FEATURE_NAMES, session_features, vector
 from operator_train import _proba_in_classes, grouped_folds
@@ -30,6 +32,7 @@ from sessions import CLASSES
 MARGIN = 0.05           # threshold = worst out-of-fold human P(automation) + MARGIN
 MIN_COMMANDS = 3        # no block decision on fewer commands (same as the model file's min_commands)
 FLOOR = 0.5             # never block below this P(automation), however low the human maxima are
+SIMPLICITY = ("gaussian_nb", "decision_tree", "random_forest")   # deployable kinds, simplest first (knn never)
 
 _AUTO = [CLASSES.index("script"), CLASSES.index("ai_agent")]
 _HUMAN = CLASSES.index("human")
@@ -180,3 +183,40 @@ def replay_summary(rows, prefix, t):
                      for r, p in zip(rows, prefix) if r["label"] == "human"]
     res["source"] = "out_of_fold"
     return res
+
+
+def paired_f1_diff_ci(y, P_a, P_b, groups, present, reps=1000, seed=0):
+    """95 % CI of macroF1(a) - macroF1(b), both models scored on the same resampled groups (paired group
+    bootstrap on the out-of-fold probabilities, as operator_train.bootstrap_ci resamples one model)."""
+    y = np.asarray(y)
+    pa = np.array([CLASSES[i] for i in np.asarray(P_a).argmax(axis=1)])
+    pb = np.array([CLASSES[i] for i in np.asarray(P_b).argmax(axis=1)])
+    by_g = {}
+    for i, g in enumerate(groups):
+        by_g.setdefault(g, []).append(i)
+    keys = list(by_g)
+    rng = np.random.default_rng(seed)
+    f1 = lambda yy, pp: f1_score(yy, pp, labels=present, average="macro", zero_division=0)
+    diffs = []
+    for _ in range(reps):
+        idx = [i for g in rng.choice(len(keys), len(keys)) for i in by_g[keys[g]]]
+        diffs.append(f1(y[idx], pa[idx]) - f1(y[idx], pb[idx]))
+    return [float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))]
+
+
+def pick_deployed(cv, oof, y, groups, present):
+    """best = the SIMPLICITY kind with the highest out-of-fold macro F1 (an exact tie goes to the simpler);
+    ties = SIMPLICITY kinds whose paired CI of macroF1(best) - macroF1(kind) contains 0; the deployed kind is
+    the simplest of ties + best."""
+    kinds = [k for k in SIMPLICITY if k in cv]
+    best = max(kinds, key=lambda k: cv[k]["f1_macro"])       # max keeps the first (simplest) of equals
+    diff_ci = {k: paired_f1_diff_ci(y, oof[best], oof[k], groups, present) for k in kinds if k != best}
+    ties = [k for k in kinds if k in diff_ci and diff_ci[k][0] <= 0.0 <= diff_ci[k][1]]
+    kind = next(k for k in SIMPLICITY if k in ties or k == best)
+    if kind != best:
+        lo, hi = diff_ci[kind]
+        sentence = (f"{best} and {kind} tie within the 95 % CI of the macro-F1 difference ([{lo:.3f}, {hi:.3f}]); "
+                    f"the simpler, {kind}, is deployed.")
+    else:
+        sentence = f"{best} is better than every simpler model (CI of the difference above 0); it is deployed."
+    return {"kind": kind, "best": best, "ties": ties, "diff_ci": diff_ci, "sentence": sentence}
