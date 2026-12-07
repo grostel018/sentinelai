@@ -14,17 +14,23 @@ never a fitted estimator, so a caller cannot hand in a model that was trained on
   leave_one_typist_out(make, rows)        # a whole typist held out of the model and of the threshold
   replay_summary(rows, P, t)              # blocks per class: model, bait rule, either
   pick_deployed(cv, oof, y, groups, present)  # the simplest model whose macro F1 ties with the best
+  held_out_frameworks(make, rows)         # an AI framework's sessions held out of the model and the threshold
+  external_scores(make, lab, ext, feats, t)   # external sets scored by a model fitted on all lab rows
+  timing_only_threshold(make, lab)        # threshold of the command-timing model on 1 s floored times
 
 The live system replays the model after every command (operator_model.belief_timeline), so the threshold
 is set on the worst prefix of each typed human session, not on the full session alone.
 Rows come from operator_train.load_dataset.
 """
 
+import math
+from dataclasses import replace
+
 import numpy as np
 from scipy.stats import binomtest
 from sklearn.metrics import f1_score
 
-from operator_features import FEATURE_NAMES, session_features, vector
+from operator_features import COMMAND_TIMING_FEATURES, FEATURE_NAMES, session_features, vector
 from operator_train import _proba_in_classes, grouped_folds
 from response_policy import BLOCK_BAIT_KINDS
 from sessions import CLASSES
@@ -133,6 +139,24 @@ def nested_human_errors(human_max):
     return {"errors": errors, "k": len(errors), "n": n, "ci95": exact_ci(len(errors), n)}
 
 
+def _train_threshold(make, rows, X, y, prefixes, train):
+    """choose_threshold on the human maxima of a leave-one-group-out out-of-fold run over the training rows
+    only (rows outside train are in no fit); None with fewer than two training groups or no human."""
+    train_groups = [rows[i]["group"] for i in train]
+    if len(set(train_groups)) < 2:
+        return None
+    sub = _oof(make, X[train], y[train], [prefixes[i] for i in train], grouped_folds(train_groups))
+    return choose_threshold([max_p_auto(p) for i, p in zip(train, sub) if rows[i]["label"] == "human"])
+
+
+def _whole_groups(rows, test, what):
+    """Raise ValueError if a group of a test row also holds a row outside the test set (it would leak)."""
+    test_groups = {rows[i]["group"] for i in test}
+    shared = sorted({r["group"] for i, r in enumerate(rows) if r["group"] in test_groups and i not in set(test)})
+    if shared:
+        raise ValueError(f"groups mix {what} with other rows: {shared}")
+
+
 def leave_one_typist_out(make, rows, features=FEATURE_NAMES):
     """Per typist: the model is fitted without that typist's sessions, and the threshold comes from nested
     out-of-fold maxima of the remaining human rows (leave-one-group-out on the training rows only, as at the top level: each
@@ -153,14 +177,7 @@ def leave_one_typist_out(make, rows, features=FEATURE_NAMES):
     for typist in sorted({r["typist"] for r in rows if r["typist"]}):
         test = [i for i, r in enumerate(rows) if r["typist"] == typist]
         train = [i for i, r in enumerate(rows) if r["typist"] != typist]
-        # threshold: nested out-of-fold on the training rows only
-        train_groups = [rows[i]["group"] for i in train]
-        sub_folds = grouped_folds(train_groups) if len(set(train_groups)) > 1 else []
-        if sub_folds:
-            sub = _oof(make, X[train], y[train], [prefixes[i] for i in train], sub_folds)
-            t = choose_threshold([max_p_auto(p) for i, p in zip(train, sub) if rows[i]["label"] == "human"])
-        else:
-            t = None
+        t = _train_threshold(make, rows, X, y, prefixes, train)
         P = _oof(make, X, y, prefixes, [(train, test)], complete=False)
         blocked = sum(would_block(max_p_auto(P[i]), t) for i in test)
         called = sum(bool(P[i]) and int(np.argmax(P[i][-1])) == _HUMAN for i in test)
@@ -220,3 +237,75 @@ def pick_deployed(cv, oof, y, groups, present):
     else:
         sentence = f"{best} is better than every simpler model (CI of the difference above 0); it is deployed."
     return {"kind": kind, "best": best, "ties": ties, "diff_ci": diff_ci, "sentence": sentence}
+
+
+def _called(P_row):
+    """Full-session top class (the last prefix), or None for a session with no command."""
+    return CLASSES[int(np.argmax(P_row[-1]))] if P_row else None
+
+
+def held_out_frameworks(make, rows, min_sessions=3):
+    """Per AI framework with >= min_sessions ai_agent rows: fit on every other row, score that framework's
+    ai_agent sessions. The block threshold comes from leave-one-group-out out-of-fold human maxima of the
+    training rows only, so the held-out sessions are in no fit. A group holding a held-out row and any other
+    row raises ValueError (the hold-out must take whole groups)."""
+    X = _full_X(rows, FEATURE_NAMES)
+    y = np.array([r["label"] for r in rows])
+    prefixes = _prefix_matrices(rows, FEATURE_NAMES)
+    out = []
+    for fw in sorted({r["framework"] for r in rows if r["label"] == "ai_agent" and r["framework"]}):
+        test = [i for i, r in enumerate(rows) if r["label"] == "ai_agent" and r["framework"] == fw]
+        if len(test) < min_sessions:
+            continue
+        _whole_groups(rows, test, f"framework {fw}")
+        train = [i for i in range(len(rows)) if i not in set(test)]
+        t = _train_threshold(make, rows, X, y, prefixes, train)
+        P = _oof(make, X, y, prefixes, [(train, test)], complete=False)
+        called = [_called(P[i]) for i in test]
+        n_ai = called.count("ai_agent")
+        out.append({"framework": fw, "n": len(test), "called_ai_agent": n_ai,
+                    "called_automation": sum(c in ("script", "ai_agent") for c in called),
+                    "blocked": sum(would_block(max_p_auto(P[i]), t) for i in test),
+                    "ci95_called_ai_agent": exact_ci(n_ai, len(test))})
+    return out
+
+
+def external_scores(make, lab_rows, ext_rows, features, t):
+    """Fit once on all lab rows (features only), score every external session after each prefix. would_block:
+    max_p_auto >= t; called_true: full-session top class equals the row's label (the set's true class)."""
+    rows = list(lab_rows) + list(ext_rows)
+    lab, ext = list(range(len(lab_rows))), list(range(len(lab_rows), len(rows)))
+    y = np.array([r["label"] for r in rows])
+    P = _oof(make, _full_X(rows, features), y, _prefix_matrices(rows, features), [(lab, ext)], complete=False)
+    called = [_called(P[i]) for i in ext]
+    blocked = sum(would_block(max_p_auto(P[i]), t) for i in ext)
+    true = sum(c == rows[i]["label"] for c, i in zip(called, ext))
+    n = len(ext)
+    return {"n": n, "called_script": called.count("script"), "called_human": called.count("human"),
+            "called_ai_agent": called.count("ai_agent"), "would_block": blocked,
+            "ci95_would_block": exact_ci(blocked, n), "ci95_called_true": exact_ci(true, n)}
+
+
+def floor_times(s, res=1.0):
+    """The session with every t_start, t_enter, output_end floored to a multiple of res (external human sets
+    have 1 s timestamps, so the timing-only model sees lab times at the same resolution)."""
+    fl = lambda v: None if v is None else math.floor(v / res) * res
+    return replace(s, commands=tuple(replace(c, t_start=fl(c.t_start), t_enter=fl(c.t_enter),
+                                             output_end=fl(c.output_end)) for c in s.commands))
+
+
+def floor_rows(rows, res=1.0):
+    """Rows with floor_times sessions and their behaviour vector recomputed (no bait hits, as in load_dataset)."""
+    out = []
+    for r in rows:
+        s = floor_times(r["session"], res)
+        out.append(dict(r, session=s, x=vector(session_features(s, []))))
+    return out
+
+
+def timing_only_threshold(make, lab_rows):
+    """choose_threshold on the leave-one-group-out out-of-fold maxima of the human (typed) lab sessions, for
+    the COMMAND_TIMING_FEATURES model on 1 s floored times: the threshold for scoring external humans."""
+    rows = floor_rows(lab_rows)
+    P = oof_prefix_proba(make, rows, features=COMMAND_TIMING_FEATURES)
+    return choose_threshold([max_p_auto(p) for r, p in zip(rows, P) if r["label"] == "human"])

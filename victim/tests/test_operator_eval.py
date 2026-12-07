@@ -6,7 +6,9 @@ import unittest
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
 from bait import BaitHit
-from operator_features import FEATURE_NAMES, session_features, vector
+import math
+
+from operator_features import COMMAND_TIMING_FEATURES, FEATURE_NAMES, session_features, vector
 from sessions import CLASSES, Command, Session
 
 try:
@@ -228,7 +230,7 @@ class TestOperatorEval(unittest.TestCase):
         self.assertTrue(all(len(k) == 2 for est in Recorder.log for k in est.fitted | est.scored))
 
     def test_eval_does_not_take_a_fitted_model(self):
-        for fn in (oe.oof_prefix_proba, oe.leave_one_typist_out):
+        for fn in (oe.oof_prefix_proba, oe.leave_one_typist_out, oe.held_out_frameworks, oe.external_scores):
             self.assertEqual(next(iter(inspect.signature(fn).parameters)), "make", fn.__name__)
 
     # ---------------------------------------------------------------- Task 4: model choice
@@ -272,6 +274,80 @@ class TestOperatorEval(unittest.TestCase):
 
     def test_simplicity_order(self):
         self.assertEqual(oe.SIMPLICITY, ("gaussian_nb", "decision_tree", "random_forest"))
+
+    # ---------------------------------------------------------------- Task 5: held-out and external sets
+
+    def test_held_out_frameworks(self):
+        spec = [("human", f"h{i}", "t1") for i in range(4)] + [("script", f"s{i}", "") for i in range(4)]
+        spec += [("ai_agent", f"a{i}", "") for i in range(8)]
+        rows = toy_rows(spec)
+        for i, r in enumerate(rows[8:]):
+            r["framework"] = "fwA" if i < 4 else "fwB"
+        rows[4]["framework"] = "bot_session"                  # a script framework is never held out
+        make = recorder_factory()
+        res = oe.held_out_frameworks(make, rows)
+        self.assertEqual([(r["framework"], r["n"]) for r in res], [("fwA", 4), ("fwB", 4)])
+        self.assertEqual(set(res[0]), {"framework", "n", "called_ai_agent", "called_automation", "blocked",
+                                       "ci95_called_ai_agent"})
+        fw = {f: {key(r) for r in rows if r["framework"] == f} for f in ("fwA", "fwB")}
+        # per framework: 12 nested fits (leave-one-group-out over the 12 training groups) + 1 outer fit
+        self.assertEqual(len(Recorder.log), 2 * 13)
+        for f, block in (("fwA", Recorder.log[:13]), ("fwB", Recorder.log[13:])):
+            for est in block:
+                self.assertFalse(est.fitted & fw[f], f)          # the held-out framework is in no fit
+            self.assertEqual(block[-1].scored & set().union(*fw.values()), fw[f])
+
+    def test_held_out_frameworks_min_sessions(self):
+        spec = [("human", f"h{i}", "") for i in range(3)] + [("ai_agent", f"a{i}", "") for i in range(5)]
+        rows = toy_rows(spec)
+        for i, r in enumerate(rows[3:]):
+            r["framework"] = "fwA" if i < 3 else "fwB"     # fwB has 2 sessions only
+        self.assertEqual([r["framework"] for r in oe.held_out_frameworks(recorder_factory(), rows)], ["fwA"])
+
+    def test_held_out_frameworks_rejects_shared_group(self):
+        spec = [("human", f"h{i}", "") for i in range(3)] + [("ai_agent", "a0", "")] * 3 + [("script", "a0", "")]
+        rows = toy_rows(spec)
+        for r in rows[3:6]:
+            r["framework"] = "fwA"
+        with self.assertRaises(ValueError):
+            oe.held_out_frameworks(recorder_factory(), rows)
+
+    def test_external_bots_scored(self):
+        lab = toy_rows([(CLASSES[i % 3], f"g{i}", "") for i in range(9)])
+        ext = toy_rows([("script", f"e{i}", "") for i in range(5)])
+        for i, r in enumerate(ext):
+            r["session_id"] = f"ext{i}"
+        make = recorder_factory()
+        res = oe.external_scores(make, lab, ext, FEATURE_NAMES, 0.5)
+        self.assertEqual(res["n"], 5)
+        self.assertEqual(res["called_script"] + res["called_human"] + res["called_ai_agent"], 5)
+        self.assertEqual(set(res), {"n", "called_script", "called_human", "called_ai_agent", "would_block",
+                                    "ci95_would_block", "ci95_called_true"})
+        self.assertEqual(len(Recorder.log), 1)                           # one fit, on the lab rows
+        self.assertEqual(Recorder.log[0].fitted, {key(r) for r in lab})
+
+    def test_floor_times_same_second(self):
+        cmds = tuple(Command(i, "ls", t, t, t, 0, 0) for i, t in enumerate((3.2, 3.7, 3.9)))
+        s = Session("x", "u", "", 0, 0.0, "exec", cmds, "human")
+        f = oe.floor_times(s)
+        self.assertEqual([(c.t_start, c.t_enter, c.output_end) for c in f.commands], [(3.0, 3.0, 3.0)] * 3)
+        self.assertEqual([c.text for c in f.commands], ["ls"] * 3)
+        feats = session_features(f, [])
+        self.assertTrue(all(math.isfinite(v) for v in vector(feats)))
+        self.assertEqual(feats["gap_mean"], 0.0)
+        none_end = Session("y", "u", "", 0, 0.0, "exec", (Command(0, "id", 1.5, 1.5, None, 0, 0),), "human")
+        self.assertIsNone(oe.floor_times(none_end).commands[0].output_end)
+
+    def test_timing_only_model_uses_only_timing_features(self):
+        rows = toy_rows([(CLASSES[i % 3], f"g{i}", "") for i in range(9)])
+        make = recorder_factory()
+        oe.timing_only_threshold(make, rows)
+        self.assertTrue(Recorder.log)
+        for est in Recorder.log:
+            self.assertTrue(all(len(k) == len(COMMAND_TIMING_FEATURES) for k in est.fitted | est.scored))
+            # times floored to whole seconds before the features are taken
+            col = COMMAND_TIMING_FEATURES.index("gap_max")
+            self.assertTrue(all(float(k[col]).is_integer() for k in est.fitted))
 
     def test_constants(self):
         self.assertEqual((oe.MARGIN, oe.MIN_COMMANDS), (0.05, 3))
