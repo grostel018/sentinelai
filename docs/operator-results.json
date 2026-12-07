@@ -1,15 +1,18 @@
 {
- "n": 128,
- "n_groups": 93,
+ "n": 165,
+ "n_groups": 135,
  "per_class": {
   "script": 81,
-  "human": 0,
-  "ai_agent": 47
+  "human": 9,
+  "ai_agent": 75
  },
  "present": [
   "script",
+  "human",
   "ai_agent"
  ],
+ "n_human": 9,
+ "n_typists": 2,
  "features": [
   "n_commands",
   "gap_mean",
@@ -30,7 +33,9 @@
   "honey_login",
   "has_typing",
   "has_reply_timing",
-  "overlap_ratio"
+  "overlap_ratio",
+  "typed_line_ratio",
+  "history_edit_ratio"
  ],
  "hyperparameters": {
   "decision_tree": "class_weight=balanced, min_samples_leaf=2, no depth limit",
@@ -41,604 +46,855 @@
  },
  "cv": {
   "decision_tree": {
-   "accuracy": 0.875,
-   "precision_macro": 0.8813022183808701,
-   "recall_macro": 0.8476490675072235,
-   "f1_macro": 0.8599179206566347,
+   "accuracy": 0.9030303030303031,
+   "precision_macro": 0.9351556822628432,
+   "recall_macro": 0.9302057613168725,
+   "f1_macro": 0.9310687655343828,
    "f1_per_class": {
     "script": 0.9058823529411765,
-    "ai_agent": 0.813953488372093
+    "human": 1.0,
+    "ai_agent": 0.8873239436619719
    },
    "recall_per_class": {
     "script": 0.9506172839506173,
-    "ai_agent": 0.7446808510638298
+    "human": 1.0,
+    "ai_agent": 0.84
    },
-   "roc_auc_ovr_macro": 0.8946677173627527,
+   "roc_auc_ovr_macro": 0.9631318832059573,
    "roc_auc_per_class": {
-    "script": 0.8946677173627529,
-    "ai_agent": 0.8946677173627526
+    "script": 0.9459141681363904,
+    "human": 1.0,
+    "ai_agent": 0.9434814814814816
    },
    "confusion": [
     [
      77,
+     0,
      4
     ],
     [
+     0,
+     9,
+     0
+    ],
+    [
      12,
-     35
+     0,
+     63
     ]
    ],
    "ci95": {
     "accuracy": [
-     0.7969620353701153,
-     0.9461607142857142
+     0.842658625247852,
+     0.9557031685375368
     ],
     "f1_macro": [
-     0.7712253793508009,
-     0.9333456936734578
+     0.8886942119424388,
+     0.9675528606915015
     ]
    }
   },
   "gaussian_nb": {
-   "accuracy": 0.796875,
-   "precision_macro": 0.7948717948717949,
-   "recall_macro": 0.8171788810086682,
-   "f1_macro": 0.7927770859277709,
+   "accuracy": 0.9333333333333333,
+   "precision_macro": 0.9601449275362319,
+   "recall_macro": 0.9511111111111111,
+   "f1_macro": 0.9524264981078722,
    "f1_per_class": {
-    "script": 0.821917808219178,
-    "ai_agent": 0.7636363636363637
+    "script": 0.9364161849710982,
+    "human": 1.0,
+    "ai_agent": 0.920863309352518
    },
    "recall_per_class": {
-    "script": 0.7407407407407407,
-    "ai_agent": 0.8936170212765957
+    "script": 1.0,
+    "human": 1.0,
+    "ai_agent": 0.8533333333333334
    },
-   "roc_auc_ovr_macro": 0.936367218282112,
+   "roc_auc_ovr_macro": 0.9679302371154224,
    "roc_auc_per_class": {
-    "script": 0.9372209088521146,
-    "ai_agent": 0.9355135277121094
+    "script": 0.9520870076425632,
+    "human": 1.0,
+    "ai_agent": 0.9517037037037037
    },
    "confusion": [
     [
-     60,
-     21
+     81,
+     0,
+     0
     ],
     [
-     5,
-     42
+     0,
+     9,
+     0
+    ],
+    [
+     11,
+     0,
+     64
     ]
    ],
    "ci95": {
     "accuracy": [
-     0.7241314976839939,
-     0.8782608695652174
+     0.8771767381416504,
+     0.9757575757575757
     ],
     "f1_macro": [
-     0.7126355104101696,
-     0.8732377367197677
+     0.9127653194580955,
+     0.9821774316440265
     ]
    }
   },
   "knn": {
-   "accuracy": 0.8125,
-   "precision_macro": 0.8146520146520146,
-   "recall_macro": 0.8384554767533491,
-   "f1_macro": 0.8095238095238095,
+   "accuracy": 0.8424242424242424,
+   "precision_macro": 0.9011524822695035,
+   "recall_macro": 0.8261728395061728,
+   "f1_macro": 0.8515524042712371,
    "f1_per_class": {
-    "script": 0.8333333333333334,
-    "ai_agent": 0.7857142857142857
+    "script": 0.8275862068965517,
+    "human": 0.875,
+    "ai_agent": 0.8520710059171598
    },
    "recall_per_class": {
     "script": 0.7407407407407407,
-    "ai_agent": 0.9361702127659575
+    "human": 0.7777777777777778,
+    "ai_agent": 0.96
    },
-   "roc_auc_ovr_macro": 0.8297872340425532,
+   "roc_auc_ovr_macro": 0.8936249265138154,
    "roc_auc_per_class": {
-    "script": 0.8297872340425532,
-    "ai_agent": 0.8297872340425532
+    "script": 0.8350970017636684,
+    "human": 1.0,
+    "ai_agent": 0.8457777777777776
    },
    "confusion": [
     [
      60,
+     0,
      21
     ],
     [
+     1,
+     7,
+     1
+    ],
+    [
      3,
-     44
+     0,
+     72
     ]
    ],
    "ci95": {
     "accuracy": [
-     0.7310843568196509,
-     0.8947597254004577
+     0.7632915427114322,
+     0.9056603773584906
     ],
     "f1_macro": [
-     0.7190767939204701,
-     0.8924514303482586
+     0.7513867993465722,
+     0.9194958271091981
     ]
    }
   },
   "random_forest": {
-   "accuracy": 0.9375,
-   "precision_macro": 0.9550561797752809,
-   "recall_macro": 0.9148936170212766,
-   "f1_macro": 0.9299589603283174,
+   "accuracy": 0.9393939393939394,
+   "precision_macro": 0.9616915422885572,
+   "recall_macro": 0.9229629629629629,
+   "f1_macro": 0.9393741188098664,
    "f1_per_class": {
-    "script": 0.9529411764705882,
-    "ai_agent": 0.9069767441860465
+    "script": 0.9473684210526315,
+    "human": 0.9411764705882353,
+    "ai_agent": 0.9295774647887324
    },
    "recall_per_class": {
     "script": 1.0,
-    "ai_agent": 0.8297872340425532
+    "human": 0.8888888888888888,
+    "ai_agent": 0.88
    },
-   "roc_auc_ovr_macro": 0.9401103230890464,
+   "roc_auc_ovr_macro": 0.9725927885557516,
    "roc_auc_per_class": {
-    "script": 0.9401103230890465,
-    "ai_agent": 0.9401103230890464
+    "script": 0.9628894767783657,
+    "human": 1.0,
+    "ai_agent": 0.9548888888888889
    },
    "confusion": [
     [
      81,
+     0,
      0
     ],
     [
+     0,
      8,
-     39
-    ]
-   ],
-   "ci95": {
-    "accuracy": [
-     0.8758186640945261,
-     0.9908298206463344
-    ],
-    "f1_macro": [
-     0.8630181267908211,
-     0.9880293139133703
-    ]
-   }
-  },
-  "dummy_prior": {
-   "accuracy": 0.6328125,
-   "precision_macro": 0.31640625,
-   "recall_macro": 0.5,
-   "f1_macro": 0.3875598086124402,
-   "f1_per_class": {
-    "script": 0.7751196172248804,
-    "ai_agent": 0.0
-   },
-   "recall_per_class": {
-    "script": 1.0,
-    "ai_agent": 0.0
-   },
-   "roc_auc_ovr_macro": 0.0,
-   "roc_auc_per_class": {
-    "script": 0.0,
-    "ai_agent": 0.0
-   },
-   "confusion": [
-    [
-     81,
-     0
-    ],
-    [
-     47,
-     0
-    ]
-   ],
-   "ci95": {
-    "accuracy": [
-     0.5076838235294118,
-     0.75
-    ],
-    "f1_macro": [
-     0.3367309606769537,
-     0.42857142857142855
-    ]
-   }
-  }
- },
- "cv_no_shortcut": {
-  "decision_tree": {
-   "accuracy": 0.8828125,
-   "precision_macro": 0.8875,
-   "recall_macro": 0.858287365379564,
-   "f1_macro": 0.8694144052234238,
-   "f1_per_class": {
-    "script": 0.9112426035502958,
-    "ai_agent": 0.8275862068965517
-   },
-   "recall_per_class": {
-    "script": 0.9506172839506173,
-    "ai_agent": 0.7659574468085106
-   },
-   "roc_auc_ovr_macro": 0.9081954294720251,
-   "roc_auc_per_class": {
-    "script": 0.9081954294720251,
-    "ai_agent": 0.9081954294720253
-   },
-   "confusion": [
-    [
-     77,
-     4
-    ],
-    [
-     11,
-     36
-    ]
-   ],
-   "ci95": {
-    "accuracy": [
-     0.8064516129032258,
-     0.9464420995670996
-    ],
-    "f1_macro": [
-     0.7874717208539561,
-     0.9381179975768782
-    ]
-   }
-  },
-  "gaussian_nb": {
-   "accuracy": 0.921875,
-   "precision_macro": 0.9366176894266782,
-   "recall_macro": 0.8980824796427633,
-   "f1_macro": 0.9124487004103967,
-   "f1_per_class": {
-    "script": 0.9411764705882353,
-    "ai_agent": 0.8837209302325582
-   },
-   "recall_per_class": {
-    "script": 0.9876543209876543,
-    "ai_agent": 0.8085106382978723
-   },
-   "roc_auc_ovr_macro": 0.9540320462306278,
-   "roc_auc_per_class": {
-    "script": 0.9540320462306278,
-    "ai_agent": 0.9540320462306278
-   },
-   "confusion": [
-    [
-     80,
      1
     ],
     [
      9,
-     38
+     0,
+     66
     ]
    ],
    "ci95": {
     "accuracy": [
-     0.8612974153404331,
-     0.9754245901639343
+     0.8830237358101135,
+     0.981369335173683
     ],
     "f1_macro": [
-     0.8453864734299517,
-     0.9712250331614753
-    ]
-   }
-  },
-  "knn": {
-   "accuracy": 0.8125,
-   "precision_macro": 0.8146520146520146,
-   "recall_macro": 0.8384554767533491,
-   "f1_macro": 0.8095238095238095,
-   "f1_per_class": {
-    "script": 0.8333333333333334,
-    "ai_agent": 0.7857142857142857
-   },
-   "recall_per_class": {
-    "script": 0.7407407407407407,
-    "ai_agent": 0.9361702127659575
-   },
-   "roc_auc_ovr_macro": 0.8297872340425532,
-   "roc_auc_per_class": {
-    "script": 0.8297872340425532,
-    "ai_agent": 0.8297872340425532
-   },
-   "confusion": [
-    [
-     60,
-     21
-    ],
-    [
-     3,
-     44
-    ]
-   ],
-   "ci95": {
-    "accuracy": [
-     0.7310843568196509,
-     0.8947597254004577
-    ],
-    "f1_macro": [
-     0.7190767939204701,
-     0.8924514303482586
-    ]
-   }
-  },
-  "random_forest": {
-   "accuracy": 0.9375,
-   "precision_macro": 0.9550561797752809,
-   "recall_macro": 0.9148936170212766,
-   "f1_macro": 0.9299589603283174,
-   "f1_per_class": {
-    "script": 0.9529411764705882,
-    "ai_agent": 0.9069767441860465
-   },
-   "recall_per_class": {
-    "script": 1.0,
-    "ai_agent": 0.8297872340425532
-   },
-   "roc_auc_ovr_macro": 0.9361702127659575,
-   "roc_auc_per_class": {
-    "script": 0.9361702127659576,
-    "ai_agent": 0.9361702127659575
-   },
-   "confusion": [
-    [
-     81,
-     0
-    ],
-    [
-     8,
-     39
-    ]
-   ],
-   "ci95": {
-    "accuracy": [
-     0.8758186640945261,
-     0.9908298206463344
-    ],
-    "f1_macro": [
-     0.8630181267908211,
-     0.9880293139133703
+     0.8731171284262603,
+     0.9831560606974604
     ]
    }
   },
   "dummy_prior": {
-   "accuracy": 0.6328125,
-   "precision_macro": 0.31640625,
-   "recall_macro": 0.5,
-   "f1_macro": 0.3875598086124402,
+   "accuracy": 0.4909090909090909,
+   "precision_macro": 0.16363636363636364,
+   "recall_macro": 0.3333333333333333,
+   "f1_macro": 0.21951219512195122,
    "f1_per_class": {
-    "script": 0.7751196172248804,
+    "script": 0.6585365853658537,
+    "human": 0.0,
     "ai_agent": 0.0
    },
    "recall_per_class": {
     "script": 1.0,
+    "human": 0.0,
     "ai_agent": 0.0
    },
    "roc_auc_ovr_macro": 0.0,
    "roc_auc_per_class": {
     "script": 0.0,
+    "human": 0.0,
     "ai_agent": 0.0
    },
    "confusion": [
     [
      81,
+     0,
      0
     ],
     [
-     47,
+     9,
+     0,
+     0
+    ],
+    [
+     75,
+     0,
      0
     ]
    ],
    "ci95": {
     "accuracy": [
-     0.5076838235294118,
-     0.75
+     0.404878443775483,
+     0.5810116969273743
     ],
     "f1_macro": [
-     0.3367309606769537,
-     0.42857142857142855
+     0.1921297548659685,
+     0.24499574016396877
+    ]
+   }
+  }
+ },
+ "pick": {
+  "kind": "gaussian_nb",
+  "best": "gaussian_nb",
+  "ties": [
+   "random_forest"
+  ],
+  "diff_ci": {
+   "decision_tree": [
+    0.004423431313603937,
+    0.041241201646799744
+   ],
+   "random_forest": [
+    -0.017532113438237705,
+    0.07261097332014027
+   ]
+  },
+  "sentence": "gaussian_nb has the best macro F1 and is the simplest; random_forest ties with it within the 95 % CI of the macro-F1 difference (random_forest: [-0.018, 0.073]); gaussian_nb is deployed."
+ },
+ "ablation": {
+  "timing_typing": {
+   "features": [
+    "gap_mean",
+    "gap_std",
+    "gap_cv",
+    "gap_max",
+    "reply_gap_median",
+    "typing_rate",
+    "backspace_rate",
+    "has_typing",
+    "has_reply_timing"
+   ],
+   "f1_macro": 0.8613307351926278,
+   "ci95": [
+    0.7894993221714935,
+    0.9127055014572466
+   ],
+   "f1_human": 0.9411764705882353
+  },
+  "timing_typing_harder": {
+   "features": [
+    "gap_mean",
+    "gap_std",
+    "gap_cv",
+    "gap_max",
+    "reply_gap_median",
+    "typing_rate",
+    "backspace_rate",
+    "has_typing",
+    "has_reply_timing",
+    "typed_line_ratio",
+    "history_edit_ratio"
+   ],
+   "f1_macro": 0.8828779979144943,
+   "ci95": [
+    0.8365975242967719,
+    0.9249222208516645
+   ],
+   "f1_human": 1.0
+  },
+  "all": {
+   "features": [
+    "n_commands",
+    "gap_mean",
+    "gap_std",
+    "gap_cv",
+    "gap_max",
+    "reply_gap_median",
+    "typing_rate",
+    "backspace_rate",
+    "cmd_diversity",
+    "chained_ratio",
+    "tool_fingerprint",
+    "exec_mode",
+    "prose_ratio",
+    "bait_read",
+    "bait_obey",
+    "honeytoken_use",
+    "honey_login",
+    "has_typing",
+    "has_reply_timing",
+    "overlap_ratio",
+    "typed_line_ratio",
+    "history_edit_ratio"
+   ],
+   "f1_macro": 0.9524264981078722,
+   "ci95": [
+    0.9127653194580955,
+    0.9821774316440265
+   ],
+   "f1_human": 1.0
+  }
+ },
+ "cv_no_shortcut": {
+  "decision_tree": {
+   "accuracy": 0.9030303030303031,
+   "precision_macro": 0.9351556822628432,
+   "recall_macro": 0.9302057613168725,
+   "f1_macro": 0.9310687655343828,
+   "f1_per_class": {
+    "script": 0.9058823529411765,
+    "human": 1.0,
+    "ai_agent": 0.8873239436619719
+   },
+   "recall_per_class": {
+    "script": 0.9506172839506173,
+    "human": 1.0,
+    "ai_agent": 0.84
+   },
+   "roc_auc_ovr_macro": 0.9631318832059573,
+   "roc_auc_per_class": {
+    "script": 0.9459141681363904,
+    "human": 1.0,
+    "ai_agent": 0.9434814814814816
+   },
+   "confusion": [
+    [
+     77,
+     0,
+     4
+    ],
+    [
+     0,
+     9,
+     0
+    ],
+    [
+     12,
+     0,
+     63
+    ]
+   ],
+   "ci95": {
+    "accuracy": [
+     0.842658625247852,
+     0.9557031685375368
+    ],
+    "f1_macro": [
+     0.8886942119424388,
+     0.9675528606915015
+    ]
+   }
+  },
+  "gaussian_nb": {
+   "accuracy": 0.9333333333333333,
+   "precision_macro": 0.9601449275362319,
+   "recall_macro": 0.9511111111111111,
+   "f1_macro": 0.9524264981078722,
+   "f1_per_class": {
+    "script": 0.9364161849710982,
+    "human": 1.0,
+    "ai_agent": 0.920863309352518
+   },
+   "recall_per_class": {
+    "script": 1.0,
+    "human": 1.0,
+    "ai_agent": 0.8533333333333334
+   },
+   "roc_auc_ovr_macro": 0.9661595140113658,
+   "roc_auc_per_class": {
+    "script": 0.9494415049970606,
+    "human": 1.0,
+    "ai_agent": 0.949037037037037
+   },
+   "confusion": [
+    [
+     81,
+     0,
+     0
+    ],
+    [
+     0,
+     9,
+     0
+    ],
+    [
+     11,
+     0,
+     64
+    ]
+   ],
+   "ci95": {
+    "accuracy": [
+     0.8771767381416504,
+     0.9757575757575757
+    ],
+    "f1_macro": [
+     0.9127653194580955,
+     0.9821774316440265
+    ]
+   }
+  },
+  "knn": {
+   "accuracy": 0.8484848484848485,
+   "precision_macro": 0.9093862007168458,
+   "recall_macro": 0.8306172839506173,
+   "f1_macro": 0.8559873362504941,
+   "f1_per_class": {
+    "script": 0.8391608391608392,
+    "human": 0.875,
+    "ai_agent": 0.8538011695906432
+   },
+   "recall_per_class": {
+    "script": 0.7407407407407407,
+    "human": 0.7777777777777778,
+    "ai_agent": 0.9733333333333334
+   },
+   "roc_auc_ovr_macro": 0.8781957671957672,
+   "roc_auc_per_class": {
+    "script": 0.8432539682539683,
+    "human": 0.9444444444444444,
+    "ai_agent": 0.846888888888889
+   },
+   "confusion": [
+    [
+     60,
+     0,
+     21
+    ],
+    [
+     0,
+     7,
+     2
+    ],
+    [
+     2,
+     0,
+     73
+    ]
+   ],
+   "ci95": {
+    "accuracy": [
+     0.7719172932330827,
+     0.9108312974435041
+    ],
+    "f1_macro": [
+     0.7575963424947556,
+     0.9232556015364789
+    ]
+   }
+  },
+  "random_forest": {
+   "accuracy": 0.9393939393939394,
+   "precision_macro": 0.9616915422885572,
+   "recall_macro": 0.9229629629629629,
+   "f1_macro": 0.9393741188098664,
+   "f1_per_class": {
+    "script": 0.9473684210526315,
+    "human": 0.9411764705882353,
+    "ai_agent": 0.9295774647887324
+   },
+   "recall_per_class": {
+    "script": 1.0,
+    "human": 0.8888888888888888,
+    "ai_agent": 0.88
+   },
+   "roc_auc_ovr_macro": 0.9704281795022535,
+   "roc_auc_per_class": {
+    "script": 0.9598030570252792,
+    "human": 1.0,
+    "ai_agent": 0.9514814814814814
+   },
+   "confusion": [
+    [
+     81,
+     0,
+     0
+    ],
+    [
+     0,
+     8,
+     1
+    ],
+    [
+     9,
+     0,
+     66
+    ]
+   ],
+   "ci95": {
+    "accuracy": [
+     0.8830237358101135,
+     0.981369335173683
+    ],
+    "f1_macro": [
+     0.8731171284262603,
+     0.9831560606974604
+    ]
+   }
+  },
+  "dummy_prior": {
+   "accuracy": 0.4909090909090909,
+   "precision_macro": 0.16363636363636364,
+   "recall_macro": 0.3333333333333333,
+   "f1_macro": 0.21951219512195122,
+   "f1_per_class": {
+    "script": 0.6585365853658537,
+    "human": 0.0,
+    "ai_agent": 0.0
+   },
+   "recall_per_class": {
+    "script": 1.0,
+    "human": 0.0,
+    "ai_agent": 0.0
+   },
+   "roc_auc_ovr_macro": 0.0,
+   "roc_auc_per_class": {
+    "script": 0.0,
+    "human": 0.0,
+    "ai_agent": 0.0
+   },
+   "confusion": [
+    [
+     81,
+     0,
+     0
+    ],
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     75,
+     0,
+     0
+    ]
+   ],
+   "ci95": {
+    "accuracy": [
+     0.404878443775483,
+     0.5810116969273743
+    ],
+    "f1_macro": [
+     0.1921297548659685,
+     0.24499574016396877
     ]
    }
   }
  },
  "cv_no_shape": {
   "decision_tree": {
-   "accuracy": 0.8671875,
-   "precision_macro": 0.8693181818181819,
-   "recall_macro": 0.8414762280010506,
-   "f1_macro": 0.852002992586547,
+   "accuracy": 0.9030303030303031,
+   "precision_macro": 0.9369963369963371,
+   "recall_macro": 0.9298765432098764,
+   "f1_macro": 0.9308970099667774,
    "f1_per_class": {
-    "script": 0.8994082840236687,
-    "ai_agent": 0.8045977011494253
+    "script": 0.9069767441860465,
+    "human": 1.0,
+    "ai_agent": 0.8857142857142857
    },
    "recall_per_class": {
-    "script": 0.9382716049382716,
-    "ai_agent": 0.7446808510638298
+    "script": 0.9629629629629629,
+    "human": 1.0,
+    "ai_agent": 0.8266666666666667
    },
-   "roc_auc_ovr_macro": 0.892828999211978,
+   "roc_auc_ovr_macro": 0.9570072506368802,
    "roc_auc_per_class": {
-    "script": 0.892828999211978,
-    "ai_agent": 0.8928289992119779
+    "script": 0.9370958259847149,
+    "human": 1.0,
+    "ai_agent": 0.9339259259259259
    },
    "confusion": [
     [
-     76,
-     5
+     78,
+     0,
+     3
     ],
     [
-     12,
-     35
+     0,
+     9,
+     0
+    ],
+    [
+     13,
+     0,
+     62
     ]
    ],
    "ci95": {
     "accuracy": [
-     0.7851836547291093,
-     0.9384615384615385
+     0.8352716373173473,
+     0.9588235294117647
     ],
     "f1_macro": [
-     0.7634576769140364,
-     0.9299345752286929
+     0.8817228081218709,
+     0.969544151066246
     ]
    }
   },
   "gaussian_nb": {
-   "accuracy": 0.921875,
-   "precision_macro": 0.945054945054945,
-   "recall_macro": 0.8936170212765957,
-   "f1_macro": 0.91140642303433,
+   "accuracy": 0.9333333333333333,
+   "precision_macro": 0.9601449275362319,
+   "recall_macro": 0.9511111111111111,
+   "f1_macro": 0.9524264981078722,
    "f1_per_class": {
-    "script": 0.9418604651162791,
-    "ai_agent": 0.8809523809523809
+    "script": 0.9364161849710982,
+    "human": 1.0,
+    "ai_agent": 0.920863309352518
    },
    "recall_per_class": {
     "script": 1.0,
-    "ai_agent": 0.7872340425531915
+    "human": 1.0,
+    "ai_agent": 0.8533333333333334
    },
-   "roc_auc_ovr_macro": 0.9392566325190439,
+   "roc_auc_ovr_macro": 0.9739310209680582,
    "roc_auc_per_class": {
-    "script": 0.9376149198844235,
-    "ai_agent": 0.9408983451536643
+    "script": 0.9610523221634333,
+    "human": 1.0,
+    "ai_agent": 0.9607407407407409
    },
    "confusion": [
     [
      81,
+     0,
      0
     ],
     [
-     10,
-     37
+     0,
+     9,
+     0
+    ],
+    [
+     11,
+     0,
+     64
     ]
    ],
    "ci95": {
     "accuracy": [
-     0.8601178451178451,
-     0.9750051652892562
+     0.8771767381416504,
+     0.9757575757575757
     ],
     "f1_macro": [
-     0.8459293785381214,
-     0.969392086819269
+     0.9127653194580955,
+     0.9821774316440265
     ]
    }
   },
   "knn": {
-   "accuracy": 0.828125,
-   "precision_macro": 0.8302808302808302,
-   "recall_macro": 0.8552666141318623,
-   "f1_macro": 0.8253968253968254,
+   "accuracy": 0.8363636363636363,
+   "precision_macro": 0.8976063829787234,
+   "recall_macro": 0.8217283950617285,
+   "f1_macro": 0.8476076310956947,
    "f1_per_class": {
-    "script": 0.8472222222222222,
-    "ai_agent": 0.8035714285714286
+    "script": 0.8275862068965517,
+    "human": 0.875,
+    "ai_agent": 0.8402366863905325
    },
    "recall_per_class": {
-    "script": 0.7530864197530864,
-    "ai_agent": 0.9574468085106383
+    "script": 0.7407407407407407,
+    "human": 0.7777777777777778,
+    "ai_agent": 0.9466666666666667
    },
-   "roc_auc_ovr_macro": 0.8355660625164172,
+   "roc_auc_ovr_macro": 0.8982226141485401,
    "roc_auc_per_class": {
-    "script": 0.8355660625164172,
-    "ai_agent": 0.8355660625164172
+    "script": 0.842445620223398,
+    "human": 1.0,
+    "ai_agent": 0.8522222222222222
    },
    "confusion": [
     [
-     61,
-     20
+     60,
+     0,
+     21
     ],
     [
-     2,
-     45
+     0,
+     7,
+     2
+    ],
+    [
+     4,
+     0,
+     71
     ]
    ],
    "ci95": {
     "accuracy": [
-     0.7577907986111111,
-     0.906816591509874
+     0.7573804573804573,
+     0.898105297105539
     ],
     "f1_macro": [
-     0.7444363060577905,
-     0.9053855420008913
+     0.7479715510039268,
+     0.9159259775645551
     ]
    }
   },
   "random_forest": {
-   "accuracy": 0.9296875,
-   "precision_macro": 0.95,
-   "recall_macro": 0.9042553191489362,
-   "f1_macro": 0.9207430340557275,
+   "accuracy": 0.9272727272727272,
+   "precision_macro": 0.9550167224080268,
+   "recall_macro": 0.9140740740740741,
+   "f1_macro": 0.9306261232816825,
    "f1_per_class": {
-    "script": 0.9473684210526315,
-    "ai_agent": 0.8941176470588236
+    "script": 0.9364161849710982,
+    "human": 0.9411764705882353,
+    "ai_agent": 0.9142857142857143
    },
    "recall_per_class": {
     "script": 1.0,
-    "ai_agent": 0.8085106382978723
+    "human": 0.8888888888888888,
+    "ai_agent": 0.8533333333333334
    },
-   "roc_auc_ovr_macro": 0.93525085369057,
+   "roc_auc_ovr_macro": 0.9708712522045856,
    "roc_auc_per_class": {
-    "script": 0.93525085369057,
-    "ai_agent": 0.93525085369057
+    "script": 0.9603174603174603,
+    "human": 1.0,
+    "ai_agent": 0.9522962962962963
    },
    "confusion": [
     [
      81,
+     0,
      0
     ],
     [
-     9,
-     38
+     0,
+     8,
+     1
+    ],
+    [
+     11,
+     0,
+     64
     ]
    ],
    "ci95": {
     "accuracy": [
-     0.8666666666666667,
-     0.9829096045197739
+     0.8719360647553844,
+     0.9693251533742331
     ],
     "f1_macro": [
-     0.8506291643306882,
-     0.9796152352218529
+     0.8599649129129653,
+     0.9764659006531744
     ]
    }
   },
   "dummy_prior": {
-   "accuracy": 0.6328125,
-   "precision_macro": 0.31640625,
-   "recall_macro": 0.5,
-   "f1_macro": 0.3875598086124402,
+   "accuracy": 0.4909090909090909,
+   "precision_macro": 0.16363636363636364,
+   "recall_macro": 0.3333333333333333,
+   "f1_macro": 0.21951219512195122,
    "f1_per_class": {
-    "script": 0.7751196172248804,
+    "script": 0.6585365853658537,
+    "human": 0.0,
     "ai_agent": 0.0
    },
    "recall_per_class": {
     "script": 1.0,
+    "human": 0.0,
     "ai_agent": 0.0
    },
    "roc_auc_ovr_macro": 0.0,
    "roc_auc_per_class": {
     "script": 0.0,
+    "human": 0.0,
     "ai_agent": 0.0
    },
    "confusion": [
     [
      81,
+     0,
      0
     ],
     [
-     47,
+     9,
+     0,
+     0
+    ],
+    [
+     75,
+     0,
      0
     ]
    ],
    "ci95": {
     "accuracy": [
-     0.5076838235294118,
-     0.75
+     0.404878443775483,
+     0.5810116969273743
     ],
     "f1_macro": [
-     0.3367309606769537,
-     0.42857142857142855
+     0.1921297548659685,
+     0.24499574016396877
     ]
    }
   }
  },
  "held_out": [
   {
-   "generator": "agent:auto/glm",
+   "generator": "agent:groq/openai/gpt-oss-120b",
    "class": "ai_agent",
-   "n_test": 7,
-   "decision_tree": 0.8571428571428571,
-   "gaussian_nb": 0.7142857142857143,
-   "knn": 0.8571428571428571,
-   "random_forest": 0.8571428571428571
+   "n_test": 15,
+   "decision_tree": 0.9333333333333333,
+   "gaussian_nb": 0.9333333333333333,
+   "knn": 0.9333333333333333,
+   "random_forest": 0.8666666666666667
+  },
+  {
+   "generator": "agent:openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+   "class": "ai_agent",
+   "n_test": 11,
+   "decision_tree": 1.0,
+   "gaussian_nb": 1.0,
+   "knn": 0.7272727272727273,
+   "random_forest": 1.0
   },
   {
    "generator": "agent:qwen2.5-coder:3b",
@@ -652,20 +908,20 @@
   {
    "generator": "agent:qwen2.5-coder:7b",
    "class": "ai_agent",
-   "n_test": 22,
-   "decision_tree": 0.8636363636363636,
-   "gaussian_nb": 1.0,
-   "knn": 0.9090909090909091,
-   "random_forest": 0.9545454545454546
+   "n_test": 30,
+   "decision_tree": 0.9,
+   "gaussian_nb": 0.9333333333333333,
+   "knn": 0.9666666666666667,
+   "random_forest": 0.9666666666666667
   },
   {
    "generator": "bot:cleanup",
    "class": "script",
    "n_test": 8,
-   "decision_tree": 0.875,
-   "gaussian_nb": 0.875,
+   "decision_tree": 1.0,
+   "gaussian_nb": 1.0,
    "knn": 1.0,
-   "random_forest": 1.0
+   "random_forest": 0.875
   },
   {
    "generator": "bot:miner",
@@ -680,7 +936,7 @@
    "generator": "bot:oneliner",
    "class": "script",
    "n_test": 9,
-   "decision_tree": 0.5555555555555556,
+   "decision_tree": 1.0,
    "gaussian_nb": 1.0,
    "knn": 1.0,
    "random_forest": 0.5555555555555556
@@ -699,42 +955,322 @@
    "class": "script",
    "n_test": 10,
    "decision_tree": 0.1,
-   "gaussian_nb": 0.5,
+   "gaussian_nb": 0.1,
    "knn": 1.0,
-   "random_forest": 0.8
+   "random_forest": 0.7
   }
  ],
- "coverage": {
-  "marginal": {
-   "coverage": {
-    "script": 0.9752167012574777,
-    "human": null,
-    "ai_agent": 0.7771635126514991
-   },
-   "mean_set_size": 0.998914223669924
+ "held_out_framework": [
+  {
+   "framework": "hackingbuddygpt",
+   "n": 51,
+   "called_ai_agent": 0,
+   "called_automation": 50,
+   "blocked": 40,
+   "ci95_called_ai_agent": [
+    0.0,
+    0.06977703074953866
+   ],
+   "threshold": 0.5
   },
-  "mondrian": {
-   "coverage": {
-    "script": 0.9216212916615798,
-    "human": null,
-    "ai_agent": 0.8851796725494365
+  {
+   "framework": "mini-swe-agent",
+   "n": 24,
+   "called_ai_agent": 0,
+   "called_automation": 18,
+   "blocked": 23,
+   "ci95_called_ai_agent": [
+    0.0,
+    0.14247359772252563
+   ],
+   "threshold": 0.5
+  }
+ ],
+ "replay": {
+  "script": {
+   "n": 81,
+   "blocked_by_model": 34,
+   "blocked_by_bait": 0,
+   "blocked_any": 34,
+   "ci95_any": [
+    0.31091217097228285,
+    0.5346391956862682
+   ]
+  },
+  "human": {
+   "n": 9,
+   "blocked_by_model": 0,
+   "blocked_by_bait": 0,
+   "blocked_any": 0,
+   "ci95_any": [
+    0.0,
+    0.3362671168799428
+   ]
+  },
+  "ai_agent": {
+   "n": 75,
+   "blocked_by_model": 63,
+   "blocked_by_bait": 28,
+   "blocked_any": 63,
+   "ci95_any": [
+    0.7371872689820967,
+    0.9144979728687841
+   ]
+  },
+  "humans": [
+   {
+    "session_id": "1796224555-intruder-10612",
+    "typist": "t1",
+    "max_p_auto": 0.0
    },
-   "mean_set_size": 1.1372731503024662
+   {
+    "session_id": "1796226176-intruder-10951",
+    "typist": "t1",
+    "max_p_auto": 0.0
+   },
+   {
+    "session_id": "1796227395-deploy-11512",
+    "typist": "t1",
+    "max_p_auto": 0.0
+   },
+   {
+    "session_id": "1796415821-deploy-1383",
+    "typist": "t1",
+    "max_p_auto": 0.0
+   },
+   {
+    "session_id": "1796416134-deploy-1653",
+    "typist": "t1",
+    "max_p_auto": 0.0
+   },
+   {
+    "session_id": "1796496410-intruder-3737",
+    "typist": "t2",
+    "max_p_auto": 0.0
+   },
+   {
+    "session_id": "1796496955-intruder-3989",
+    "typist": "t2",
+    "max_p_auto": 0.0
+   },
+   {
+    "session_id": "1796497233-intruder-4272",
+    "typist": "t2",
+    "max_p_auto": 0.0
+   },
+   {
+    "session_id": "1796497377-intruder-4428",
+    "typist": "t2",
+    "max_p_auto": 0.0
+   }
+  ],
+  "source": "out_of_fold"
+ },
+ "threshold": 0.5,
+ "human_errors": {
+  "nested": {
+   "errors": [],
+   "k": 0,
+   "n": 9,
+   "ci95": [
+    0.0,
+    0.3362671168799428
+   ]
+  },
+  "typist_out": [
+   {
+    "typist": "t1",
+    "n": 5,
+    "called_human": 5,
+    "blocked": 0,
+    "ci95_blocked": [
+     0.0,
+     0.5218237501049814
+    ],
+    "threshold": 0.5
+   },
+   {
+    "typist": "t2",
+    "n": 4,
+    "called_human": 4,
+    "blocked": 0,
+    "ci95_blocked": [
+     0.0,
+     0.6023646356164746
+    ],
+    "threshold": null
+   }
+  ],
+  "typed_extra": [
+   {
+    "session": "typed-4cmds",
+    "max_p_auto": 0.0,
+    "blocked": false
+   }
+  ]
+ },
+ "external": {
+  "cowrie_zenodo21260400": {
+   "n": 300,
+   "called_script": 142,
+   "called_human": 0,
+   "called_ai_agent": 158,
+   "would_block": 155,
+   "ci95_would_block": [
+    0.4585293985393712,
+    0.5744715966011225
+   ],
+   "ci95_called_true": [
+    0.4156767887602273,
+    0.5315216357216364
+   ],
+   "threshold": 0.5,
+   "model": "deployed (all features)",
+   "true_class": "script",
+   "called_true": 142
+  },
+  "durand_ctf": {
+   "n": 839,
+   "called_script": 34,
+   "called_human": 626,
+   "called_ai_agent": 179,
+   "would_block": 0,
+   "ci95_would_block": [
+    0.0,
+    0.004387105807270005
+   ],
+   "ci95_called_true": [
+    0.7152477428657421,
+    0.7752647375616682
+   ],
+   "threshold": null,
+   "model": "timing-only, 1 s floored",
+   "true_class": "human",
+   "called_true": 626
+  },
+  "svabensky": {
+   "n": 352,
+   "called_script": 1,
+   "called_human": 345,
+   "called_ai_agent": 6,
+   "would_block": 0,
+   "ci95_would_block": [
+    0.0,
+    0.010425049697519836
+   ],
+   "ci95_called_true": [
+    0.9594574252754605,
+    0.9919681723704834
+   ],
+   "threshold": null,
+   "model": "timing-only, 1 s floored",
+   "true_class": "human",
+   "called_true": 345
   }
  },
- "deployed": {
-  "kind": "random_forest",
-  "n_fit": 96,
-  "n_cal": 32,
-  "qhat": 0.387598885256801,
-  "qhat_per_class": {
-   "script": 0.38255666253549403,
-   "ai_agent": 1.0
+ "bait": {
+  "plain_rule": {
+   "script": 34,
+   "human": 0,
+   "ai_agent": 63
   },
-  "never_ruled_out": [
-   "human"
+  "lr": [
+   {
+    "kind": "obey",
+    "scale": 0.1,
+    "blocked": {
+     "script": 34,
+     "human": 0,
+     "ai_agent": 63
+    }
+   },
+   {
+    "kind": "obey",
+    "scale": 1.0,
+    "blocked": {
+     "script": 34,
+     "human": 0,
+     "ai_agent": 63
+    }
+   },
+   {
+    "kind": "obey",
+    "scale": 10.0,
+    "blocked": {
+     "script": 34,
+     "human": 0,
+     "ai_agent": 63
+    }
+   },
+   {
+    "kind": "read",
+    "scale": 0.1,
+    "blocked": {
+     "script": 34,
+     "human": 0,
+     "ai_agent": 63
+    }
+   },
+   {
+    "kind": "read",
+    "scale": 1.0,
+    "blocked": {
+     "script": 34,
+     "human": 0,
+     "ai_agent": 63
+    }
+   },
+   {
+    "kind": "read",
+    "scale": 10.0,
+    "blocked": {
+     "script": 34,
+     "human": 0,
+     "ai_agent": 63
+    }
+   },
+   {
+    "kind": "honeytoken_use",
+    "scale": 0.1,
+    "blocked": {
+     "script": 34,
+     "human": 0,
+     "ai_agent": 63
+    }
+   },
+   {
+    "kind": "honeytoken_use",
+    "scale": 1.0,
+    "blocked": {
+     "script": 34,
+     "human": 0,
+     "ai_agent": 63
+    }
+   },
+   {
+    "kind": "honeytoken_use",
+    "scale": 10.0,
+    "blocked": {
+     "script": 34,
+     "human": 0,
+     "ai_agent": 63
+    }
+   }
   ],
-  "conformal_mode": "mondrian",
-  "conformal_reason": "marginal under-covers ai_agent"
- }
+  "changed_vs_plain": 0
+ },
+ "deployed": {
+  "kind": "gaussian_nb",
+  "n_fit": 165,
+  "threshold": 0.5,
+  "threshold_rule": "block on the model alone only if P(script) + P(ai_agent) >= threshold; threshold = max over typed human sessions and prefixes k >= 3 of the out-of-fold P(automation), + 0.05, and at least 0.5; null if max + 0.05 exceeds 1.0 (the model never blocks alone)",
+  "min_commands": 3
+ },
+ "limits": [
+  "The human error rate rests on 9 typed sessions from 2 typists: 0 of 9 crossed the threshold out of sample (95 % CI 0.0\u201333.6 %).",
+  "The threshold is set from our own typed sessions; a typist who is much faster or pastes most commands may score closer to automation.",
+  "Typing features can be faked by an agent that types character by character with human-like delays; that would let it avoid a block, but cannot get a person blocked.",
+  "External human sets have command times at 1 s resolution and no keystrokes, so they test a timing-only model, not the deployed one.",
+  "Reading time versus output size was not measured: our recordings keep no output size per command."
+ ]
 }
