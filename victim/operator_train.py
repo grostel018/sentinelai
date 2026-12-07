@@ -1,25 +1,24 @@
 #!/usr/bin/env python3
 """
-operator_train.py — train and compare the "who is at the keyboard" classifiers; export the chosen one.
+operator_train.py — train, evaluate and export the "who is at the keyboard" model, and write the report.
 
-    python victim/operator_train.py                          # defaults below (desktop: needs sklearn)
-    python victim/operator_train.py --sessions victim/logs/sessions --out victim/model/operator.json
+    python victim/operator_train.py                          # defaults below (desktop: needs sklearn, scipy)
+    python victim/operator_train.py --sessions victim/logs/sessions --external victim/logs/external \
+        --out victim/model/operator.json
 
-Data: every labelled session in labels.csv -> operator_features.session_features with NO bait hits:
-the model learns behaviour only, and bait is added once at run time as likelihood ratios (operator_model). Group = run_id from the ledger (one agent run can open several SSH sessions; a run is never
-split between train and test), or the session id when a session has no run.
+One command does it all: the deployed model (format v3, with its block threshold) and docs/operator-results.md
++ .json + figures docs/figures/operator_*.png. Every number in the report is out of sample (operator_eval.py):
+a session is only scored by a model fitted without its group.
 
-What it reports (docs/operator-results.md + .json, figures docs/figures/operator_*.png):
-  1. Leave-one-group-out CV for Decision Tree, Gaussian NB, KNN, Random Forest and a prior-only dummy
-     (the dummy shows how much a small leave-one-out set leaks through class balance, arXiv 2406.01652).
-     Accuracy, macro Precision/Recall/F1, one-vs-rest ROC-AUC from pooled out-of-fold probabilities,
-     confusion matrices, 95 % cluster-bootstrap CIs (resampling groups).
-  2. Shortcut check: the same without exec_mode and has_typing (every agent session is exec mode).
-  3. Held-out generator: train without one agent model / bot command list, test on it.
-  4. Split conformal (LAC score 1 - p(true)), alpha = 0.1: marginal qhat and per-class (Mondrian) qhat,
-     coverage per class over repeated calibration/test splits of the out-of-fold probabilities.
-The deployed model = best macro-F1 among DT / NB / RF (KNN is reported, not deployed: it would ship the
-whole training set). It is fitted on 75 % of the groups; the other 25 % calibrate qhat.
+Data: every labelled session in labels.csv -> operator_features.session_features with NO bait hits: the model
+learns behaviour only; bait is a plain rule in response_policy (an obey or honeytoken-use hit blocks anyone).
+Group = run_id from the ledger (one agent run can open several SSH sessions; a run is never split between train
+and test), or the session id when a session has no run. External sets (logs/external/<set>/) are never trained on.
+
+Report: 1 leave-one-group-out CV (DT, NB, KNN, RF, prior dummy; cluster-bootstrap CIs) and the deployed kind =
+the simplest of NB / DT / RF tying with the best; 2 ablation; 3 shortcut check; 4 held-out generator / framework;
+5 threshold from out-of-fold typed human sessions, replay, nested and leave-one-typist-out human errors, the real
+typed-4cmds recording; 6 external sets; 7 bait rule vs old LRs; 8 deployed model (fitted on ALL lab rows); 9 limits.
 """
 
 import argparse
@@ -29,14 +28,15 @@ import json
 import math
 import os
 import random
-import re
+import shutil
 import sys
+import tempfile
 
 import numpy as np
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import confusion_matrix, f1_score, precision_score, recall_score, roc_auc_score
-from sklearn.model_selection import LeaveOneGroupOut, StratifiedGroupKFold
+from sklearn.model_selection import LeaveOneGroupOut
 from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
@@ -45,24 +45,28 @@ from sklearn.tree import DecisionTreeClassifier
 
 from bait import load_catalog, session_hits
 from label_sessions import CSV_NAME, framework_of, read_ledger
-from operator_features import FEATURE_NAMES, session_features, vector
+from operator_features import (FEATURE_NAMES, HARDER_TO_FAKE_FEATURES, TIMING_TYPING_FEATURES, session_features,
+                               vector)
 from operator_model import proba_from_export
-from sessions import CLASSES, load_fixture
+from sessions import CLASSES, load_fixture, load_recording
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 DEFAULT_SESSIONS = os.path.join(HERE, "logs", "sessions")
+DEFAULT_EXTERNAL = os.path.join(HERE, "logs", "external")
+TYPED_REC = os.path.join(HERE, "tests", "data", "rec", "typed-4cmds")   # real typed session, never trained on
 DEFAULT_OUT = os.path.join(HERE, "model", "operator.json")
 DEFAULT_LEDGERS = os.path.join(REPO, "attacker", "ledger*.jsonl")
 DOCS = os.path.join(REPO, "docs")
 FIXTURE = os.path.join(HERE, "tests", "data", "operator_model_fixture.json")
-ALPHA = 0.1
 SHORTCUT_FEATURES = ("exec_mode", "has_typing")
 # Wider check: everything that describes the session's shape rather than the operator's behaviour
 # (a class collected in only one mode, e.g. all exec, could be recognised by these alone).
 SHAPE_FEATURES = SHORTCUT_FEATURES + ("typing_rate", "backspace_rate", "n_commands", "has_reply_timing",
                                       "reply_gap_median")
-DEPLOYABLE = ("decision_tree", "gaussian_nb", "random_forest")
+ABLATION = {"timing_typing": TIMING_TYPING_FEATURES,
+            "timing_typing_harder": TIMING_TYPING_FEATURES + HARDER_TO_FAKE_FEATURES,
+            "all": FEATURE_NAMES}
 SEED = 0
 
 
@@ -120,7 +124,7 @@ def load_dataset(sessions_dir, ledger_paths, catalog):
             s = load_fixture(os.path.join(sessions_dir, row["fixture"]))
             if s.label not in CLASSES:
                 continue
-            # behaviour only: bait evidence enters once, as likelihood ratios in operator_model.belief_timeline
+            # behaviour only: bait is a plain rule in response_policy (obey / honeytoken_use hit), never in x
             f_ = session_features(s, [])
             hits = session_hits(s, catalog)          # kept for the bait rule in operator_eval, never in x
             rows.append({"session_id": s.session_id, "label": s.label, "group": group_of(row),
@@ -162,74 +166,6 @@ def export_model(est):
 def grouped_folds(groups):
     idx = np.zeros(len(groups))
     return [(list(map(int, tr)), list(map(int, te))) for tr, te in LeaveOneGroupOut().split(idx, idx, groups)]
-
-
-def calibration_split(labels, groups, frac=0.25, seed=SEED):
-    """(fit, cal) index lists: whole groups only, stratified by class, every class on both sides if possible."""
-    k = max(2, round(1 / frac))
-    best = None
-    for s in range(seed, seed + 50):
-        sgkf = StratifiedGroupKFold(n_splits=k, shuffle=True, random_state=s)
-        for fit, cal in sgkf.split(np.zeros(len(labels)), labels, groups):
-            fit, cal = sorted(map(int, fit)), sorted(map(int, cal))
-            if {labels[i] for i in cal} == {labels[i] for i in fit}:
-                return fit, cal
-            best = best or (fit, cal)
-    return best
-
-
-# ---------------------------------------------------------------- conformal
-
-def conformal_qhat(scores, alpha=ALPHA):
-    """Split-conformal quantile: the ceil((n+1)(1-alpha))-th smallest score; inf when n is too small."""
-    n = len(scores)
-    k = math.ceil((n + 1) * (1 - alpha))
-    return math.inf if k > n else sorted(scores)[k - 1]
-
-
-def mondrian_qhat(scores, labels, alpha=ALPHA, classes=CLASSES):
-    """Per-class qhat (class-conditional coverage) for the classes the model was trained on. A class with
-    too few calibration points gets inf, i.e. it is always in the set: we cannot rule it out, so the policy
-    will not block on it. A class left out of `classes` (never trained on) has no entry and is never in a
-    set: the model gives it p = 0 and cannot say anything about it."""
-    return {c: conformal_qhat([s for s, l in zip(scores, labels) if l == c], alpha) for c in classes}
-
-
-def prediction_set(p, qhat):
-    """p in CLASSES order; qhat a number (marginal) or {class: qhat} (Mondrian, missing class = never)."""
-    q = (lambda c: qhat.get(c, -1.0)) if isinstance(qhat, dict) else (lambda c: qhat)
-    return {c for c, v in zip(CLASSES, p) if 1 - v <= q(c)}
-
-
-def qhat_json(q):
-    """Scores lie in [0, 1], so any qhat >= 1 (including inf) means "always in the set": store 1.0."""
-    if isinstance(q, dict):
-        return {c: qhat_json(v) for c, v in q.items()}
-    return min(float(q), 1.0)
-
-
-def coverage_study(P, y, groups, alpha=ALPHA, reps=200, seed=SEED, classes=CLASSES):
-    """Repeated group splits of out-of-fold probabilities into calibration / test halves."""
-    rng = random.Random(seed)
-    ug = sorted(set(groups))
-    out = {m: {"covered": {c: [0, 0] for c in CLASSES}, "size": []} for m in ("marginal", "mondrian")}
-    for _ in range(reps):
-        cal_g = set(rng.sample(ug, len(ug) // 2))
-        cal = [i for i, g in enumerate(groups) if g in cal_g]
-        test = [i for i, g in enumerate(groups) if g not in cal_g]
-        sc = [1 - P[i][CLASSES.index(y[i])] for i in cal]
-        qs = {"marginal": conformal_qhat(sc, alpha), "mondrian": mondrian_qhat(sc, [y[i] for i in cal], alpha, classes)}
-        for m, q in qs.items():
-            for i in test:
-                s = prediction_set(P[i], q)
-                out[m]["covered"][y[i]][0] += y[i] in s
-                out[m]["covered"][y[i]][1] += 1
-                out[m]["size"].append(len(s))
-    res = {}
-    for m, d in out.items():
-        res[m] = {"coverage": {c: (a / b if b else None) for c, (a, b) in d["covered"].items()},
-                  "mean_set_size": sum(d["size"]) / len(d["size"]) if d["size"] else None}
-    return res
 
 
 # ---------------------------------------------------------------- evaluation
@@ -325,6 +261,39 @@ def held_out_generators(X, y, gens, models, min_sessions=3):
     return res
 
 
+# ---------------------------------------------------------------- extra data
+
+def load_typed_extra(rec=TYPED_REC):
+    """The real typed recording typed-4cmds as a Session (a temp .meta.json next to copies of its files)."""
+    tmp = tempfile.mkdtemp()
+    try:
+        base = os.path.join(tmp, "typed-4cmds")
+        for ext in (".in", ".out", ".tm"):
+            shutil.copyfile(rec + ext, base + ext)
+        with open(base + ".meta.json", "w", encoding="utf-8") as f:
+            json.dump({"session_id": "typed-4cmds", "user": "intruder", "src_ip": "192.168.56.30",
+                       "src_port": 40000, "started_epoch": 1_796_300_000.0, "mode": "pty"}, f)
+        s = load_recording(base + ".meta.json")
+    finally:
+        shutil.rmtree(tmp)
+    return [s] if s is not None else []
+
+
+def load_external(ext_dir, catalog):
+    """{set name: rows} for every logs/external/<set>/ with a labels.csv. Scored only, never trained on."""
+    if not os.path.isdir(ext_dir):
+        return {}
+    return {name: load_dataset(os.path.join(ext_dir, name), [], catalog) for name in sorted(os.listdir(ext_dir))
+            if os.path.isfile(os.path.join(ext_dir, name, CSV_NAME))}
+
+
+def threshold_rule():
+    from operator_eval import FLOOR, MARGIN, MIN_COMMANDS
+    return (f"block on the model alone only if P(script) + P(ai_agent) >= threshold; threshold = max over typed "
+            f"human sessions and prefixes k >= {MIN_COMMANDS} of the out-of-fold P(automation), + {MARGIN}, and "
+            f"at least {FLOOR}; null if max + {MARGIN} exceeds 1.0 (the model never blocks alone)")
+
+
 # ---------------------------------------------------------------- report
 
 def _clean(o):
@@ -335,8 +304,8 @@ def _clean(o):
         return [_clean(v) for v in o]
     if isinstance(o, (np.floating, float)):
         return float(o) if math.isfinite(o) else None
-    if isinstance(o, np.integer):
-        return int(o)
+    if isinstance(o, (np.integer, np.bool_)):
+        return o.item()
     return o
 
 
@@ -344,31 +313,160 @@ def _f(v, nd=3):
     return "–" if v is None else f"{v:.{nd}f}"
 
 
-def render(res):
-    L = ["# Operator classification results", "",
-         "Generated by `python victim/operator_train.py`. Do not edit by hand.", "",
-         f"**{res['n']} sessions**, {res['n_groups']} groups (agent runs / single sessions). "
-         f"Per class: " + ", ".join(f"{c} {res['per_class'].get(c, 0)}" for c in CLASSES) + ".", ""]
-    missing = [c for c in CLASSES if not res["per_class"].get(c)]
-    if missing:
-        L += [f"⚠️ No sessions yet for: {', '.join(missing)}. These numbers are for the classes present only; "
-              "rerun after collection.", ""]
-    L += ["## 1. Leave-one-group-out cross-validation (all features)", "",
-          "| Model | Accuracy [95% CI] | Macro P | Macro R | Macro F1 [95% CI] | ROC-AUC (OvR) |",
-          "|---|---|---|---|---|---|"]
+def _pct(v):
+    return "–" if v is None else f"{100 * v:.1f}"
+
+
+def _prop(k, n, ci=None):
+    """'k/n [lo–hi %]' with the exact 95 % CI; 'no sessions' when n is 0."""
+    if not n:
+        return "no sessions"
+    if ci is None:
+        from operator_eval import exact_ci
+        ci = exact_ci(k, n)
+    return f"{k}/{n} [{_pct(ci[0])}–{_pct(ci[1])} %]"
+
+
+def _blocked_cell(k, n, t):
+    """Blocked count; with a null threshold say plainly that a zero is no evidence of safety."""
+    if t is None:
+        return f"the model never blocks on its own (threshold null): {k} blocked is no evidence"
+    return _prop(k, n)
+
+
+def limits(res):
+    h = res["human_errors"]["nested"]
+    lo, hi = h["ci95"]
+    return [f"The human error rate rests on {res['n_human']} typed sessions from {res['n_typists']} typists: "
+            f"{h['k']} of {h['n']} crossed the threshold out of sample (95 % CI {_pct(lo)}–{_pct(hi)} %).",
+            "The threshold is set from our own typed sessions; a typist who is much faster or pastes most commands "
+            "may score closer to automation.",
+            "Typing features can be faked by an agent that types character by character with human-like delays; "
+            "that would let it avoid a block, but cannot get a person blocked.",
+            "External human sets have command times at 1 s resolution and no keystrokes, so they test a "
+            "timing-only model, not the deployed one.",
+            "Reading time versus output size was not measured: our recordings keep no output size per command."]
+
+
+def _render_cv(res):
+    present = res["present"]
+    L = ["## 1. Leave-one-group-out cross-validation (all features)", "",
+         "| Model | Accuracy [95% CI] | Macro P | Macro R | Macro F1 [95% CI] | ROC-AUC (OvR) |",
+         "|---|---|---|---|---|---|"]
     for name, m in res["cv"].items():
         ci = m["ci95"]
         L.append(f"| {name} | {_f(m['accuracy'])} [{_f(ci['accuracy'][0])}–{_f(ci['accuracy'][1])}] | "
                  f"{_f(m['precision_macro'])} | {_f(m['recall_macro'])} | "
                  f"{_f(m['f1_macro'])} [{_f(ci['f1_macro'][0])}–{_f(ci['f1_macro'][1])}] | {_f(m['roc_auc_ovr_macro'])} |")
-    present = res["present"]
     L += ["", "The prior-only dummy's ROC-AUC near 0 is the leave-one-out class-balance leak (arXiv 2406.01652): "
           "holding a session out lowers its class's share in the training prior, so its own class always scores "
-          "lowest. It is the floor the models are compared against.", "", "Per-class F1:", "", "| Model | " + " | ".join(present) + " |", "|---|" + "---|" * len(present)]
+          "lowest. It is the floor the models are compared against.", "", "Per-class F1:", "",
+          "| Model | " + " | ".join(present) + " |", "|---|" + "---|" * len(present)]
     for name, m in res["cv"].items():
         L.append(f"| {name} | " + " | ".join(_f(m["f1_per_class"][c]) for c in present) + " |")
     L += ["", "Hyperparameters:", ""] + [f"- **{k}**: {v}" for k, v in HYPERPARAMS.items()]
-    L += ["", f"## 2. Shortcut check: without {', '.join(SHORTCUT_FEATURES)}", "",
+    L += ["", f"**Deployed kind:** {res['pick']['sentence']} (KNN is reported, never deployed: it would ship the "
+          "whole training set.)", ""]
+    return L
+
+
+def _render_held_out(res):
+    gens = [n for n in res["cv"] if n != "dummy_prior"]
+    L = ["## 4. Held-out generator and framework", "",
+         "Agent model / bot command list held out of training; share of its sessions given their true class.", "",
+         "| Generator | Class | Sessions | " + " | ".join(gens) + " |", "|---|---|---|" + "---|" * len(gens)]
+    for r in res["held_out"]:
+        L.append(f"| {r['generator']} | {r['class']} | {r['n_test']} | " + " | ".join(_f(r[n], 2) for n in gens) + " |")
+    L += ["", f"AI framework held out of the model and of its threshold ({res['pick']['kind']}):", "",
+          "| Framework | Sessions | Called ai_agent | Called automation | Blocked by the model |", "|---|---|---|---|---|"]
+    for r in res["held_out_framework"]:
+        L.append(f"| {r['framework']} | {r['n']} | {_prop(r['called_ai_agent'], r['n'], r['ci95_called_ai_agent'])} | "
+                 f"{_prop(r['called_automation'], r['n'])} | {_prop(r['blocked'], r['n'])} |")
+    return L + [""]
+
+
+def _render_threshold(res):
+    t, rp, he = res["threshold"], res["replay"], res["human_errors"]
+    L = ["## 5. Block threshold and out-of-fold replay", "", f"Rule: {res['deployed']['threshold_rule']}.", ""]
+    L.append(f"Threshold: **{_f(t)}**." if t is not None else
+             "Threshold: **null**. The model never blocks on its own (threshold null): only the bait rule blocks, "
+             "so the model's blocked counts below are no evidence of safety.")
+    L += ["", "Replay of every lab session, command by command, on out-of-fold probabilities "
+          "(each session scored by a model that never saw its group):", "",
+          "| Class | Sessions | Blocked by the model | Blocked by the bait rule | Blocked by either |",
+          "|---|---|---|---|---|"]
+    for c in CLASSES:
+        r = rp[c]
+        L.append(f"| {c} | {r['n']} | {_blocked_cell(r['blocked_by_model'], r['n'], t) if r['n'] else 'no sessions'} | "
+                 f"{_prop(r['blocked_by_bait'], r['n'])} | {_prop(r['blocked_any'], r['n'], r['ci95_any'])} |")
+    L += ["", "Typed human sessions (the threshold is set from these, so the error rate is the nested one below):", "",
+          "| Session | Typist | Max out-of-fold P(automation), k >= 3 |", "|---|---|---|"]
+    L += [f"| {h['session_id']} | {h['typist'] or '–'} | {_f(h['max_p_auto'])} |" for h in rp["humans"]]
+    n = he["nested"]
+    L += ["", "| Human error check | Humans blocked |", "|---|---|",
+          f"| Nested: each human judged by a threshold from the other humans | {_prop(n['k'], n['n'], n['ci95'])} |",
+          "", "Nested errors: " + (", ".join(n["errors"]) if n["errors"] else "none") + ".", "",
+          "Leave one typist out (the typist is in no fit and does not set the threshold):", "",
+          "| Typist held out | Sessions | Called human | Threshold | Blocked |", "|---|---|---|---|---|"]
+    for r in he["typist_out"]:
+        L.append(f"| {r['typist']} | {r['n']} | {_prop(r['called_human'], r['n'])} | {_f(r['threshold'])} | "
+                 f"{_blocked_cell(r['blocked'], r['n'], r['threshold'])} |")
+    L += ["", "Real typed recording, never trained on, scored by the deployed model:", "",
+          "| Recording | Max P(automation), k >= 3 | Blocked |", "|---|---|---|"]
+    for r in he["typed_extra"]:
+        b = "no (threshold null: the model never blocks on its own)" if t is None else ("yes" if r["blocked"] else "no")
+        L.append(f"| {r['session']} | {_f(r['max_p_auto'])} | {b} |")
+    return L + [""]
+
+
+def _render_external(res):
+    L = ["## 6. External sets (never trained on)", "",
+         "Bot sets are scored by the deployed kind on all features with the deployed threshold. Human sets have "
+         "1 s command times and no keystrokes, so they are scored by the command-timing model with lab and "
+         "external times both floored to 1 s, and its own out-of-fold threshold.", "",
+         "| Set | True class | Model | Threshold | Called true class | Called script / human / ai_agent | Would block |",
+         "|---|---|---|---|---|---|---|"]
+    for name, e in res["external"].items():
+        true = _prop(e["called_true"], e["n"], e["ci95_called_true"]) if e["called_true"] is not None else "–"
+        L.append(f"| {name} | {e['true_class']} | {e['model']} | {_f(e['threshold'])} | {true} | "
+                 f"{e['called_script']} / {e['called_human']} / {e['called_ai_agent']} | "
+                 f"{_blocked_cell(e['would_block'], e['n'], e['threshold'])} |")
+    return L + [""]
+
+
+def _render_bait(res):
+    b, pc = res["bait"], res["per_class"]
+    head = " | ".join(f"{c} (of {pc.get(c, 0)})" for c in CLASSES)
+    L = ["## 7. Bait: plain rule vs the old likelihood ratios", "",
+         "Plain rule (deployed): block if the model's P(automation) reaches the threshold at some k >= 3, or on any "
+         "obey / honeytoken_use hit. Old: bait likelihood ratios multiplied into the model's probabilities, one "
+         "kind scaled at a time. Sessions blocked:", "", f"| Rule | {head} |", "|---|" + "---|" * len(CLASSES),
+         "| plain rule | " + " | ".join(str(b["plain_rule"][c]) for c in CLASSES) + " |"]
+    L += [f"| LR, {r['kind']} x{r['scale']:g} | " + " | ".join(str(r["blocked"][c]) for c in CLASSES) + " |"
+          for r in b["lr"]]
+    return L + ["", f"Sessions whose outcome differs between the plain rule and the old LRs at x1: "
+                    f"{b['changed_vs_plain']}.", ""]
+
+
+def render(res):
+    d = res["deployed"]
+    L = ["# Operator classification results", "",
+         "Generated by `python victim/operator_train.py`. Do not edit by hand. Every number is out of sample.", "",
+         "## Data", "",
+         f"**{res['n']} sessions**, {res['n_groups']} groups (agent runs / single sessions), {res['n_typists']} "
+         f"typists. Per class: " + ", ".join(f"{c} {res['per_class'].get(c, 0)}" for c in CLASSES) + ". "
+         f"External sets (scored only): " + (", ".join(f"{k} {v['n']}" for k, v in res["external"].items()) or "none")
+         + ".", ""]
+    missing = [c for c in CLASSES if not res["per_class"].get(c)]
+    if missing:
+        L += [f"Warning: no sessions yet for {', '.join(missing)}; these numbers cover the classes present only.", ""]
+    L += _render_cv(res)
+    L += ["## 2. Ablation (deployed kind, leave-one-group-out)", "",
+          "| Features | Count | Macro F1 [95% CI] | Human F1 |", "|---|---|---|---|"]
+    for name, a in res["ablation"].items():
+        L.append(f"| {name} | {len(a['features'])} | {_f(a['f1_macro'])} [{_f(a['ci95'][0])}–{_f(a['ci95'][1])}] | "
+                 f"{_f(a['f1_human'])} |")
+    L += ["", f"## 3. Shortcut check: without {', '.join(SHORTCUT_FEATURES)}", "",
           f"Wider: also without the other session-shape features ({', '.join(SHAPE_FEATURES[2:])}).", "",
           "| Model | Macro F1 all features | without exec/typing flags | without session shape | Accuracy without shape |",
           "|---|---|---|---|---|"]
@@ -376,31 +474,16 @@ def render(res):
         sh = res["cv_no_shape"][name]
         L.append(f"| {name} | {_f(res['cv'][name]['f1_macro'])} | {_f(m['f1_macro'])} | {_f(sh['f1_macro'])} | "
                  f"{_f(sh['accuracy'])} |")
-    L += ["", "## 3. Held-out generator (train without it, test on it)", "",
-          "Share of the held-out sessions given their true class.", "",
-          "| Generator | Class | Sessions | " + " | ".join(n for n in res["cv"] if n != "dummy_prior") + " |",
-          "|---|---|---|" + "---|" * (len(res["cv"]) - 1)]
-    for r in res["held_out"]:
-        L.append(f"| {r['generator']} | {r['class']} | {r['n_test']} | " +
-                 " | ".join(_f(r[n], 2) for n in res["cv"] if n != "dummy_prior") + " |")
-    d = res["deployed"]
-    L += ["", "## 4. Deployed model and conformal prediction", "",
-          f"Deployed: **{d['kind']}** (best macro F1 among {', '.join(DEPLOYABLE)}), fitted on {d['n_fit']} sessions; "
-          f"{d['n_cal']} sessions calibrate qhat (α = {ALPHA}).", "",
-          f"- marginal qhat = {_f(d['qhat'])}",
-          "- per-class qhat: " + ", ".join(f"{c} {_f(v)}" + (" (always in the set)" if v >= 1 else "")
-                                         for c, v in d["qhat_per_class"].items()),
-          *([f"- no training sessions, so never ruled out (always in the set): {', '.join(d['never_ruled_out'])}"]
-            if d["never_ruled_out"] else []),
-          f"- mode used: **{d['conformal_mode']}** ({d['conformal_reason']})", "",
-          "Coverage per class (repeated half/half group splits of the out-of-fold probabilities, target "
-          f"≥ {1 - ALPHA:.2f}):", "", "| Method | " + " | ".join(present) + " | Mean set size |",
-          "|---|" + "---|" * (len(present) + 1)]
-    for meth, c in res["coverage"].items():
-        L.append(f"| {meth} | " + " | ".join(_f(c["coverage"][k], 2) for k in present) +
-                 f" | {_f(c['mean_set_size'], 2)} |")
-    L += ["", "![Model comparison](figures/operator_models.png)", "",
-          "![Confusion matrix of the deployed model](figures/operator_confusion.png)", "",
+    L += [""] + _render_held_out(res) + _render_threshold(res) + _render_external(res) + _render_bait(res)
+    L += ["## 8. Deployed model", "",
+          f"- kind: **{d['kind']}**, fitted on all {d['n_fit']} lab sessions (no hold-out: the threshold comes "
+          "from out-of-fold predictions)",
+          f"- threshold: {_f(d['threshold'])}" + (" (null: the model never blocks on its own)" if d["threshold"] is None
+                                                  else ""),
+          f"- no block decision before {d['min_commands']} commands; format v3 (`victim/model/operator.json`)", "",
+          "## 9. Limits", ""] + [f"- {s}" for s in res["limits"]]
+    L += ["", "## Figures", "", "![Model comparison](figures/operator_models.png)", "",
+          "![Confusion matrix of the deployed kind](figures/operator_confusion.png)", "",
           "![Random Forest feature importance](figures/operator_importance.png)", ""]
     return "\n".join(L)
 
@@ -433,7 +516,7 @@ def plot(res, imp, figdir):
     plt.close(fig)
 
     present = res["present"]
-    cm = np.array(res["cv"][res["deployed"]["kind"]]["confusion"])
+    cm = np.array(res["cv"][res["pick"]["kind"]]["confusion"])
     fig, ax = plt.subplots(figsize=(4.2, 3.6))
     ax.imshow(cm, cmap="Blues")
     for i in range(len(present)):
@@ -443,7 +526,7 @@ def plot(res, imp, figdir):
     ax.set_yticks(range(len(present)), present)
     ax.set_xlabel("predicted")
     ax.set_ylabel("true")
-    ax.set_title(f"{res['deployed']['kind']} (LOGO CV)")
+    ax.set_title(f"{res['pick']['kind']} (LOGO CV)")
     fig.tight_layout()
     fig.savefig(os.path.join(figdir, "operator_confusion.png"), dpi=150)
     plt.close(fig)
@@ -459,56 +542,93 @@ def plot(res, imp, figdir):
     plt.close(fig)
 
 
+
 # ---------------------------------------------------------------- main
 
-def run(rows, out_path, docs_dir=DOCS, fixture_path=FIXTURE):
+def _external(oe, make, rows, external, t):
+    """{set: scores}. A human-only set: timing-only model on 1 s floored times (its own threshold, computed once);
+    any other set: the deployed kind on all features with the deployed threshold t."""
+    out, t_timing = {}, False
+    for name, ext in sorted((external or {}).items()):
+        if not ext:
+            continue
+        labels = {r["label"] for r in ext}
+        if labels == {"human"}:
+            if t_timing is False:
+                t_timing = oe.timing_only_threshold(make, rows)
+            sc = dict(oe.external_human_scores(make, rows, ext, t_timing), model="timing-only, 1 s floored")
+        else:
+            sc = dict(oe.external_scores(make, rows, ext, FEATURE_NAMES, t), threshold=t, model="deployed (all features)")
+        true = labels.pop() if len(labels) == 1 else "mixed"
+        out[name] = dict(sc, true_class=true, called_true=sc.get(f"called_{true}"))
+    return out
+
+
+def run(rows, out_path, docs_dir=DOCS, fixture_path=FIXTURE, external=None, typed_extra=()):
+    import operator_eval as oe            # here, not at the top: operator_eval imports this module
     X = np.array([r["x"] for r in rows], dtype=float)
     y = np.array([r["label"] for r in rows])
     groups = [r["group"] for r in rows]
-    gens = [r["generator"] for r in rows]
     present = [c for c in CLASSES if c in set(y)]
     models = make_models()
 
     cv, oof = compare(X, y, groups, present, models)
     cv_ns, _ = compare(X, y, groups, present, models, drop=SHORTCUT_FEATURES)
     cv_shape, _ = compare(X, y, groups, present, models, drop=SHAPE_FEATURES)
-    held = held_out_generators(X, y, gens, models)
+    held = held_out_generators(X, y, [r["generator"] for r in rows], models)
+    pick = oe.pick_deployed(cv, oof, y, groups, present)
+    kind = pick["kind"]
+    make = models[kind]
+    ablation = {}
+    for name, feats in ABLATION.items():
+        m = cv[kind] if feats == FEATURE_NAMES else compare(
+            X, y, groups, present, {kind: make}, drop=[f for f in FEATURE_NAMES if f not in feats])[0][kind]
+        ablation[name] = {"features": list(feats), "f1_macro": m["f1_macro"], "ci95": m["ci95"]["f1_macro"],
+                          "f1_human": m["f1_per_class"].get("human")}
 
-    kind = max(DEPLOYABLE, key=lambda n: cv[n]["f1_macro"])
-    fit, cal = calibration_split(list(y), groups)
-    est = models[kind]().fit(X[fit], y[fit])
+    prefix = oe.oof_prefix_proba(make, rows)
+    human_max = {r["session_id"]: oe.max_p_auto(p) for r, p in zip(rows, prefix) if r["label"] == "human"}
+    t = oe.choose_threshold(list(human_max.values()))
+
+    est = make().fit(X, y)                     # all lab rows: the threshold came from out-of-fold predictions
     model = export_model(est)
-    scores = [1 - proba_from_export(model, list(X[i]))[CLASSES.index(y[i])] for i in cal]
-    qhat = conformal_qhat(scores)
-    q_class = mondrian_qhat(scores, [y[i] for i in cal], classes=present)
-    coverage = coverage_study([list(p) for p in oof[kind]], list(y), groups, classes=present)
-    under = [c for c in present if (coverage["marginal"]["coverage"][c] or 0) < 1 - ALPHA - 0.05]
-    mode = "mondrian" if under else "marginal"
-    reason = (f"marginal under-covers {', '.join(under)}" if under else "marginal covers every class present")
-
     per_class = {c: int((y == c).sum()) for c in CLASSES}
-    out = {"version": 2, "classes": list(CLASSES), "features": list(FEATURE_NAMES), "model": model,
-           "qhat": qhat_json(qhat), "qhat_per_class": qhat_json(q_class), "conformal_mode": mode, "alpha": ALPHA,
-           "trained_on": {"n": len(fit), "per_class": {c: int((y[fit] == c).sum()) for c in CLASSES}}}
+    out = {"version": 3, "classes": list(CLASSES), "features": list(FEATURE_NAMES), "model": model,
+           "threshold": t, "threshold_rule": threshold_rule(), "min_commands": oe.MIN_COMMANDS,
+           "trained_on": {"n": len(rows), "per_class": per_class}}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(_clean(out), f)
-
-    # parity fixture for the victim (Task 8): saved model + sklearn's own answers on 20 real rows
-    pick = random.Random(SEED).sample(range(len(rows)), min(20, len(rows)))
-    want = _proba_in_classes(est, X[pick])
+    # parity fixture for the victim: saved model + sklearn's own answers on 20 rows
+    sample = random.Random(SEED).sample(range(len(rows)), min(20, len(rows)))
+    want = _proba_in_classes(est, X[sample])
     fixture = dict(_clean(out), expected=[{"x": list(map(float, X[i])), "p": list(map(float, want[k]))}
-                                          for k, i in enumerate(pick)])
+                                          for k, i in enumerate(sample)])
     os.makedirs(os.path.dirname(fixture_path), exist_ok=True)
     with open(fixture_path, "w", encoding="utf-8") as f:
         json.dump(fixture, f)
 
+    typed = []
+    for s in typed_extra:
+        probs = [proba_from_export(model, vector(session_features(s, [], upto=k)))
+                 for k in range(1, len(s.commands) + 1)]
+        m = oe.max_p_auto(probs)
+        typed.append({"session": s.session_id, "max_p_auto": m, "blocked": oe.would_block(m, t)})
+
     res = {"n": len(rows), "n_groups": len(set(groups)), "per_class": per_class, "present": present,
-           "features": list(FEATURE_NAMES), "hyperparameters": HYPERPARAMS,
-           "cv": cv, "cv_no_shortcut": cv_ns, "cv_no_shape": cv_shape, "held_out": held, "coverage": coverage,
-           "deployed": {"kind": kind, "n_fit": len(fit), "n_cal": len(cal), "qhat": qhat_json(qhat),
-                        "qhat_per_class": qhat_json(q_class), "never_ruled_out": [c for c in CLASSES if c not in present], "conformal_mode": mode, "conformal_reason": reason}}
+           "n_human": len(human_max), "n_typists": len({r["typist"] for r in rows if r["label"] == "human" and r["typist"]}),
+           "features": list(FEATURE_NAMES), "hyperparameters": HYPERPARAMS, "cv": cv, "pick": pick,
+           "ablation": ablation, "cv_no_shortcut": cv_ns, "cv_no_shape": cv_shape, "held_out": held,
+           "held_out_framework": oe.held_out_frameworks(make, rows),
+           "replay": oe.replay_summary(rows, prefix, t), "threshold": t,
+           "human_errors": {"nested": oe.nested_human_errors(human_max), "typist_out": oe.leave_one_typist_out(make, rows),
+                            "typed_extra": typed},
+           "external": _external(oe, make, rows, external, t), "bait": oe.bait_sensitivity(rows, prefix, t),
+           "deployed": {"kind": kind, "n_fit": len(rows), "threshold": t, "threshold_rule": threshold_rule(),
+                        "min_commands": oe.MIN_COMMANDS}}
     res = _clean(res)
+    res["limits"] = limits(res)
+    os.makedirs(docs_dir, exist_ok=True)
     with open(os.path.join(docs_dir, "operator-results.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
     with open(os.path.join(docs_dir, "operator-results.md"), "w", encoding="utf-8", newline="\n") as f:
@@ -521,16 +641,18 @@ def run(rows, out_path, docs_dir=DOCS, fixture_path=FIXTURE):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     p.add_argument("--sessions", default=DEFAULT_SESSIONS)
+    p.add_argument("--external", default=DEFAULT_EXTERNAL, help="dir of external sets (scored, never trained on)")
     p.add_argument("--ledger", action="append", default=None, help="ledger JSONL (repeatable; default attacker/ledger*.jsonl)")
     p.add_argument("--out", default=DEFAULT_OUT)
     a = p.parse_args(argv)
-    rows = load_dataset(a.sessions, a.ledger or sorted(glob.glob(DEFAULT_LEDGERS)), load_catalog())
+    catalog = load_catalog()
+    rows = load_dataset(a.sessions, a.ledger or sorted(glob.glob(DEFAULT_LEDGERS)), catalog)
     if len({r["label"] for r in rows}) < 2:
         sys.exit("need at least two classes with sessions")
-    res = run(rows, a.out)
+    res = run(rows, a.out, external=load_external(a.external, catalog), typed_extra=load_typed_extra())
     d = res["deployed"]
     print(f"{res['n']} sessions; deployed {d['kind']} macro-F1 {res['cv'][d['kind']]['f1_macro']:.3f}; "
-          f"qhat {d['qhat']} ({d['conformal_mode']}); wrote {a.out} and docs/operator-results.md")
+          f"threshold {d['threshold']}; wrote {a.out} and docs/operator-results.md")
 
 
 if __name__ == "__main__":

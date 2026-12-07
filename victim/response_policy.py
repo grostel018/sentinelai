@@ -103,15 +103,15 @@ def decide(belief, cset, hits, src_ip, n_commands, whitelist, cfg):
         cap("review", f"rule 1: {src_ip} is whitelisted, never blocked")
     if "human" in cset:
         if hits:
-            reasons.append(f"rule 2: human is in the set {{{', '.join(sorted(cset))}}} but bait was hit "
-                           f"(bait blocks anyone)")
+            reasons.append(f"rule 2: human is in the set {{{', '.join(sorted(cset))}}} but a block-bait hit "
+                           f"was seen (bait blocks anyone)")
         else:
-            cap("review", f"rule 2: human is in the set {{{', '.join(sorted(cset))}}} and no bait hit, "
+            cap("review", f"rule 2: human is in the set {{{', '.join(sorted(cset))}}} and no block-bait hit, "
                           f"never blocked on the model alone")
     # rule 3's evidence test (a bait hit or >= min_cmd commands) fails exactly when rule 4 applies, and
     # rule 4 caps lower (watch), so one check enforces both
     if n_commands < min_cmd and not hits:
-        cap("watch", f"rule 4 (and 3): only {n_commands} command(s) and no bait hit, no post-auth evidence")
+        cap("watch", f"rule 4 (and 3): only {n_commands} command(s) and no block-bait hit, no post-auth evidence")
 
     ttl = 0
     if action == "block":

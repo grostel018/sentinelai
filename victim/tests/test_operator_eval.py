@@ -277,8 +277,18 @@ class TestOperatorEval(unittest.TestCase):
         pick = oe.pick_deployed(cv, oof, y, groups, list(CLASSES))
         self.assertEqual((pick["best"], pick["kind"], pick["ties"]), ("gaussian_nb", "gaussian_nb", ["random_forest"]))
         self.assertEqual(pick["sentence"], "gaussian_nb has the best macro F1 and is the simplest; random_forest "
-                                           "tie with it within the 95 % CI of the macro-F1 difference "
+                                           "ties with it within the 95 % CI of the macro-F1 difference "
                                            "(random_forest: [0.000, 0.000]); gaussian_nb is deployed.")
+
+    def test_pick_sentence_plural_ties(self):
+        y = np.array([CLASSES[i % 3] for i in range(30)])
+        groups = [f"g{i}" for i in range(30)]
+        perfect = self._onehot(y)
+        cv = {"gaussian_nb": {"f1_macro": 1.0}, "decision_tree": {"f1_macro": 1.0}, "random_forest": {"f1_macro": 1.0}}
+        oof = {"gaussian_nb": perfect, "decision_tree": perfect.copy(), "random_forest": perfect.copy()}
+        pick = oe.pick_deployed(cv, oof, y, groups, list(CLASSES))
+        self.assertEqual(pick["ties"], ["decision_tree", "random_forest"])
+        self.assertIn("decision_tree, random_forest tie with it", pick["sentence"])
 
     def test_pick_simplest_and_best_no_tie(self):
         y = np.array([CLASSES[i % 3] for i in range(30)])

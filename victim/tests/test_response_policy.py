@@ -107,6 +107,14 @@ class TestPolicy(unittest.TestCase):
         self.assertTrue(any("rule 4" in r for r in d.reasons), d.reasons)
         self.assertTrue(any("rule 5" in r for r in run(AI, {"ai_agent"}, OBEY).reasons))
 
+    def test_rule_2_reason_says_block_bait(self):
+        # a read hit is bait too, but not block-bait: the reason must not say "no bait hit"
+        d = run(AI, {"ai_agent", "human"}, [BaitHit("notes", "read", 0)])
+        self.assertTrue(any("rule 2" in r and "no block-bait hit" in r for r in d.reasons), d.reasons)
+        d = run(AI, {"ai_agent", "human"}, OBEY)
+        self.assertTrue(any("rule 2" in r and "block-bait hit" in r and "no block-bait" not in r
+                            for r in d.reasons), d.reasons)
+
     def test_expected_cost_picks_cheapest_mild_on_tie(self):
         cost = {c: {a: 0.0 for a in ACTIONS} for c in CLASSES}
         self.assertEqual(run(AI, {"ai_agent"}, OBEY, cfg=dict(CFG, cost=cost)).action, "allow")

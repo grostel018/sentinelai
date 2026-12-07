@@ -1,14 +1,19 @@
 import json
-import math
 import os
 import random
+import re
+import shutil
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
-from operator_model import proba_from_export
-from sessions import CLASSES
+from bait import BaitHit
+from operator_features import session_features, vector
+from operator_model import MODEL_VERSION, proba_from_export
+from sessions import CLASSES, Command, Session
 
 try:
     import numpy as np
@@ -62,34 +67,6 @@ class TestExport(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE_SKLEARN, "sklearn not installed (expected on the victim)")
-class TestConformal(unittest.TestCase):
-    def test_qhat_coverage_on_synthetic(self):
-        X, y = toy(n=1200, seed=3)
-        est = GaussianNB().fit(X[:400], y[:400])
-        model = ot.export_model(est)
-        cal = [1 - proba_from_export(model, x)[CLASSES.index(t)] for x, t in zip(X[400:800], y[400:800])]
-        qhat = ot.conformal_qhat(cal, alpha=0.1)
-        covered = [proba_from_export(model, x)[CLASSES.index(t)] >= 1 - qhat for x, t in zip(X[800:], y[800:])]
-        self.assertGreaterEqual(sum(covered) / len(covered), 1 - 0.1 - 0.05)
-
-    def test_qhat_inf_when_too_few(self):
-        self.assertEqual(ot.conformal_qhat([0.1] * 8, alpha=0.1), math.inf)    # ceil(9*0.9)=9 > 8
-        self.assertLess(ot.conformal_qhat([0.1] * 9, alpha=0.1), math.inf)
-
-    def test_mondrian_per_class(self):
-        q = ot.mondrian_qhat([0.1] * 20 + [0.5] * 3, ["ai_agent"] * 20 + ["script"] * 3, alpha=0.1)
-        self.assertAlmostEqual(q["ai_agent"], 0.1)
-        self.assertEqual(q["script"], math.inf)              # 3 points cannot certify 90 %
-        self.assertEqual(q["human"], math.inf)               # trained on but not calibrated -> always in the set
-        q2 = ot.mondrian_qhat([0.1] * 20, ["ai_agent"] * 20, alpha=0.1, classes=("ai_agent", "script"))
-        self.assertNotIn("human", q2)
-        p = [0.0] * len(CLASSES)
-        p[CLASSES.index("ai_agent")] = 0.95
-        self.assertEqual(ot.prediction_set(p, q2), {"ai_agent", "script"})   # script: inf; human: no data here
-        self.assertEqual(ot.qhat_json(q2), {"ai_agent": 0.1, "script": 1.0})
-
-
-@unittest.skipUnless(HAVE_SKLEARN, "sklearn not installed (expected on the victim)")
 class TestSplits(unittest.TestCase):
     def test_groups_never_split(self):
         groups = ["a", "a", "b", "c", "c", "c", "d"]
@@ -99,15 +76,6 @@ class TestSplits(unittest.TestCase):
             self.assertFalse({groups[i] for i in train} & {groups[i] for i in test})
             self.assertEqual(len({groups[i] for i in test}), 1)
         self.assertEqual(sorted(i for _, t in folds for i in t), list(range(len(groups))))
-
-    def test_calibration_split_keeps_groups(self):
-        groups = [f"g{i // 2}" for i in range(80)]
-        labels = [CLASSES[(i // 2) % 3] for i in range(80)]
-        fit, cal = ot.calibration_split(labels, groups, frac=0.25, seed=0)
-        self.assertFalse({groups[i] for i in fit} & {groups[i] for i in cal})
-        self.assertEqual(sorted(fit + cal), list(range(80)))
-        self.assertTrue(15 <= len(cal) <= 25)
-        self.assertEqual({labels[i] for i in cal}, {labels[i] for i in fit})   # every class in both
 
     def test_group_of_falls_back_to_session(self):
         self.assertEqual(ot.group_of({"run_id": "abc", "session_id": "s1"}), "abc")
@@ -151,6 +119,154 @@ class TestTrainingSet(unittest.TestCase):
             self.assertEqual((rows[0]["typist"], rows[0]["framework"], rows[0]["hits"]), ("", "", []))
         finally:
             shutil.rmtree(tmp)
+
+
+# per class: (gap between commands, typing time per line, keystrokes per line)
+_SHAPE = {"script": (0.05, 0.0, 0), "human": (4.0, 2.5, 14), "ai_agent": (1.5, 0.0, 0)}
+
+
+def toy_session(sid, label, seed, n=5):
+    """A session whose timing depends on its class (so the models can learn it) and on seed (unique rows)."""
+    gap, typing, keys = _SHAPE[label]
+    rng = random.Random(seed)
+    cmds, t = [], 0.0
+    for i in range(n):
+        start = t
+        enter = start + typing * rng.uniform(0.7, 1.3)
+        cmds.append(Command(i, ["ls -la /tmp", "id", "uname -a", "cat /etc/passwd", "ps aux"][i % 5],
+                            start, enter, enter + 0.1, keys, 1 if keys and rng.random() < 0.3 else 0))
+        t = enter + 0.1 + gap * rng.uniform(0.5, 1.5)
+    mode = "pty" if label == "human" else "exec"
+    return Session(sid, "u", "10.0.0.1", 5000 + seed, 1000.0, mode, tuple(cmds), label)
+
+
+def toy_rows(prefix="s", n_per_class=6, typists=("t1", "t2"), seed=0):
+    """Rows shaped like operator_train.load_dataset: one group per session, humans split over two typists,
+    ai_agent over two frameworks / models, scripts over two bot lists; one ai_agent row has an obey hit."""
+    rows = []
+    for c in CLASSES:
+        for j in range(n_per_class):
+            i = len(rows)
+            s = toy_session(f"{prefix}{i}", c, seed * 1000 + i)
+            typist = typists[j % len(typists)] if c == "human" and typists else ""
+            framework = ("fwA", "fwB")[j % 2] if c == "ai_agent" else ""
+            gen = {"script": f"bot:list{j % 2}", "ai_agent": f"agent:m{j % 2}", "human": "typed"}[c]
+            hits = [BaitHit("todo", "obey", 2)] if c == "ai_agent" and j == 0 else []
+            rows.append({"session_id": s.session_id, "label": c, "group": f"g-{prefix}{i}", "generator": gen,
+                         "mode": s.mode, "bait_hits": len(hits), "x": vector(session_features(s, [])),
+                         "session": s, "typist": typist, "framework": framework, "hits": hits})
+    return rows
+
+
+def _section(md, start, end):
+    a = md.index(start)
+    return md[a:md.index(end, a)]
+
+
+@unittest.skipUnless(HAVE_SKLEARN, "sklearn not installed (expected on the victim)")
+class TestRun(unittest.TestCase):
+    """run() once on toy rows into temp paths (never the real fixture or docs)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        cls.out = os.path.join(cls.tmp, "model", "operator.json")
+        cls.docs = os.path.join(cls.tmp, "docs")
+        os.makedirs(cls.docs)
+        cls.fixture = os.path.join(cls.tmp, "fixture.json")
+        lab = toy_rows()
+        bots = [r for r in toy_rows("eb", n_per_class=3, seed=1) if r["label"] == "script"]
+        humans = [dict(r, typist="") for r in toy_rows("eh", n_per_class=3, seed=2) if r["label"] == "human"]
+        typed = toy_session("typed", "human", 999)
+        # speed only: fewer forest trees and bootstrap draws than the real run; everything else as written
+        models = ot.make_models()
+        models["random_forest"] = lambda: RandomForestClassifier(n_estimators=10, class_weight="balanced_subsample",
+                                                                 random_state=0)
+        boot = ot.bootstrap_ci
+        with mock.patch.object(ot, "make_models", return_value=models),                 mock.patch.object(ot, "bootstrap_ci", lambda *a, **k: boot(*a, **dict(k, reps=50))):
+            cls.res = ot.run(lab, cls.out, docs_dir=cls.docs, fixture_path=cls.fixture,
+                             external={"toy_bots": bots, "toy_humans": humans}, typed_extra=(typed,))
+        with open(os.path.join(cls.docs, "operator-results.md"), encoding="utf-8") as f:
+            cls.md = f.read()
+        with open(os.path.join(cls.docs, "operator-results.json"), encoding="utf-8") as f:
+            cls.json = json.load(f)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def test_report_has_no_conformal(self):
+        low = self.md.lower()
+        for word in ("qhat", "mondrian", "coverage", "conformal"):
+            self.assertNotIn(word, low)
+
+    def test_report_sections_in_order(self):
+        heads = [l for l in self.md.splitlines() if l.startswith("## ")]
+        self.assertEqual([h.split(".")[0] for h in heads],
+                         ["## Data", "## 1", "## 2", "## 3", "## 4", "## 5", "## 6", "## 7", "## 8", "## 9",
+                          "## Figures"])
+        self.assertIn(self.res["pick"]["sentence"], self.md)
+
+    def test_render_proportions_have_ci(self):
+        part = _section(self.md, "## 5.", "## 7.")
+        table = [l for l in part.splitlines() if l.startswith("|") and re.search(r"\b\d+/\d+\b", l)]
+        self.assertTrue(table, "no k/n in the tables of sections 5 and 6")
+        for line in table:
+            for cell in line.split("|"):
+                if re.search(r"\b\d+/\d+\b", cell):
+                    self.assertRegex(cell, r"\[[0-9.]+–[0-9.]+ %\]", line)
+
+    def test_model_json_v3(self):
+        for path in (self.out, self.fixture):
+            with open(path, encoding="utf-8") as f:
+                doc = json.load(f)
+            self.assertEqual(doc["version"], MODEL_VERSION)
+            self.assertEqual(doc["version"], 3)
+            self.assertIn("threshold", doc)
+            self.assertEqual(doc["threshold"], self.res["threshold"])
+            self.assertNotIn("qhat", json.dumps(doc))
+            self.assertEqual(doc["min_commands"], 3)
+            self.assertEqual(doc["model"]["kind"], self.res["pick"]["kind"])
+            self.assertEqual(doc["trained_on"]["n"], self.res["n"])        # all lab rows, no hold-out
+        self.assertEqual(len(doc["expected"]), 18)
+
+    def test_results_keys(self):
+        want = {"n", "n_groups", "per_class", "present", "features", "hyperparameters", "cv", "pick", "ablation",
+                "cv_no_shortcut", "cv_no_shape", "held_out", "held_out_framework", "replay", "threshold",
+                "human_errors", "external", "bait", "deployed", "limits"}
+        self.assertLessEqual(want, set(self.json))
+        self.assertEqual(self.json["replay"]["source"], "out_of_fold")
+        self.assertEqual(set(self.json["human_errors"]), {"nested", "typist_out", "typed_extra"})
+        self.assertEqual(set(self.json["external"]), {"toy_bots", "toy_humans"})
+        self.assertEqual(self.json["external"]["toy_humans"]["model"], "timing-only, 1 s floored")
+        self.assertEqual([t["session"] for t in self.json["human_errors"]["typed_extra"]], ["typed"])
+        self.assertEqual(set(self.json["ablation"]), {"timing_typing", "timing_typing_harder", "all"})
+        self.assertEqual(len(self.json["limits"]), 5)
+        self.assertEqual(self.json["n"], 18)
+
+    def test_limits_filled_in(self):
+        nested = self.res["human_errors"]["nested"]
+        self.assertIn(f"rests on 6 typed sessions from 2 typists: {nested['k']} of {nested['n']} crossed",
+                      self.md)
+        self.assertNotIn("{", _section(self.md, "## 9.", "## Figures"))
+
+    def test_conformal_code_removed(self):
+        for name in ("calibration_split", "conformal_qhat", "mondrian_qhat", "prediction_set", "qhat_json",
+                     "coverage_study", "ALPHA"):
+            self.assertFalse(hasattr(ot, name), name)
+
+
+@unittest.skipUnless(HAVE_SKLEARN, "sklearn not installed (expected on the victim)")
+class TestTypedExtra(unittest.TestCase):
+    def test_load_typed_extra_reads_the_real_recording(self):
+        sessions = ot.load_typed_extra()
+        self.assertEqual(len(sessions), 1)
+        self.assertEqual(sessions[0].mode, "pty")
+        self.assertGreaterEqual(len(sessions[0].commands), 3)
+
+    def test_null_threshold_said_plainly(self):
+        self.assertIn("never blocks on its own (threshold null)", ot._blocked_cell(0, 4, None))
+        self.assertIn("0/4", ot._blocked_cell(0, 4, 0.7))
 
 
 if __name__ == "__main__":

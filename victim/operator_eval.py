@@ -240,8 +240,9 @@ def pick_deployed(cv, oof, y, groups, present):
                     f"the simpler, {kind}, is deployed.")
     elif ties:
         cis = ", ".join(f"{k}: [{diff_ci[k][0]:.3f}, {diff_ci[k][1]:.3f}]" for k in ties)
-        sentence = (f"{best} has the best macro F1 and is the simplest; {', '.join(ties)} tie with it within the "
-                    f"95 % CI of the macro-F1 difference ({cis}); {best} is deployed.")
+        verb = "ties" if len(ties) == 1 else "tie"
+        sentence = (f"{best} has the best macro F1 and is the simplest; {', '.join(ties)} {verb} "
+                    f"with it within the 95 % CI of the macro-F1 difference ({cis}); {best} is deployed.")
     elif best != kinds[0]:
         sentence = f"{best} is better than every other model (CI of the difference above 0); it is deployed."
     else:
