@@ -394,6 +394,22 @@ Questions for your discussion (answer them in your own words):
 
 ## Datasets (not counted)
 
+
+### M34. Hines, Lopez, Hall, Zarfati, Zunger & Kiciman (2024). Defending Against Indirect Prompt Injection Attacks With Spotlighting.
+- key: arxiv:2403.14720
+- verified: yes — 2026-12-08, abstract: delimiting, datamarking, encoding; attack success > 50 % -> < 2 % on GPT-family models (used for the Block 7 assistant)
+
+### M35. LogJack (2026). Indirect prompt injection through cloud logs against LLM debugging agents.
+- key: arxiv:2604.15368
+- verified: partial — 2026-12-08, search summary only: injected `curl | bash` executed on 6 of 8 models; read the paper before citing numbers
+
+### M36. Citation-Grounded Code Comprehension: Preventing LLM Hallucination Through Hybrid Retrieval and Graph-Augmented Context (2025).
+- key: arxiv:2512.12117
+- verified: partial — 2026-12-08, search summary only: about 16 % of answers had hallucinated citations
+
+### M37. CiteCheck: Retrieval-Grounded Detection of LLM Citation Hallucinations in Scientific Text (2026).
+- key: arxiv:2605.27700
+- verified: partial — 2026-12-08, search summary only: per-reference verification labelled exact / minor / fabricated
 ### D1. Švábenský, Vykopal, Seda & Čeleda (2021). Dataset of shell commands used by participants of hands-on cybersecurity training. Data in Brief 38.
 - key: doi:10.1016/j.dib.2021.107398, zenodo:6670113
 - verified: yes — 2026-12-07, Zenodo record (CC BY 4.0, 21,762 records, 275 trainees)
