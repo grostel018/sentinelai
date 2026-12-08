@@ -301,6 +301,28 @@ def store_window(conn, window_id, src_ip, start_epoch, end_epoch, n_sessions, n_
     conn.commit()
 
 
+def last_blocks(conn):
+    """ip -> (at_epoch, ttl) of the newest operator-model block attempt on it (block, block_failed or kept),
+    so a restart knows which blocks still hold (Block 6 final review C1)."""
+    out = {}
+    for r in conn.execute("SELECT ip, at_epoch, ttl FROM actions WHERE window_id IS NOT NULL AND decision != 'review'"
+                          " ORDER BY at_epoch"):
+        out[r["ip"]] = (r["at_epoch"], r["ttl"])
+    return out
+
+
+def delete_window(conn, window_id):
+    """Drop a window superseded by a merge (its actions keep their window_id as history)."""
+    conn.execute("DELETE FROM window_beliefs WHERE window_id = ?", (window_id,))
+    conn.execute("DELETE FROM ip_windows WHERE window_id = ?", (window_id,))
+    conn.commit()
+
+
+def session_windows(conn):
+    """session_id -> window_id as stored, so window ids stay stable across a restart (final review I1)."""
+    return {r[0]: r[1] for r in conn.execute("SELECT session_id, window_id FROM sessions WHERE window_id IS NOT NULL")}
+
+
 def window_actions(conn):
     """window_id -> set of action decisions already taken on it (survives a restart). Rows from before Block 6
     have no window_id and are keyed by their session_id."""

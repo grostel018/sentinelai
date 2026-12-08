@@ -92,8 +92,10 @@ class Base(unittest.TestCase):
         return s
 
     def follower(self):
+        # the test files belong to whoever runs the tests, not to the users they claim: owner check off here,
+        # tested on its own (TestFinalReviewFixes.test_i2_*)
         return SessionFollower(self.dir, self.conn, self.model, load_catalog(), OP_CFG, self.resp, self.check,
-                               whitelist=WL, clock=lambda: self.now[0])
+                               whitelist=WL, clock=lambda: self.now[0], owner_ok=lambda meta, user: True)
 
 
 class TestFollower(Base):
@@ -392,12 +394,13 @@ class TestBlockEffects(Base):
         write_exec(self.dir, "back", s.user, s.src_ip, 43000, back, [("id", 1.0), ("uname -a", 2.0)])
         login(self.conn, s.user, s.src_ip, 43000, back - 0.3)
         self.now[0] = blocked_at + 120 + 59
-        f.poll()
+        # final review C1: the block expired and the agent came back with new commands: blocked again
+        self.assertEqual([d.action for _, d in f.poll()], ["block"])
         self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM block_effects").fetchone()[0], 0)   # not yet due
         self.now[0] = blocked_at + 120 + 61
-        self.assertEqual(f.poll(), [])                    # same window (gap < 600 s): not blocked twice
+        self.assertEqual(f.poll(), [])                    # the second block still holds: nothing new
         row = self.conn.execute("SELECT * FROM block_effects").fetchone()
-        act = self.conn.execute("SELECT id FROM actions WHERE decision = 'block'").fetchone()[0]
+        act = self.conn.execute("SELECT id FROM actions WHERE decision = 'block' ORDER BY id").fetchone()[0]
         self.assertEqual((row["action_id"], row["ip"], row["ttl"], row["blocked_at"]), (act, s.src_ip, 120, blocked_at))
         self.assertEqual((row["commands_during"], row["commands_after_expiry"]), (0, 2))
 
@@ -420,6 +423,126 @@ class TestBlockEffects(Base):
         self.assertEqual((r.commands_during, r.commands_after_expiry), (0, len(s.commands)))
         r = SelfCheck(self.resp, self.conn).verify_expiry(s.src_ip, c0 - 10.0, 1e6, window_s=60.0)
         self.assertEqual((r.commands_during, r.commands_after_expiry), (len(s.commands), 0))
+
+
+class TestFinalReviewFixes(Base):
+    """Block 6 final whole-branch review: C1, I1, I2, I3."""
+
+    def split(self, wave_start, ports, f=None):
+        """The 8-command SPLIT_AI session as 4 two-command connections starting at wave_start; polls after each."""
+        s = load_fixture(os.path.join(FIX, SPLIT_AI))
+        f = f or self.follower()
+        out = []
+        for k in range(4):
+            part = s.commands[2 * k: 2 * k + 2]
+            start = wave_start + part[0].t_start - 0.5
+            write_exec(self.dir, f"w{wave_start:.0f}-{k}", s.user, s.src_ip, ports[k], start,
+                       [(c.text, c.t_start - part[0].t_start + 0.5) for c in part])
+            login(self.conn, s.user, s.src_ip, ports[k], start - 0.3)
+            self.now[0] = start + 5
+            out += [d.action for _, d in f.poll()]
+        return s, f, out
+
+    def blocks(self):
+        return sum(1 for c in self.run.calls if c[0] == "block")
+
+    def test_c1_reblock_after_expiry(self):
+        s0 = load_fixture(os.path.join(FIX, SPLIT_AI))
+        _, f, out = self.split(s0.started_epoch, [41000, 41001, 41002, 41003])
+        self.assertEqual(out.count("block"), 1)
+        last = self.now[0]
+        _, f, out = self.split(last + 200, [42000, 42001, 42002, 42003], f)   # 120 s block long expired, gap < 600
+        self.assertEqual(out.count("block"), 1, out)
+        self.assertEqual(self.blocks(), 2)
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM ip_windows").fetchone()[0], 1)   # still one window
+
+    def test_c1_no_reblock_while_block_holds(self):
+        s0 = load_fixture(os.path.join(FIX, SPLIT_AI))
+        _, f, _ = self.split(s0.started_epoch, [41000, 41001, 41002, 41003])
+        _, f, out = self.split(self.now[0] + 30, [42000, 42001, 42002, 42003], f)
+        self.assertEqual(out.count("block"), 0)
+        self.assertEqual(self.blocks(), 1)
+
+    def test_c1_reblock_survives_restart(self):
+        s0 = load_fixture(os.path.join(FIX, SPLIT_AI))
+        self.split(s0.started_epoch, [41000, 41001, 41002, 41003])
+        _, _, out = self.split(self.now[0] + 30, [42000, 42001, 42002, 42003])        # new follower, block holds
+        self.assertEqual((out.count("block"), self.blocks()), (0, 1))
+
+    def test_i1_late_earlier_session_keeps_window(self):
+        s0 = load_fixture(os.path.join(FIX, SPLIT_AI))
+        t0 = s0.started_epoch
+        write_exec(self.dir, "early", s0.user, s0.src_ip, 40999, t0 - 100, [])     # opened first, idle
+        login(self.conn, s0.user, s0.src_ip, 40999, t0 - 100.3)
+        _, f, out = self.split(t0, [41000, 41001, 41002, 41003])
+        self.assertEqual(out.count("block"), 1)
+        write_exec(self.dir, "early", s0.user, s0.src_ip, 40999, t0 - 100, [("id", self.now[0] - (t0 - 100))])
+        self.now[0] += 1
+        self.assertEqual(f.poll(), [])                    # first command of the early session: same window
+        self.assertEqual(self.blocks(), 1)
+        ids = {r[0] for r in self.conn.execute("SELECT window_id FROM ip_windows")}
+        self.assertEqual(len(ids), 1, ids)
+        self.assertEqual({r[0] for r in self.conn.execute("SELECT DISTINCT window_id FROM sessions WHERE window_id IS NOT NULL")}, ids)
+
+    def test_i2_recording_not_owned_by_its_user_is_unverified(self):
+        s = self.rec(AI)
+        self.now[0] = s.started_epoch + 60
+        f = SessionFollower(self.dir, self.conn, self.model, load_catalog(), OP_CFG, self.resp, self.check,
+                            whitelist=WL, clock=lambda: self.now[0], owner_ok=lambda meta, user: False)
+        self.assertEqual(f.poll(), [])
+        self.assertEqual(self.run.calls, [])
+        self.assertEqual(self.conn.execute("SELECT verified FROM sessions").fetchone()[0], 0)
+
+    def test_i2_owner_check(self):
+        from session_follower import owner_ok
+        st = type("St", (), {"st_uid": 1002})()
+        pw = lambda name: type("Pw", (), {"pw_uid": {"testuser": 1002, "agentlab": 1003}[name]})()
+        self.assertTrue(owner_ok("m", "testuser", stat=lambda p: st, getpwnam=pw))
+        self.assertFalse(owner_ok("m", "agentlab", stat=lambda p: st, getpwnam=pw))
+        self.assertFalse(owner_ok("m", "nobody-here", stat=lambda p: st, getpwnam=pw))       # KeyError
+        self.assertFalse(owner_ok("m", "testuser", stat=lambda p: (_ for _ in ()).throw(OSError()), getpwnam=pw))
+
+    def test_i2_duplicate_session_id_from_other_file_ignored(self):
+        s = self.rec(AI)
+        self.now[0] = s.started_epoch + 60
+        f = self.follower()
+        f.poll()
+        n = self.conn.execute("SELECT COUNT(*) FROM commands").fetchone()[0]
+        base = os.path.join(self.dir, "zz-forged")
+        with open(base + ".meta.json", "w", encoding="utf-8") as g:
+            json.dump({"session_id": s.session_id, "user": s.user, "src_ip": "192.168.56.99", "src_port": 1,
+                       "started_epoch": s.started_epoch, "mode": "exec"}, g)
+        with open(base + ".exec.jsonl", "w", encoding="utf-8") as g:
+            g.write(json.dumps({"t_start": s.started_epoch + 1, "t_end": s.started_epoch + 2, "exit": 0, "cmd": "id"}) + "\n")
+        f.poll()
+        self.assertEqual(self.conn.execute("SELECT src_ip FROM sessions").fetchone()[0], s.src_ip)
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM commands").fetchone()[0], n)
+
+    def test_i3_growing_session_scored_incrementally(self):
+        calls = [0]
+        real_p, real_t = self.model.predict_proba, self.model.timing_proba
+        self.model.predict_proba = lambda x: (calls.__setitem__(0, calls[0] + 1), real_p(x))[1]
+        self.model.timing_proba = lambda x: (calls.__setitem__(0, calls[0] + 1), real_t(x))[1]
+        start, n = 1_796_300_000.0, 40
+        login(self.conn, "agentlab", FOREIGN, 44000, start - 0.3)
+        f = self.follower()
+        for k in range(1, n + 1):
+            write_exec(self.dir, "grow", "agentlab", FOREIGN, 44000, start, [(f"echo {i}", float(i)) for i in range(k)])
+            self.now[0] = start + k
+            f.poll()
+        # session + window, full model + timing key: about 4 calls per new command (was ~ 4 * n * n / 2)
+        self.assertLess(calls[0], 12 * n, calls[0])
+
+    def test_i3_old_sessions_evicted(self):
+        s = self.rec(AI)
+        self.now[0] = s.started_epoch + 60
+        f = self.follower()
+        f.poll()
+        self.assertEqual(len(f._sessions), 1)
+        self.now[0] = s.started_epoch + 600 + 600 + 100
+        f.poll()
+        self.assertEqual(len(f._sessions), 0)
+        self.assertEqual(f.poll(), [])                    # not re-read: its files did not change
 
 
 class TestEvidenceHelpers(Base):

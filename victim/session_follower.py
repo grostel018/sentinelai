@@ -30,6 +30,7 @@ from dataclasses import replace
 
 import db
 from bait import session_hits
+from operator_features import floor_times, session_features
 from operator_model import belief_timeline, timing_timeline
 from response_policy import decide
 from sessions import RECORDING_PARTS, Session, load_recording
@@ -55,6 +56,22 @@ EVIDENCE_SKIP = frozenset({"exit", "logout"})       # leaving the shell is not e
 def evidence_commands(s):
     """Commands that count as post-auth evidence for rule 4: every command except exit / logout."""
     return sum(1 for c in s.commands if (c.text.split() or [""])[0] not in EVIDENCE_SKIP)
+
+
+def owner_ok(meta_path, user, stat=os.stat, getpwnam=None):
+    """True if the recording's meta file belongs to the user it claims (record-shell runs as that user and the
+    directory is sticky, so nobody else can write a file owned by them; final review I2). Always True where
+    there are no Unix users (the Windows desktop running the tests)."""
+    if getpwnam is None:
+        try:
+            import pwd
+        except ImportError:
+            return True
+        getpwnam = pwd.getpwnam
+    try:
+        return stat(meta_path).st_uid == getpwnam(user).pw_uid
+    except (OSError, KeyError, TypeError):
+        return False
 
 
 def verified(conn, s):
@@ -109,7 +126,7 @@ def merge_window(group):
 
 class SessionFollower:
     def __init__(self, session_dir, conn, model, catalog, operator_cfg, responder, selfcheck, whitelist=(),
-                 clock=time.time, act_window_s=600.0, check_after_s=30.0, expiry_window_s=60.0):
+                 clock=time.time, act_window_s=600.0, check_after_s=30.0, expiry_window_s=60.0, owner_ok=owner_ok):
         self.dir = session_dir
         self.conn = conn
         self.model = model
@@ -125,8 +142,12 @@ class SessionFollower:
         self._expiry = []                               # (action_id, ip, blocked_at, ttl) awaiting the expiry check
         self.gap_s = float(operator_cfg.get("policy", {}).get("ip_window_gap_s", 600))
         self._sig = {}
+        self.owner_ok = owner_ok
         self._sessions = {}                             # meta path -> (Session, verified) as last parsed
-        self._acted = db.window_actions(conn)           # window_id -> {decisions already taken}
+        self._acted = db.window_actions(conn)           # window_id -> {decisions already taken} (review)
+        self._blocks = db.last_blocks(conn)             # ip -> (at_epoch, ttl) of the newest block attempt
+        self._wid = db.session_windows(conn)            # session_id -> stable window id
+        self._tl = {}                                   # cache key -> (start, mode, commands, beliefs, timing)
         self._pending = []                              # (action_id, ip, blocked_at) awaiting a self-check
 
     def _changed(self):
@@ -138,24 +159,57 @@ class SessionFollower:
                 self._sig[meta] = sig
                 yield meta
 
-    def _assess(self, s, is_verified=True):
+    def _timelines(self, key, s):
+        """belief_timeline and timing_timeline, scoring only the prefixes not seen before (final review I3): prefix
+        k depends only on the session's mode and its first k commands, so an unchanged head is reused."""
+        n = len(s.commands)
+        if not n:
+            return belief_timeline(s, self.model), timing_timeline(s, self.model)
+        m, beliefs, timing = 0, [], []
+        old = self._tl.get(key)
+        if old and old[:2] == (s.started_epoch, s.mode):
+            while m < min(n, len(old[2])) and old[2][m] == s.commands[m]:
+                m += 1
+            beliefs, timing = old[3][:m], old[4][:m]
+        fs = floor_times(s, self.model.timing["time_resolution"])
+        for k in range(m + 1, n + 1):
+            beliefs.append(self.model.predict_proba(session_features(s, [], upto=k)))
+            p = self.model.timing_proba(session_features(fs, [], upto=k))
+            timing.append(p["script"] + p["ai_agent"])
+        self._tl[key] = (s.started_epoch, s.mode, s.commands, beliefs, timing)
+        return list(beliefs), list(timing)
+
+    def _assess(self, s, is_verified=True, key=None):
         hits = session_hits(s, self.catalog)
-        beliefs = belief_timeline(s, self.model)
-        timing = timing_timeline(s, self.model)
+        if key is None:
+            beliefs, timing = belief_timeline(s, self.model), timing_timeline(s, self.model)
+        else:
+            beliefs, timing = self._timelines(key, s)
         sets = [self.model.explain_set(b, pt) for b, pt in zip(beliefs, timing)]
         csets = [cs for cs, _ in sets]
         decision = decide(beliefs[-1], csets[-1], hits, s.src_ip, evidence_commands(s), self.whitelist, self.cfg,
                           verified=is_verified, set_reason=sets[-1][1])
         return hits, beliefs, timing, csets, decision
 
-    def _act(self, window_id, ip, newest_sid, decision, now):
+    def _may_block(self, ip, merged, now):
+        """No block attempt on ip yet, or the last one has expired AND the window has an evidence command that
+        started after it expired (final review C1: a short block must not end the response for good)."""
+        last = self._blocks.get(ip)
+        if last is None:
+            return True
+        end = last[0] + last[1]
+        return now >= end and any(merged.started_epoch + c.t_start > end and (c.text.split() or [""])[0]
+                                  not in EVIDENCE_SKIP for c in merged.commands)
+
+    def _act(self, window_id, ip, newest_sid, decision, now, merged):
         done = self._acted.setdefault(window_id, set())
         reason = "; ".join(decision.reasons)
-        if decision.action == "block" and not done & {"block", "block_failed"}:
+        if decision.action == "block" and self._may_block(ip, merged, now):
             record = dict(self.responder.respond_operator(ip, decision.ttl, reason, newest_sid))
             record["window_id"] = window_id
             action_id = db.insert_action(self.conn, None, record, now)
             done.add("block")
+            self._blocks[ip] = (now, decision.ttl)
             if record["decision"] == "block" and record["ok"] and not self.responder.cfg.get("dry_run"):
                 self._pending.append((action_id, ip, now))
                 self._expiry.append((action_id, ip, now, decision.ttl))
@@ -168,22 +222,39 @@ class SessionFollower:
             return True
         return False
 
-    def _windows(self, ip, now):
-        """Re-assess every window of one source IP from its verified sessions; act on each at most once."""
+    def _window_id(self, group, merged):
+        """A window keeps the id it was first given while sessions join it, even one that started earlier (final
+        review I1); two windows joined by a new session keep the older id, the other row is dropped."""
+        ids = sorted({self._wid[s.session_id] for s in group if s.session_id in self._wid})
+        wid = ids[0] if ids else merged.session_id
+        for old in ids[1:]:
+            db.delete_window(self.conn, old)
+            self._acted.setdefault(wid, set()).update(self._acted.pop(old, set()))
+            self._tl.pop(("w", old), None)
+        for s in group:
+            self._wid[s.session_id] = wid
+        self.conn.executemany("UPDATE sessions SET window_id = ? WHERE session_id = ?",
+                              [(wid, s.session_id) for s in group])
+        self.conn.commit()
+        return wid
+
+    def _windows(self, ip, now, changed):
+        """Re-assess the windows of one source IP that hold a changed session and can still be acted on; block
+        when _may_block allows it, review each window once."""
         acted = []
         mine = [s for s, v in self._sessions.values() if v and s.src_ip == ip and s.commands]
         for group in ip_windows(mine, self.gap_s):
+            if not changed & {s.session_id for s in group}:
+                continue
             merged = merge_window(group)
-            wid = merged.session_id
-            hits, beliefs, timing, csets, decision = self._assess(merged)
+            wid = self._window_id(group, merged)
+            if now - _last_activity(merged) > self.act_window_s:
+                continue
+            hits, beliefs, timing, csets, decision = self._assess(merged, key=("w", wid))
             db.store_window(self.conn, wid, ip, merged.started_epoch, _last_activity(merged), len(group),
                             evidence_commands(merged), beliefs, csets, timing, decision, now)
-            self.conn.executemany("UPDATE sessions SET window_id = ? WHERE session_id = ?",
-                                  [(wid, s.session_id) for s in group])
-            self.conn.commit()
             newest = max(group, key=lambda s: (s.started_epoch, s.session_id))
-            if now - _last_activity(merged) <= self.act_window_s and self._act(wid, ip, newest.session_id,
-                                                                                decision, now):
+            if self._act(wid, ip, newest.session_id, decision, now, merged):
                 acted.append((wid, decision))
         return acted
 
@@ -199,28 +270,49 @@ class SessionFollower:
                                    self.selfcheck.verify_expiry(ip, blocked_at, ttl, self.expiry_window_s), now)
 
     def _store(self, meta, s, v, now):
-        hits, beliefs, timing, csets, decision = self._assess(s, v)
-        db.store_session(self.conn, s, beliefs, csets, hits, decision, now, verified=v, p_timing=timing)
+        hits, beliefs, timing, csets, decision = self._assess(s, v, key=("s", meta))
+        db.store_session(self.conn, s, beliefs, csets, hits, decision, now, verified=v, p_timing=timing,
+                         window_id=self._wid.get(s.session_id))
         self._sessions[meta] = (s, v)
+
+    def _verified(self, meta, s):
+        return self.owner_ok(meta, s.user) and verified(self.conn, s)
+
+    def _evict(self, now):
+        """Forget recordings too old to join a window that can still be acted on (final review I3); their files
+        are read again only if they change."""
+        horizon = now - self.gap_s - self.act_window_s
+        for meta, (s, _) in list(self._sessions.items()):
+            if _last_activity(s) < horizon:
+                del self._sessions[meta]
+                self._tl.pop(("s", meta), None)
+                wid = self._wid.pop(s.session_id, None)
+                if wid and wid not in self._wid.values():
+                    self._tl.pop(("w", wid), None)
 
     def poll(self):
         now = self.clock()
-        ips = set()
+        ips, changed = set(), set()
         for meta in self._changed():
             s = load_recording(meta)
-            if s is None or not s.session_id:
+            # record-shell names every file after its session id: anything else is not one of its recordings,
+            # and a second file must not take over another recording's rows (final review I2)
+            if s is None or not s.session_id or os.path.basename(meta)[: -len(".meta.json")] != s.session_id:
                 continue
-            v = verified(self.conn, s)
+            v = self._verified(meta, s)
             self._store(meta, s, v, now)
             if v:
                 ips.add(s.src_ip)
+                changed.add(s.session_id)
         # a login can be logged (or back-filled) after its recording was first read: look again
         for meta, (s, v) in list(self._sessions.items()):
-            if not v and verified(self.conn, s):
+            if not v and self._verified(meta, s):
                 self._store(meta, s, True, now)
                 ips.add(s.src_ip)
+                changed.add(s.session_id)
         acted = []
         for ip in sorted(ips):
-            acted += self._windows(ip, now)
+            acted += self._windows(ip, now, changed)
+        self._evict(now)
         self._run_checks(now)
         return acted
