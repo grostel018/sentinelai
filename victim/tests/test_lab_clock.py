@@ -19,18 +19,19 @@ class LabClockTest(unittest.TestCase):
         self.assertTrue(cmd.startswith("sudo -n python3 -c"))
 
     def test_main_steps_victim_then_resyncs_kali(self):
-        state = {"victim": 1000.0 - 3.5}          # victim 3.5 s behind the desktop clock (fixed at 1000)
+        state = {"skew": -3.5}
         calls = []
+
+        def probe():
+            return state["skew"]
 
         def fake_run(cmd, **kw):
             calls.append(cmd)
-            if "date +%s.%N" in cmd[-1]:
-                return subprocess.CompletedProcess(cmd, 0, f"{state['victim']:.3f}\n", "")
             if "python3 -c" in cmd[-1]:
-                state["victim"] = 1000.0
+                state["skew"] = 0.02
             return subprocess.CompletedProcess(cmd, 0, "", "")
 
-        rc = lab_clock.main([], run=fake_run, clock=lambda: 1000.0, sleep=lambda s: None)
+        rc = lab_clock.main([], run=fake_run, probe=probe, sleep=lambda s: None)
         self.assertEqual(rc, 0)
         remote = [c[-1] for c in calls]
         self.assertTrue(any("python3 -c" in r and "- -3.500" in r for r in remote))
@@ -38,15 +39,13 @@ class LabClockTest(unittest.TestCase):
 
     def test_main_leaves_a_good_clock_alone(self):
         calls = []
-
-        def fake_run(cmd, **kw):
-            calls.append(cmd)
-            if "date +%s.%N" in cmd[-1]:
-                return subprocess.CompletedProcess(cmd, 0, "1000.050\n", "")
-            return subprocess.CompletedProcess(cmd, 0, "", "")
-
-        self.assertEqual(lab_clock.main([], run=fake_run, clock=lambda: 1000.0, sleep=lambda s: None), 0)
+        fake_run = lambda cmd, **kw: calls.append(cmd) or subprocess.CompletedProcess(cmd, 0, "", "")
+        self.assertEqual(lab_clock.main([], run=fake_run, probe=lambda: 0.05, sleep=lambda s: None), 0)
         self.assertFalse(any("python3 -c" in c[-1] for c in calls))
+
+    def test_skew_from_exchange_uses_the_short_round_trip(self):
+        # login took seconds, but only the ready -> time exchange is timed: t_send 100.0, reply 100.2, remote 97.6
+        self.assertAlmostEqual(lab_clock.skew_from_exchange(100.0, 97.6, 100.2), -2.5)
 
 
 if __name__ == "__main__":
