@@ -1,0 +1,11 @@
+# LLM chain for the Skynet chatbot in --demo mode (laptop or teacher): hosted model -> desktop Ollama -> template.
+#   1. OpenRouter, if OPENROUTER_API_KEY is set (victim/.env or the environment; never committed)
+#   2. Ollama at SKYNET_OLLAMA_HOST (the desktop over Tailscale; defaults to http://localhost:11434)
+#   3. the built-in template answer (always works, cites the same ids)
+[llm]
+backend = "openrouter"
+fallback_to_ollama = true
+openrouter_model = "google/gemma-4-26b-a4b-it:free"
+ollama_host = "http://localhost:11434"
+ollama_model = "qwen2.5-coder:7b"
+timeout_seconds = 12

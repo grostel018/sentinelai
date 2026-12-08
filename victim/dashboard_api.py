@@ -143,3 +143,15 @@ def results_summary(path):
             "confusion": {"kind": kind, "labels": list(CLASSES), "matrix": r["cv"][kind]["confusion"]},
             "safety": r["policy_replay"], "held_out_framework": r["held_out_framework"],
             "figures": list(FIGURES)}
+
+
+def latest_epoch(conn):
+    """The last moment recorded in the database (actions, window activity, events): the frozen 'now' of --demo,
+    so blocks and self-checks look as they did at the end of the recording."""
+    best = 0.0
+    for sql in ("SELECT MAX(at_epoch) FROM actions", "SELECT MAX(end_epoch) FROM ip_windows",
+                "SELECT MAX(ts_epoch) FROM events"):
+        v = conn.execute(sql).fetchone()[0]
+        if v is not None and v > best:
+            best = float(v)
+    return best

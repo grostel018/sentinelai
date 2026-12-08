@@ -168,25 +168,59 @@ def _load_page():
 PAGE = _load_page()
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description="SentinelAI read-only dashboard")
+DEMO_DB = os.path.join(HERE, "demo", "skynet-demo.db")
+DEMO_LLM = os.path.join(HERE, "demo", "llm.toml")
+
+
+def parse_args(argv=None):
+    ap = argparse.ArgumentParser(description="Skynet read-only dashboard")
     ap.add_argument("--db", default=os.path.join(HERE, "sentinel.db"))
     ap.add_argument("--port", type=int, default=8787)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--config", help="config.toml to read the [llm] section from (for the assistant)")
+    ap.add_argument("--demo", action="store_true",
+                    help="replay the committed demo database (no VMs, no install); clock frozen at its end")
     args = ap.parse_args(argv)
-    try:
-        from envload import load_env
-        load_env()
-    except Exception:
-        pass
+    if args.demo:
+        args.db = DEMO_DB if args.db == ap.get_default("db") else args.db
+        args.config = args.config or DEMO_LLM
+    return args
+
+
+def build_handler_config(args, load_env=True):
+    """Set the Handler's database, LLM config and clock from parsed arguments."""
+    if load_env:
+        try:
+            from envload import load_env as _load
+            _load()
+        except Exception:
+            pass
+    cfg = {}
     if args.config:
         import tomllib
         with open(args.config, "rb") as f:
-            Handler.llm_config = tomllib.load(f).get("llm", {})
+            cfg = tomllib.load(f).get("llm", {})
+    if os.environ.get("SKYNET_OLLAMA_HOST"):
+        cfg["ollama_host"] = os.environ["SKYNET_OLLAMA_HOST"]   # the desktop's Tailscale address, kept out of git
+    Handler.llm_config = cfg
     Handler.db_path = args.db
+    if args.demo:
+        conn = open_ro(args.db)
+        try:
+            frozen = dashboard_api.latest_epoch(conn)
+        finally:
+            conn.close()
+        Handler.now_fn = staticmethod(lambda: frozen)
+    else:
+        Handler.now_fn = staticmethod(time.time)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    build_handler_config(args)
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
-    print(f"[dashboard] http://{args.host}:{args.port}/  (db {args.db}); Ctrl-C to stop")
+    label = "Skynet demo" if args.demo else "Skynet"
+    print(f"{label}: http://{args.host}:{srv.server_port}/  (db {args.db}); Ctrl-C to stop")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
