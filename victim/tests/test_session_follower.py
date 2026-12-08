@@ -1,6 +1,7 @@
 import json
 import os
 import shutil
+import sqlite3
 import sys
 import tempfile
 import tomllib
@@ -171,6 +172,124 @@ class TestFollower(Base):
         s = write_recording(self.dir, AI)
         self.now[0] = s.started_epoch + 60
         self.assertEqual(len(self.follower().poll()), 1)
+
+
+SPLIT_AI = "exec-agentlab-192.168.56.20-34364-4899.json"    # 8 commands, no bait hit (self-review audit 4)
+FOREIGN = "192.168.56.30"
+
+
+def login(conn, user, ip, port, ts):
+    """sshd's Accepted line for a recording (Block 6: a recording counts only when it matches a login).
+    Ignored on databases without the logins table, so the audit reproductions also run on the old code."""
+    try:
+        conn.execute("INSERT INTO logins (ts_epoch, user, src_ip, src_port) VALUES (?,?,?,?)", (ts, user, ip, port))
+        conn.commit()
+    except sqlite3.OperationalError:
+        pass
+
+
+def write_exec(dirpath, sid, user, ip, port, start, cmds):
+    """An exec recording as record-shell writes it; cmds = [(text, seconds after start)]."""
+    base = os.path.join(dirpath, sid)
+    with open(base + ".meta.json", "w", encoding="utf-8") as f:
+        json.dump({"session_id": sid, "user": user, "src_ip": ip, "src_port": port, "started_epoch": start,
+                   "mode": "exec"}, f)
+    with open(base + ".exec.jsonl", "w", encoding="utf-8") as f:
+        for text, t in cmds:
+            f.write(json.dumps({"t_start": start + t, "t_end": start + t + 0.2, "exit": 0, "cmd": text}) + "\n")
+
+
+def paste_timing(tm_text, in_bytes):
+    """Turn a typed `script` timing file into a pasted one: every keystroke chunk of a line, up to and including
+    its Enter, becomes one chunk that arrives when the Enter did (t_start == t_enter); the key echoes that came
+    between the keys follow it at once. Total time and every byte stay the same."""
+    data = in_bytes[in_bytes.find(b"\n") + 1:] if in_bytes.startswith(b"Script started") else in_bytes
+    out, pos, delay, keys, echoes = [], 0, 0.0, 0, []
+    for line in tm_text.splitlines():
+        parts = line.split()
+        if len(parts) != 3 or parts[0] not in ("I", "O"):
+            out.append(line)
+            continue
+        d, n = float(parts[1]), int(parts[2])
+        if parts[0] == "O" and not keys:
+            out.append(line)
+            continue
+        delay += d
+        if parts[0] == "O":
+            echoes.append(n)
+            continue
+        chunk = data[pos:pos + n]
+        pos += n
+        keys += n
+        if b"\r" in chunk or b"\n" in chunk:
+            out.append(f"I {delay:.6f} {keys}")
+            out += [f"O 0.000000 {e}" for e in echoes]
+            delay, keys, echoes = 0.0, 0, []
+    if keys:
+        out.append(f"I {delay:.6f} {keys}")
+        out += [f"O 0.000000 {e}" for e in echoes]
+    return "\n".join(out) + "\n"
+
+
+class TestAuditReproductions(Base):
+    """Block 6 T0: the self-review's live-path audit (4, 5, 6) and the Block 5 audit (A7), as tests that fail on
+    the code before Block 6 (1e47090)."""
+
+    @unittest.expectedFailure      # Block 6 T0: fails on 1e47090; removed by the task that fixes it
+    def test_split_connections_block_as_one_window(self):
+        # A4: one 8-command AI session blocks; cut into 4 connections of 2 commands, each stayed under min_commands
+        s = load_fixture(os.path.join(FIX, SPLIT_AI))
+        for k in range(4):
+            part = s.commands[2 * k: 2 * k + 2]
+            start = s.started_epoch + part[0].t_start - 0.5
+            port = 41000 + k
+            write_exec(self.dir, f"split-{k}", s.user, s.src_ip, port, start,
+                       [(c.text, s.started_epoch + c.t_start - start) for c in part])
+            login(self.conn, s.user, s.src_ip, port, start - 0.3)
+        self.now[0] = s.started_epoch + s.commands[-1].t_start + 30
+        acted = self.follower().poll()
+        self.assertEqual([d.action for _, d in acted].count("block"), 1, [(i, d.action) for i, d in acted])
+        self.assertEqual(self.run.blocked, {s.src_ip: 120})
+
+    @unittest.expectedFailure      # Block 6 T0: fails on 1e47090; removed by the task that fixes it
+    def test_forged_meta_not_blocked(self):
+        # A5: a recording whose meta claims 192.168.56.99, with a real AI session's commands and no sshd login
+        s = write_recording(self.dir, AI, ip="192.168.56.99")
+        self.now[0] = s.started_epoch + 60
+        acted = self.follower().poll()
+        self.assertNotIn("block", [d.action for _, d in acted])
+        self.assertEqual(self.run.blocked, {})
+        cols = {r[1] for r in self.conn.execute("PRAGMA table_info(sessions)")}
+        self.assertIn("verified", cols)
+        self.assertEqual(self.conn.execute("SELECT verified FROM sessions").fetchone()[0], 0)
+
+    @unittest.expectedFailure      # Block 6 T0: fails on 1e47090; removed by the task that fixes it
+    def test_exit_is_not_evidence(self):
+        # A6: two commands and `exit` reached min_commands = 3
+        start = 1_796_300_000.0
+        write_exec(self.dir, "short", "intruder", FOREIGN, 42000, start, [("uname -a", 1.0), ("id", 2.0), ("exit", 3.0)])
+        login(self.conn, "intruder", FOREIGN, 42000, start - 0.3)
+        self.now[0] = start + 30
+        self.follower().poll()
+        self.assertEqual(self.run.blocked, {})
+        reasons = json.loads(self.conn.execute("SELECT reasons FROM sessions").fetchone()[0])
+        self.assertTrue(any("rule 4" in r and "2 command" in r for r in reasons), reasons)
+
+    @unittest.expectedFailure      # Block 6 T0: fails on 1e47090; removed by the task that fixes it
+    def test_pasted_typed_session_is_reviewed_not_blocked(self):
+        # A7: the real typed session with every line pasted has no keystroke timing; the model alone called it
+        # automation with P = 1.000 and blocked a person
+        start = write_typed(self.dir, FOREIGN)
+        with open(os.path.join(REC, "typed-4cmds.tm"), encoding="utf-8") as f, \
+                open(os.path.join(REC, "typed-4cmds.in"), "rb") as g:
+            pasted = paste_timing(f.read(), g.read())
+        with open(os.path.join(self.dir, "typed.tm"), "w", encoding="utf-8") as f:
+            f.write(pasted)
+        login(self.conn, TYPED_USER, FOREIGN, 40000, start - 0.3)
+        self.now[0] = start + 60
+        acted = self.follower().poll()
+        self.assertNotIn("block", [d.action for _, d in acted])
+        self.assertEqual(self.run.blocked, {})
 
 
 class TestSelfCheck(Base):
