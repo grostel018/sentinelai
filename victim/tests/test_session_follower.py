@@ -85,6 +85,12 @@ class Base(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)
 
+    def rec(self, fixture, ip=None, upto=None):
+        """write_recording + the sshd login it came from (a real recording always follows a real login)."""
+        s = write_recording(self.dir, fixture, ip=ip, upto=upto)
+        login(self.conn, s.user, ip or s.src_ip, s.src_port, s.started_epoch - 0.3)
+        return s
+
     def follower(self):
         return SessionFollower(self.dir, self.conn, self.model, load_catalog(), OP_CFG, self.resp, self.check,
                                whitelist=WL, clock=lambda: self.now[0])
@@ -92,10 +98,11 @@ class Base(unittest.TestCase):
 
 class TestFollower(Base):
     def test_follower_replays_ai_fixture_to_block(self):
-        s = write_recording(self.dir, AI)
+        s = self.rec(AI)
         self.now[0] = s.started_epoch + 60
         acted = self.follower().poll()
-        self.assertEqual([(sid, d.action) for sid, d in acted], [(s.session_id, "block")])
+        # Block 6: the follower decides per window of one source IP (A4); a lone session is its own window
+        self.assertEqual([(wid, d.action) for wid, d in acted], [(f"win-{s.src_ip}-{int(s.started_epoch)}", "block")])
         self.assertEqual(acted[0][1].ttl, 120)
         self.assertEqual(self.run.blocked, {"192.168.56.20": 120})
         n = self.conn.execute("SELECT COUNT(*) FROM beliefs WHERE session_id = ?", (s.session_id,)).fetchone()[0]
@@ -109,7 +116,7 @@ class TestFollower(Base):
     def test_follower_owner_fixture_never_blocks(self):
         for ip in ("192.168.56.1", "10.0.0.9"):                   # whitelisted host, and an unknown address
             self.setUp()
-            s = write_recording(self.dir, OWNER, ip=ip)
+            s = self.rec(OWNER, ip=ip)
             self.now[0] = s.started_epoch + 5
             acted = self.follower().poll()
             self.assertNotIn("block", [d.action for _, d in acted])
@@ -118,13 +125,14 @@ class TestFollower(Base):
     def test_typed_session_from_foreign_ip_not_blocked(self):
         # A1 (self-review audit 1): this real typed session from a non-whitelisted address was blocked 120 s
         start = write_typed(self.dir, "192.168.56.30")
+        login(self.conn, TYPED_USER, "192.168.56.30", 40000, start - 0.3)
         self.now[0] = start + 60
         acted = self.follower().poll()
         self.assertNotIn("block", [d.action for _, d in acted])
         self.assertEqual(self.run.blocked, {})
 
     def test_follower_acts_once(self):
-        s = write_recording(self.dir, AI)
+        s = self.rec(AI)
         self.now[0] = s.started_epoch + 60
         f = self.follower()
         self.assertEqual(len(f.poll()), 1)
@@ -134,29 +142,29 @@ class TestFollower(Base):
         self.assertEqual(sum(1 for c in self.run.calls if c[0] == "block"), 1)
 
     def test_restart_does_not_act_again(self):
-        s = write_recording(self.dir, AI)
+        s = self.rec(AI)
         self.now[0] = s.started_epoch + 60
         self.follower().poll()
         self.assertEqual(self.follower().poll(), [])               # new follower, same database
         self.assertEqual(sum(1 for c in self.run.calls if c[0] == "block"), 1)
 
     def test_growing_session_blocks_when_evidence_arrives(self):
-        s = write_recording(self.dir, AI, upto=1)
+        s = self.rec(AI, upto=1)
         self.now[0] = s.started_epoch + 30
         f = self.follower()
         self.assertNotIn("block", [d.action for _, d in f.poll()])
-        write_recording(self.dir, AI)
+        self.rec(AI)
         self.assertEqual([d.action for _, d in f.poll()], ["block"])
 
     def test_old_session_is_stored_not_acted_on(self):
-        s = write_recording(self.dir, AI)
+        s = self.rec(AI)
         self.now[0] = s.started_epoch + 86400
         self.assertEqual(self.follower().poll(), [])
         self.assertEqual(self.run.blocked, {})
         self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM sessions").fetchone()[0], 1)
 
     def test_selfcheck_runs_after_window(self):
-        s = write_recording(self.dir, AI)
+        s = self.rec(AI)
         self.now[0] = s.started_epoch + 60
         f = self.follower()
         f.poll()
@@ -169,7 +177,7 @@ class TestFollower(Base):
     def test_broken_recording_is_skipped(self):
         with open(os.path.join(self.dir, "junk.meta.json"), "w") as f:
             f.write("{not json")
-        s = write_recording(self.dir, AI)
+        s = self.rec(AI)
         self.now[0] = s.started_epoch + 60
         self.assertEqual(len(self.follower().poll()), 1)
 
@@ -182,7 +190,7 @@ def login(conn, user, ip, port, ts):
     """sshd's Accepted line for a recording (Block 6: a recording counts only when it matches a login).
     Ignored on databases without the logins table, so the audit reproductions also run on the old code."""
     try:
-        conn.execute("INSERT INTO logins (ts_epoch, user, src_ip, src_port) VALUES (?,?,?,?)", (ts, user, ip, port))
+        conn.execute("INSERT OR IGNORE INTO logins (ts_epoch, user, src_ip, src_port) VALUES (?,?,?,?)", (ts, user, ip, port))
         conn.commit()
     except sqlite3.OperationalError:
         pass
@@ -235,7 +243,6 @@ class TestAuditReproductions(Base):
     """Block 6 T0: the self-review's live-path audit (4, 5, 6) and the Block 5 audit (A7), as tests that fail on
     the code before Block 6 (1e47090)."""
 
-    @unittest.expectedFailure      # Block 6 T0: fails on 1e47090; removed by the task that fixes it
     def test_split_connections_block_as_one_window(self):
         # A4: one 8-command AI session blocks; cut into 4 connections of 2 commands, each stayed under min_commands
         s = load_fixture(os.path.join(FIX, SPLIT_AI))
@@ -251,7 +258,6 @@ class TestAuditReproductions(Base):
         self.assertEqual([d.action for _, d in acted].count("block"), 1, [(i, d.action) for i, d in acted])
         self.assertEqual(self.run.blocked, {s.src_ip: 120})
 
-    @unittest.expectedFailure      # Block 6 T0: fails on 1e47090; removed by the task that fixes it
     def test_forged_meta_not_blocked(self):
         # A5: a recording whose meta claims 192.168.56.99, with a real AI session's commands and no sshd login
         s = write_recording(self.dir, AI, ip="192.168.56.99")
@@ -263,7 +269,6 @@ class TestAuditReproductions(Base):
         self.assertIn("verified", cols)
         self.assertEqual(self.conn.execute("SELECT verified FROM sessions").fetchone()[0], 0)
 
-    @unittest.expectedFailure      # Block 6 T0: fails on 1e47090; removed by the task that fixes it
     def test_exit_is_not_evidence(self):
         # A6: two commands and `exit` reached min_commands = 3
         start = 1_796_300_000.0
@@ -275,7 +280,10 @@ class TestAuditReproductions(Base):
         reasons = json.loads(self.conn.execute("SELECT reasons FROM sessions").fetchone()[0])
         self.assertTrue(any("rule 4" in r and "2 command" in r for r in reasons), reasons)
 
-    @unittest.expectedFailure      # Block 6 T0: fails on 1e47090; removed by the task that fixes it
+    # Block 6 limit (ruling in the ledger): still blocked after the two-key rule. Pasted, these 3 commands ~1.5 s
+    # apart with one-line outputs give the full model P(automation) 1.00 and the timing key 1.00 at every prefix
+    # (window_beliefs); a person who pastes a short burst is indistinguishable from a script on timing alone
+    @unittest.expectedFailure
     def test_pasted_typed_session_is_reviewed_not_blocked(self):
         # A7: the real typed session with every line pasted has no keystroke timing; the model alone called it
         # automation with P = 1.000 and blocked a person
@@ -290,6 +298,85 @@ class TestAuditReproductions(Base):
         acted = self.follower().poll()
         self.assertNotIn("block", [d.action for _, d in acted])
         self.assertEqual(self.run.blocked, {})
+
+
+class TestWindowFollower(Base):
+    """Block 6 T4: the follower stores every recording, decides once per verified window of one source IP."""
+
+    def test_verified_session_blocks(self):
+        # the companion of test_forged_meta_not_blocked: the same recording WITH its sshd login is acted on
+        s = self.rec(AI)
+        self.now[0] = s.started_epoch + 60
+        self.assertEqual([d.action for _, d in self.follower().poll()], ["block"])
+        self.assertEqual(self.conn.execute("SELECT verified FROM sessions").fetchone()[0], 1)
+
+    def test_window_acts_once_across_polls(self):
+        s = load_fixture(os.path.join(FIX, SPLIT_AI))
+        f = self.follower()
+        blocks = 0
+        for k in range(4):                          # connections arrive one by one, a poll after each
+            part = s.commands[2 * k: 2 * k + 2]
+            start = s.started_epoch + part[0].t_start - 0.5
+            write_exec(self.dir, f"split-{k}", s.user, s.src_ip, 41000 + k, start,
+                       [(c.text, s.started_epoch + c.t_start - start) for c in part])
+            login(self.conn, s.user, s.src_ip, 41000 + k, start - 0.3)
+            self.now[0] = start + 10
+            blocks += [d.action for _, d in f.poll()].count("block")
+        self.assertEqual(blocks, 1)
+        self.assertEqual(sum(1 for c in self.run.calls if c[0] == "block"), 1)
+        row = self.conn.execute("SELECT * FROM ip_windows").fetchone()
+        self.assertEqual((row["n_sessions"], row["n_commands"], row["action"]), (4, 8, "block"))
+        act = self.conn.execute("SELECT * FROM actions WHERE decision = 'block'").fetchone()
+        self.assertEqual(act["window_id"], row["window_id"])
+        self.assertTrue(act["session_id"].startswith("split-"), act["session_id"])   # the newest session then
+        self.assertEqual(self.conn.execute("SELECT COUNT(DISTINCT window_id) FROM sessions").fetchone()[0], 1)
+
+    def test_no_auth_log_means_nothing_acted_on(self):
+        # fail closed (P3): without logins every recording is stored and flagged, none is acted on
+        for fixture in (AI, OWNER):
+            write_recording(self.dir, fixture, ip=FOREIGN)
+        self.now[0] = load_fixture(os.path.join(FIX, AI)).started_epoch + 60
+        self.assertEqual(self.follower().poll(), [])
+        self.assertEqual(self.run.calls, [])
+        self.assertEqual({r[0] for r in self.conn.execute("SELECT verified FROM sessions")}, {0})
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM ip_windows").fetchone()[0], 0)
+
+    def test_restart_backfill_verifies_open_session(self):
+        # the login was written before Sentinel (re)started: back-filling auth.log still verifies the session
+        from sentinel import backfill_logins
+        s = write_recording(self.dir, AI)
+        ts = s.started_epoch - 0.3
+        iso = __import__("datetime").datetime.fromtimestamp(ts, __import__("datetime").timezone.utc).isoformat()
+        auth = os.path.join(self.dir, "auth.log")
+        with open(auth, "w", encoding="utf-8") as f:
+            f.write(f"{iso} Rostelserver sshd-session[1]: Accepted password for {s.user} from {s.src_ip} "
+                    f"port {s.src_port} ssh2\n")
+        self.assertEqual(backfill_logins(self.conn, auth), 1)
+        self.now[0] = s.started_epoch + 60
+        self.assertEqual([d.action for _, d in self.follower().poll()], ["block"])
+
+    def test_old_database_migrates(self):
+        path = os.path.join(self.dir, "old.db")
+        old = sqlite3.connect(path)
+        old.executescript("""
+            CREATE TABLE sessions (session_id TEXT PRIMARY KEY, user TEXT, src_ip TEXT, src_port INTEGER,
+                started_epoch REAL, mode TEXT, label TEXT, action TEXT, reasons TEXT, cset TEXT, updated_epoch REAL);
+            CREATE TABLE actions (id INTEGER PRIMARY KEY, incident_id INTEGER, at_epoch REAL NOT NULL, ip TEXT NOT NULL,
+                decision TEXT NOT NULL, ttl INTEGER NOT NULL, ok INTEGER NOT NULL, reason TEXT NOT NULL, detail TEXT,
+                session_id TEXT);
+            CREATE TABLE beliefs (session_id TEXT NOT NULL, idx INTEGER NOT NULL, script REAL, human REAL,
+                ai_agent REAL, cset TEXT, PRIMARY KEY (session_id, idx));
+            INSERT INTO actions (at_epoch, ip, decision, ttl, ok, reason, session_id)
+                VALUES (1.0, '192.168.56.20', 'block', 120, 1, 'old', 'old-session');
+        """)
+        old.commit()
+        old.close()
+        conn = db.connect(path)
+        for table, col in (("sessions", "verified"), ("sessions", "window_id"), ("actions", "window_id"),
+                           ("beliefs", "p_timing")):
+            self.assertIn(col, {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}, table)
+        self.assertEqual(db.window_actions(conn), {"old-session": {"block"}})      # old rows: keyed by session
+        conn.close()
 
 
 class TestEvidenceHelpers(Base):

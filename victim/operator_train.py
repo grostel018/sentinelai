@@ -45,8 +45,8 @@ from sklearn.tree import DecisionTreeClassifier
 
 from bait import load_catalog, session_hits
 from label_sessions import CSV_NAME, framework_of, read_ledger
-from operator_features import (FEATURE_NAMES, HARDER_TO_FAKE_FEATURES, TIMING_TYPING_FEATURES, session_features,
-                               vector)
+from operator_features import (COMMAND_TIMING_FEATURES, FEATURE_NAMES, HARDER_TO_FAKE_FEATURES, TIMING_TYPING_FEATURES,
+                               session_features, vector)
 from operator_model import proba_from_export
 from sessions import CLASSES, load_fixture, load_recording
 
@@ -292,6 +292,26 @@ def threshold_rule():
     return (f"block on the model alone only if P(script) + P(ai_agent) >= threshold; threshold = max over typed "
             f"human sessions and prefixes k >= {MIN_COMMANDS} of the out-of-fold P(automation), + {MARGIN}, and "
             f"at least {FLOOR}; null if max + {MARGIN} exceeds 1.0 (the model never blocks alone)")
+
+
+def timing_rule():
+    from operator_eval import TIME_RESOLUTION, TIMING_KEY
+    return (f"two-key rule: human is ruled out only if the full model's P(automation) >= threshold AND this "
+            f"typing-free model (command timing and style, times floored to {TIME_RESOLUTION:g} s) gives "
+            f"P(automation) >= {TIMING_KEY} at the same prefix; {TIMING_KEY} was chosen with the out-of-fold "
+            f"stress results in view (Block 6)")
+
+
+def fit_timing_key(make_nb, rows):
+    """The timing key: Gaussian NB on COMMAND_TIMING_FEATURES of 1 s floored sessions, all lab rows.
+    Returns (fitted estimator, X of the timing features, exported doc section)."""
+    from operator_eval import TIME_RESOLUTION, TIMING_KEY, floor_rows
+    idx = [FEATURE_NAMES.index(f) for f in COMMAND_TIMING_FEATURES]
+    XT = np.array([[r["x"][i] for i in idx] for r in floor_rows(rows, TIME_RESOLUTION)], dtype=float)
+    est = make_nb().fit(XT, np.array([r["label"] for r in rows]))
+    doc = {"features": list(COMMAND_TIMING_FEATURES), "model": export_model(est), "threshold": TIMING_KEY,
+           "time_resolution": TIME_RESOLUTION, "rule": timing_rule()}
+    return est, XT, doc
 
 
 # ---------------------------------------------------------------- report
@@ -603,17 +623,21 @@ def run(rows, out_path, docs_dir=DOCS, fixture_path=FIXTURE, external=None, type
     est = make().fit(X, y)                     # all lab rows: the threshold came from out-of-fold predictions
     model = export_model(est)
     per_class = {c: int((y == c).sum()) for c in CLASSES}
-    out = {"version": 3, "classes": list(CLASSES), "features": list(FEATURE_NAMES), "model": model,
+    timing_est, XT, timing_doc = fit_timing_key(models["gaussian_nb"], rows)
+    out = {"version": 4, "classes": list(CLASSES), "features": list(FEATURE_NAMES), "model": model,
            "threshold": t, "threshold_rule": threshold_rule(), "min_commands": oe.MIN_COMMANDS,
-           "trained_on": {"n": len(rows), "per_class": per_class}}
+           "trained_on": {"n": len(rows), "per_class": per_class}, "timing": timing_doc}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(_clean(out), f)
     # parity fixture for the victim: saved model + sklearn's own answers on 20 rows
     sample = random.Random(SEED).sample(range(len(rows)), min(20, len(rows)))
     want = _proba_in_classes(est, X[sample])
+    want_t = _proba_in_classes(timing_est, XT[sample])
     fixture = dict(_clean(out), expected=[{"x": list(map(float, X[i])), "p": list(map(float, want[k]))}
-                                          for k, i in enumerate(sample)])
+                                          for k, i in enumerate(sample)],
+                   timing_expected=[{"x": list(map(float, XT[i])), "p": list(map(float, want_t[k]))}
+                                    for k, i in enumerate(sample)])
     os.makedirs(os.path.dirname(fixture_path), exist_ok=True)
     with open(fixture_path, "w", encoding="utf-8") as f:
         json.dump(fixture, f)

@@ -8,7 +8,7 @@ HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
 from bait import BaitHit
 from operator_features import (COMMAND_TIMING_FEATURES, FEATURE_NAMES, HARDER_TO_FAKE_FEATURES,
-                               TIMING_TYPING_FEATURES, is_prose, session_features, vector)
+                               TIMING_TYPING_FEATURES, floor_times, is_prose, session_features, vector)
 from sessions import HISTORY, Command, Session, load_fixture
 
 FIXTURES = os.path.join(HERE, "..", "logs", "sessions")
@@ -161,6 +161,13 @@ class TestFeatures(unittest.TestCase):
                      cmd(2, "pwd", 3.0), cmd(3, "id", 4.0)], "pty")
         self.assertAlmostEqual(session_features(s, [])["history_edit_ratio"], 0.5)
         self.assertEqual(session_features(session([]), [])["history_edit_ratio"], 0.0)
+
+    def test_floor_times_stdlib(self):
+        # Block 6: the victim floors times for the timing key, so floor_times lives in the stdlib module
+        s = session([cmd(0, "id", 3.2, enter=3.7), cmd(1, "ls", 3.9)])
+        f = floor_times(s)
+        self.assertEqual([(c.t_start, c.t_enter) for c in f.commands], [(3.0, 3.0), (3.0, 3.0)])
+        self.assertEqual(floor_times(s, 0.5).commands[0].t_enter, 3.5)
 
     def test_feature_names_extended(self):
         self.assertEqual(len(FEATURE_NAMES), 22)

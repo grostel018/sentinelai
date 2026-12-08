@@ -56,7 +56,8 @@ CREATE TABLE IF NOT EXISTS actions (
     ok          INTEGER NOT NULL,
     reason      TEXT NOT NULL,
     detail      TEXT,
-    session_id  TEXT               -- operator-model actions: the SSH session that caused them
+    session_id  TEXT,              -- operator-model actions: the SSH session that caused them (newest of the window)
+    window_id   TEXT               -- Block 6: the per-IP window the decision was taken on (acted on once)
 );
 
 -- Operator model (Task 10): one row per recorded SSH session, its commands, the belief after each
@@ -72,7 +73,9 @@ CREATE TABLE IF NOT EXISTS sessions (
     action        TEXT,              -- latest policy decision: allow | watch | review | block
     reasons       TEXT,              -- JSON list
     cset          TEXT,              -- JSON list: latest candidate set
-    updated_epoch REAL
+    updated_epoch REAL,
+    verified      INTEGER,           -- Block 6: 1 = matches an sshd login (acted on via its window), 0 = never acted on
+    window_id     TEXT               -- Block 6: the per-IP window this verified session belongs to
 );
 CREATE TABLE IF NOT EXISTS commands (
     session_id TEXT NOT NULL,
@@ -88,7 +91,29 @@ CREATE TABLE IF NOT EXISTS beliefs (
     idx        INTEGER NOT NULL,     -- belief after command idx (one row at 0 for a session with no commands)
     script REAL, human REAL, ai_agent REAL,
     cset       TEXT,                 -- JSON list
+    p_timing   REAL,                 -- Block 6: the timing key's P(automation) after command idx
     PRIMARY KEY (session_id, idx)
+);
+-- Block 6 (A4): sessions of one source IP within ip_window_gap_s of each other, merged and decided once.
+CREATE TABLE IF NOT EXISTS ip_windows (
+    window_id     TEXT PRIMARY KEY,
+    src_ip        TEXT NOT NULL,
+    start_epoch   REAL,
+    end_epoch     REAL,              -- last activity
+    n_sessions    INTEGER,
+    n_commands    INTEGER,
+    action        TEXT,
+    reasons       TEXT,              -- JSON list
+    cset          TEXT,              -- JSON list
+    updated_epoch REAL
+);
+CREATE TABLE IF NOT EXISTS window_beliefs (
+    window_id TEXT NOT NULL,
+    idx       INTEGER NOT NULL,
+    script REAL, human REAL, ai_agent REAL,
+    p_timing  REAL,
+    cset      TEXT,
+    PRIMARY KEY (window_id, idx)
 );
 CREATE TABLE IF NOT EXISTS bait_hits (
     session_id    TEXT NOT NULL,
@@ -140,6 +165,12 @@ def _migrate(conn):
     if "session_id" not in {r[1] for r in conn.execute("PRAGMA table_info(actions)")}:
         conn.execute("ALTER TABLE actions ADD COLUMN session_id TEXT")
         conn.commit()
+    # Databases from before Block 6: verification, windows and the timing key.
+    for table, col, typ in (("sessions", "verified", "INTEGER"), ("sessions", "window_id", "TEXT"),
+                            ("actions", "window_id", "TEXT"), ("beliefs", "p_timing", "REAL")):
+        if col not in {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
+            conn.commit()
     # Databases from before Block 3 (four classes): beliefs are recomputed by the follower, so the old table goes.
     if "owner" in {r[1] for r in conn.execute("PRAGMA table_info(beliefs)")}:
         conn.execute("DROP TABLE beliefs")
@@ -194,10 +225,10 @@ def count_events(conn):
 
 def insert_action(conn, incident_id, record, at_epoch):
     cur = conn.execute(
-        "INSERT INTO actions (incident_id, at_epoch, ip, decision, ttl, ok, reason, detail, session_id)"
-        " VALUES (?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO actions (incident_id, at_epoch, ip, decision, ttl, ok, reason, detail, session_id, window_id)"
+        " VALUES (?,?,?,?,?,?,?,?,?,?)",
         (incident_id, at_epoch, record["ip"], record["decision"], record["ttl"], int(record["ok"]),
-         record["reason"], record["detail"], record.get("session_id")),
+         record["reason"], record["detail"], record.get("session_id"), record.get("window_id")),
     )
     conn.commit()
     return cur.lastrowid
@@ -217,28 +248,56 @@ def set_ml_score(conn, incident_id, score):
     conn.commit()
 
 
-def store_session(conn, s, beliefs, csets, hits, decision, now=None):
-    """Replace everything stored for one session with its latest parse. beliefs[k] / csets[k] belong to
-    step k of operator_model.belief_timeline. decision may be None (not decided yet)."""
+def store_session(conn, s, beliefs, csets, hits, decision, now=None, verified=None, window_id=None, p_timing=None):
+    """Replace everything stored for one session with its latest parse. beliefs[k] / csets[k] / p_timing[k] belong
+    to step k of operator_model.belief_timeline. decision may be None (not decided yet)."""
+    p_timing = list(p_timing) if p_timing is not None else [None] * len(beliefs)
     sid = s.session_id
     for table in ("commands", "beliefs", "bait_hits"):
         conn.execute(f"DELETE FROM {table} WHERE session_id = ?", (sid,))
     conn.execute(
         "INSERT OR REPLACE INTO sessions (session_id, user, src_ip, src_port, started_epoch, mode, label,"
-        " action, reasons, cset, updated_epoch) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        " action, reasons, cset, updated_epoch, verified, window_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (sid, s.user, s.src_ip, s.src_port, s.started_epoch, s.mode, s.label,
          decision.action if decision else None, json.dumps(list(decision.reasons)) if decision else None,
-         json.dumps(sorted(csets[-1])) if csets else None, now))
+         json.dumps(sorted(csets[-1])) if csets else None, now,
+         None if verified is None else int(verified), window_id))
     conn.executemany(
         "INSERT INTO commands (session_id, idx, text, t_start, t_enter, output_end) VALUES (?,?,?,?,?,?)",
         [(sid, c.index, c.text, c.t_start, c.t_enter, c.output_end) for c in s.commands])
     conn.executemany(
-        "INSERT INTO beliefs (session_id, idx, script, human, ai_agent, cset) VALUES (?,?,?,?,?,?)",
-        [(sid, k, b["script"], b["human"], b["ai_agent"], json.dumps(sorted(cs)))
-         for k, (b, cs) in enumerate(zip(beliefs, csets))])
+        "INSERT INTO beliefs (session_id, idx, script, human, ai_agent, cset, p_timing) VALUES (?,?,?,?,?,?,?)",
+        [(sid, k, b["script"], b["human"], b["ai_agent"], json.dumps(sorted(cs)), pt)
+         for k, (b, cs, pt) in enumerate(zip(beliefs, csets, p_timing))])
     conn.executemany("INSERT INTO bait_hits (session_id, bait_id, kind, command_index) VALUES (?,?,?,?)",
                      [(sid, h.bait_id, h.kind, h.command_index) for h in hits])
     conn.commit()
+
+
+def store_window(conn, window_id, src_ip, start_epoch, end_epoch, n_sessions, n_commands, beliefs, csets, p_timing,
+                 decision, now=None):
+    """Replace what is stored for one per-IP window (Block 6, A4) with its latest merged assessment."""
+    conn.execute("DELETE FROM window_beliefs WHERE window_id = ?", (window_id,))
+    conn.execute(
+        "INSERT OR REPLACE INTO ip_windows (window_id, src_ip, start_epoch, end_epoch, n_sessions, n_commands, action,"
+        " reasons, cset, updated_epoch) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        (window_id, src_ip, start_epoch, end_epoch, n_sessions, n_commands, decision.action,
+         json.dumps(list(decision.reasons)), json.dumps(sorted(csets[-1])) if csets else None, now))
+    conn.executemany(
+        "INSERT INTO window_beliefs (window_id, idx, script, human, ai_agent, p_timing, cset) VALUES (?,?,?,?,?,?,?)",
+        [(window_id, k, b["script"], b["human"], b["ai_agent"], pt, json.dumps(sorted(cs)))
+         for k, (b, cs, pt) in enumerate(zip(beliefs, csets, p_timing))])
+    conn.commit()
+
+
+def window_actions(conn):
+    """window_id -> set of action decisions already taken on it (survives a restart). Rows from before Block 6
+    have no window_id and are keyed by their session_id."""
+    out = {}
+    for r in conn.execute("SELECT COALESCE(window_id, session_id) AS k, decision FROM actions"
+                          " WHERE COALESCE(window_id, session_id) IS NOT NULL"):
+        out.setdefault(r["k"], set()).add(r["decision"])
+    return out
 
 
 def session_actions(conn):

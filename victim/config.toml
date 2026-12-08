@@ -71,6 +71,8 @@ model_path = "model/operator.json"
 [operator.policy]
 min_commands = 3              # fewer commands and no bait hit: at most "watch" (rule 4)
 ai_ttl_seconds = 120          # every operator-model block is short and expires by itself (rule 5)
+ip_window_gap_s = 600         # Block 6 (A4): verified sessions of one source IP with gaps <= this are decided as one
+                              # window (inactivity-gap sessionization; 600 s = fail2ban's default findtime)
 
 [operator.cost]
 # Cost of each action when the operator really is that class (response_policy.decide picks the action with

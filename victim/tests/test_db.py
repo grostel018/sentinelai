@@ -70,7 +70,7 @@ class DbTest(unittest.TestCase):
             old.close()
             conn = db.connect(path)
             cols = {r[1] for r in conn.execute("PRAGMA table_info(beliefs)")}
-            self.assertEqual(cols, {"session_id", "idx", "script", "human", "ai_agent", "cset"})
+            self.assertEqual(cols, {"session_id", "idx", "script", "human", "ai_agent", "cset", "p_timing"})  # Block 6
             self.assertIsNone(conn.execute("SELECT label FROM sessions WHERE session_id = 's'").fetchone()[0])
             s = Session(session_id="s2", user="u", src_ip="1.2.3.4", src_port=1, started_epoch=0.0, mode="exec",
                         commands=(Command(0, "id", 0.0, 0.0, 0.1, 0, 0),))

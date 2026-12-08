@@ -11,7 +11,7 @@ from unittest import mock
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
 from bait import BaitHit
-from operator_features import session_features, vector
+from operator_features import COMMAND_TIMING_FEATURES, session_features, vector
 from operator_model import MODEL_VERSION, proba_from_export
 from sessions import CLASSES, Command, Session
 
@@ -217,12 +217,18 @@ class TestRun(unittest.TestCase):
                 if re.search(r"\b\d+/\d+\b", cell):
                     self.assertRegex(cell, r"\[[0-9.]+–[0-9.]+ %\]", line)
 
-    def test_model_json_v3(self):
+    def test_model_json_v4(self):
         for path in (self.out, self.fixture):
             with open(path, encoding="utf-8") as f:
                 doc = json.load(f)
             self.assertEqual(doc["version"], MODEL_VERSION)
-            self.assertEqual(doc["version"], 3)
+            self.assertEqual(doc["version"], 4)
+            # Block 6 P6: the typing-free timing key ships in the same file
+            tk = doc["timing"]
+            self.assertEqual(tk["features"], list(COMMAND_TIMING_FEATURES))
+            self.assertEqual((tk["threshold"], tk["time_resolution"]), (0.9, 1.0))
+            self.assertEqual(tk["model"]["kind"], "gaussian_nb")
+            self.assertIn("0.9", tk["rule"])
             self.assertIn("threshold", doc)
             self.assertEqual(doc["threshold"], self.res["threshold"])
             self.assertNotIn("qhat", json.dumps(doc))
@@ -230,6 +236,8 @@ class TestRun(unittest.TestCase):
             self.assertEqual(doc["model"]["kind"], self.res["pick"]["kind"])
             self.assertEqual(doc["trained_on"]["n"], self.res["n"])        # all lab rows, no hold-out
         self.assertEqual(len(doc["expected"]), 18)
+        self.assertEqual(len(doc["timing_expected"]), 18)
+        self.assertEqual(len(doc["timing_expected"][0]["x"]), len(COMMAND_TIMING_FEATURES))
 
     def test_results_keys(self):
         want = {"n", "n_groups", "per_class", "present", "features", "hyperparameters", "cv", "pick", "ablation",

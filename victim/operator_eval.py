@@ -32,7 +32,7 @@ import numpy as np
 from scipy.stats import binomtest
 from sklearn.metrics import f1_score
 
-from operator_features import COMMAND_TIMING_FEATURES, FEATURE_NAMES, session_features, vector
+from operator_features import COMMAND_TIMING_FEATURES, FEATURE_NAMES, floor_times, session_features, vector
 from operator_train import _proba_in_classes, grouped_folds
 from response_policy import BLOCK_BAIT_KINDS
 from sessions import CLASSES
@@ -40,6 +40,9 @@ from sessions import CLASSES
 MARGIN = 0.05           # threshold = worst out-of-fold human P(automation) + MARGIN
 MIN_COMMANDS = 3        # no block decision on fewer commands (same as the model file's min_commands)
 FLOOR = 0.5             # never block below this P(automation), however low the human maxima are
+TIMING_KEY = 0.9        # Block 6 P6: the typing-free timing model must also reach this P(automation) before the
+                        # model alone may rule human out (chosen 2026-12-08 with the out-of-fold stress numbers in view)
+TIME_RESOLUTION = 1.0   # the timing key sees times floored to whole seconds, as the external human sets have
 SIMPLICITY = ("gaussian_nb", "decision_tree", "random_forest")   # deployable kinds, simplest first (knn never)
 
 _AUTO = [CLASSES.index("script"), CLASSES.index("ai_agent")]
@@ -296,14 +299,6 @@ def external_scores(make, lab_rows, ext_rows, features, t):
     return {"n": n, "called_script": called.count("script"), "called_human": called.count("human"),
             "called_ai_agent": called.count("ai_agent"), "would_block": blocked,
             "ci95_would_block": exact_ci(blocked, n), "ci95_called_true": exact_ci(true, n)}
-
-
-def floor_times(s, res=1.0):
-    """The session with every t_start, t_enter, output_end floored to a multiple of res (external human sets
-    have 1 s timestamps, so the timing-only model sees lab times at the same resolution)."""
-    fl = lambda v: None if v is None else math.floor(v / res) * res
-    return replace(s, commands=tuple(replace(c, t_start=fl(c.t_start), t_enter=fl(c.t_enter),
-                                             output_end=fl(c.output_end)) for c in s.commands))
 
 
 def floor_rows(rows, res=1.0):

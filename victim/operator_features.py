@@ -25,6 +25,7 @@ Stdlib only: runs on the victim.
 import math
 import re
 import statistics
+from dataclasses import replace
 
 from sessions import HISTORY
 
@@ -89,6 +90,15 @@ def _finite(x):
 def _t(x):
     """A usable session-relative time, or None (corrupt recordings can carry NaN, inf or 1e308)."""
     return float(x) if isinstance(x, (int, float)) and math.isfinite(x) and abs(x) <= T_BOUND else None
+
+
+def floor_times(s, res=1.0):
+    """Block 6: the victim's timing key (operator_model) floors times too, so this lives in the stdlib module.
+    The session with every t_start, t_enter, output_end floored to a multiple of res (external human sets
+    have 1 s timestamps, so the timing-only model sees lab times at the same resolution)."""
+    fl = lambda v: None if v is None else math.floor(v / res) * res
+    return replace(s, commands=tuple(replace(c, t_start=fl(c.t_start), t_enter=fl(c.t_enter),
+                                             output_end=fl(c.output_end)) for c in s.commands))
 
 
 def session_features(s, hits, upto=None):

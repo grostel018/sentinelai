@@ -14,7 +14,7 @@ LLM triage, and printed as JSON.
 Use --no-block to detect without touching the firewall.
 
 With --sessions-dir (live --follow only), the operator model also watches the SSH session recordings
-(session_follower.py): belief per command, response policy, block/review once per session, and a
+(session_follower.py): belief per command, response policy, block/review once per source-IP window, and a
 self-check 30 s after each block.
     python3 victim/sentinel.py --follow /var/log/auth.log --sessions-dir /var/log/skynet-sessions
 """
@@ -157,8 +157,10 @@ def follow(paths, pipeline, poll=0.5, tick=None, tick_every=1.0):
             t.close()
 
 
-def make_session_tick(session_dir, conn, cfg, responder):
-    """The operator-model follower as a callable for follow(), or None if its model is missing."""
+def make_session_tick(session_dir, conn, cfg, responder, auth_paths=()):
+    """The operator-model follower as a callable for follow(), or None if its model is missing. The sshd
+    logins already in auth_paths (the followed logs) are back-filled first: a recording is acted on only when
+    it matches a login (Block 6, P3), and a restart must not forget the logins of sessions still open."""
     from bait import load_catalog
     from operator_model import OperatorModel
     from sentinel_nft import Refused, load_whitelist
@@ -178,13 +180,18 @@ def make_session_tick(session_dir, conn, cfg, responder):
     except (ValueError, OSError) as e:       # json.JSONDecodeError is a ValueError
         print(f"[sentinel] operator model off (cannot load {path}: {e})", file=sys.stderr)
         return None
+    logins = sum(backfill_logins(conn, p) for p in auth_paths)
+    if not logins:
+        print("[sentinel] WARNING: no sshd logins in the followed logs (follow the auth log): every session "
+              "recording stays unverified and is never acted on until its login is seen", file=sys.stderr)
     follower = SessionFollower(session_dir, conn, model, load_catalog(), op_cfg, responder,
                                SelfCheck(responder, conn), whitelist)
-    print(f"[sentinel] operator model on: {session_dir}", file=sys.stderr, flush=True)
+    print(f"[sentinel] operator model on: {session_dir} ({logins} sshd logins back-filled)", file=sys.stderr,
+          flush=True)
 
     def tick():
-        for session_id, d in follower.poll():
-            print(json.dumps({"session": session_id, "action": d.action, "ttl": d.ttl,
+        for window_id, d in follower.poll():
+            print(json.dumps({"window": window_id, "action": d.action, "ttl": d.ttl,
                               "reasons": list(d.reasons)}), flush=True)
     return tick
 
@@ -239,7 +246,7 @@ def main(argv=None):
     responder = Responder(resp_cfg)
     handler = make_handler(conn, responder, Triager(llm_cfg))
     pipeline = Pipeline(conn, Detector(cfg["detector"]), ml_detector=ml_detector, on_incident=handler)
-    tick = make_session_tick(args.sessions_dir, conn, cfg, responder) if args.sessions_dir else None
+    tick = make_session_tick(args.sessions_dir, conn, cfg, responder, args.follow) if args.sessions_dir else None
 
     try:
         if args.replay:

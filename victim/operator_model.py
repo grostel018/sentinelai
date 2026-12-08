@@ -3,17 +3,24 @@ operator_model.py — run the exported "who is at the keyboard" model without sk
 
     m = OperatorModel.load("model/operator.json")
     p = m.predict_proba(session_features(s, []))           # {class: prob}, behaviour only
-    cset = m.candidate_set(p)                               # classes we cannot rule out
+    cset, why = m.explain_set(p, p_timing)                  # classes we cannot rule out, and why
     timeline = belief_timeline(s, m)                        # one belief per command
+    timing = timing_timeline(s, m)                          # the timing key's P(automation) per command
 
-Bait is NOT part of the model (format v3): the model sees behaviour only, and bait is a plain rule in
+Bait is NOT part of the model (since format v3): the model sees behaviour only, and bait is a plain rule in
 response_policy (an obey or honeytoken-use hit lifts the human guard).
 
-Candidate set (the guard that keeps us from blocking a person): p_automation = P(script) + P(ai_agent).
-If the file has a threshold and p_automation >= threshold, the set is the automated classes with
-probability > 0 (human is ruled out); otherwise it is {human, the top class}. threshold null means the
-model never rules human out. A class the model has no data for is always in the set (no evidence
-against it). The threshold is written by operator_train.py from out-of-fold typed sessions.
+Candidate set (the guard that keeps us from blocking a person) — the two-key rule (Block 6, P6):
+  key 1  the full model: p_automation = P(script) + P(ai_agent) >= threshold (from out-of-fold typed sessions)
+  key 2  the timing key: a second Gaussian NB on COMMAND_TIMING_FEATURES only (command gaps and style, no
+         typing features), times floored to time_resolution, P(automation) >= timing.threshold (0.9)
+Human is ruled out (the set is the automated classes with probability > 0) only if BOTH keys say automation.
+Why: the full model learned "no keystrokes = automation" (every human typed, no automated session did), so
+it gives P = 1.000 to anyone who pastes or has no keystroke timing (Block 5 audit, A7; NB over-confidence,
+Zadrozny & Elkan 2001; shortcut learning, Geirhos et al. 2020). The timing key cannot see typing, so it is
+not fooled by that shortcut; an AND of two keys can only lower the rate of wrongly ruling a person out.
+A null threshold (either key) or an unknown timing key (p_timing None) never rules human out. A class the
+model has no data for is always in the set (no evidence against it).
 
 The model JSON is written by operator_train.py on the desktop. Formats:
   tree    {"f": feature index, "t": threshold, "l": node, "r": node} or leaf {"p": [...]}; go left when
@@ -22,9 +29,10 @@ The model JSON is written by operator_train.py on the desktop. Formats:
   random_forest  {"trees": [node, ...]}  -> mean of the trees' leaf distributions (sklearn's predict_proba)
   gaussian_nb    {"prior": [...], "mean": [[...]], "var": [[...]]}  (var already includes var_smoothing)
 "labels" lists the classes the model was trained on, in its own order; a class it never saw gets probability 0.
-Format version 3: {"version": 3, "classes", "features", "model", "threshold": float | null,
-"threshold_rule": str, "min_commands": 3, "trained_on"}. Older files (v1 with the owner class, v2 with
-conformal sets) are refused.
+Format version 4: {"version": 4, "classes", "features", "model", "threshold": float | null,
+"threshold_rule": str, "min_commands": 3, "trained_on", "timing": {"features", "model", "threshold": float |
+null, "time_resolution": float, "rule": str}}. Older files (v1 owner class, v2 conformal sets, v3 without the
+timing key) are refused.
 
 Stdlib only.
 """
@@ -33,10 +41,10 @@ import json
 import math
 import struct
 
-from operator_features import session_features
+from operator_features import floor_times, session_features
 from sessions import CLASSES
 
-MODEL_VERSION = 3
+MODEL_VERSION = 4
 
 
 def _leaf(node, x):
@@ -98,6 +106,14 @@ class OperatorModel:
         self.modelled = frozenset(self.model["labels"])      # classes the model was trained on
         t = doc["threshold"]
         self.threshold = None if t is None else float(t)
+        tk = doc.get("timing")
+        if not isinstance(tk, dict) or not {"features", "model", "threshold", "time_resolution"} <= set(tk):
+            raise ValueError("operator model has no timing key: retrain with operator_train.py")
+        bad = [c for c in tk["model"]["labels"] if c not in CLASSES]
+        if bad:
+            raise ValueError(f"timing key has classes {bad} outside {CLASSES}: retrain with operator_train.py")
+        self.timing = tk
+        self.timing_threshold = None if tk["threshold"] is None else float(tk["threshold"])
 
     @classmethod
     def load(cls, path):
@@ -108,17 +124,52 @@ class OperatorModel:
         x = [float(features[name]) for name in self.features]       # KeyError if a feature is missing
         return dict(zip(CLASSES, proba_from_export(self.model, x)))
 
+    def timing_proba(self, features):
+        x = [float(features[name]) for name in self.timing["features"]]
+        return dict(zip(CLASSES, proba_from_export(self.timing["model"], x)))
+
     def p_automation(self, probs):
         return probs["script"] + probs["ai_agent"]
 
-    def candidate_set(self, probs):
-        """Classes we cannot rule out (see the module docstring); never empty."""
-        if self.threshold is not None and self.p_automation(probs) >= self.threshold:
+    def explain_set(self, probs, p_timing=None):
+        """(classes we cannot rule out, one-line reason): the two-key rule of the module docstring."""
+        pa = self.p_automation(probs)
+        full = self.threshold is not None and pa >= self.threshold
+        timing = p_timing is not None and self.timing_threshold is not None and p_timing >= self.timing_threshold
+        if full and timing:
             s = {c for c in ("script", "ai_agent") if probs[c] > 0}
+            why = (f"two-key rule: both keys say automation (full model {pa:.2f} >= {self.threshold:.2f}, "
+                   f"timing key {p_timing:.2f} >= {self.timing_threshold:.2f}), human ruled out")
         else:
             s = {"human", max(CLASSES, key=lambda c: probs[c])}
+            if not full:
+                why = ("two-key rule: human kept in the set: full model never rules human out (threshold null)"
+                       if self.threshold is None else
+                       f"two-key rule: human kept in the set: full model {pa:.2f} < {self.threshold:.2f}")
+            elif p_timing is None:
+                why = "two-key rule: human kept in the set: timing key unknown"
+            elif self.timing_threshold is None:
+                why = "two-key rule: human kept in the set: timing key never rules human out (threshold null)"
+            else:
+                why = (f"two-key rule: human kept in the set: timing key {p_timing:.2f} < {self.timing_threshold:.2f} "
+                       f"(full model {pa:.2f} alone is not enough)")
         s |= {c for c in CLASSES if c not in self.modelled}
-        return frozenset(s or {max(CLASSES, key=lambda c: probs[c])})
+        return frozenset(s or {max(CLASSES, key=lambda c: probs[c])}), why
+
+    def candidate_set(self, probs, p_timing=None):
+        """Classes we cannot rule out (see the module docstring); never empty."""
+        return self.explain_set(probs, p_timing)[0]
+
+
+def timing_timeline(s, model):
+    """The timing key's P(automation) after each command k = 1..n, on times floored to its resolution."""
+    fs = floor_times(s, model.timing["time_resolution"])
+    n = len(s.commands)
+    out = []
+    for k in (range(1, n + 1) if n else [0]):
+        p = model.timing_proba(session_features(fs, [], upto=k))
+        out.append(p["script"] + p["ai_agent"])
+    return out
 
 
 def belief_timeline(s, model):
