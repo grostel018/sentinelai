@@ -31,6 +31,7 @@ cooldown_seconds = 60
 # The LLM only explains. ai_decisions = false gives advisory-only ML.
 enabled = true
 dry_run = false
+kill_sessions = true         # Block 8: a block also closes the address's open sessions (ss -K); else they only freeze
 block_kinds = ["ssh_bruteforce", "recon_and_bruteforce", "ssh_user_enum"]   # web_recon alone is only monitored
 ai_decisions = true
 ai_ttl_seconds = 120          # AI blocks are always short

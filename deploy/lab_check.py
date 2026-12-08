@@ -65,11 +65,22 @@ def helper_check(returncode, stdout, stderr):
                  f"sudo -n sentinel-nft failed ({first}): sudo bash ~/sentinelai/deploy/install-enforcer.sh")
 
 
-def md5_check(name, local_md5, remote_md5):
+CAPTURE_FIX = "sudo bash ~/sentinelai/deploy/install-capture.sh install"
+DEPLOY_FIX = "bash deploy/deploy-victim.sh"
+
+
+def md5_check(name, local_md5, remote_md5, fix=CAPTURE_FIX):
     if local_md5 == remote_md5:
         return Check(name, True, f"md5 {local_md5[:8]} = repo")
-    return Check(name, False, f"installed md5 {remote_md5[:8]} != repo {local_md5[:8]}: "
-                              "sudo bash ~/sentinelai/deploy/install-capture.sh install")
+    return Check(name, False, f"installed md5 {remote_md5[:8]} != repo {local_md5[:8]}: {fix}")
+
+
+def diag_destroy_check(count_text):
+    """Block 8: a block closes open sessions with ss -K, which needs CONFIG_INET_DIAG_DESTROY=y in the kernel."""
+    if int(count_text.strip()) >= 1:
+        return Check("inet_diag_destroy", True, "kernel can close sockets (ss -K)")
+    return Check("inet_diag_destroy", False, "CONFIG_INET_DIAG_DESTROY is not set: a block would only freeze "
+                                             "open sessions (they resume at expiry)")
 
 
 def deployed_check(deployed_text, head):
@@ -193,17 +204,25 @@ def run_checks(run=subprocess.run):
 
     checks.append(_safe("nft_table", nft_table))
 
-    def md5(name, local, remote):
+    def md5(name, local, remote, fix=CAPTURE_FIX):
         r = x.ssh(VICTIM, f"md5sum {remote}")
         if r is None:
             return x.failed(name, VICTIM)
         return md5_check(name, _md5_file(os.path.join(REPO, local)),
-                         r.stdout.split()[0] if r.returncode == 0 else "missing")
+                         r.stdout.split()[0] if r.returncode == 0 else "missing", fix)
 
     checks.append(_safe("capture", lambda: md5("capture", "victim/session_capture/record-shell",
                                                "/usr/local/bin/skynet-record-shell")))
     checks.append(_safe("capture_conf", lambda: md5("capture_conf", "victim/session_capture/sshd-skynet.conf",
                                                     "/etc/ssh/sshd_config.d/50-skynet.conf")))
+    checks.append(_safe("nft_helper_md5", lambda: md5("nft_helper_md5", "victim/sentinel_nft.py",
+                                                      "/usr/local/sbin/sentinel-nft", DEPLOY_FIX)))
+
+    def diag_destroy():
+        r = x.ssh(VICTIM, "grep -c '^CONFIG_INET_DIAG_DESTROY=y' /boot/config-$(uname -r)")
+        return x.failed("inet_diag_destroy", VICTIM) if r is None else diag_destroy_check(r.stdout or "0")
+
+    checks.append(_safe("inet_diag_destroy", diag_destroy))
 
     def deployed():
         r = x.ssh(VICTIM, "cat ~/sentinelai/DEPLOYED.txt")

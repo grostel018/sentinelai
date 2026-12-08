@@ -28,6 +28,7 @@ DEFAULTS = {
     "ai_decisions": True,
     "ai_block_prob": 0.6,     # P(attack) at/above this -> the AI blocks on its own (model's calibrated value wins)
     "ai_ttl_seconds": 120,    # ...but only briefly: an AI block always expires quickly
+    "kill_sessions": True,    # Block 8 (U1): a block also closes the address's open sessions (else they only freeze)
 }
 
 
@@ -84,12 +85,7 @@ class Responder:
         if self.cfg["dry_run"]:
             record["detail"] = "dry run: firewall not changed"
             return record
-        result = self.block(incident.src_ip, ttl)
-        record["ok"] = bool(result.get("ok"))
-        if not record["ok"]:
-            record["decision"] = "block_failed"
-            record["detail"] = result.get("detail")
-        return record
+        return self._apply_block(record, incident.src_ip, ttl)
 
     def respond_operator(self, ip, ttl, reason, session_id=None):
         """Block for the operator model (response_policy already applied its rules). Same guarantees as
@@ -109,18 +105,26 @@ class Responder:
         if self.cfg["dry_run"]:
             record["detail"] = "dry run: firewall not changed"
             return record
+        return self._apply_block(record, ip, ttl)
+
+    def _apply_block(self, record, ip, ttl):
         result = self.block(ip, ttl)
         record["ok"] = bool(result.get("ok"))
         if not record["ok"]:
             record["decision"] = "block_failed"
             record["detail"] = result.get("detail")
+        elif result.get("kill_error"):
+            record["detail"] = f"close failed: {result['kill_error']}"
+        elif "killed" in result:
+            record["detail"] = f"closed {int(result['killed'])} open session(s)"
         return record
 
     def setup(self):
         return self._helper("setup")
 
     def block(self, ip, ttl):
-        return self._helper("block", ip, "--ttl", str(ttl))
+        kill = ("--kill",) if self.cfg["kill_sessions"] else ()
+        return self._helper("block", ip, "--ttl", str(ttl), *kill)
 
     def blocked(self):
         result = self._helper("list")

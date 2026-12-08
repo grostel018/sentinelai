@@ -69,6 +69,12 @@ else
   sudo -n bash deploy/install-capture.sh install
   echo "capture wrapper reinstalled"
 fi
+if cmp -s victim/sentinel_nft.py /usr/local/sbin/sentinel-nft; then
+  echo "firewall helper unchanged"
+else
+  sudo -n bash deploy/install-enforcer.sh
+  echo "firewall helper reinstalled"
+fi
 EOF
 
 MODEL_SHA="$(python -c 'import json,sys; print(json.load(open(sys.argv[1])).get("victim/model/operator.json", "none"))' "$TMP/local.json")"

@@ -87,6 +87,48 @@ class NftTest(unittest.TestCase):
         verbs = [a[1] for a, _ in fake.calls]
         self.assertEqual(verbs, ["delete", "add"])
 
+    # Block 8 (U1): a block also closes the blocked address's open sessions, so a frozen session cannot resume
+    SS_OUT = ("State Recv-Q Send-Q Local Address:Port Peer Address:Port\n"
+              "ESTAB 0      0      192.168.56.10:22   192.168.56.24:41234\n")
+
+    def test_block_kill_runs_ss_for_ip_only(self):
+        fake = FakeNft({"-K -t": (0, self.SS_OUT, "")})
+        rc, out, fake = self.call(["block", "192.168.56.24", "--ttl", "120", "--kill"], fake)
+        self.assertEqual(rc, 0)
+        self.assertEqual(fake.calls[-1][0], ["/usr/bin/ss", "-K", "-t", "-n", "dst", "192.168.56.24"])
+        self.assertTrue(any("add" in a for a, _ in fake.calls[:-1]))      # the set element is added first
+        self.assertEqual((out["ok"], out["killed"]), (True, 1))
+        self.assertNotIn("kill_error", out)
+
+    def test_block_kill_counts_zero_when_nothing_open(self):
+        fake = FakeNft({"-K -t": (0, "State Recv-Q Send-Q Local Address:Port Peer Address:Port\n", "")})
+        _, out, _ = self.call(["block", "192.168.56.24", "--kill"], fake)
+        self.assertEqual(out["killed"], 0)
+
+    def test_block_without_kill_never_runs_ss(self):
+        _, out, fake = self.call(["block", "192.168.56.24", "--ttl", "120"])
+        self.assertFalse(any(a[0] == nft.SS for a, _ in fake.calls))
+        self.assertNotIn("killed", out)
+
+    def test_whitelisted_ip_never_killed(self):
+        rc, out, fake = self.call(["block", "192.168.56.1", "--kill"])
+        self.assertEqual((rc, out["error"], fake.calls), (2, "refused", []))
+
+    def test_kill_failure_keeps_block(self):
+        fake = FakeNft({"-K -t": (1, "", "Operation not supported")})
+        rc, out, _ = self.call(["block", "192.168.56.24", "--kill"], fake)
+        self.assertEqual((rc, out["ok"], out["killed"]), (0, True, 0))
+        self.assertIn("Operation not supported", out["kill_error"])
+
+    def test_kill_missing_ss_keeps_block(self):
+        def run(argv, input=None, capture_output=None, text=None):
+            if argv[0] == nft.SS:
+                raise FileNotFoundError("ss")
+            return subprocess.CompletedProcess(argv, 0, "", "")
+        rc, out, _ = self.call(["block", "192.168.56.24", "--kill"], run)
+        self.assertEqual((rc, out["ok"], out["killed"]), (0, True, 0))
+        self.assertIn("ss", out["kill_error"])
+
     def test_unblock_reports_whether_it_was_blocked(self):
         _, out, _ = self.call(["unblock", "203.0.113.7"])
         self.assertTrue(out["was_blocked"])

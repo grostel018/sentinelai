@@ -15,7 +15,8 @@ RUNNING = ('"Rostelserver" {62f7602c-cab1-42b6-97fc-70afcd9c6755}\n'
            '"kali-linux-2026.2-virtualbox-amd64" {e7aff680-294a-46b8-8744-57732aaaaad2}\n')
 HEAD = "a" * 40
 CHECK_NAMES = ["vms", "ssh_victim", "ssh_kali", "clock_victim", "clock_kali", "nft_helper", "nft_table",
-               "capture", "capture_conf", "deployed", "sentinel", "disk_victim"]
+               "capture", "capture_conf", "nft_helper_md5", "inet_diag_destroy", "deployed", "sentinel",
+               "disk_victim"]
 
 
 class PureChecksTest(unittest.TestCase):
@@ -69,6 +70,20 @@ class PureChecksTest(unittest.TestCase):
 
     def _deployed(self, commit=HEAD, dirty="no"):
         return f"commit={commit}\ndirty={dirty}\nmodel_sha256=x\nfiles=3\ndeployed_at=2026-12-02T00:00:00Z\n"
+
+    # Block 8: the installed root helper must be the tested one (it now closes sessions), and the kernel must
+    # support closing them
+    def test_lab_check_flags_stale_nft_helper(self):
+        c = lc.md5_check("nft_helper_md5", "a" * 32, "b" * 32, fix=lc.DEPLOY_FIX)
+        self.assertIs(c.ok, False)
+        self.assertIn("bash deploy/deploy-victim.sh", c.detail)
+        self.assertIs(lc.md5_check("nft_helper_md5", "a" * 32, "a" * 32, fix=lc.DEPLOY_FIX).ok, True)
+
+    def test_inet_diag_destroy_check(self):
+        self.assertIs(lc.diag_destroy_check("1\n").ok, True)
+        bad = lc.diag_destroy_check("0\n")
+        self.assertIs(bad.ok, False)
+        self.assertIn("CONFIG_INET_DIAG_DESTROY", bad.detail)
 
     def test_deployed_check_ok(self):
         self.assertIs(lc.deployed_check(self._deployed(), HEAD).ok, True)

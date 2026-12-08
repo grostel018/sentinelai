@@ -41,7 +41,33 @@ class ResponderTest(unittest.TestCase):
         r = Responder(run=fake).respond(inc())
         self.assertEqual((r["decision"], r["ttl"], r["ok"]), ("block", 300, True))
         self.assertEqual(fake.calls, [["sudo", "-n", "/usr/local/sbin/sentinel-nft", "block", "192.168.56.20",
+                                       "--ttl", "300", "--kill"]])
+
+    # Block 8 (U1): every real block also closes the address's open sessions
+    def test_responder_block_passes_kill(self):
+        fake = FakeHelper()
+        Responder(run=fake).respond_operator("192.168.56.24", 120, "two-key rule")
+        self.assertEqual(fake.calls[-1][-1], "--kill")
+
+    def test_kill_sessions_false_omits_flag(self):
+        fake = FakeHelper()
+        Responder({"kill_sessions": False}, run=fake).respond(inc())
+        self.assertEqual(fake.calls, [["sudo", "-n", "/usr/local/sbin/sentinel-nft", "block", "192.168.56.20",
                                        "--ttl", "300"]])
+
+    def test_dry_run_and_review_never_kill(self):
+        fake = FakeHelper()
+        Responder({"dry_run": True}, run=fake).respond_operator("192.168.56.24", 120, "x")
+        Responder({"dry_run": True}, run=fake).respond(inc())
+        Responder(run=fake).respond(ml_inc(0.1))                 # review decision
+        self.assertFalse(any("--kill" in c for c in fake.calls))
+
+    def test_block_detail_names_closed_sessions(self):
+        r = Responder(run=FakeHelper({"ok": True, "killed": 2})).respond_operator("192.168.56.24", 120, "x")
+        self.assertEqual((r["decision"], r["detail"]), ("block", "closed 2 open session(s)"))
+        r = Responder(run=FakeHelper({"ok": True, "killed": 0, "kill_error": "Operation not supported"})).respond(inc())
+        self.assertEqual((r["decision"], r["ok"]), ("block", True))
+        self.assertEqual(r["detail"], "close failed: Operation not supported")
 
     def test_correlated_incident_blocks_longer(self):
         self.assertEqual(Responder(run=FakeHelper()).respond(inc("recon_and_bruteforce", "critical"))["ttl"], 900)
@@ -74,7 +100,7 @@ class ResponderTest(unittest.TestCase):
         r = Responder({"ai_block_prob": 0.6}, run=fake).respond(ml_inc(0.93))
         self.assertEqual((r["decision"], r["decided_by"], r["ttl"]), ("block", "ai", 120))
         self.assertTrue(r["reason"].startswith("AI:"))
-        self.assertEqual(fake.calls[0][-1], "120")
+        self.assertEqual(fake.calls[0][fake.calls[0].index("--ttl") + 1], "120")
 
     def test_ai_block_never_exceeds_hard_cap_whatever_the_config(self):
         # the plan's safety rule: AI-decided blocks are 120 s at most. A config line may lower it, never raise it.
@@ -82,7 +108,7 @@ class ResponderTest(unittest.TestCase):
             fake = FakeHelper()
             r = Responder({"ai_block_prob": 0.6, "ai_ttl_seconds": cfg_ttl}, run=fake).respond(ml_inc(0.99))
             self.assertEqual((r["decision"], r["ttl"]), ("block", want), cfg_ttl)
-            self.assertEqual(fake.calls[0][-1], str(want))
+            self.assertEqual(fake.calls[0][fake.calls[0].index("--ttl") + 1], str(want))
 
     def test_ai_sends_unsure_anomaly_to_review_without_blocking(self):
         fake = FakeHelper()

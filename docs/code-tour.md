@@ -12,7 +12,7 @@ Run the dashboard: `python victim/dashboard.py --demo` (replay, no VMs) or, on t
 |---|---|
 | Overview: incidents (brute force, recon, user enumeration) | [`Detector`](../victim/detector.py#L68) rules over parsed log events |
 | Overview: "flagged by AI" on a slow attack | [`MLDetector`](../victim/ml_detector.py#L48) (Isolation Forest + Random Forest, `victim/ml.py`) |
-| Overview: blocked IPs, the block itself | [`Responder`](../victim/responder.py#L34) → root helper [`sentinel_nft.py`](../victim/sentinel_nft.py) (nft set with timeout) |
+| Overview: blocked IPs, the block itself | [`Responder`](../victim/responder.py#L35) → root helper [`sentinel_nft.py`](../victim/sentinel_nft.py) (nft set with timeout) |
 | Sessions: one row per recorded SSH session | recorder [`record-shell`](../victim/session_capture/record-shell), followed by [`SessionFollower`](../victim/session_follower.py#L127) |
 | Sessions: "not verified" | [`verified`](../victim/session_follower.py#L77): recording must match an sshd `Accepted` line (user, IP, port) |
 | Sessions: `exit` / `logout` not counted | [`evidence_commands`](../victim/session_follower.py#L56) |
@@ -41,5 +41,5 @@ Run the dashboard: `python victim/dashboard.py --demo` (replay, no VMs) or, on t
    updates timing, typing and command features.
 4. [`belief_timeline`](../victim/operator_model.py#L183) gives P(script), P(human), P(AI agent) after this command.
 5. [`decide`](../victim/response_policy.py#L89) turns belief + bait + timing key into allow / watch / review / block.
-6. On block, [`Responder`](../victim/responder.py#L34) adds the address to the nft set for 120 s and
+6. On block, [`Responder`](../victim/responder.py#L35) adds the address to the nft set for 120 s and
    [`SelfCheck`](../victim/selfcheck.py#L40) confirms it is in the set; the dashboard shows it on the next 2 s poll.
