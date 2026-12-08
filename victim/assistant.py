@@ -51,8 +51,10 @@ def find_session_number(text):
 
 
 def datamark(text):
-    """Spotlighting by datamarking: every whitespace run becomes ^, so attacker text reads as data."""
-    return re.sub(r"\s+", "^", text or "")
+    """Spotlighting by datamarking: every whitespace run becomes ^, and the angle brackets that make the
+    <session_data> fence become guillemets, so attacker text reads as data and cannot forge the fence."""
+    marked = re.sub(r"\s+", "^", text or "")
+    return marked.replace("<", "‹").replace(">", "›")
 
 
 def check_citations(answer, allowed):
