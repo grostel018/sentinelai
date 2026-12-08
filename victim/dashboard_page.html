@@ -179,6 +179,11 @@
  .verdict .sc{margin-top:8px;color:var(--ink-2)} .verdict .sc.ok{color:var(--ok)}
  .note{font-size:12px;color:var(--ink-3)}
  .results{margin-top:22px;display:flex;flex-direction:column;gap:16px}
+ table.rt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+ table.rt th{text-align:left;font-size:11px;color:var(--ink-2);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--border)}
+ table.rt td{padding:8px 10px;border-bottom:1px solid var(--border-soft)} table.rt tr.dep td{background:var(--inset);font-weight:600}
+ .results .dbody{overflow-x:auto}
+ img.fig{max-width:100%;border-radius:8px;background:#fff}
  ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:5px;border:2px solid var(--surface)}
 </style>
 <header><div class=bar>
@@ -506,6 +511,57 @@ function startReplay(d){
   };
   replay=setTimeout(step,600);
 }
+/* ---- results (read from docs/operator-results.json via /api/results) ---- */
+let resultsLoaded=false;
+const MODEL_NAME={decision_tree:'Decision tree',gaussian_nb:'Gaussian Naive Bayes',knn:'k-nearest neighbours',
+  random_forest:'Random forest',dummy_prior:'Dummy (class prior)'};
+const pct=v=>v==null?'–':(100*v).toFixed(1)+' %';
+const ci=c=>c?'['+(100*c[0]).toFixed(1)+'–'+(100*c[1]).toFixed(1)+']':'';
+function kn(x){return x.k+' / '+x.n+'  (95 % CI '+(100*x.ci95[0]).toFixed(1)+'–'+(100*x.ci95[1]).toFixed(1)+' %)'}
+function card(title){const c=el('section','card');c.appendChild(el('h2','',title));const b=el('div','dbody');c.appendChild(b);return [c,b]}
+function table(head,rows){
+  const t=el('table','rt');const tr=el('tr');for(const h of head)tr.appendChild(el('th','',h));t.appendChild(tr);
+  for(const r of rows){const row=el('tr',r.cls||'');for(const v of r.cells)row.appendChild(el('td','',v));t.appendChild(row)}
+  return t;
+}
+async function loadResults(){
+  if(resultsLoaded)return;
+  const box=$('results');let s;
+  try{const r=await fetch('/api/results');s=await r.json();if(!r.ok){box.replaceChildren(el('div','empty',s.error||'results unavailable'));return}}
+  catch(e){box.replaceChildren(el('div','empty','results unavailable'));return}
+  resultsLoaded=true;box.replaceChildren();
+  const pc=s.per_class;
+  const [c1,b1]=card('Who is at the keyboard: four classifiers, leave-one-group-out');
+  b1.appendChild(el('div','note',s.n+' labelled sessions: script '+pc.script+', human '+pc.human+', AI agent '+pc.ai_agent+'. Every number is out of sample.'));
+  const rows=[];
+  for(const [name,m] of Object.entries(s.models)){
+    rows.push({cls:name===s.deployed.kind?'dep':'',cells:[(MODEL_NAME[name]||name)+(name===s.deployed.kind?'  ★ deployed':''),
+      pct(m.accuracy)+' '+ci(m.ci95.accuracy),pct(m.precision_macro),pct(m.recall_macro),
+      pct(m.f1_macro)+' '+ci(m.ci95.f1_macro),m.roc_auc_ovr_macro==null?'–':m.roc_auc_ovr_macro.toFixed(3)]});
+  }
+  b1.appendChild(table(['Model','Accuracy [95 % CI]','Precision (macro)','Recall (macro)','F1 (macro) [95 % CI]','ROC-AUC (OvR)'],rows));
+  b1.appendChild(el('div','note',s.pick_sentence));
+  box.appendChild(c1);
+
+  const [c2,b2]=card('Confusion matrix: '+(MODEL_NAME[s.confusion.kind]||s.confusion.kind)+' (rows = true class)');
+  const L=s.confusion.labels;
+  b2.appendChild(table(['true \ predicted',...L.map(l=>CLSNAME[l])],
+    s.confusion.matrix.map((r,i)=>({cells:[CLSNAME[L[i]],...r.map(String)]}))));
+  box.appendChild(c2);
+
+  const p=s.safety;const [c3,b3]=card('Safety of the live policy (replayed out of fold, two-key rule)');
+  const lines=[['Typed human sessions blocked',kn(p.lab.two_key.human)],['Pasted human sessions blocked',kn(p.pasted_humans.two_key)],
+    ['AI agent sessions blocked',kn(p.lab.two_key.ai_agent)],['Script sessions blocked',kn(p.lab.two_key.script)],
+    ['Reconnecting agent, per merged window',kn(p.reconnect.merged_window)],['Same, judged per connection',kn(p.reconnect.per_connection)]];
+  for(const [k,x] of Object.entries(p.external||{})){if(x&&x.two_key)lines.push(['External humans blocked: '+k,kn(x.two_key)])}
+  b3.appendChild(table(['What','Blocked'],lines.map(l=>({cells:l}))));
+  box.appendChild(c3);
+
+  const [c4,b4]=card('Figures');
+  for(const f of s.figures){const img=el('img','fig');img.src='/figures/'+f;img.alt=f;b4.appendChild(img)}
+  box.appendChild(c4);
+}
+window.loadResults=loadResults;
 window.openSession=openSession;window.showTab=showTab;
 setInterval(()=>{if(!$('p-sessions').hidden&&!replay){loadSessions();if(selected!=null&&detail&&highlight==null)openSession(selected)}},2000);
 </script>

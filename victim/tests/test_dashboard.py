@@ -178,6 +178,53 @@ class SessionsHttpTest(unittest.TestCase):
         self.assertEqual(os.path.getmtime(self.path), before)
 
 
+class ResultsHttpTest(unittest.TestCase):
+    """Block 7: /api/results and /figures/<name>."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        path = os.path.join(self.tmp.name, "d.db")
+        seed(path)
+        dashboard.Handler.db_path = path
+        self.addCleanup(setattr, dashboard.Handler, "repo_root", dashboard.Handler.repo_root)
+        self.srv = ThreadingHTTPServer(("127.0.0.1", 0), dashboard.Handler)
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.base = f"http://127.0.0.1:{self.srv.server_port}"
+
+    def tearDown(self):
+        self.srv.shutdown()
+        self.srv.server_close()
+
+    def fetch(self, path):
+        try:
+            with urllib.request.urlopen(self.base + path, timeout=5) as r:
+                return r.status, r.headers.get("Content-Type"), r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.headers.get("Content-Type"), e.read()
+
+    def test_results_endpoint(self):
+        status, ctype, body = self.fetch("/api/results")
+        self.assertEqual(status, 200)
+        self.assertIn("gaussian_nb", json.loads(body)["models"])
+
+    def test_results_missing_file(self):
+        dashboard.Handler.repo_root = self.tmp.name
+        status, _, body = self.fetch("/api/results")
+        self.assertEqual(status, 503)
+        self.assertEqual(json.loads(body)["error"],
+                         "results not generated: run python victim/operator_train.py")
+
+    def test_figures_whitelist(self):
+        status, ctype, body = self.fetch("/figures/operator_confusion.png")
+        self.assertEqual((status, ctype), (200, "image/png"))
+        self.assertTrue(body.startswith(b"\x89PNG"))
+        for bad in ("/figures/..%2Foperator-results.json", "/figures/../operator-results.json",
+                    "/figures/x.svg", "/figures/nope.png", "/figures/"):
+            self.assertEqual(self.fetch(bad)[0], 404, bad)
+
+
 if __name__ == "__main__":
     unittest.main()
 

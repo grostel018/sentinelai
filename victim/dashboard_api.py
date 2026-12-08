@@ -120,3 +120,26 @@ def session_detail(conn, n):
             "mode": s["mode"], "label": s["label"], "started_epoch": s["started_epoch"],
             "verified": s["verified"], "commands": commands, "beliefs": beliefs, "window": window,
             "decision": decision, "selfcheck": selfcheck, "block_effect": effect}
+
+
+# ---- Results tab (Task 3): every value copied from docs/operator-results.json, nothing computed here ----
+
+METRICS = ("accuracy", "precision_macro", "recall_macro", "f1_macro", "roc_auc_ovr_macro")
+FIGURES = ("operator_models.png", "operator_confusion.png", "dataset_gaps.png")
+
+
+def results_summary(path):
+    """The numbers the Results tab shows. Raises FileNotFoundError when the results were never generated."""
+    with open(path, encoding="utf-8") as f:
+        r = json.load(f)
+    models = {}
+    for name, m in r["cv"].items():
+        models[name] = {k: m[k] for k in METRICS if k in m}
+        models[name]["ci95"] = m.get("ci95", {})
+    kind = r["deployed"]["kind"]
+    return {"n": r["n"], "per_class": r["per_class"], "models": models,
+            "deployed": {"kind": kind, "threshold": r["deployed"]["threshold"]},
+            "pick_sentence": r["pick"]["sentence"],
+            "confusion": {"kind": kind, "labels": list(CLASSES), "matrix": r["cv"][kind]["confusion"]},
+            "safety": r["policy_replay"], "held_out_framework": r["held_out_framework"],
+            "figures": list(FIGURES)}

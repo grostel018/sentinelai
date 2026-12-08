@@ -79,5 +79,48 @@ class SessionQueriesTest(unittest.TestCase):
         self.assertEqual(d["src_ip"], AI_IP)
 
 
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+RESULTS = os.path.join(REPO, "docs", "operator-results.json")
+
+
+def _numbers(obj):
+    if isinstance(obj, bool):
+        return
+    if isinstance(obj, (int, float)):
+        yield float(obj)
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            yield from _numbers(v)
+    elif isinstance(obj, (list, tuple)):
+        for v in obj:
+            yield from _numbers(v)
+
+
+class ResultsSummaryTest(unittest.TestCase):
+    def test_results_numbers_come_from_file(self):
+        import json
+        with open(RESULTS, encoding="utf-8") as f:
+            source = set(_numbers(json.load(f)))
+        summary = api.results_summary(RESULTS)
+        missing = [x for x in _numbers(summary) if x not in source]
+        self.assertEqual(missing, [])
+
+    def test_results_five_metrics_per_model(self):
+        models = api.results_summary(RESULTS)["models"]
+        for name in ("decision_tree", "gaussian_nb", "knn", "random_forest", "dummy_prior"):
+            for metric in ("accuracy", "precision_macro", "recall_macro", "f1_macro", "roc_auc_ovr_macro"):
+                self.assertIn(metric, models[name], (name, metric))
+
+    def test_results_confusion_of_deployed_model(self):
+        s = api.results_summary(RESULTS)
+        self.assertEqual(s["confusion"]["kind"], s["deployed"]["kind"])
+        self.assertEqual(s["confusion"]["labels"], ["script", "human", "ai_agent"])
+        self.assertEqual(len(s["confusion"]["matrix"]), 3)
+
+    def test_results_missing_file_raises(self):
+        with self.assertRaises(FileNotFoundError):
+            api.results_summary(os.path.join(REPO, "nope.json"))
+
+
 if __name__ == "__main__":
     unittest.main()

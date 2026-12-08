@@ -15,6 +15,7 @@ Attacker-controlled text (usernames, paths) is escaped in the browser via textCo
 import argparse
 import json
 import os
+import re
 import sqlite3
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -75,6 +76,7 @@ def state(conn, now):
 class Handler(BaseHTTPRequestHandler):
     db_path = None
     llm_config = {}
+    repo_root = os.path.dirname(HERE)   # docs/operator-results.json and docs/figures live here
     now_fn = staticmethod(time.time)   # --demo freezes it at the end of the recording
 
     def _send(self, code, body, ctype):
@@ -132,12 +134,30 @@ class Handler(BaseHTTPRequestHandler):
                                   "application/json")
             n = int(raw)
             return self._json(lambda c: dashboard_api.session_detail(c, n), missing=f"no session {n}")
+        if path == "/api/results":
+            try:
+                summary = dashboard_api.results_summary(
+                    os.path.join(type(self).repo_root, "docs", "operator-results.json"))
+            except FileNotFoundError:
+                return self._send(503, json.dumps({"error": RESULTS_MISSING}), "application/json")
+            return self._send(200, json.dumps(summary), "application/json")
+        if path.startswith("/figures/"):
+            name = path[len("/figures/"):]
+            fig = os.path.join(type(self).repo_root, "docs", "figures", name)
+            if not FIGURE_NAME.fullmatch(name) or not os.path.isfile(fig):
+                return self._send(404, "not found", "text/plain")
+            with open(fig, "rb") as f:
+                return self._send(200, f.read(), "image/png")
         if path == "/":
             return self._send(200, PAGE, "text/html; charset=utf-8")
         self._send(404, "not found", "text/plain")
 
     def log_message(self, *a):
         pass
+
+
+RESULTS_MISSING = "results not generated: run python victim/operator_train.py"
+FIGURE_NAME = re.compile(r"[a-z0-9_]+\.png")
 
 
 def _load_page():
