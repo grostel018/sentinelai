@@ -233,5 +233,68 @@ class ExplicitChainTest(unittest.TestCase):
         self.assertEqual(got, ("via-omniroute", "omniroute"))
 
 
+class DictChainTest(unittest.TestCase):
+    """A chain entry may be a dict {backend, model}: model overrides that one step's model,
+    so the same backend can appear twice with different models (a deeper range of fallbacks)."""
+    def setUp(self):
+        self._saved = os.environ.pop("OPENROUTER_API_KEY", None)
+        os.environ.pop("OMNIROUTE_API_KEY", None)
+
+    def tearDown(self):
+        if self._saved is not None:
+            os.environ["OPENROUTER_API_KEY"] = self._saved
+
+    def test_dict_entry_overrides_the_step_model(self):
+        seen = {}
+        omni = FakeServer(_openai_handler(seen, "via-second-model"))
+        try:
+            got = llm.generate_with_source("hi", {
+                "chain": [{"backend": "omniroute", "model": "cloudflare/alt-model"}],
+                "omniroute_url": f"http://127.0.0.1:{omni.port}/v1/chat/completions",
+                "omniroute_model": "default-model"})
+        finally:
+            omni.stop()
+        self.assertEqual(got, ("via-second-model", "omniroute"))
+        self.assertEqual(seen["body"]["model"], "cloudflare/alt-model")  # dict model wins over cfg default
+
+    def test_same_backend_twice_first_empty_falls_to_second_model(self):
+        models = []
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                models.append(body["model"])
+                # first model answers empty (unavailable), second model answers
+                content = "" if body["model"] == "model-a" else "from-model-b"
+                out = json.dumps({"choices": [{"message": {"content": content}}]}).encode()
+                self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers()
+                self.wfile.write(out)
+
+            def log_message(self, *a): pass
+
+        omni = FakeServer(H)
+        try:
+            got = llm.generate_with_source("hi", {
+                "chain": [{"backend": "omniroute", "model": "model-a"},
+                          {"backend": "omniroute", "model": "model-b"}],
+                "omniroute_url": f"http://127.0.0.1:{omni.port}/v1/chat/completions"})
+        finally:
+            omni.stop()
+        self.assertEqual(got, ("from-model-b", "omniroute"))
+        self.assertEqual(models, ["model-a", "model-b"])   # tried first model, then the second
+
+    def test_bare_string_entry_still_uses_cfg_model(self):
+        seen = {}
+        omni = FakeServer(_openai_handler(seen, "ok"))
+        try:
+            llm.generate_with_source("hi", {
+                "chain": ["omniroute"],
+                "omniroute_url": f"http://127.0.0.1:{omni.port}/v1/chat/completions",
+                "omniroute_model": "the-default"})
+        finally:
+            omni.stop()
+        self.assertEqual(seen["body"]["model"], "the-default")   # string entry -> cfg default model
+
+
 if __name__ == "__main__":
     unittest.main()

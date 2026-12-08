@@ -123,7 +123,8 @@ class DemoFlagTest(unittest.TestCase):
         os.environ["SKYNET_OLLAMA_HOST"] = "http://h:11434"
         dashboard.build_handler_config(args, load_env=False)
         self.assertEqual(dashboard.Handler.llm_config["ollama_host"], "http://h:11434")
-        self.assertEqual(dashboard.Handler.llm_config["chain"], ["openrouter", "omniroute", "ollama"])
+        self.assertEqual([step["backend"] for step in dashboard.Handler.llm_config["chain"]],
+                         ["openrouter", "omniroute", "omniroute", "ollama"])
         os.environ.pop("SKYNET_OLLAMA_HOST")
         dashboard.build_handler_config(args, load_env=False)
         self.assertEqual(dashboard.Handler.llm_config["ollama_host"], "http://localhost:11434")

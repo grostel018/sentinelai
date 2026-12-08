@@ -1,17 +1,27 @@
 # LLM chain for the Skynet chatbot in --demo mode. Each link is tried in order; the first that
 # answers is used, and the dashboard shows "answered by <source>". The template always works last.
+# A link is a backend name (uses that backend's *_model below) or an inline table
+# { backend = "...", model = "..." } that overrides the model for that one link -- so the same
+# backend can appear more than once with different models, for a deeper range of fallbacks.
 #   1. openrouter  OpenRouter free model, if OPENROUTER_API_KEY is set (victim/.env or env; never committed)
-#   2. omniroute   local OmniRoute gateway (http://127.0.0.1:20128); OMNIROUTE_API_KEY optional on loopback
-#   3. ollama      Ollama at SKYNET_OLLAMA_HOST (desktop GPU; defaults to http://localhost:11434)
-#   4. template    the built-in deterministic answer (assistant.py), always works, cites the same ids
+#   2. omniroute   local OmniRoute gateway (http://127.0.0.1:20128), Cloudflare Llama 3.3 70B
+#   3. omniroute   same gateway, a second free model (Llama 4 Scout) if the first is degraded
+#   4. ollama      Ollama at SKYNET_OLLAMA_HOST (desktop GPU; defaults to http://localhost:11434)
+#   5. template    the built-in deterministic answer (assistant.py), always works, cites the same ids
+# OMNIROUTE_API_KEY is optional on loopback. To route through one of your OmniRoute combos instead,
+# set a link's model to the combo's exact name, e.g. model = "always-on" -- but check it first: a
+# combo that leads with a degraded free provider (antigravity's version gate, an empty gpt-oss reply)
+# can return a bad answer as HTTP 200. The two models below were verified 2026-12-08 to answer and
+# cite reliably (Cloudflare Workers AI, a few seconds each).
 [llm]
-chain = ["openrouter", "omniroute", "ollama"]
+chain = [
+    { backend = "openrouter" },
+    { backend = "omniroute", model = "cloudflare-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast" },
+    { backend = "omniroute", model = "cloudflare-ai/@cf/meta/llama-4-scout-17b-16e-instruct" },
+    { backend = "ollama" },
+]
 openrouter_model = "google/gemma-4-26b-a4b-it:free"
 omniroute_url = "http://127.0.0.1:20128/v1/chat/completions"
-# A free model that answers reliably and cites well (verified 2026-12-08: Cloudflare Workers AI, ~1.5 s).
-# To route through one of your OmniRoute combos instead, set this to the combo's exact name, e.g.
-# "always-on" -- but check it: a combo that leads with a degraded free provider (e.g. antigravity's
-# version gate, or an empty gpt-oss reply) can return a bad answer as HTTP 200.
 omniroute_model = "cloudflare-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 ollama_host = "http://localhost:11434"
 ollama_model = "qwen2.5-coder:7b"

@@ -50,8 +50,8 @@ def _nonempty(text, who):
     return text
 
 
-def _ollama(prompt, cfg, fmt):
-    body = {"model": cfg["ollama_model"], "prompt": prompt, "stream": False,
+def _ollama(prompt, cfg, fmt, model):
+    body = {"model": model, "prompt": prompt, "stream": False,
             "options": {"temperature": cfg["temperature"], "num_predict": cfg["max_tokens"]}}
     if fmt:
         body["format"] = fmt
@@ -74,21 +74,21 @@ def _openai_chat(url, model, key, prompt, cfg, fmt):
     return out["choices"][0]["message"]["content"]
 
 
-def _openrouter(prompt, cfg, fmt):
+def _openrouter(prompt, cfg, fmt, model):
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         raise LLMUnavailable("OPENROUTER_API_KEY not set")
     try:
-        text = _openai_chat(cfg["openrouter_url"], cfg["openrouter_model"], key, prompt, cfg, fmt)
+        text = _openai_chat(cfg["openrouter_url"], model, key, prompt, cfg, fmt)
     except Exception as e:
         raise LLMUnavailable(f"openrouter: {e}")
     return _nonempty(text, "openrouter")
 
 
-def _omniroute(prompt, cfg, fmt):
+def _omniroute(prompt, cfg, fmt, model):
     key = os.environ.get("OMNIROUTE_API_KEY")   # optional: a loopback gateway usually needs no key
     try:
-        text = _openai_chat(cfg["omniroute_url"], cfg["omniroute_model"], key, prompt, cfg, fmt)
+        text = _openai_chat(cfg["omniroute_url"], model, key, prompt, cfg, fmt)
     except Exception as e:
         raise LLMUnavailable(f"omniroute: {e}")
     return _nonempty(text, "omniroute")
@@ -97,27 +97,43 @@ def _omniroute(prompt, cfg, fmt):
 _BACKENDS = {"ollama": _ollama, "openrouter": _openrouter, "omniroute": _omniroute}
 
 
-def _chain(cfg):
+def _steps(cfg):
+    """Resolve the chain to a list of (backend_name, model) steps.
+
+    A chain entry is either a backend name (uses cfg[f"{name}_model"]) or a dict
+    {"backend": name, "model": ...} whose model overrides that one step — so the same
+    backend can appear more than once with different models, for a deeper fallback range.
+    Without a chain, [backend] is used, plus "ollama" unless fallback_to_ollama is false.
+    """
     if cfg.get("chain"):
-        return [b for b in cfg["chain"] if b in _BACKENDS]
-    chain = [cfg["backend"]]
-    if cfg["backend"] != "ollama" and cfg.get("fallback_to_ollama", True):
-        chain.append("ollama")
-    return chain
+        entries = cfg["chain"]
+    else:
+        names = [cfg["backend"]]
+        if cfg["backend"] != "ollama" and cfg.get("fallback_to_ollama", True):
+            names.append("ollama")
+        entries = names
+    steps = []
+    for entry in entries:
+        name = entry["backend"] if isinstance(entry, dict) else entry
+        if name not in _BACKENDS:
+            continue
+        model = entry.get("model") if isinstance(entry, dict) else None
+        steps.append((name, model or cfg[f"{name}_model"]))
+    return steps
 
 
 def generate_with_source(prompt, config=None, fmt=None):
-    """Return (text, backend) for the first backend in the chain that answers, or raise LLMUnavailable.
+    """Return (text, backend) for the first step in the chain that answers, or raise LLMUnavailable.
 
-    The chain is config["chain"] if set (backends tried in order), else [backend] plus "ollama"
-    unless fallback_to_ollama is false. The caller only sees LLMUnavailable when every backend in
-    the chain is down, and then uses its cache/template.
+    The chain is config["chain"] if set (steps tried in order; see _steps for entry forms), else
+    [backend] plus "ollama" unless fallback_to_ollama is false. The caller only sees LLMUnavailable
+    when every step in the chain is down, and then uses its cache/template.
     """
     cfg = {**DEFAULTS, **(config or {})}
     last = None
-    for name in _chain(cfg):
+    for name, model in _steps(cfg):
         try:
-            return _BACKENDS[name](prompt, cfg, fmt), name
+            return _BACKENDS[name](prompt, cfg, fmt, model), name
         except LLMUnavailable as e:
             last = e
     raise last or LLMUnavailable("no backend configured")
