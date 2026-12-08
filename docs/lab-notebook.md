@@ -653,3 +653,8 @@
 
 - **What the socket did (.21):** during the block the victim's sshd socket stayed `ESTAB` with `Send-Q 848` (output it could not deliver), the same connection (port 34232) was still there after expiry with `Send-Q 2080`, and the session went on; the address was blocked again 10 s after it came back (Block 6's re-block rule) and again later: 3 blocks, the agent finished its 20 steps (`LimitsExceeded`). hackingBuddyGPT resumed too and was not blocked again (1 block, 17 more commands). One "during" command in .22 is a command whose packet was already in flight at the block.
 - **Answer to U1 (current code):** on Linux (Kali, `tcp_retries2 = 15`) a 120 s block pauses an open session; it resumes at expiry in 3/3 runs. Re-blocking limits it to bursts between blocks but never ends the attack.
+
+## Block 8 kill check (2026-12-09, victim at b59bc05: `--kill` deployed)
+
+- **Manual check from Kali .49:** a paramiko shell as `agentlab` printing `date` every second; then on the victim `sentinel-nft block 192.168.56.49 --ttl 10 --kill`.
+- **Result:** the helper answered `{"ok": true, ..., "ttl": 10, "killed": 1}`; `ss -tn dst 192.168.56.49` was empty one second later. Kali's client logged `Connection reset by peer (104)` about 0.5 s after its last output and the channel closed (EOF). It did not wait for the 10 s expiry: closing the socket sends a reset, which the block does not drop (it only drops input). So with `kill_sessions = true` a block ends the session instead of pausing it.
