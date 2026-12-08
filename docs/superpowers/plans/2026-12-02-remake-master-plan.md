@@ -93,7 +93,7 @@ numbered 1–25 across A/B/C), **A1–A6** = section 3 confirmed defects, **U1**
 | 3 | Data | Three classes, labels by account | 2 (class decision) | 12-03 → 12-04 | ☑ [plan](2026-12-02-block-3-three-classes.md) |
 | 4 | Data | Data diversity and collection | 1, 3 | 12-04 → 12-08 | ☑ [plan](2026-12-02-block-4-data-diversity.md) |
 | 5 | Model | Model and evaluation remake | 3 (rerun after 4) | 12-04, rerun 12-08 | ☑ [plan](2026-12-06-block-5-model-eval.md) |
-| 6 | Live code | Live response hardening | 1, 3, 5 | 12-05 → 12-07 | ☐ |
+| 6 | Live code | Live response hardening | 1, 3, 5 | 12-05 → 12-07, done 12-08 | ☑ [plan](2026-12-08-block-6-live-hardening.md) |
 | 7 | Product | Dashboard and assistant | 6 | 12-08 → 12-10 | ☐ |
 | 8 | Evaluation | Benchmark, block effect and demo | 1, 6, 7 | 12-10 → 12-12 | ☐ |
 | 9 | Academic | Literature rebuild and citation check | 2 | 12-03 → 12-08 | ☑ [plan](2026-12-07-block-9-literature.md) |
