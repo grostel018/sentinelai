@@ -90,7 +90,7 @@ class HttpTest(unittest.TestCase):
     def test_index_served(self):
         status, body = self.get("/")
         self.assertEqual(status, 200)
-        self.assertIn("SentinelAI", body)
+        self.assertIn("Skynet", body)
         self.assertIn("textContent", body)   # evidence is escaped in the browser, not with innerHTML
 
     def test_api_state_json(self):
@@ -109,6 +109,73 @@ class HttpTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as cm:
             self.get("/api/state")
         self.assertEqual(cm.exception.code, 503)
+
+
+class SessionsHttpTest(unittest.TestCase):
+    """Block 7: session endpoints, the Skynet page, read-only."""
+
+    def setUp(self):
+        import tempfile
+        sys.path.insert(0, HERE)
+        from operator_fixture import seed_operator
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = os.path.join(self.tmp.name, "op.db")
+        seed_operator(self.path)
+        dashboard.Handler.db_path = self.path
+        self.srv = ThreadingHTTPServer(("127.0.0.1", 0), dashboard.Handler)
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.base = f"http://127.0.0.1:{self.srv.server_port}"
+
+    def tearDown(self):
+        self.srv.shutdown()
+        self.srv.server_close()
+
+    def get(self, path):
+        with urllib.request.urlopen(self.base + path, timeout=5) as r:
+            return r.status, r.read().decode()
+
+    def code(self, path, method="GET"):
+        req = urllib.request.Request(self.base + path, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=5) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            return e.code
+
+    def test_api_sessions_and_detail(self):
+        status, body = self.get("/api/sessions")
+        self.assertEqual(status, 200)
+        self.assertEqual(len(json.loads(body)), 5)
+        status, body = self.get("/api/session/1")
+        d = json.loads(body)
+        self.assertEqual(d["n"], 1)
+        self.assertEqual(len(d["commands"]), 8)
+        self.assertTrue(d["beliefs"])
+        self.assertEqual(self.code("/api/session/999"), 404)
+        self.assertEqual(self.code("/api/session/abc"), 400)
+        self.assertEqual(self.code("/api/session/0"), 400)
+
+    def test_page_title_and_tabs(self):
+        status, body = self.get("/")
+        self.assertIn("<title>Skynet</title>", body)
+        for ident in ("tab-overview", "tab-sessions", "tab-results", 'id="ask"'):
+            self.assertIn(ident, body)
+
+    def test_session_text_never_in_innerhtml(self):
+        import re
+        with open(os.path.join(HERE, "..", "dashboard_page.html"), encoding="utf-8") as f:
+            page = f.read()
+        uses = len(re.findall(r"innerHTML", page))
+        literal = len(re.findall(r"innerHTML\s*=\s*['\"`]", page))
+        self.assertEqual(uses, literal)
+
+    def test_get_only_and_read_only(self):
+        before = os.path.getmtime(self.path)
+        for p in ("/", "/api/state", "/api/sessions", "/api/session/1", "/api/session/4"):
+            self.assertEqual(self.code(p), 200, p)
+        self.assertEqual(self.code("/api/sessions", "PUT"), 501)
+        self.assertEqual(os.path.getmtime(self.path), before)
 
 
 if __name__ == "__main__":

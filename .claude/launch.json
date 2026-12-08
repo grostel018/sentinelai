@@ -4,8 +4,26 @@
     {
       "name": "dashboard-demo",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["victim/dashboard.py", "--db", "sentinel-demo.db", "--port", "8790"],
+      "runtimeArgs": [
+        "victim/dashboard.py",
+        "--db",
+        "sentinel-demo.db",
+        "--port",
+        "8790"
+      ],
       "port": 8790
+    },
+    {
+      "name": "dashboard-fixture",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "victim/dashboard.py",
+        "--db",
+        ".superpowers/sdd/2026-12-08-block-7-dashboard-assistant/fixture.db",
+        "--port",
+        "8792"
+      ],
+      "port": 8792
     }
   ]
 }
