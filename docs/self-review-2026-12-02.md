@@ -68,14 +68,14 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 21. **FIXED 9a7191c, c1fd465 (Block 1):** `bash deploy/lab-check.sh` + snapshots `block1-known-good-2026-12-03`, cold start measured. The lab breaks on every start (Hyper-V/VBS, Kali SSH hang, 27 h clock drift, NTP off after snapshot
     restore). A known-good snapshot + one "lab check" script would save most of it.
 22. **DECIDED 7928157 (Block 2): Skynet; renames MOVED to blocks 7, 10.** Three names: folder `automated_flag`, repo `sentinelai`, product Skynet / SentinelAI.
-23. 120 s blocks are unproven: never measured what an agent does after the block expires.
+23. **Code part FIXED 7057a72 (Block 6): `block_effects` records commands during and after each block; first live row: 0 during, 11 after expiry (the frozen session resumed). Evidence across runs MOVED to Block 8.** 120 s blocks are unproven: never measured what an agent does after the block expires.
 24. **FIXED afc0f8d, dcbb36b (Block 3): the 38 sessions relabelled `script` (`label_source=ledger:owner_jobs`), `owner_jobs.py` deleted.** `owner_jobs.py` made 38 "owner" sessions out of scripts, teaching "one command = owner".
 25. **FIXED 57dd56f (Block 3): one rule, a class without training data is never ruled out of the set.** "Not modelled" special cases in model, conformal sets and policy exist only because `human` had no data.
 
 ## 3. Live-path audit (code + victim, reproduced)
 
 ### Confirmed defects
-1. **Model side FIXED 3ceb575 (human error rate 0/9 [0–33.6 %] handed to Block 6; typed-4cmds not blocked, max P(automation) 0.000).** **A real person typing is blocked as an AI agent.** `victim/tests/data/rec/typed-4cmds` (real typed
+1. **Policy side FIXED d08c438 (Block 6 two-key rule): replayed out of fold, lab typed 0/9, pasted 1/9 (Block 5 policy 9/9), external humans 297/1191 (was 963/1191); docs/operator-results.md section 10.** **Model side FIXED 3ceb575 (human error rate 0/9 [0–33.6 %] handed to Block 6; typed-4cmds not blocked, max P(automation) 0.000).** **A real person typing is blocked as an AI agent.** `victim/tests/data/rec/typed-4cmds` (real typed
    session: `ls /etc | head -3`, `whoami`, `echo hello`, `exit`), replayed from non-whitelisted
    192.168.56.30: model ai_agent 0.61 / script 0.39 / owner 0.00, set `{ai_agent}`, decision **block 120 s**.
    Owner safety rests only on the whitelist (owner from a laptop or hotspot IP would be locked out;
@@ -89,17 +89,17 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 3. **Typed sessions are invisible until they end.** **FIXED 25094ad (Block 1):** `script -f`, test `test_typed_session_files_grow_before_exit`. `script` without `-f`: on the victim, `.in/.out/.tm`
    stayed 0 bytes with two commands typed; 242/364/458 bytes only after `exit`. With `script -f` they grew
    live (171/277/391 mid-session). Fix: add `-f` in `victim/session_capture/record-shell`, reinstall.
-4. **Reconnecting dodges the policy.** Real 8-command AI session `exec-agentlab-192.168.56.20-34364-4899`:
+4. **FIXED 04227e2 + d08c438 (Block 6): per-IP windows, gap 600 s; replay 28/97 -> 95/97 (= unsplit); live case (d) one window, one block.** **Reconnecting dodges the policy.** Real 8-command AI session `exec-agentlab-192.168.56.20-34364-4899`:
    one connection -> block; split into 2-command connections -> never blocked (decisions are per connection,
    `min_commands` = 3 never reached). Our agent already used several connections in 9 runs. Fix: aggregate
    evidence per source IP over a time window.
-5. **A forged recording gets any IP blocked.** Fake `.meta.json` with `src_ip 192.168.56.99` + a real AI
+5. **FIXED d2d0149 + 68409c7 + d08c438 (Block 6): recordings must match an sshd Accepted line (user, IP, port), else verified = 0 and never acted on; live case (c).** **A forged recording gets any IP blocked.** Fake `.meta.json` with `src_ip 192.168.56.99` + a real AI
    session's commands -> 192.168.56.99 blocked 120 s. `/var/log/skynet-sessions` is 1777, recordings are
    owned by the recorded user, and the follower trusts the IP in the file (the same access lets an intruder
    empty their own recording). Fix: act only when sshd's root-written `Accepted ... from IP port P` line in
    auth.log matches the recording's user, IP and port.
-6. Minor: `exit` counts as a command of evidence.
-7. **A7 (found 2026-12-08 in the Block 5 audit, owned by Block 6). The deployed model blocks everyone without
+6. **FIXED 68409c7 (Block 6): exit / logout are not evidence.** Minor: `exit` counts as a command of evidence.
+7. **FIXED d08c438 + ecf307d (Block 6, two-key rule; limit: a pasted short burst can still be blocked, 1/9 lab, typed-4cmds pasted).** **A7 (found 2026-12-08 in the Block 5 audit, owned by Block 6). The deployed model blocks everyone without
    keystroke timing.** The Block 5 Gaussian NB gives P(automation) = 1.000 to any session without typing
    features: 963/963 external human sessions with >= 3 commands (Durand 624, Švábenský 339) and 9/9 typed lab
    sessions once every line is pasted (leave-one-session-out) would be blocked. Block 5's report scored the
