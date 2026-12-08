@@ -380,6 +380,7 @@ def _render_held_out(res):
     for r in res["held_out"]:
         L.append(f"| {r['generator']} | {r['class']} | {r['n_test']} | " + " | ".join(_f(r[n], 2) for n in gens) + " |")
     L += ["", f"AI framework held out of the model and of its threshold ({res['pick']['kind']}):", "",
+          "Blocked counts any prefix with k >= 3 commands; Called uses the full session, so Blocked can exceed Called.", "",
           "| Framework | Sessions | Called ai_agent | Called automation | Blocked by the model |", "|---|---|---|---|---|"]
     for r in res["held_out_framework"]:
         L.append(f"| {r['framework']} | {r['n']} | {_prop(r['called_ai_agent'], r['n'], r['ci95_called_ai_agent'])} | "
@@ -394,7 +395,9 @@ def _render_threshold(res):
              "Threshold: **null**. The model never blocks on its own (threshold null): only the bait rule blocks, "
              "so the model's blocked counts below are no evidence of safety.")
     L += ["", "Replay of every lab session, command by command, on out-of-fold probabilities "
-          "(each session scored by a model that never saw its group):", "",
+          "(each session scored by a model that never saw its group). "
+          "Blocked by the model means P(automation) crossed the threshold on some prefix with k >= 3; "
+          "it is not the output of decide().", "",
           "| Class | Sessions | Blocked by the model | Blocked by the bait rule | Blocked by either |",
           "|---|---|---|---|---|"]
     for c in CLASSES:

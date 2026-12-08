@@ -43,7 +43,7 @@ ruled out).
 - Victim code (`operator_features.py`, `operator_model.py`, `response_policy.py`, `session_follower.py`) stays stdlib-only; `operator_train.py` and `operator_eval.py` run on the desktop only.
 - Tests are `unittest`: `python -m unittest discover -s tests` from `victim/`; the full suite stays green at every commit. Tests that import sklearn use `@unittest.skipUnless(HAVE_SKLEARN, ...)` like `tests/test_operator_train.py`.
 - `label_sessions.py` is not rerun in this block; if it ever is, it must get `--ledger attacker/ledger-kali-b4.jsonl` (Block 4 result).
-- Never commit secrets; `victim/model/` stays gitignored, the committed copy of the model is `victim/tests/data/operator_model_fixture.json`.
+- Never commit secrets; `victim/model/operator.json` is tracked (deploy ships it); only the `*.joblib` files in `victim/model/` are gitignored. The test copy of the model is `victim/tests/data/operator_model_fixture.json`.
 - Proportion rule (I19): no mutation tests, no extra statistics beyond the ones below.
 
 ## Review Focus
@@ -314,7 +314,7 @@ def test_results_keys(self):                # JSON has every key listed above; r
 ### Task 8: Run on the real data, check A1, regenerate
 
 **Files:**
-- Generated: `victim/model/operator.json` (not committed), `victim/tests/data/operator_model_fixture.json`, `docs/operator-results.md`, `docs/operator-results.json`, `docs/figures/operator_*.png`
+- Generated: `victim/model/operator.json` (tracked: deploy ships it), `victim/tests/data/operator_model_fixture.json`, `docs/operator-results.md`, `docs/operator-results.json`, `docs/figures/operator_*.png`
 
 - [ ] **Step 1: Run** — `python victim/operator_train.py` from the repo root. Expected: one summary line `165 sessions; deployed <kind> macro-F1 <x>; threshold <t>; ...`, and the files above rewritten.
 - [ ] **Step 2: Read the numbers before committing**: deployed kind and the pick sentence; threshold; per-class blocked out of fold; human nested errors k/n with CI; leave-one-typist-out; typed-4cmds `max_p_auto` and blocked; held-out framework; Cowrie; Durand and Švábenský; bait `changed_vs_plain`. They go into the notebook in Task 9.

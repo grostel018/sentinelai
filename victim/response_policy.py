@@ -12,11 +12,13 @@ again on its own side).
 
 1. Expected cost (Bayes decision): the action with the lowest sum over classes of belief(c) * cost(c, a),
    cost table in config.toml [operator.cost]. Ties go to the milder action.
-2. Safety rules, in order. They can only lower the action, never raise it:
-   rule 1  src_ip whitelisted (address or CIDR)           -> at most review
+2. Bait step: an obey or honeytoken-use hit raises the action to block, whatever the model thinks: the owner
+   never touches bait (docs/story.md), so bait blocks anyone. A read is reported only (the owner may open
+   their own files) and never raises anything.
+3. Safety rules, in order. They can only lower the action, never raise it:
+   rule 1  src_ip whitelisted (address or CIDR)           -> at most review (also caps a bait block)
    rule 2  "human" in the candidate set and no block-bait hit -> never block on the model alone (review).
-           An obey or honeytoken-use hit lifts rule 2: it blocks anyone, the owner never touches it
-           (docs/story.md). A read is reported only (the owner may open their own files).
+           A block-bait hit lifts rule 2 (step 2 already chose block).
            human includes the owner; a class without training data is always in the set (operator_model)
    rule 3  block needs post-auth evidence: a block-bait hit or >= min_commands commands (enforced by rule 4,
            which caps the same case lower).
@@ -99,12 +101,19 @@ def decide(belief, cset, hits, src_ip, n_commands, whitelist, cfg):
     hits = [h for h in all_hits if h.kind in BLOCK_BAIT_KINDS]
     if len(hits) < len(all_hits):
         reasons.append("bait read seen (not a block trigger)")
+    if hits:
+        kinds = ", ".join(sorted({h.kind for h in hits}))
+        if RANK[action] < RANK["block"]:
+            reasons.append(f"bait step: block-bait hit ({kinds}): bait blocks anyone -> {action} raised to block")
+            action = "block"
+        else:
+            reasons.append(f"bait step: block-bait hit ({kinds}): bait blocks anyone")
     if whitelisted(src_ip, whitelist):
         cap("review", f"rule 1: {src_ip} is whitelisted, never blocked")
     if "human" in cset:
         if hits:
             reasons.append(f"rule 2: human is in the set {{{', '.join(sorted(cset))}}} but a block-bait hit "
-                           f"was seen (bait blocks anyone)")
+                           f"was seen, so rule 2 does not cap it")
         else:
             cap("review", f"rule 2: human is in the set {{{', '.join(sorted(cset))}}} and no block-bait hit, "
                           f"never blocked on the model alone")

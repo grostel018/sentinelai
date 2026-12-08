@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS sessions (
     label         TEXT,              -- ground truth when known (replays), else NULL
     action        TEXT,              -- latest policy decision: allow | watch | review | block
     reasons       TEXT,              -- JSON list
-    cset          TEXT,              -- JSON list: latest conformal set
+    cset          TEXT,              -- JSON list: latest candidate set
     updated_epoch REAL
 );
 CREATE TABLE IF NOT EXISTS commands (
