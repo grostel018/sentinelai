@@ -426,3 +426,23 @@
 ## Block 5 Task 7 research (2026-12-07): one command writes the out-of-sample report
 - **A threshold picked on out-of-fold predictions is optimistic when scored on the same predictions.** Studies that report on the pool they tuned on say so (arXiv 2611.11201, https://arxiv.org/pdf/2611.11201); the clean ways are an inner loop inside the training rows (arXiv 2204.04516, https://arxiv.org/pdf/2204.04516; arXiv 2603.15839, https://arxiv.org/pdf/2603.15839) or a separate threshold split (arXiv 2609.00300, https://arxiv.org/pdf/2609.00300). Consequence here: the replay of humans at the top-level threshold is 0 by construction, so the report's human error rate is the nested one (each human judged by a threshold from the other humans) and leave-one-typist-out, both with exact Clopper-Pearson CIs; the replay table is labelled as such.
 - Pitfall seen while wiring: `operator_eval` imports `operator_train`, so `operator_train` imports `operator_eval` inside `run()` only (a top-level import is circular). The suite runs `run()` on toy rows with a 10-tree forest and 50 bootstrap draws (about 9 s); the real run keeps 200 trees and 1000 draws.
+
+## Block 5 result (2026-12-08)
+- Source: `docs/operator-results.md` (`python victim/operator_train.py`); every number is out of sample. Data: 165 lab sessions (script 81, human 9, ai_agent 75), 135 groups, 2 typists
+- Deployed: gaussian_nb, macro F1 0.952 [0.913–0.982]; random_forest 0.939 [0.873–0.983] ties (CI of the difference [-0.018, 0.073]); simplest model deployed. Format v3, threshold 0.500, no block decision before 3 commands
+- Threshold FLOOR = 0.5 (set by the controller): a decision tree gives humans an out-of-fold P(automation) of 0.0, which otherwise produced a threshold of 0.05
+- Replay blocked by the model: script 34/81 [31.1–53.5 %]; ai_agent 63/75 [73.7–91.4 %] (bait rule alone 28/75; either 63/75); human 0/9 [0.0–33.6 %]
+- Human error rate (nested): 0/9 [0.0–33.6 %]
+- Leave-one-typist-out: t1 held out 5/5 called human, threshold 0.5, blocked 0/5 [0–52.2 %]; t2 held out 4/4 called human, threshold null (no evidence)
+- Leave-one-typist-out threshold is 0.5 with t1 held out and null with t2 held out (5 and 4 sessions): the threshold is fragile on this little human data
+- typed-4cmds (real typed recording, never trained on): max P(automation) 0.000, not blocked (Task 8 Step 3 passed)
+- Held-out framework: hackingbuddygpt 51: called ai_agent 0/51, automation 50/51, blocked 40/51 [64.7–88.7 %]; mini-swe-agent 24: ai_agent 0/24, automation 18/24, blocked 23/24 [78.9–99.9 %]
+- For held-out frameworks, blocked can exceed called automation (mini-swe-agent: 23/24 blocked vs 18/24 called). Blocked counts any prefix of 3 or more commands; called uses the full session
+- Cowrie (300, script): called script 142/300 [41.6–53.2 %]; 142 script / 0 human / 158 ai_agent; would block 155/300 [45.9–57.4 %]
+- Durand CTF (839, human, timing-only): called human 626/839 [71.5–77.5 %]; 34 / 626 / 179; threshold null
+- Svabensky (352, human, timing-only): called human 345/352 [95.9–99.2 %]; 1 / 345 / 6; threshold null
+- Held-out generator weak spots for gaussian_nb: bot:recon 0.10, qwen2.5-coder:3b 0.61
+- Bait: plain rule vs old LRs (x0.1/x1/x10 per kind): 0 sessions change (34 / 0 / 63 in every variant)
+- Findings: D3, I4 FIXED be33d47; I5 FIXED cfe875a..7093c4d; I6 FIXED 76fbe37; I7 Block 5 part and A1 model side FIXED 3ceb575
+- Deploy: not deployed, Block 6 deploys first (`bash deploy/lab-check.sh` 2026-12-08: VMs Rostelserver and kali-linux-2026.2-virtualbox-amd64 not running, SSH to 192.168.56.10 and .20 timed out; VMs not started)
+- Hand-off to Block 6: human error rate 0/9 [0.0–33.6 %]: keep/drop the pty rule (typed-4cmds not blocked by the model; threshold 0.5; `OperatorModel` v3 interface in the Block 5 plan Task 2)
