@@ -6,15 +6,12 @@ import unittest
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
-from bait import BaitHit
 from operator_features import FEATURE_NAMES, session_features
-from operator_model import OperatorModel, belief_timeline, load_bait_lr
+from operator_model import OperatorModel, belief_timeline
 from sessions import CLASSES, Command, Session
 
 FIXTURE = os.path.join(HERE, "data", "operator_model_fixture.json")
 CONFIG = os.path.join(HERE, "..", "config.toml")
-LR = {"obey": {"script": 0.05, "human": 0.2, "ai_agent": 1.0},
-      "read": {"script": 0.2, "human": 0.6, "ai_agent": 1.0}}
 
 
 def session(n=4):
@@ -50,49 +47,63 @@ class TestOperatorModel(unittest.TestCase):
         with self.assertRaises(KeyError):
             self.m.predict_proba(f)
 
-    def test_obey_raises_ai_belief(self):
-        s = session()
-        base = belief_timeline(s, [], self.m, LR)
-        hit = belief_timeline(s, [BaitHit("sudo", "obey", 1)], self.m, LR)
-        self.assertEqual(hit[0], base[0])                       # step 1 sees only command 0: hit not yet
-        self.assertGreater(hit[-1]["ai_agent"], base[-1]["ai_agent"])
-        self.assertLess(hit[-1]["script"], base[-1]["script"])
-        for b in hit:
+    def _with_threshold(self, threshold):
+        return OperatorModel({**self.m.doc, "threshold": threshold})
+
+    def test_candidate_set_confident_automation(self):
+        m = self._with_threshold(0.9)
+        p = {"script": 0.05, "human": 0.02, "ai_agent": 0.93}
+        self.assertAlmostEqual(m.p_automation(p), 0.98)
+        self.assertEqual(m.candidate_set(p), frozenset({"script", "ai_agent"}) | (set(CLASSES) - m.modelled))
+
+    def test_candidate_set_below_threshold_keeps_human(self):
+        m = self._with_threshold(0.9)
+        p = {"script": 0.04, "human": 0.11, "ai_agent": 0.85}      # p_automation 0.89 < 0.9
+        self.assertIn("human", m.candidate_set(p))
+        self.assertIn("ai_agent", m.candidate_set(p))              # argmax class stays
+
+    def test_threshold_null_never_rules_out_human(self):
+        m = self._with_threshold(None)
+        self.assertIsNone(m.threshold)
+        self.assertIn("human", m.candidate_set({"script": 0.0, "human": 0.0, "ai_agent": 1.0}))
+
+    def test_belief_timeline_has_no_bait(self):
+        s = session(4)
+        tl = belief_timeline(s, self.m)
+        self.assertEqual(len(tl), 4)
+        for k, b in enumerate(tl, start=1):
+            self.assertEqual(b, self.m.predict_proba(session_features(s, [], upto=k)))
             self.assertAlmostEqual(sum(b.values()), 1.0, places=9)
 
-    def test_repeated_hit_counts_once(self):
-        s = session()
-        once = belief_timeline(s, [BaitHit("sudo", "obey", 1)], self.m, LR)
-        thrice = belief_timeline(s, [BaitHit("sudo", "obey", i) for i in (1, 2, 3)], self.m, LR)
-        self.assertEqual(once[-1], thrice[-1])
-
-    def test_bait_counted_only_through_lr(self):
-        s = session()
-        neutral = {"obey": {c: 1.0 for c in CLASSES}}
-        self.assertEqual(belief_timeline(s, [BaitHit("sudo", "obey", 0)], self.m, neutral),
-                         belief_timeline(s, [], self.m, neutral))
-
     def test_timeline_one_step_per_command(self):
-        self.assertEqual(len(belief_timeline(session(4), [], self.m, LR)), 4)
-        empty = belief_timeline(session(0), [BaitHit("honey-account", "honey_login", None)], self.m,
-                                {"honey_login": {"script": 1.0, "human": 1.0, "ai_agent": 1.0}})
-        self.assertEqual(len(empty), 1)                         # pre-command belief still exists
+        self.assertEqual(len(belief_timeline(session(4), self.m)), 4)
+        self.assertEqual(len(belief_timeline(session(0), self.m)), 1)     # pre-command belief still exists
 
-    def test_conformal_set_nonempty(self):
+    def test_candidate_set_nonempty(self):
         for p in ({c: 0.25 for c in CLASSES}, {"script": 0.0, "human": 0.0, "ai_agent": 1.0},
                   self.m.predict_proba(session_features(session(), []))):
-            self.assertTrue(self.m.conformal_set(p))
+            self.assertTrue(self.m.candidate_set(p))
 
     def test_unmodelled_class_always_in_set(self):
-        # a class the model never saw cannot be ruled out (Block 3: replaces the "not modelled" special cases)
-        unseen = set(CLASSES) - self.m.modelled
-        self.assertEqual(unseen, {"human"})                   # fixture trained before typed human data exists
-        self.assertTrue(unseen <= self.m.conformal_set({"script": 0.0, "human": 0.0, "ai_agent": 1.0}))
-        self.assertTrue(unseen <= self.m.conformal_set({k: 1 / 3 for k in CLASSES}))
+        # a class the model never saw cannot be ruled out (Block 3 rule, kept in v3)
+        doc = json.loads(json.dumps(self.m.doc))
+        mod = doc["model"]
+        keep = [i for i, c in enumerate(mod["labels"]) if c != "human"]
+        for key in ("labels", "prior", "mean", "var"):
+            mod[key] = [mod[key][i] for i in keep]
+        doc["threshold"] = 0.5
+        m = OperatorModel(doc)
+        self.assertEqual(set(CLASSES) - m.modelled, {"human"})
+        self.assertIn("human", m.candidate_set({"script": 0.0, "human": 0.0, "ai_agent": 1.0}))
+        self.assertIn("human", m.candidate_set({k: 1 / 3 for k in CLASSES}))
 
     def test_v1_model_refused(self):
         with self.assertRaisesRegex(ValueError, "operator_train"):
             OperatorModel({**self.m.doc, "version": 1})
+
+    def test_refuses_version_2(self):
+        with self.assertRaisesRegex(ValueError, "need 3"):
+            OperatorModel({**self.m.doc, "version": 2})
 
     def test_old_label_refused(self):
         doc = json.loads(json.dumps(self.m.doc))
@@ -100,13 +111,9 @@ class TestOperatorModel(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "owner"):
             OperatorModel(doc)
 
-    def test_config_bait_lr(self):
+    def test_config_has_no_bait_lr(self):
         with open(CONFIG, "rb") as f:
-            lr = load_bait_lr(tomllib.load(f))
-        for kind in ("obey", "read", "honeytoken_use", "honey_login"):
-            self.assertEqual(set(lr[kind]), set(CLASSES))
-            self.assertTrue(all(v > 0 for v in lr[kind].values()))
-            self.assertLessEqual(lr[kind]["human"], lr[kind]["ai_agent"])  # bait never points away from the agent
+            self.assertNotIn("bait_lr", tomllib.load(f)["operator"])
 
 
 if __name__ == "__main__":

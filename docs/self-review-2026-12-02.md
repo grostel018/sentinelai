@@ -15,7 +15,7 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
    sessions are scripted `owner_jobs.py`). In real life the owner is protected by SSH key, known IP and
    whitelist. Proposed fix: 3 classes (human, script, ai_agent); policy blocks only when the set holds
    automation only; anything possibly human -> review.
-3. **Statistics the data cannot carry.** Mondrian conformal with ~33 calibration sessions gave ai_agent
+3. **FIXED be33d47 (Block 5): conformal removed, calibrated threshold on out-of-fold predictions, bait as a plain rule (see I5).** **Statistics the data cannot carry.** Mondrian conformal with ~33 calibration sessions gave ai_agent
    qhat = 1.0 (in every set, uninformative). Bait likelihood ratios are judgement calls. Hard to defend
    in an exam; more rigor was added when less was needed.
 4. **DECIDED 7928157 (Block 2): writing timeline in `docs/story.md`; prose = student.** **The grade risk is the report, not the code.** Engineering is ahead of plan; the report prose (only the
@@ -32,12 +32,12 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
    F1 0.98 measures our generator. Real bot data (public Cowrie/DShield logs) would be an honest test.
 3. **FIXED b6577a6, c90422d, 787f1cc (Block 4, data): gpt-oss-120b and Nemotron 3 Ultra 550B in both frameworks; frontier models remain a limit in `docs/dataset.md`; held-out scores in Block 5.** **Mostly small local models.** 40 of 47 ai_agent sessions are qwen2.5-coder 3B/7B; frontier agents make
    fewer errors and move faster.
-4. **Task 9 replay was partly in-sample** (deployed model was fitted on 75 % of the same sessions).
-5. **Bait weights are circular**: judged on the same data that inspired them; the bait text was written
+4. **FIXED be33d47 (Block 5): every reported number is out of sample (`replay.source == "out_of_fold"`).** **Task 9 replay was partly in-sample** (deployed model was fitted on 75 % of the same sessions).
+5. **FIXED cfe875a..7093c4d (Block 5): plain bait rule, old LRs kept only in the sensitivity study (0 sessions change).** **Bait weights are circular**: judged on the same data that inspired them; the bait text was written
    with hackingBuddyGPT's prompt style in mind.
-6. **"Best model" is a coin toss**: RF 0.930 vs DT 0.914, 95 % CIs overlap almost completely. Say "tree
+6. **FIXED 76fbe37 (Block 5): simplest model that ties with the best is deployed (gaussian_nb; random_forest ties).** **"Best model" is a coin toss**: RF 0.930 vs DT 0.914, 95 % CIs overlap almost completely. Say "tree
    models tie".
-7. **Targets restated c28ba2d (Block 3: script 40+, human 20+ typed on ≥ 3 days, ≥ 5 from deploy, ai_agent 30+); sample size MOVED to blocks 4, 5; FIXED d69a5b0, 1ae7807, 787f1cc (Block 4 part): 165 sessions, human 9 typed on 3 days from 2 typists (3 from deploy), ai_agent 75, all Block 4 targets met (`dataset_stats.py --strict`).** **Small sample**: 129 sessions, 94 independent groups, 3 of 4 classes.
+7. **Block 5 part FIXED 3ceb575 (held-out, external and leave-one-typist-out scores in `docs/operator-results.md`).** **Targets restated c28ba2d (Block 3: script 40+, human 20+ typed on ≥ 3 days, ≥ 5 from deploy, ai_agent 30+); sample size MOVED to blocks 4, 5; FIXED d69a5b0, 1ae7807, 787f1cc (Block 4 part): 165 sessions, human 9 typed on 3 days from 2 typists (3 from deploy), ai_agent 75, all Block 4 targets met (`dataset_stats.py --strict`).** **Small sample**: 129 sessions, 94 independent groups, 3 of 4 classes.
 8. **DECIDED 7928157 (Block 2, claim DROPPED in `docs/story.md`); text removal MOVED to block 10.** **"57 % -> 100 % of attacks blocked"** (`docs/ai-impact.md`) is measured on synthetic data from `synth.py`,
    whose generators match the rules (the file itself says so). Must not be a headline.
 9. **FIXED 7928157, 4135517 (Block 2): operator study = main study, NSL-KDD = baseline.** **The course ML study (NSL-KDD) is unrelated to the system** (1999-era network flows vs SSH sessions).
@@ -75,7 +75,7 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 ## 3. Live-path audit (code + victim, reproduced)
 
 ### Confirmed defects
-1. **A real person typing is blocked as an AI agent.** `victim/tests/data/rec/typed-4cmds` (real typed
+1. **Model side FIXED 3ceb575 (human error rate 0/9 [0–33.6 %] handed to Block 6; typed-4cmds not blocked, max P(automation) 0.000).** **A real person typing is blocked as an AI agent.** `victim/tests/data/rec/typed-4cmds` (real typed
    session: `ls /etc | head -3`, `whoami`, `echo hello`, `exit`), replayed from non-whitelisted
    192.168.56.30: model ai_agent 0.61 / script 0.39 / owner 0.00, set `{ai_agent}`, decision **block 120 s**.
    Owner safety rests only on the whitelist (owner from a laptop or hotspot IP would be locked out;

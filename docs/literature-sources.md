@@ -316,6 +316,58 @@ Questions for your discussion (answer them in your own words):
 
 ---
 
+### M15. Niculescu-Mizil & Caruana (2005). Obtaining Calibrated Probabilities from Boosting. UAI 2005 (arXiv v1 2012).
+- key: arxiv:1207.1403
+- verified: partial — 2026-12-08, abstract: boosted trees are not calibrated; Platt scaling and isotonic regression both improve them; the notebook's "Platt beats isotonic below ~2000 calibration cases" is NOT in the abstract (still to read in the paper body; this paper is about boosting, not random forests)
+
+### M16. Watson & Holmes (2014). Approximate Models and Robust Decisions.
+- key: arxiv:1402.6118
+- verified: yes — 2026-12-08, abstract: decisions can be sensitive to model misspecification; diagnostics and formal checks of how stable the optimal action is under perturbation of the model
+
+### M17. Corani, Benavoli, Demšar et al. (2016). Statistical comparison of classifiers through Bayesian hierarchical modelling.
+- key: arxiv:1609.08905
+- verified: partial — 2026-12-08, abstract: Bayesian hierarchical model over cross-validation results of two classifiers on many datasets, instead of null-hypothesis tests; the notebook calls it a "Bayesian correlated t-test" and that term is NOT in the abstract (the hierarchical model is across datasets, we have one dataset); still to read the body before citing it for the correlated t-test
+
+### M18. Angelopoulos & Bates (2021). A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification.
+- key: arxiv:2107.07511
+- verified: partial — 2026-12-08, abstract: hands-on introduction, distribution-free sets with non-asymptotic guarantees; the notebook's Beta-law coverage, variance α(1−α)/(n+2) and "about 1000 calibration points for 0.88 to 0.92" are NOT in the abstract (still to read in the paper body)
+
+### M19. Dolezal, Srisuwananukorn, Karpeyev et al. (2022). Uncertainty-Informed Deep Learning Models Enable High-Confidence Predictions for Digital Histopathology.
+- key: arxiv:2204.04516
+- verified: partial — 2026-12-08, abstract: dropout uncertainty, confidence thresholds set on training data, tested on external cohorts with predetermined thresholds; the notebook's "inner loop inside the training rows" as a clean way to avoid an optimistic out-of-fold threshold is NOT stated (still to read in the paper body); the paper is on lung cancer slides, not threshold nesting
+
+### M20. Shaker & Hüllermeier (2025). Random Forest Calibration.
+- key: arxiv:2501.16756
+- verified: partial — 2026-12-08, abstract: asks whether RFs are calibrated and whether isotonic etc. help, especially with limited calibration data; says a well-optimized RF performs as well as or better than leading calibration approaches; "add little unless the calibration set is large" is NOT stated in those words (still to read in the body)
+
+### M21. Ding, Fermanian & Salmon (2025). Conformal Prediction for Long-Tailed Classification.
+- key: arxiv:2507.06867
+- verified: yes — 2026-12-08, abstract (v3 of 2026-02-26 is current): trade-off between set size and class-conditional coverage; a procedure that interpolates between marginal and class-conditional thresholds; Pl@ntNet-300K and iNaturalist-2018
+
+### M22. Sánchez-Domínguez, Lacasa, de Vicente, Rubio & Valero (2025). Reliable Statistical Guarantees for Conformal Predictors with Small Datasets.
+- key: arxiv:2512.04566
+- verified: yes — 2026-12-08, abstract (v2 is current): standard CP guarantee is marginal and unreliable for small calibration sets; new guarantee for the coverage of one conformal predictor that converges to standard CP for large sets
+
+### M23. Kladny, Schölkopf, Koch, Baumgartner & Muehlebach (2025). A Critical Perspective on Finite Sample Conformal Prediction Theory in Medical Applications.
+- key: arxiv:2512.14727
+- verified: yes — 2026-12-08, abstract: CP theory holds for any calibration size but its practical utility depends strongly on calibration-set size; medical image classification study
+
+### M24. Lee, Badescu & Lin (2026). A Portfolio-Anchored Frequency-Severity Risk Index for Trip and Driver Assessment Using Telematics Signals.
+- key: arxiv:2603.15839
+- verified: no — 2026-12-08, abstract: this is a driving-telematics risk index (wavelets, Gaussian-Uniform mixture, Poisson-Gamma), NOT a paper on nested or inner-loop threshold selection; the notebook cites the wrong id: do not cite it for that claim
+
+### M25. Gotoh, Lim & Kim (2026). Posterior and Likelihood Sensitivity in Bayesian Distributionally Robust Optimization.
+- key: arxiv:2605.31306
+- verified: yes — 2026-12-08, abstract: worst-case posterior and likelihood sensitivity; posterior sensitivity vanishes as posterior variance goes to zero, parameter learning does not remove likelihood sensitivity; "Bayesian robustness work is mostly about the prior" is the notebook's framing, not an abstract claim
+
+### M26. Hajishafiezahramini, Hamilton, Kendall, Doyle & Meruvia Pastor (2026). TRUST: Threshold-Recalibrated Uncertainty-Safe Training for Certified Dismissal in Breast Cancer Screening.
+- key: arxiv:2609.00300
+- verified: no — 2026-12-08, abstract: closed-loop training where the dismissal threshold is recalculated during training, mammography; it does NOT describe a "separate threshold split"; the notebook's claim is not supported: do not cite it for that
+
+### M27. Yang, Li, Zhang & Wojtczak (2026). When Self-Consistency Hurts: The Hidden Cost of Majority Voting in Small Language Models. ICONIP 2026.
+- key: arxiv:2611.11201
+- verified: no — 2026-12-08, abstract: self-consistency voting in small language models on GSM8K/MATH-500; nothing about studies reporting on the pool a threshold was tuned on; the notebook cites the wrong id: do not cite it for that claim
+
 ## Datasets (not counted)
 
 ### D1. Švábenský, Vykopal, Seda & Čeleda (2021). Dataset of shell commands used by participants of hands-on cybersecurity training. Data in Brief 38.

@@ -7,8 +7,9 @@ import unittest
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, ".."))
 from bait import BaitHit
-from operator_features import FEATURE_NAMES, is_prose, session_features, vector
-from sessions import Command, Session, load_fixture
+from operator_features import (COMMAND_TIMING_FEATURES, FEATURE_NAMES, HARDER_TO_FAKE_FEATURES,
+                               TIMING_TYPING_FEATURES, is_prose, session_features, vector)
+from sessions import HISTORY, Command, Session, load_fixture
 
 FIXTURES = os.path.join(HERE, "..", "logs", "sessions")
 
@@ -127,6 +128,45 @@ class TestFeatures(unittest.TestCase):
             for upto in (None, 1, 3):
                 f = session_features(s, [], upto=upto)
                 self.assertTrue(all(math.isfinite(v) for v in f.values()), (p, f))
+
+    def test_typed_line_ratio_mixed(self):
+        # three multi-key lines: 10 keys in 2.0 s (typed), 10 keys in 0.2 s (pasted, 50 keys/s), 6 keys in 1.0 s (typed)
+        s = session([cmd(0, "ls -la /tmp", 0.0, enter=2.0, keys=10),
+                     cmd(1, "cat /etc/hosts", 5.0, enter=5.2, keys=10),
+                     cmd(2, "whoami", 8.0, enter=9.0, keys=6)], "pty")
+        self.assertAlmostEqual(session_features(s, [])["typed_line_ratio"], 2 / 3)
+
+    def test_typed_line_ratio_instant_line_is_pasted(self):
+        s = session([cmd(0, "ls -la /tmp", 3.0, enter=3.0, keys=8)], "pty")
+        self.assertEqual(session_features(s, [])["typed_line_ratio"], 0.0)
+
+    def test_typed_line_ratio_ignores_single_key_lines(self):
+        s = session([cmd(0, "l", 0.0, enter=1.0, keys=1), cmd(1, "", 2.0, enter=2.0, keys=0)], "pty")
+        self.assertEqual(session_features(s, [])["typed_line_ratio"], 0.0)
+        s = session([cmd(0, "l", 0.0, enter=1.0, keys=1), cmd(1, "ls -la", 2.0, enter=4.0, keys=6)], "pty")
+        self.assertEqual(session_features(s, [])["typed_line_ratio"], 1.0)
+
+    def test_typed_line_ratio_exec_zero(self):
+        s = session([cmd(0, "id", 0.0, out=0.1), cmd(1, "w", 1.0, out=1.1)], "exec")
+        self.assertEqual(session_features(s, [])["typed_line_ratio"], 0.0)
+
+    def test_typed_line_ratio_respects_upto(self):
+        s = session([cmd(0, "ls -la /tmp", 0.0, enter=2.0, keys=10), cmd(1, "cat /etc/hosts", 5.0, enter=5.0, keys=10)],
+                    "pty")
+        self.assertEqual(session_features(s, [], upto=1)["typed_line_ratio"], 1.0)
+        self.assertEqual(session_features(s, [])["typed_line_ratio"], 0.5)
+
+    def test_history_edit_ratio(self):
+        s = session([cmd(0, HISTORY, 0.0), cmd(1, "ls", 1.0, enter=2.0, keys=4, bs=2),
+                     cmd(2, "pwd", 3.0), cmd(3, "id", 4.0)], "pty")
+        self.assertAlmostEqual(session_features(s, [])["history_edit_ratio"], 0.5)
+        self.assertEqual(session_features(session([]), [])["history_edit_ratio"], 0.0)
+
+    def test_feature_names_extended(self):
+        self.assertEqual(len(FEATURE_NAMES), 22)
+        self.assertEqual(FEATURE_NAMES[-2:], ("typed_line_ratio", "history_edit_ratio"))
+        for group in (TIMING_TYPING_FEATURES, HARDER_TO_FAKE_FEATURES, COMMAND_TIMING_FEATURES):
+            self.assertTrue(set(group) <= set(FEATURE_NAMES))
 
 
 if __name__ == "__main__":

@@ -8,7 +8,10 @@ operator_features.py — turn one SSH session into numbers for the "who is at th
 Groups (sources in docs/lab-notebook.md, "Task 6 research"):
   timing   gap_* between command starts; reply_gap_median = output end -> next command (an LLM
            reads output and answers fast, a bot ignores output, a human reads slowly)
-  typing   keystrokes per second while typing a line, backspace share (pty sessions only)
+  typing   keystrokes per second while typing a line, backspace share (pty sessions only);
+           typed_line_ratio = share of multi-key lines typed below PASTE_KEYS_PER_S (an instant or
+           very fast line is pasted or scripted); history_edit_ratio = share of lines recalled from
+           history or edited with backspace (a person fixes lines, a replayed script does not)
   style    chained commands, distinct programs, known bot one-liners, natural-language "commands"
            (an LLM agent sometimes sends prose or markdown instead of a command)
   bait     read / obey / honeytoken use / honey-account login (see bait.py)
@@ -23,12 +26,23 @@ import math
 import re
 import statistics
 
+from sessions import HISTORY
+
 FEATURE_NAMES = (
     "n_commands", "gap_mean", "gap_std", "gap_cv", "gap_max", "reply_gap_median",
     "typing_rate", "backspace_rate", "cmd_diversity", "chained_ratio", "tool_fingerprint",
     "exec_mode", "prose_ratio", "bait_read", "bait_obey", "honeytoken_use", "honey_login",
     "has_typing", "has_reply_timing", "overlap_ratio",
+    "typed_line_ratio", "history_edit_ratio",
 )
+
+PASTE_KEYS_PER_S = 15.0    # a multi-key line faster than this was pasted or scripted, not typed
+# Feature groups for the ablations in operator_train.py.
+TIMING_TYPING_FEATURES = ("gap_mean", "gap_std", "gap_cv", "gap_max", "reply_gap_median", "typing_rate",
+                          "backspace_rate", "has_typing", "has_reply_timing")
+HARDER_TO_FAKE_FEATURES = ("typed_line_ratio", "history_edit_ratio")
+COMMAND_TIMING_FEATURES = ("n_commands", "gap_mean", "gap_std", "gap_cv", "gap_max", "cmd_diversity",
+                           "chained_ratio", "tool_fingerprint", "prose_ratio")
 
 T_BOUND = 1e7               # seconds from session start (~115 days); anything beyond is a corrupt time
 TYPING_CAP = 100.0         # keys/s; pasted lines arrive as one chunk with ~0 s typing time
@@ -100,6 +114,14 @@ def session_features(s, hits, upto=None):
     else:
         typing_rate = min(TYPING_CAP, keys / typing_time)
 
+    counted = typed = 0
+    for c in cmds:
+        if c.keystrokes >= 2:
+            counted += 1
+            a, b = _t(c.t_start), _t(c.t_enter)
+            if a is not None and b is not None and b - a > 0 and c.keystrokes / (b - a) < PASTE_KEYS_PER_S:
+                typed += 1
+
     firsts = {c.text.split()[0].lower() for c in cmds if c.text.split()}
     kinds = {h.kind for h in hits if h.command_index is None or h.command_index < n}
 
@@ -127,6 +149,8 @@ def session_features(s, hits, upto=None):
         # harness behaviour: a command started before the previous one finished (parallel exec channels)
         "overlap_ratio": sum(1 for e, b in zip(ends, starts[1:]) if e is not None and b is not None and b < e) / n
                          if n else 0.0,
+        "typed_line_ratio": typed / counted if counted else 0.0,
+        "history_edit_ratio": sum(1 for c in cmds if c.text == HISTORY or c.backspaces > 0) / n if n else 0.0,
     }
     return {k: _finite(f[k]) for k in FEATURE_NAMES}
 

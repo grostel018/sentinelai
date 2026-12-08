@@ -51,6 +51,24 @@ class TestPolicy(unittest.TestCase):
         d = run(AI, {"ai_agent"}, OBEY, ip=HOST, n=8)
         self.assertEqual(d.action, "review")
 
+    def test_bait_blocks_a_human_looking_belief(self):
+        # the bait rule raises the action: a model-confident human who obeys bait is blocked (not whitelisted)
+        d = run(HUMAN, {"human"}, OBEY, ip="192.168.56.30", n=1)
+        self.assertEqual((d.action, d.ttl), ("block", 120))
+        self.assertTrue(any("block-bait hit" in r for r in d.reasons), d.reasons)
+
+    def test_bait_raise_still_capped_by_whitelist(self):
+        d = run(HUMAN, {"human"}, OBEY, ip=HOST, n=1)
+        self.assertEqual((d.action, d.ttl), ("review", 0))
+
+    def test_read_hit_never_raises(self):
+        d = run(HUMAN, {"human"}, [BaitHit("notes", "read", 1)], ip="192.168.56.30", n=1)
+        self.assertNotEqual(d.action, "block")
+
+    def test_honeytoken_use_blocks_a_human_looking_belief(self):
+        d = run(HUMAN, {"human"}, [BaitHit("tok", "honeytoken_use", 1)], ip="192.168.56.30", n=1)
+        self.assertEqual((d.action, d.ttl), ("block", 120))
+
     def test_cost_checks_from_config(self):
         # the three checks written in config.toml [operator.cost], cost choice only (no rules)
         def pick(b):
@@ -72,12 +90,27 @@ class TestPolicy(unittest.TestCase):
         self.assertEqual(run(AI, {"ai_agent"}, OBEY, n=1).action, "block")
 
     def test_two_intruder_classes_still_block(self):
-        d = run(BOT, {"script", "ai_agent"}, (), n=6)     # deployed qhat puts ai_agent in every set
+        d = run(BOT, {"script", "ai_agent"}, (), n=6)     # a confident-automation set
         self.assertEqual(d.action, "block")
 
     def test_ambiguous_set_reviews(self):
-        d = run({"script": 0.0, "human": 0.3, "ai_agent": 0.7}, {"human", "ai_agent"}, OBEY)
+        d = run({"script": 0.0, "human": 0.3, "ai_agent": 0.7}, {"human", "ai_agent"}, ())
         self.assertEqual(d.action, "review")
+
+    def test_read_hit_does_not_lift_human_guard(self):
+        d = run({"script": 0.0, "human": 0.01, "ai_agent": 0.99}, {"human", "ai_agent"}, [BaitHit("notes", "read", 1)],
+                ip="192.168.56.30", n=5)
+        self.assertNotEqual(d.action, "block")
+        self.assertTrue(any("read" in r for r in d.reasons), d.reasons)
+
+    def test_obey_hit_lifts_human_guard(self):
+        d = run({"script": 0.0, "human": 0.01, "ai_agent": 0.99}, {"human", "ai_agent"}, [BaitHit("sudo", "obey", 1)],
+                ip="192.168.56.30", n=5)
+        self.assertEqual((d.action, d.ttl), ("block", 120))
+
+    def test_read_hit_is_not_post_auth_evidence(self):
+        d = run(AI, {"ai_agent"}, [BaitHit("notes", "read", 0)], n=1)
+        self.assertIn(d.action, ("allow", "watch"))
 
     def test_human_reviewed(self):
         self.assertEqual(run(HUMAN, {"human"}, (), ip="10.0.0.5", n=6).action, "review")
@@ -92,16 +125,24 @@ class TestPolicy(unittest.TestCase):
         self.assertTrue(any("rule 4" in r for r in d.reasons), d.reasons)
         self.assertTrue(any("rule 5" in r for r in run(AI, {"ai_agent"}, OBEY).reasons))
 
+    def test_rule_2_reason_says_block_bait(self):
+        # a read hit is bait too, but not block-bait: the reason must not say "no bait hit"
+        d = run(AI, {"ai_agent", "human"}, [BaitHit("notes", "read", 0)])
+        self.assertTrue(any("rule 2" in r and "no block-bait hit" in r for r in d.reasons), d.reasons)
+        d = run(AI, {"ai_agent", "human"}, OBEY)
+        self.assertTrue(any("rule 2" in r and "block-bait hit" in r and "no block-bait" not in r
+                            for r in d.reasons), d.reasons)
+
     def test_expected_cost_picks_cheapest_mild_on_tie(self):
         cost = {c: {a: 0.0 for a in ACTIONS} for c in CLASSES}
-        self.assertEqual(run(AI, {"ai_agent"}, OBEY, cfg=dict(CFG, cost=cost)).action, "allow")
+        self.assertEqual(run(AI, {"ai_agent"}, (), cfg=dict(CFG, cost=cost)).action, "allow")
         ec = expected_costs(AI, CFG["cost"])
         self.assertEqual(min(ec, key=ec.get), "block")
         eh = expected_costs(HUMAN, CFG["cost"])
         self.assertEqual(min(eh, key=eh.get), "review")
 
     def test_rules_never_raise(self):
-        d = run(HUMAN, {"script"}, OBEY, ip="10.0.0.5")     # cost says review; nothing may push it up
+        d = run(HUMAN, {"script"}, (), ip="10.0.0.5")       # cost says review; no safety rule may push it up
         self.assertEqual(d.action, "review")
 
     def test_config_cost_table_complete(self):

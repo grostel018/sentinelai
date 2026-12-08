@@ -154,7 +154,12 @@ def make_session_tick(session_dir, conn, cfg, responder):
     except Refused as e:                 # the root helper refuses to block without it anyway
         print(f"[sentinel] {e}; operator model treats only loopback as protected", file=sys.stderr)
         whitelist = {"127.0.0.0/8"}
-    follower = SessionFollower(session_dir, conn, OperatorModel.load(path), load_catalog(), op_cfg, responder,
+    try:
+        model = OperatorModel.load(path)
+    except (ValueError, OSError) as e:       # json.JSONDecodeError is a ValueError
+        print(f"[sentinel] operator model off (cannot load {path}: {e})", file=sys.stderr)
+        return None
+    follower = SessionFollower(session_dir, conn, model, load_catalog(), op_cfg, responder,
                                SelfCheck(responder, conn), whitelist)
     print(f"[sentinel] operator model on: {session_dir}", file=sys.stderr, flush=True)
 

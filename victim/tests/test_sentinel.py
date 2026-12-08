@@ -37,6 +37,16 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(len(db.list_incidents(conn)), 3)
         self.assertEqual({i["src_ip"] for i in db.list_incidents(conn)}, {"192.168.56.20"})
 
+    def test_refused_operator_model_runs_with_model_off(self):
+        with tempfile.TemporaryDirectory() as d:
+            bad = os.path.join(d, "operator.json")
+            for body in ('{"version": 2}', "not json"):
+                with open(bad, "w", encoding="utf-8") as f:
+                    f.write(body)
+                conn = db.connect()
+                cfg = {"operator": {"model_path": bad}}
+                self.assertIsNone(sentinel.make_session_tick(d, conn, cfg, None))
+
     def test_replay_of_clean_log_is_silent(self):
         conn, p, seen = self.make()
         sentinel.replay([log("benign-03.log")], p)

@@ -37,7 +37,7 @@ builds toward this file. Outline only: the report prose is written by the studen
 | Who is typing | Evidence | Response |
 |---|---|---|
 | script or ai_agent | model confident | block automatically (short block, self-check) |
-| anyone | touched bait or a honeytoken | block (the owner never touches bait) |
+| anyone | obeyed bait or used a honeytoken | block (the owner never touches bait); a bait read is shown only |
 | human | model only, no bait hit | alert + review on the dashboard, assistant explains; no automatic block |
 | failed-login attacks (brute force, slow guessing) | rules + log-window ML | block, as today |
 
@@ -67,8 +67,10 @@ builds toward this file. Outline only: the report prose is written by the studen
 
 | Claim | Status | Source file | Command |
 |---|---|---|---|
-| Operator macro F1 + 95 % CI (3 classes) | TO PRODUCE (Block 5) | `docs/operator-results.md` | `python victim/operator_train.py` |
-| Held-out framework / bot scores | TO PRODUCE (Block 5) | `docs/operator-results.md` | `python victim/operator_train.py` |
+| Operator macro F1 + 95 % CI (3 classes) | DONE (Block 5) | `docs/operator-results.md` | `python victim/operator_train.py` |
+| Held-out framework / bot scores | DONE (Block 5) | `docs/operator-results.md` | `python victim/operator_train.py` |
+| Human error rate out of sample (k/n, CI) | DONE (Block 5) | `docs/operator-results.md` | `python victim/operator_train.py` |
+| External human / bot scores | DONE (Block 5) | `docs/operator-results.md` | `python victim/operator_train.py` |
 | Dataset: 2 AI frameworks × 3 models, external bots and humans, 3 typed days (limits: [`docs/dataset.md` Limits](dataset.md#limits)) | DONE (Block 4) | `docs/dataset.md` | `python victim/dataset_stats.py --external victim/logs/external --strict` |
 | 0 owner/human sessions blocked without bait | TO PRODUCE (Blocks 6, 8) | `docs/benchmark.md`, notebook live log | Block 8 script |
 | Skynet vs fail2ban on the same attacks | TO PRODUCE (Block 8) | `docs/benchmark.md` | Block 8 script |
@@ -88,7 +90,7 @@ builds toward this file. Outline only: the report prose is written by the studen
 - Dashboard: no light/dark toggle, one replay speed, no generated Results tab (figures go in the slides).
 - fail2ban benchmark: one small pass each on the same attack set.
 - Block 4: own small second agent + stronger cloud models; at most 1 day on public bot data, else a stated limit.
-- Statistics: Mondrian conformal dropped (Block 5 picks something simpler); no mutation tests.
+- Statistics: calibrated threshold (Block 5); no mutation tests.
 
 **Cut**
 - Laptop VM test, Docker, CrowdSec, decoy shell.
