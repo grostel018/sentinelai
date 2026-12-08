@@ -16,6 +16,9 @@ bad or empty response) raises LLMUnavailable, so every caller can fall back to a
 
 import json
 import os
+import socket
+import time
+import urllib.parse
 import urllib.request
 
 DEFAULTS = {
@@ -96,6 +99,63 @@ def _omniroute(prompt, cfg, fmt, model):
 
 _BACKENDS = {"ollama": _ollama, "openrouter": _openrouter, "omniroute": _omniroute}
 
+# ---- skipping servers that are not running ----
+# On Windows a connect to a loopback port nobody listens on is not refused at once: the stack retries for
+# about 2 s. With OmniRoute and Ollama both off, the demo chain lost ~8 s before the template answered.
+# So before calling a backend we probe its port briefly, and a server that is down is remembered for
+# DOWN_SECONDS so every question does not pay for it again. Only "nothing is listening" marks a server
+# down; an empty or bad answer from one model does not (the next model on the same gateway may work).
+
+DOWN_SECONDS = 30
+PROBE_LOCAL, PROBE_REMOTE = 0.3, 1.5     # loopback answers in microseconds; a remote host gets longer
+_down = {}                               # "host:port" -> time it may be tried again
+_now = time.monotonic
+
+
+def _url_of(name, cfg):
+    return {"ollama": cfg["ollama_host"], "openrouter": cfg["openrouter_url"],
+            "omniroute": cfg["omniroute_url"]}[name]
+
+
+def _host_port(url):
+    u = urllib.parse.urlsplit(url)
+    return u.hostname or "", u.port or (443 if u.scheme == "https" else 80)
+
+
+def _reachable(url, timeout):
+    """True if something accepts a TCP connection at url's host and port within timeout."""
+    try:
+        with socket.create_connection(_host_port(url), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
+def _key(url):
+    return "%s:%d" % _host_port(url)
+
+
+def is_down(url):
+    return _down.get(_key(url), 0) > _now()
+
+
+def reset_down():
+    _down.clear()
+
+
+def _check_up(name, cfg):
+    """Raise LLMUnavailable at once if the backend's server is known down or does not accept a connection."""
+    if name == "openrouter" and not os.environ.get("OPENROUTER_API_KEY"):
+        return                                   # fails instantly on the missing key anyway
+    url = _url_of(name, cfg)
+    if is_down(url):
+        raise LLMUnavailable(f"{name}: down (skipped, retried after a {DOWN_SECONDS}s cool-down)")
+    host, _ = _host_port(url)
+    local = host in ("localhost", "127.0.0.1", "::1")
+    if not _reachable(url, PROBE_LOCAL if local else PROBE_REMOTE):
+        _down[_key(url)] = _now() + DOWN_SECONDS
+        raise LLMUnavailable(f"{name}: nothing answering at {_key(url)}")
+
 
 def _steps(cfg):
     """Resolve the chain to a list of (backend_name, model) steps.
@@ -133,6 +193,7 @@ def generate_with_source(prompt, config=None, fmt=None):
     last = None
     for name, model in _steps(cfg):
         try:
+            _check_up(name, cfg)
             return _BACKENDS[name](prompt, cfg, fmt, model), name
         except LLMUnavailable as e:
             last = e

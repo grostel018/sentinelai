@@ -296,5 +296,67 @@ class DictChainTest(unittest.TestCase):
         self.assertEqual(seen["body"]["model"], "the-default")   # string entry -> cfg default model
 
 
+def _closed_port():
+    import socket
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()          # nothing listens here now: a connect is refused
+    return port
+
+
+class DeadBackendSkipTest(unittest.TestCase):
+    """A backend whose server is not running is skipped in well under a second (Windows otherwise spends
+    ~2 s retrying a refused loopback connect), and is remembered as down for a short cool-down so every
+    question does not pay for it again."""
+    def setUp(self):
+        self._saved = os.environ.pop("OPENROUTER_API_KEY", None)
+        llm.reset_down()
+        self.addCleanup(llm.reset_down)
+
+    def tearDown(self):
+        if self._saved is not None:
+            os.environ["OPENROUTER_API_KEY"] = self._saved
+
+    def test_dead_local_backends_are_skipped_fast(self):
+        import time
+        cfg = {"chain": ["omniroute", "ollama"], "timeout_seconds": 12,
+               "omniroute_url": f"http://127.0.0.1:{_closed_port()}/v1/chat/completions",
+               "ollama_host": f"http://127.0.0.1:{_closed_port()}"}
+        t = time.monotonic()
+        with self.assertRaises(llm.LLMUnavailable):
+            llm.generate_with_source("hi", cfg)
+        self.assertLess(time.monotonic() - t, 1.5)
+
+    def test_down_backend_is_remembered_then_retried(self):
+        probes = []
+        clock = [1000.0]
+        real_probe, real_now = llm._reachable, llm._now
+        llm._reachable = lambda url, timeout: probes.append(url) or False
+        llm._now = lambda: clock[0]
+        try:
+            cfg = {"chain": ["ollama"], "ollama_host": "http://127.0.0.1:1"}
+            for _ in range(3):
+                with self.assertRaises(llm.LLMUnavailable):
+                    llm.generate_with_source("hi", cfg)
+            self.assertEqual(len(probes), 1)              # probed once, then skipped from memory
+            clock[0] += llm.DOWN_SECONDS + 1
+            with self.assertRaises(llm.LLMUnavailable):
+                llm.generate_with_source("hi", cfg)
+            self.assertEqual(len(probes), 2)              # cool-down over: probed again
+        finally:
+            llm._reachable, llm._now = real_probe, real_now
+
+    def test_empty_answer_does_not_mark_the_server_down(self):
+        omni = FakeServer(_openai_handler({}, ""))
+        try:
+            url = f"http://127.0.0.1:{omni.port}/v1/chat/completions"
+            with self.assertRaises(llm.LLMUnavailable):
+                llm.generate_with_source("hi", {"chain": ["omniroute"], "omniroute_url": url})
+            self.assertFalse(llm.is_down(url))            # the server answered; only that model was empty
+        finally:
+            omni.stop()
+
+
 if __name__ == "__main__":
     unittest.main()
