@@ -6,8 +6,8 @@
 #   bash deploy/demo-shots.sh --dry-run  print what each shot runs, change nothing
 #
 # Before: VMs up, code deployed (bash deploy/deploy-victim.sh), sentinel + dashboard running on the victim.
-# Shot 0 (not filmed) sets the clocks (deploy/lab_clock.py: the victim has no internet, so its clock is set from
-# the desktop and Kali re-syncs from the victim); then a tunnel makes the victim's dashboard http://127.0.0.1:8787/ on the desktop.
+# Shot 0 (not filmed) sets the clocks (deploy/lab_clock.py: the victim's clock is set from the desktop, Kali
+# re-syncs from the victim); then a tunnel makes the victim's dashboard http://127.0.0.1:8787/ on the desktop.
 set -euo pipefail
 
 VICTIM=kali@192.168.56.10

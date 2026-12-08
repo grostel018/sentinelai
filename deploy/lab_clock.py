@@ -4,9 +4,9 @@ lab_clock.py — set the lab clocks from the desktop (Block 8, found in the cold
 
     python deploy/lab_clock.py
 
-The victim has no internet (NAT off), so its chrony serves its own clock ("local stratum 10") and
-`chronyc makestep` has nothing to step to: after a pause or snapshot restore it stays hours off (2026-12-09:
--11438 s). This measures the victim's skew against the desktop the way lab_check does (midpoint of the ssh
+After a pause or snapshot restore the victim's clock can be hours off (2026-12-09: -11438 s) and
+`chronyc makestep` did not fix it: chrony reached its internet servers but marked them all unusable ('^?' in
+`chronyc sources`), so it had nothing to step to. This measures the victim's skew against the desktop the way lab_check does (midpoint of the ssh
 round trip), steps the victim by that skew relative to its own clock (so ssh login time does not matter), then
 restarts Kali's timesyncd, which syncs from the victim.
 """
