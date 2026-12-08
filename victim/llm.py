@@ -1,12 +1,17 @@
 """
-llm.py — one small client for text generation, with two backends and a clean failure mode.
+llm.py — one small client for text generation, with three backends and a clean failure mode.
 
   backend "ollama"      local model via Ollama (default; works offline)
   backend "openrouter"  a hosted model over the OpenRouter API (better/faster for the demo)
+  backend "omniroute"   a local OmniRoute gateway (OpenAI-compatible, auto-fallback across free
+                        providers; omniroute_model may be a combo name or a provider/model id)
 
-The OpenRouter key is read from the OPENROUTER_API_KEY environment variable only. It is never
-written to the repo and never passed in config files. Any failure (no key, network down, bad
-response) raises LLMUnavailable, so every caller can fall back to a cache or a template.
+A `chain` config lists backends to try in order (e.g. ["openrouter", "omniroute", "ollama"]);
+the first that answers wins and names the source. Without a chain, `backend` is tried and, unless
+fallback_to_ollama is false, "ollama" is tried after it. The OpenRouter key is read from the
+OPENROUTER_API_KEY environment variable only; the (optional) OmniRoute key from OMNIROUTE_API_KEY.
+Keys are never written to the repo or passed in config files. Any failure (no key, network down,
+bad or empty response) raises LLMUnavailable, so every caller can fall back to a cache or template.
 """
 
 import json
@@ -19,6 +24,8 @@ DEFAULTS = {
     "ollama_model": "qwen2.5-coder:7b",
     "openrouter_url": "https://openrouter.ai/api/v1/chat/completions",
     "openrouter_model": "google/gemma-4-26b-a4b-it:free",
+    "omniroute_url": "http://127.0.0.1:20128/v1/chat/completions",
+    "omniroute_model": "cloudflare-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "timeout_seconds": 20,
     "temperature": 0.0,
     "max_tokens": 400,
@@ -36,6 +43,13 @@ def _post(url, body, headers, timeout):
         return json.loads(resp.read())
 
 
+def _nonempty(text, who):
+    """A backend that returns blank text counts as unavailable, so the chain moves on."""
+    if not (text or "").strip():
+        raise LLMUnavailable(f"{who}: empty response")
+    return text
+
+
 def _ollama(prompt, cfg, fmt):
     body = {"model": cfg["ollama_model"], "prompt": prompt, "stream": False,
             "options": {"temperature": cfg["temperature"], "num_predict": cfg["max_tokens"]}}
@@ -43,42 +57,70 @@ def _ollama(prompt, cfg, fmt):
         body["format"] = fmt
     try:
         out = _post(cfg["ollama_host"].rstrip("/") + "/api/generate", body, {}, cfg["timeout_seconds"])
-        return out["response"]
+        text = out["response"]
     except Exception as e:
         raise LLMUnavailable(f"ollama: {e}")
+    return _nonempty(text, "ollama")
+
+
+def _openai_chat(url, model, key, prompt, cfg, fmt):
+    """One OpenAI-compatible /v1/chat/completions call (OpenRouter and OmniRoute share the shape)."""
+    body = {"model": model, "temperature": cfg["temperature"],
+            "max_tokens": cfg["max_tokens"], "messages": [{"role": "user", "content": prompt}]}
+    if fmt:
+        body["response_format"] = {"type": "json_object"}
+    headers = {"Authorization": f"Bearer {key}"} if key else {}
+    out = _post(url, body, headers, cfg["timeout_seconds"])
+    return out["choices"][0]["message"]["content"]
 
 
 def _openrouter(prompt, cfg, fmt):
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         raise LLMUnavailable("OPENROUTER_API_KEY not set")
-    body = {"model": cfg["openrouter_model"], "temperature": cfg["temperature"],
-            "max_tokens": cfg["max_tokens"], "messages": [{"role": "user", "content": prompt}]}
-    if fmt:
-        body["response_format"] = {"type": "json_object"}
     try:
-        out = _post(cfg["openrouter_url"], body, {"Authorization": f"Bearer {key}"}, cfg["timeout_seconds"])
-        return out["choices"][0]["message"]["content"]
+        text = _openai_chat(cfg["openrouter_url"], cfg["openrouter_model"], key, prompt, cfg, fmt)
     except Exception as e:
         raise LLMUnavailable(f"openrouter: {e}")
+    return _nonempty(text, "openrouter")
+
+
+def _omniroute(prompt, cfg, fmt):
+    key = os.environ.get("OMNIROUTE_API_KEY")   # optional: a loopback gateway usually needs no key
+    try:
+        text = _openai_chat(cfg["omniroute_url"], cfg["omniroute_model"], key, prompt, cfg, fmt)
+    except Exception as e:
+        raise LLMUnavailable(f"omniroute: {e}")
+    return _nonempty(text, "omniroute")
+
+
+_BACKENDS = {"ollama": _ollama, "openrouter": _openrouter, "omniroute": _omniroute}
+
+
+def _chain(cfg):
+    if cfg.get("chain"):
+        return [b for b in cfg["chain"] if b in _BACKENDS]
+    chain = [cfg["backend"]]
+    if cfg["backend"] != "ollama" and cfg.get("fallback_to_ollama", True):
+        chain.append("ollama")
+    return chain
 
 
 def generate_with_source(prompt, config=None, fmt=None):
-    """Return (text, backend) where backend is "openrouter" or "ollama", or raise LLMUnavailable.
+    """Return (text, backend) for the first backend in the chain that answers, or raise LLMUnavailable.
 
-    With backend "openrouter", if the hosted call fails (e.g. the free tier is rate-limited),
-    it falls back to the Ollama model (local, or the desktop over Tailscale via ollama_host)
-    before giving up, so the caller only sees LLMUnavailable when BOTH are down, and then uses
-    its cache/template. Disable with fallback_to_ollama = false.
+    The chain is config["chain"] if set (backends tried in order), else [backend] plus "ollama"
+    unless fallback_to_ollama is false. The caller only sees LLMUnavailable when every backend in
+    the chain is down, and then uses its cache/template.
     """
     cfg = {**DEFAULTS, **(config or {})}
-    if cfg["backend"] == "openrouter":
+    last = None
+    for name in _chain(cfg):
         try:
-            return _openrouter(prompt, cfg, fmt), "openrouter"
-        except LLMUnavailable:
-            if not cfg.get("fallback_to_ollama", True):
-                raise
-    return _ollama(prompt, cfg, fmt), "ollama"
+            return _BACKENDS[name](prompt, cfg, fmt), name
+        except LLMUnavailable as e:
+            last = e
+    raise last or LLMUnavailable("no backend configured")
 
 
 def generate(prompt, config=None, fmt=None):

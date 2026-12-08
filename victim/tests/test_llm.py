@@ -134,5 +134,104 @@ class FallbackChainTest(unittest.TestCase):
         with self.assertRaises(llm.LLMUnavailable):
             llm.generate("hi", {"backend": "openrouter", "fallback_to_ollama": False})
 
+
+def _openai_handler(seen, content):
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            seen["auth"] = self.headers.get("Authorization")
+            seen["body"] = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            out = json.dumps({"choices": [{"message": {"content": content}}]}).encode()
+            self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers()
+            self.wfile.write(out)
+
+        def log_message(self, *a): pass
+    return H
+
+
+class OmniRouteBackendTest(unittest.TestCase):
+    """OmniRoute is a local OpenAI-compatible gateway; a key is optional on loopback."""
+    def setUp(self):
+        self._saved = os.environ.pop("OMNIROUTE_API_KEY", None)
+
+    def tearDown(self):
+        os.environ.pop("OMNIROUTE_API_KEY", None)
+        if self._saved is not None:
+            os.environ["OMNIROUTE_API_KEY"] = self._saved
+
+    def test_routes_to_combo_or_model_without_a_key(self):
+        seen = {}
+        s = FakeServer(_openai_handler(seen, "omni-answer"))
+        try:
+            got = llm.generate_with_source("hi", {"backend": "omniroute", "fallback_to_ollama": False,
+                  "omniroute_url": f"http://127.0.0.1:{s.port}/v1/chat/completions", "omniroute_model": "always-on"})
+        finally:
+            s.stop()
+        self.assertEqual(got, ("omni-answer", "omniroute"))
+        self.assertIsNone(seen["auth"])                 # no key sent on loopback
+        self.assertEqual(seen["body"]["model"], "always-on")
+
+    def test_sends_key_when_set(self):
+        os.environ["OMNIROUTE_API_KEY"] = "omni-key"
+        seen = {}
+        s = FakeServer(_openai_handler(seen, "ok"))
+        try:
+            llm.generate("hi", {"backend": "omniroute", "fallback_to_ollama": False,
+                                 "omniroute_url": f"http://127.0.0.1:{s.port}/v1/chat/completions"})
+        finally:
+            s.stop()
+        self.assertEqual(seen["auth"], "Bearer omni-key")
+
+    def test_empty_content_is_unavailable(self):
+        # gpt-oss free models sometimes return empty content (reasoning ate the budget); treat as down.
+        s = FakeServer(_openai_handler({}, "   "))
+        try:
+            with self.assertRaises(llm.LLMUnavailable):
+                llm.generate("hi", {"backend": "omniroute", "fallback_to_ollama": False,
+                                    "omniroute_url": f"http://127.0.0.1:{s.port}/v1/chat/completions"})
+        finally:
+            s.stop()
+
+
+class ExplicitChainTest(unittest.TestCase):
+    """A config `chain` is tried in order; the first backend that answers wins, and names the source."""
+    def setUp(self):
+        self._saved = os.environ.pop("OPENROUTER_API_KEY", None)
+        os.environ.pop("OMNIROUTE_API_KEY", None)
+
+    def tearDown(self):
+        if self._saved is not None:
+            os.environ["OPENROUTER_API_KEY"] = self._saved
+
+    def test_openrouter_down_omniroute_empty_falls_to_ollama(self):
+        omni = FakeServer(_openai_handler({}, ""))                       # empty -> skip
+        class OllamaH(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers["Content-Length"]))
+                out = json.dumps({"response": "from-ollama"}).encode()
+                self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers()
+                self.wfile.write(out)
+            def log_message(self, *a): pass
+        oll = FakeServer(OllamaH)
+        try:
+            got = llm.generate_with_source("hi", {
+                "chain": ["openrouter", "omniroute", "ollama"],            # openrouter has no key -> skip
+                "omniroute_url": f"http://127.0.0.1:{omni.port}/v1/chat/completions",
+                "ollama_host": f"http://127.0.0.1:{oll.port}"})
+        finally:
+            omni.stop(); oll.stop()
+        self.assertEqual(got, ("from-ollama", "ollama"))
+
+    def test_chain_returns_first_working_backend(self):
+        seen = {}
+        omni = FakeServer(_openai_handler(seen, "via-omniroute"))
+        try:
+            got = llm.generate_with_source("hi", {
+                "chain": ["omniroute", "ollama"],
+                "omniroute_url": f"http://127.0.0.1:{omni.port}/v1/chat/completions"})
+        finally:
+            omni.stop()
+        self.assertEqual(got, ("via-omniroute", "omniroute"))
+
+
 if __name__ == "__main__":
     unittest.main()

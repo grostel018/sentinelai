@@ -1,11 +1,18 @@
-# LLM chain for the Skynet chatbot in --demo mode (laptop or teacher): hosted model -> desktop Ollama -> template.
-#   1. OpenRouter, if OPENROUTER_API_KEY is set (victim/.env or the environment; never committed)
-#   2. Ollama at SKYNET_OLLAMA_HOST (the desktop over Tailscale; defaults to http://localhost:11434)
-#   3. the built-in template answer (always works, cites the same ids)
+# LLM chain for the Skynet chatbot in --demo mode. Each link is tried in order; the first that
+# answers is used, and the dashboard shows "answered by <source>". The template always works last.
+#   1. openrouter  OpenRouter free model, if OPENROUTER_API_KEY is set (victim/.env or env; never committed)
+#   2. omniroute   local OmniRoute gateway (http://127.0.0.1:20128); OMNIROUTE_API_KEY optional on loopback
+#   3. ollama      Ollama at SKYNET_OLLAMA_HOST (desktop GPU; defaults to http://localhost:11434)
+#   4. template    the built-in deterministic answer (assistant.py), always works, cites the same ids
 [llm]
-backend = "openrouter"
-fallback_to_ollama = true
+chain = ["openrouter", "omniroute", "ollama"]
 openrouter_model = "google/gemma-4-26b-a4b-it:free"
+omniroute_url = "http://127.0.0.1:20128/v1/chat/completions"
+# A free model that answers reliably and cites well (verified 2026-12-08: Cloudflare Workers AI, ~1.5 s).
+# To route through one of your OmniRoute combos instead, set this to the combo's exact name, e.g.
+# "always-on" -- but check it: a combo that leads with a degraded free provider (e.g. antigravity's
+# version gate, or an empty gpt-oss reply) can return a bad answer as HTTP 200.
+omniroute_model = "cloudflare-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 ollama_host = "http://localhost:11434"
 ollama_model = "qwen2.5-coder:7b"
 timeout_seconds = 12
