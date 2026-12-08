@@ -256,7 +256,7 @@ class AskEndpointTest(unittest.TestCase):
     def test_ask_returns_answer_via_fallback(self):
         status, data = self.post({"question": "who is the top attacker?"})
         self.assertEqual(status, 200)
-        self.assertEqual(data["source"], "fallback")
+        self.assertEqual(data["source"], "template")
         self.assertIn("192.168.56.20", data["answer"])
 
     def test_empty_question_rejected(self):

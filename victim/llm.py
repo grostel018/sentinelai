@@ -63,23 +63,27 @@ def _openrouter(prompt, cfg, fmt):
         raise LLMUnavailable(f"openrouter: {e}")
 
 
-def generate(prompt, config=None, fmt=None):
-    """Return model text for the prompt, or raise LLMUnavailable. fmt requests JSON output.
+def generate_with_source(prompt, config=None, fmt=None):
+    """Return (text, backend) where backend is "openrouter" or "ollama", or raise LLMUnavailable.
 
     With backend "openrouter", if the hosted call fails (e.g. the free tier is rate-limited),
-    it falls back to the local Ollama model before giving up — so the caller only sees
-    LLMUnavailable when BOTH are down, and then uses its cache/template. Disable with
-    fallback_to_ollama = false.
+    it falls back to the Ollama model (local, or the desktop over Tailscale via ollama_host)
+    before giving up, so the caller only sees LLMUnavailable when BOTH are down, and then uses
+    its cache/template. Disable with fallback_to_ollama = false.
     """
     cfg = {**DEFAULTS, **(config or {})}
     if cfg["backend"] == "openrouter":
         try:
-            return _openrouter(prompt, cfg, fmt)
+            return _openrouter(prompt, cfg, fmt), "openrouter"
         except LLMUnavailable:
-            if cfg.get("fallback_to_ollama", True):
-                return _ollama(prompt, cfg, fmt)
-            raise
-    return _ollama(prompt, cfg, fmt)
+            if not cfg.get("fallback_to_ollama", True):
+                raise
+    return _ollama(prompt, cfg, fmt), "ollama"
+
+
+def generate(prompt, config=None, fmt=None):
+    """Return model text for the prompt, or raise LLMUnavailable. fmt requests JSON output."""
+    return generate_with_source(prompt, config, fmt)[0]
 
 
 def available(config=None):

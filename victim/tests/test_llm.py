@@ -114,6 +114,22 @@ class FallbackChainTest(unittest.TestCase):
             s.stop()
         self.assertEqual(text, "from-ollama")   # openrouter had no key -> fell back
 
+    def test_generate_with_source_reports_fallback(self):
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers["Content-Length"]))
+                out = json.dumps({"response": "from-ollama"}).encode()
+                self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers()
+                self.wfile.write(out)
+            def log_message(self, *a): pass
+        s = FakeServer(H)
+        try:
+            got = llm.generate_with_source("hi", {"backend": "openrouter",
+                                                  "ollama_host": f"http://127.0.0.1:{s.port}"})
+        finally:
+            s.stop()
+        self.assertEqual(got, ("from-ollama", "ollama"))
+
     def test_fallback_can_be_disabled(self):
         with self.assertRaises(llm.LLMUnavailable):
             llm.generate("hi", {"backend": "openrouter", "fallback_to_ollama": False})

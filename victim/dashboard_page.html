@@ -133,6 +133,7 @@
  .ask button{padding:0 20px;background:var(--accent);color:#07111f;border:0;border-radius:8px;
    font-weight:600;cursor:pointer;font-size:13px}
  .ask button:hover{opacity:.9} .ask button:disabled{opacity:.5;cursor:default}
+ a.cite{color:var(--accent);font-family:var(--mono);font-size:12px;text-decoration:none} a.cite:hover{text-decoration:underline}
  .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 16px}
  .qchip{font-size:12px;color:var(--ink-2);background:var(--raised);border:1px solid var(--border-soft);
    padding:6px 12px;border-radius:999px;cursor:pointer}
@@ -229,6 +230,7 @@
    <span class=qchip onclick="sendQ('Who is the most active attacker?')">Who is the most active attacker?</span>
    <span class=qchip onclick="sendQ('How many attacks so far?')">How many attacks?</span>
    <span class=qchip onclick="sendQ('What is currently blocked?')">What's blocked?</span>
+   <span class=qchip onclick="sendQ('Why was session 1 blocked?')">Why was session 1 blocked?</span>
   </div>
   <div class=ask><input id="ask" placeholder="Ask about the logs or a session, e.g. why was session 3 blocked?"><button id=send>Ask</button></div>
  </section>
@@ -357,11 +359,26 @@ const chat=$('chat'),qbox=$('ask'),send=$('send');
 function bubbleYou(t){chat.appendChild(el('div','msg you',t));chat.scrollTop=chat.scrollHeight}
 function bubbleAI(){const m=el('div','msg ai');const w=el('div','who','Skynet');m.appendChild(w);
   const body=el('div',null,'thinking…');m.appendChild(body);chat.appendChild(m);chat.scrollTop=chat.scrollHeight;return{m,body,w}}
+const SOURCE_NAME={openrouter:'OpenRouter',ollama:'desktop Ollama',template:'built-in template',llm:'LLM'};
+/* answer text with [session:N] [cmd:N.K] [action:ID] turned into links; all text goes through text nodes */
+function renderAnswer(box,text){
+  box.replaceChildren();const re=/\[(session|cmd|action):(\d+)(?:\.(\d+))?\]/g;let last=0,m;
+  while((m=re.exec(text))){
+    box.appendChild(document.createTextNode(text.slice(last,m.index)));
+    const a=el('a','cite',m[0]);a.href='#';
+    const kind=m[1],n=Number(m[2]),k=m[3]==null?null:Number(m[3]);
+    if(kind==='action'){a.title='action id '+n;a.onclick=e=>e.preventDefault()}
+    else a.onclick=e=>{e.preventDefault();showTab('tab-sessions');openSession(n,k)};
+    box.appendChild(a);last=re.lastIndex;
+  }
+  box.appendChild(document.createTextNode(text.slice(last)));
+}
 async function sendQ(q){
   if(!q)return;bubbleYou(q);const {m,body,w}=bubbleAI();send.disabled=true;
   try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
-    const d=await r.json();body.textContent=d.answer||d.error||'(no answer)';
-    if(d.source)w.appendChild(el('span','src',d.source));
+    const d=await r.json();renderAnswer(body,d.answer||d.error||'(no answer)');
+    if(d.source)w.appendChild(el('span','src','answered by '+(SOURCE_NAME[d.source]||d.source)));
+    if(d.checked)m.appendChild(el('div','note',d.checked));
   }catch(e){m.className='msg ai err';body.textContent='assistant offline'}
   send.disabled=false;qbox.focus();
 }
