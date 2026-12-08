@@ -45,7 +45,9 @@ builds toward this file. Outline only: the report prose is written by the studen
   - a person who pastes every command can look like automation to both keys: 1 of 9 pasted typed lab sessions
     would be blocked (out of fold), and the pasted copy of typed-4cmds is blocked;
   - an agent that types with human rhythm keeps human in the set and reaches review, not block (only bait blocks it);
-  - one NAT address shared by a person and an agent gets one verdict (sessions are joined per source IP).
+  - one NAT address shared by a person and an agent gets one verdict (sessions are joined per source IP);
+  - the timing key's 0.9 was chosen with the pasted and external human numbers in view, so those two rows are a
+    stress test, not a clean held-out test.
 
 ## Name
 
