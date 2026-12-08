@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-08T22:01:17.331Z",
+        "reason": "user confirmed: approved direction naming Space Grotesk + Inter + JetBrains Mono for the Skynet dashboard (2026-12-09)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-08T22:01:17.566Z",
+        "reason": "user confirmed: approved direction naming Space Grotesk + Inter + JetBrains Mono for the Skynet dashboard (2026-12-09)"
+      }
+    ]
+  }
+}

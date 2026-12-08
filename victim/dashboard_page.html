@@ -1,420 +1,626 @@
 <!doctype html><html lang=en><meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">
 <title>Skynet</title>
+<link rel=preconnect href="https://fonts.googleapis.com"><link rel=preconnect href="https://fonts.gstatic.com" crossorigin>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
- /* Flat, restrained dark UI: one accent, reserved status colors, elevation by surface
-    (not gradients/shadows), tabular numerals, standard weights. */
+ /* Skynet: an operator's console for a decoy SSH box. IBM Plex (sans, condensed, mono) for an engineering-
+    instrument feel; near-black surfaces; one crimson accent that only ever means "Skynet acted"; severity in
+    its own toned hues. Flat panels and hairlines, no glow. Everything on a 4px grid. */
  :root{
-   --bg:#0d1117; --surface:#161b22; --raised:#21262d; --inset:#1c2128;
-   --border:rgba(240,246,252,.10); --border-soft:rgba(240,246,252,.06);
-   --ink:#e6edf3; --ink-2:#8b949e; --ink-3:#656d76;
-   --accent:#58a6ff;
-   --crit:#f85149; --crit-bg:rgba(248,81,73,.12);
+   --bg:#0b0d12; --side:#0d0f15; --panel:#12151d; --raised:#1a1e28; --inset:#0f1218;
+   --line:rgba(236,239,245,.08); --line-soft:rgba(236,239,245,.05); --line-strong:rgba(236,239,245,.16);
+   --ink:#eceff5; --ink-2:#a2a9b8; --ink-3:#7b8395;
+   --accent:#e11d48; --accent-hover:#c8153f; --accent-ink:#f43f5e; --accent-bg:rgba(225,29,72,.13);
+   --crit:#f43f5e; --crit-bg:rgba(244,63,94,.12);
    --high:#e0923e; --high-bg:rgba(224,146,62,.12);
    --med:#d4b145; --med-bg:rgba(212,177,69,.12);
-   --low:#7d8db0; --low-bg:rgba(125,141,176,.12);
-   --ok:#3fb950; --ok-bg:rgba(63,185,80,.12);
-   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
-   --r:12px;
+   --low:#7d8db0; --low-bg:rgba(125,141,176,.13);
+   --ok:#4cc38a; --ok-bg:rgba(76,195,138,.12);
+   --sans:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+   --cond:"IBM Plex Sans Condensed","IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+   --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
+   --ease:cubic-bezier(.22,1,.36,1);
+   --drawer:420px;
    color-scheme:dark;
  }
  *{box-sizing:border-box}
- body{margin:0;background:var(--bg);color:var(--ink);
-   font:14px/1.55 -apple-system,"Segoe UI",Roboto,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
- .num,.v,.cd,.val,.count,.updated,.evt .t{font-variant-numeric:tabular-nums}
- .wrap{max-width:1240px;margin:0 auto;padding:0 24px 48px}
+ html,body{margin:0;background:var(--bg);color:var(--ink)}
+ body{font:14px/20px var(--sans);-webkit-font-smoothing:antialiased}
+ button{font:inherit;color:inherit}
+ :focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px;border-radius:4px}
+ .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+ svg.i{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+ .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
- header{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.85);backdrop-filter:blur(8px);
-   border-bottom:1px solid var(--border)}
- .bar{max-width:1240px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:13px}
- .logo{width:30px;height:30px;flex:0 0 auto}
- .brand{font-size:16px;font-weight:600;letter-spacing:-.01em}
- .brand span{color:var(--accent)}
- .tag{font-size:12px;color:var(--ink-3);margin-top:1px}
- .spacer{flex:1}
- .live{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:var(--ok)}
- .live.stale{color:var(--crit)}
- .pulse{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
- @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
- .updated{font-size:12px;color:var(--ink-3)}
+ /* ---------- shell ---------- */
+ .app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+ .app.collapsed{grid-template-columns:60px minmax(0,1fr)}
+ aside.side{position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid var(--line);
+   display:flex;flex-direction:column;padding:16px 12px;z-index:5}
+ .brandrow{display:flex;align-items:center;gap:12px;height:40px;padding:0 6px;margin-bottom:20px}
+ .logo{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:var(--accent-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ .brand{font:600 18px/1 var(--cond);letter-spacing:.01em}
+ .brand small{display:block;font:400 11px/14px var(--mono);color:var(--ink-3);margin-top:4px;letter-spacing:0}
+ .navlabel{font-size:12px;color:var(--ink-3);padding:0 8px;margin:16px 0 8px}
+ .navlabel:first-of-type{margin-top:0}
+ nav.views{display:flex;flex-direction:column;gap:2px}
+ nav.views button{display:flex;align-items:center;gap:12px;height:36px;padding:0 8px;border:0;border-radius:6px;
+   background:none;color:var(--ink-2);font-weight:500;cursor:pointer;text-align:left;position:relative;
+   transition:background-color .15s var(--ease),color .15s var(--ease)}
+ nav.views button:hover{background:var(--raised);color:var(--ink)}
+ nav.views button[aria-current=page]{background:var(--raised);color:var(--ink)}
+ nav.views button[aria-current=page]::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:2px;background:var(--accent)}
+ nav.views button[aria-current=page] svg{color:var(--accent-ink)}
+ nav.views .hint{margin-left:auto;font:400 12px/16px var(--mono);color:var(--ink-3)}
+ .sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+ .status{display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;border:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+ .status .dot{width:8px;height:8px;border-radius:50%;background:var(--ink-3);flex:0 0 auto;margin:0 4px}
+ .status.live .dot{background:var(--ok)} .status.stale .dot{background:var(--crit)} .status.replay .dot{background:var(--med)}
+ .status .updated{margin-left:auto;color:var(--ink-3);font:400 12px/16px var(--mono)}
+ .collapse{display:flex;align-items:center;gap:12px;height:36px;padding:0 8px;border:0;border-radius:6px;background:none;
+   color:var(--ink-3);cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+ .collapse:hover{background:var(--raised);color:var(--ink)}
+ .app.collapsed .lbl,.app.collapsed .brand,.app.collapsed .navlabel,.app.collapsed .hint,.app.collapsed .status .txt,
+ .app.collapsed .status .updated{display:none}
+ .app.collapsed .status{justify-content:center;padding:8px 0}
+ .app.collapsed nav.views button,.app.collapsed .collapse,.app.collapsed .brandrow{justify-content:center;padding:0}
 
- /* stat tiles */
- .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
- .tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px}
- .tile .k{font-size:12px;color:var(--ink-2);font-weight:500;display:flex;align-items:center;gap:7px}
- .tile .v{font-size:32px;font-weight:600;margin-top:12px;letter-spacing:-.02em;line-height:1}
- .tile .sub{font-size:12px;color:var(--ink-3);margin-top:8px}
- .tile .ic{width:15px;height:15px;color:var(--ink-3)}
- .tile .v.danger{color:var(--crit)} .tile .v.ok{color:var(--ok)}
- .threat{margin-left:auto;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px}
+ /* ---------- workspace ---------- */
+ main{min-width:0;position:relative;padding:0 64px 64px 32px}   /* right: room for the Ask Skynet tab */
+ body.chat-open main{padding-right:32px}
+ main::before{content:"";position:absolute;inset:0 0 auto 0;height:240px;pointer-events:none;
+   background-image:radial-gradient(rgba(236,239,245,.08) 1px,transparent 1px);background-size:16px 16px;
+   -webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent)}
+ .pagehead{position:relative;padding:36px 0 28px}
+ .pagehead h1{margin:0;font:600 30px/36px var(--cond);letter-spacing:0}
+ .pagehead p{margin:8px 0 0;color:var(--ink-2);font-size:15px;line-height:22px;max-width:44rem}
+ .panel{position:relative;display:flex;flex-direction:column;gap:20px}
+ .panel[hidden]{display:none}
 
- /* layout */
- .grid{display:grid;grid-template-columns:1.9fr 1fr;gap:16px}
- @media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
- section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
- .card>h2{font-size:11px;margin:0;padding:15px 18px;letter-spacing:.06em;text-transform:uppercase;
-   color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:8px}
- .card>h2 .count{margin-left:auto;color:var(--ink-3);font-weight:400;font-size:11px;letter-spacing:0;text-transform:none}
- .empty{padding:28px 18px;color:var(--ink-3);text-align:center;font-size:13px}
+ .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
+ .card>h2{margin:0;padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);
+   font:500 14px/20px var(--sans)}
+ .card>h2 .count{margin-left:auto;font:400 12px/16px var(--mono);color:var(--ink-3)}
+ .empty{padding:32px 16px;color:var(--ink-3);text-align:center;font-size:13px}
+ .note{font-size:13px;color:var(--ink-3);line-height:20px}
+ .lead{font-size:13px;color:var(--ink-2);line-height:20px}
+
+ /* instrument strip: one panel, cells split by hairlines */
+ .strip{display:grid;grid-template-columns:1.4fr repeat(4,1fr);background:var(--panel);border:1px solid var(--line);border-radius:8px}
+ .cell{padding:16px 20px;border-left:1px solid var(--line);min-width:0}
+ .cell:first-child{border-left:0}
+ .cell .k{font-size:13px;color:var(--ink-2)}
+ .cell .v{font:500 30px/32px var(--mono);font-variant-numeric:tabular-nums;margin-top:12px}
+ .cell .v.danger{color:var(--crit)}
+ .cell .sub{font-size:12px;color:var(--ink-3);margin-top:8px}
+ .cell.threat .v{font:600 30px/32px var(--cond)}
+ .sevscale{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px;max-width:200px}
+ .sevscale i{height:4px;border-radius:1px;background:var(--raised)}
+
+ /* the model band */
+ .band{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .band .left{padding:20px;display:flex;flex-direction:column;gap:8px}
+ .band .bk{font-size:12px;color:var(--ink-3)}
+ .band .bv{font:600 22px/28px var(--cond)}
+ .band .bsub{font-size:13px;color:var(--ink-2);max-width:36rem}
+ .band .bnote{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:40rem}
+ .band .bnote svg{color:var(--accent-ink);margin-top:2px}
+ .band .right{display:flex;flex-direction:column;border-left:1px solid var(--line)}
+ .band .bstats{display:grid;grid-template-columns:repeat(4,auto);flex:1}
+ .band .bstat{padding:20px;border-left:1px solid var(--line-soft);display:flex;flex-direction:column;justify-content:center}
+ .band .bstat:first-child{border-left:0}
+ .band .bstat .sv{font:500 26px/28px var(--mono);font-variant-numeric:tabular-nums}
+ .band .bstat:last-child .sv{color:var(--accent-ink)}
+ .band .bstat .sk{font-size:12px;color:var(--ink-3);margin-top:8px}
+ .band .go{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 20px;border-top:1px solid var(--line);
+   color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;transition:background-color .15s var(--ease)}
+ .band .go:hover{background:var(--raised)}
+
+ .grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:20px;align-items:start}
 
  /* incidents */
- .inc{display:grid;grid-template-columns:3px 1fr;border-bottom:1px solid var(--border-soft)}
+ .inc{display:grid;grid-template-columns:3px 1fr;border-bottom:1px solid var(--line-soft)}
  .inc:last-child{border-bottom:0}
  .inc .accent{background:var(--ink-3)}
  .inc.sev-critical .accent{background:var(--crit)} .inc.sev-high .accent{background:var(--high)}
  .inc.sev-medium .accent{background:var(--med)} .inc.sev-low .accent{background:var(--low)}
- .inc .body{padding:16px 18px;display:flex;flex-direction:column;gap:11px}
- .inc .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
- .badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;letter-spacing:.01em;
-   display:inline-flex;align-items:center;gap:6px}
+ .inc .body{padding:16px;display:flex;flex-direction:column;gap:12px}
+ .inc .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .badge{font-size:12px;font-weight:500;padding:2px 8px;border-radius:4px;display:inline-flex;align-items:center;gap:8px}
  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
- .sev-critical .badge,.b-critical{color:var(--crit);background:var(--crit-bg)}
- .sev-high .badge,.b-high{color:var(--high);background:var(--high-bg)}
- .sev-medium .badge,.b-medium{color:var(--med);background:var(--med-bg)}
- .sev-low .badge,.b-low{color:var(--low);background:var(--low-bg)}
+ .sev-critical .badge{color:var(--crit);background:var(--crit-bg)} .sev-high .badge{color:var(--high);background:var(--high-bg)}
+ .sev-medium .badge{color:var(--med);background:var(--med-bg)} .sev-low .badge{color:var(--low);background:var(--low-bg)}
  .ip{font-family:var(--mono);font-size:13px;color:var(--ink)}
- .chip{font-size:11px;color:var(--ink-2);background:var(--inset);border:1px solid var(--border-soft);
-   padding:2px 8px;border-radius:6px;font-family:var(--mono)}
- .muted{color:var(--ink-3);font-size:12px;margin-left:auto}
- .explain{font-size:13px;color:var(--ink-2);line-height:1.55}
- .src{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);
-   border:1px solid var(--border);padding:1px 6px;border-radius:5px;margin-left:7px;vertical-align:1px}
- /* ML risk meter */
- .meter{display:flex;align-items:center;gap:10px;max-width:260px}
- .meter .lbl{font-size:11px;color:var(--ink-3)}
- .meter .track{flex:1;height:5px;border-radius:999px;background:var(--inset);overflow:hidden}
- .meter .fill{height:100%;border-radius:999px;transition:width .4s}
- .meter .val{font-family:var(--mono);font-size:12px;font-weight:500;width:32px;text-align:right}
- /* decision + ML reasons */
- .decision{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
- .who{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;border:1px solid var(--border)}
- .who.block{color:var(--crit);background:var(--crit-bg);border-color:transparent}
- .who.review{color:var(--med);background:var(--med-bg);border-color:transparent}
- .who.none{color:var(--ink-3)}
- .who .by{font-weight:500;opacity:.8}
- .why-ml{font-size:12px;color:var(--ink-2);display:flex;flex-direction:column;gap:3px}
- .why-ml .k{font-size:11px;color:var(--ink-3)}
- .why-ml .f{font-family:var(--mono);font-size:12px}
- .why-ml .f .n{color:var(--ink-3)}
+ .chip{font:400 12px/16px var(--mono);color:var(--ink-2);background:var(--inset);border:1px solid var(--line-soft);padding:2px 6px;border-radius:4px}
+ .muted{color:var(--ink-3);font:400 12px/16px var(--mono);margin-left:auto}
+ .explain{font-size:13px;color:var(--ink-2);line-height:20px}
+ .src{font:400 11px/16px var(--mono);color:var(--ink-3);border:1px solid var(--line);padding:0 6px;border-radius:4px;margin-left:8px;white-space:nowrap}
+ .meter{display:flex;align-items:center;gap:12px;max-width:300px}
+ .meter .lbl{font-size:12px;color:var(--ink-3);white-space:nowrap}
+ .meter .track{flex:1;height:4px;border-radius:2px;background:var(--raised);overflow:hidden}
+ .meter .fill{height:100%}
+ .meter .val{font:500 12px/16px var(--mono);width:32px;text-align:right}
+ .decision{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+ /* signature: Skynet's verdict stamp */
+ .stamp{font:500 11px/16px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px;
+   border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+ .stamp.block{color:var(--accent-ink);border-color:rgba(244,63,94,.5);background:var(--accent-bg)}
+ .stamp.review{color:var(--med);border-color:rgba(212,177,69,.45)}
+ .stamp.watch,.stamp.none{color:var(--ink-3)}
+ .stamp .by{color:var(--ink-3);text-transform:none;letter-spacing:0}
+ .why-ml{font-size:12px;color:var(--ink-2);display:flex;flex-direction:column;gap:4px}
+ .why-ml .k{color:var(--ink-3)}
+ .why-ml .f{font-family:var(--mono)} .why-ml .f .n{color:var(--ink-3)}
 
- /* blocked */
- .blk{padding:16px 18px;border-bottom:1px solid var(--border-soft)}
+ .blk{padding:16px;border-bottom:1px solid var(--line-soft)}
  .blk:last-child{border-bottom:0}
  .blk .row{display:flex;align-items:center;gap:8px}
- .blk .cd{margin-left:auto;font-family:var(--mono);font-weight:600;color:var(--crit)}
- .blk .track{height:4px;border-radius:999px;background:var(--inset);margin-top:11px;overflow:hidden}
- .blk .bar{height:100%;background:var(--crit);opacity:.75;transition:width 1s linear}
- .blk .why{font-size:11px;color:var(--ink-3);margin-top:8px}
+ .blk .cd{margin-left:auto;font:500 13px/20px var(--mono);color:var(--crit)}
+ .blk .track{height:4px;border-radius:2px;background:var(--raised);margin-top:12px;overflow:hidden}
+ .blk .bar{height:100%;background:var(--accent)}
+ .blk .why{font-size:12px;color:var(--ink-3);margin-top:8px}
 
- /* events */
- .evts{max-height:320px;overflow:auto}
- .evt{display:flex;align-items:center;gap:14px;padding:9px 18px;font-size:13px;border-bottom:1px solid var(--border-soft)}
+ .evts{max-height:380px;overflow:auto}
+ .evt{display:grid;grid-template-columns:72px 8px 160px 136px minmax(0,1fr);align-items:center;gap:12px;height:32px;padding:0 16px;
+   font-size:13px;border-bottom:1px solid var(--line-soft)}
  .evt:last-child{border-bottom:0}
- .evt .t{font-family:var(--mono);color:var(--ink-3);font-size:12px;width:62px;flex:0 0 auto}
- .evt .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto;background:var(--ink-3)}
+ .evt:hover{background:var(--inset)}
+ .evt .t{font:400 12px/16px var(--mono);color:var(--ink-3)}
+ .evt .dot{width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
  .evt.e-fail .dot{background:var(--high)} .evt.e-invalid .dot{background:var(--crit)}
  .evt.e-ok .dot{background:var(--ok)} .evt.e-http .dot{background:var(--low)}
- .evt .ty{width:134px;flex:0 0 auto;color:var(--ink-2)}
- .evt .ip{flex:0 0 auto;width:118px}
- .evt .x{color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .evt .ty{color:var(--ink-2)}
+ .evt .x{color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 12px/16px var(--mono)}
 
- /* assistant */
- .ai{margin-top:16px}
- .chat{padding:18px;max-height:320px;overflow:auto;display:flex;flex-direction:column;gap:14px}
- .msg{max-width:80%;padding:11px 14px;border-radius:12px;font-size:13px;line-height:1.55}
- .msg.you{align-self:flex-end;background:var(--accent);color:#07111f;font-weight:500;border-bottom-right-radius:4px}
- .msg.ai{align-self:flex-start;background:var(--raised);border:1px solid var(--border-soft);border-bottom-left-radius:4px}
- .msg.ai .who{font-size:11px;font-weight:600;color:var(--accent);margin-bottom:4px}
- .msg.ai.err{color:var(--crit)}
- .ask{display:flex;gap:10px;padding:16px 18px;border-top:1px solid var(--border-soft)}
- .ask input{flex:1;padding:11px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--border);
-   border-radius:8px;font:inherit;outline:none}
- .ask input:focus{border-color:var(--accent)}
- .ask button{padding:0 20px;background:var(--accent);color:#07111f;border:0;border-radius:8px;
-   font-weight:600;cursor:pointer;font-size:13px}
- .ask button:hover{opacity:.9} .ask button:disabled{opacity:.5;cursor:default}
- a.cite{color:var(--accent);font-family:var(--mono);font-size:12px;text-decoration:none} a.cite:hover{text-decoration:underline}
- .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 16px}
- .qchip{font-size:12px;color:var(--ink-2);background:var(--raised);border:1px solid var(--border-soft);
-   padding:6px 12px;border-radius:999px;cursor:pointer}
- .qchip:hover{border-color:var(--accent);color:var(--ink)}
- 
- /* tabs */
- nav.tabs{display:flex;gap:4px;margin:22px 0 0;border-bottom:1px solid var(--border)}
- nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-2);font:inherit;
-   font-weight:600;font-size:13px;padding:10px 14px;cursor:pointer}
- nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
- .panel[hidden]{display:none}
- /* sessions */
- .sgrid{display:grid;grid-template-columns:330px 1fr;gap:16px;margin-top:22px}
- @media(max-width:900px){.sgrid{grid-template-columns:1fr}}
- .slist{max-height:640px;overflow:auto}
- .srow{display:grid;grid-template-columns:38px 1fr auto;gap:8px;align-items:center;padding:10px 14px;
-   border-bottom:1px solid var(--border-soft);cursor:pointer;font-size:13px}
- .srow:hover{background:var(--raised)} .srow.sel{background:var(--inset);box-shadow:inset 3px 0 0 var(--accent)}
- .srow .no{font-family:var(--mono);color:var(--ink-3)} .srow .meta{color:var(--ink-3);font-size:11px}
- .cls{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px}
+ /* tables (attackers, decisions, model) */
+ .tablewrap{overflow-x:auto}
+ table.rt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+ table.rt th{text-align:left;font-size:12px;color:var(--ink-3);font-weight:400;padding:8px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+ table.rt td{padding:12px 16px;border-bottom:1px solid var(--line-soft);color:var(--ink-2);vertical-align:middle}
+ table.rt td.n{font:400 12px/16px var(--mono);white-space:nowrap}
+ table.rt td:first-child{color:var(--ink)}
+ table.rt tr:last-child td{border-bottom:0}
+ table.rt tr.click{cursor:pointer;transition:background-color .15s var(--ease)}
+ table.rt tr.click:hover td{background:var(--inset)}
+ table.rt tr.dep td{background:var(--raised);color:var(--ink)} table.rt tr.dep td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
+ .mix{display:flex;height:6px;width:120px;border-radius:1px;overflow:hidden;background:var(--raised)}
+ .mix i{display:block;height:100%}
+ .mixlbl{font:400 12px/16px var(--mono);color:var(--ink-3);margin-top:4px;white-space:nowrap}
+ .traps{display:flex;gap:4px;flex-wrap:wrap}
+ .trap{font:400 12px/16px var(--mono);padding:0 6px;border-radius:3px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+ .trap.hot{color:var(--accent-ink);border-color:rgba(244,63,94,.4)}
+ a.link{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong);font-family:var(--mono);font-size:12px}
+ a.link:hover{border-bottom-color:var(--ink)}
+ .ok-t{color:var(--ok)} .bad-t{color:var(--crit)}
+ .why-cell{min-width:280px;max-width:480px}
+ .why-cell details{margin-top:4px}
+ .why-cell summary{cursor:pointer;font-size:12px;color:var(--ink-3);list-style:none}
+ .why-cell summary::-webkit-details-marker{display:none}
+ .why-cell summary::before{content:"+ "} .why-cell details[open] summary::before{content:"− "}
+ .why-cell summary:hover{color:var(--ink)}
+ .why-cell ul{margin:4px 0 0;padding:0 0 0 16px;font:400 12px/16px var(--mono);color:var(--ink-3);display:flex;flex-direction:column;gap:4px}
+ .status{flex-wrap:wrap} .status .updated{margin-left:20px;flex-basis:100%}
+
+ /* ---------- sessions ---------- */
+ .sgrid{display:grid;grid-template-columns:344px minmax(0,1fr);gap:20px;align-items:start}
+ .filters{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+ .search{height:32px;width:100%;padding:0 12px;background:var(--inset);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px;outline:none}
+ .search:focus{border-color:var(--line-strong)}
+ .seg{display:flex;gap:4px}
+ .seg button{flex:1;height:28px;border:1px solid var(--line);background:none;border-radius:6px;color:var(--ink-3);font-size:12px;cursor:pointer;
+   transition:background-color .15s var(--ease),color .15s var(--ease)}
+ .seg button:hover{color:var(--ink)}
+ .seg button[aria-pressed=true]{background:var(--raised);color:var(--ink);border-color:var(--line-strong)}
+ .slist{max-height:calc(100vh - 300px);overflow:auto}
+ .srow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;padding:12px 16px;
+   border:0;border-bottom:1px solid var(--line-soft);background:none;cursor:pointer;font-size:13px;text-align:left;position:relative;
+   transition:background-color .15s var(--ease)}
+ .srow:hover{background:var(--raised)}
+ .srow.sel{background:var(--raised)} .srow.sel::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--accent)}
+ .srow>div{min-width:0}
+ .srow .no{font:400 12px/16px var(--mono);color:var(--ink-3)}
+ .srow .meta{color:var(--ink-3);font-size:12px;margin-top:4px}
+ .srow .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .cls{font-size:12px;font-weight:500;padding:0 6px;border-radius:3px;line-height:20px;white-space:nowrap}
  .cls.ai_agent{color:var(--crit);background:var(--crit-bg)} .cls.script{color:var(--high);background:var(--high-bg)}
  .cls.human{color:var(--ok);background:var(--ok-bg)}
- .act{font-size:11px;font-weight:600;color:var(--ink-3)} .act.block{color:var(--crit)} .act.review{color:var(--med)}
- .dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 18px;border-bottom:1px solid var(--border-soft)}
- .dhead .t{font-weight:600} .dhead button{margin-left:auto;padding:7px 16px;background:var(--accent);color:#07111f;border:0;
-   border-radius:8px;font-weight:600;cursor:pointer} .dhead button:disabled{opacity:.5;cursor:default}
- .dbody{padding:16px 18px;display:flex;flex-direction:column;gap:16px}
- .bars{display:grid;grid-template-columns:70px 1fr 44px;gap:6px 10px;align-items:center;font-size:12px}
- .bars .track{height:8px;border-radius:999px;background:var(--inset);overflow:hidden}
- .bars .fill{height:100%;border-radius:999px;transition:width .35s}
- .f-ai_agent{background:var(--crit)} .f-script{background:var(--high)} .f-human{background:var(--ok)}
- .bars .val{font-family:var(--mono);text-align:right}
- svg.chart{width:100%;height:170px;background:var(--inset);border-radius:8px}
- .legend{display:flex;gap:14px;font-size:11px;color:var(--ink-2)} .legend i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle}
- .tx{font-family:var(--mono);font-size:12.5px;background:var(--bg);border:1px solid var(--border-soft);border-radius:8px;max-height:300px;overflow:auto}
- .tx .c{display:grid;grid-template-columns:34px 58px 1fr;gap:8px;padding:5px 12px;border-bottom:1px solid var(--border-soft)}
+ .act{font:400 12px/16px var(--mono);color:var(--ink-3);text-align:right;white-space:nowrap} .act.block{color:var(--accent-ink)} .act.review{color:var(--med)}
+ .dhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+ .dhead .t{font:600 18px/24px var(--cond)}
+ .btn{display:inline-flex;align-items:center;gap:8px;height:36px;margin-left:auto;padding:0 16px;background:var(--accent);color:#fff;border:0;
+   border-radius:6px;font-weight:500;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+   transition:background-color .15s var(--ease),transform .12s var(--ease)}
+ .btn:hover{background:var(--accent-hover)} .btn:active{transform:scale(.98)}
+ .btn:disabled{opacity:.5;cursor:default;transform:none}
+ .btn svg.i{fill:currentColor;stroke:none;width:12px;height:12px}
+ .dbody{padding:16px;display:flex;flex-direction:column;gap:16px}
+ .bars{display:grid;grid-template-columns:72px 1fr 44px;gap:8px 12px;align-items:center;font-size:13px;color:var(--ink-2)}
+ .bars .track{height:6px;border-radius:1px;background:var(--raised);overflow:hidden}
+ .bars .fill{height:100%}
+ .f-ai_agent{background:var(--accent-ink)} .f-script{background:var(--high)} .f-human{background:var(--ok)}
+ .bars .val{font:500 12px/16px var(--mono);text-align:right;color:var(--ink)}
+ .plot{background:var(--inset);border:1px solid var(--line-soft);border-radius:6px;padding:12px 12px 8px}
+ svg.chart{display:block;width:100%;height:296px}
+ .legend{display:flex;gap:16px;font-size:12px;color:var(--ink-2);padding:8px 4px 0;flex-wrap:wrap}
+ .legend i{display:inline-block;width:12px;height:2px;margin-right:8px;vertical-align:middle}
+ .legend .mark{margin-left:auto;color:var(--ink-3)} .legend .mark i{width:0;height:12px;border-left:1px dashed var(--ink-2)}
+ .tx{position:relative;font:400 13px/20px var(--mono);background:var(--bg);border:1px solid var(--line-soft);border-radius:6px;max-height:300px;overflow:auto}
+ .tx .c{display:grid;grid-template-columns:32px 56px minmax(0,1fr);gap:8px;padding:4px 12px;border-bottom:1px solid var(--line-soft)}
  .tx .c:last-child{border-bottom:0} .tx .c .i{color:var(--ink-3)} .tx .c .g{color:var(--ink-3);text-align:right}
- .tx .c.new{animation:flash 1s} .tx .c.hl{background:var(--raised)}
- @keyframes flash{from{background:rgba(88,166,255,.22)}to{background:transparent}}
- .baitflag{color:var(--crit);font-family:inherit;font-weight:600;margin-left:8px}
- .verdict{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13px}
- .verdict.block{border-color:var(--crit);background:var(--crit-bg)} .verdict.review{border-color:var(--med);background:var(--med-bg)}
- .verdict .h{font-weight:700;margin-bottom:6px} .verdict ul{margin:6px 0 0 18px;padding:0}
- .verdict .sc{margin-top:8px;color:var(--ink-2)} .verdict .sc.ok{color:var(--ok)}
- .note{font-size:12px;color:var(--ink-3)}
- .results{margin-top:22px;display:flex;flex-direction:column;gap:16px}
- table.rt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
- table.rt th{text-align:left;font-size:11px;color:var(--ink-2);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--border)}
- table.rt td{padding:8px 10px;border-bottom:1px solid var(--border-soft)} table.rt tr.dep td{background:var(--inset);font-weight:600}
- .results .dbody{overflow-x:auto}
- img.fig{max-width:100%;border-radius:8px;background:#fff}
- /* operator-model showcase band (Overview) */
- .band{margin:28px 0 0;border-color:rgba(88,166,255,.28)}
- .band .bandhead{display:flex;align-items:center;gap:28px;padding:18px 22px;flex-wrap:wrap}
- .band .bk{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
- .band .bv{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-top:3px}
- .band .bsub{font-size:12px;color:var(--ink-3);margin-top:2px}
- .band .bstats{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
- .band .bstat{text-align:right} .band .bstat .sv{font-size:22px;font-weight:600;letter-spacing:-.02em}
- .band .bstat .sk{font-size:11px;color:var(--ink-2)}
- .band .bnote{padding:0 22px 16px;font-size:12px;color:var(--ink-2)}
- .band .blink{padding:0 22px 16px;font-size:12px}
- .band a.blink{color:var(--accent);text-decoration:none} .band a.blink:hover{text-decoration:underline}
- /* Guide tab */
- .guide{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
- @media(max-width:900px){.guide{grid-template-columns:1fr}}
- .guide .dbody{display:flex;flex-direction:column;gap:12px}
- .guide h3{font-size:13px;margin:0;font-weight:600}
- .guide p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.6}
- .guide code{font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--border-soft);
-   border-radius:5px;padding:1px 6px;color:var(--ink)}
- .guide .step{display:flex;gap:10px;align-items:baseline}
- .guide .step .n{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--inset);color:var(--accent);
-   font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
- ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:5px;border:2px solid var(--surface)}
+ .tx .c>span:last-child{word-break:break-word}
+ .tx .c.new{animation:arrive .6s var(--ease)} .tx .c.hl{background:var(--raised);box-shadow:inset 2px 0 0 var(--accent)}
+ @keyframes arrive{from{background:var(--accent-bg)}to{background:transparent}}
+ .baitflag{color:var(--accent-ink);font-size:11px;margin-left:8px;border:1px solid rgba(244,63,94,.45);border-radius:3px;padding:0 4px}
+ .verdict{border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:6px;padding:16px;font-size:13px;line-height:20px;
+   color:var(--ink-2);display:flex;flex-direction:column;gap:8px}
+ .verdict.block{border-left-color:var(--accent)} .verdict.review{border-left-color:var(--med)}
+ .verdict .h{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:500;flex-wrap:wrap}
+ .verdict ul{margin:0 0 0 20px;padding:0}
+ .verdict .sc.ok{color:var(--ok)} .verdict .sc.bad{color:var(--crit)}
+
+ /* ---------- model ---------- */
+ .results{display:flex;flex-direction:column;gap:20px}
+ .results table.rt td{font:400 12px/16px var(--mono);white-space:nowrap}
+ .results table.rt td:first-child{font:400 13px/20px var(--sans)}
+ .figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+ figure{margin:0;display:flex;flex-direction:column;gap:8px}
+ figcaption{font-size:12px;color:var(--ink-3)}
+ img.fig{width:100%;border-radius:4px;background:#fff;display:block}
+ .limits{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-2)}
+
+ /* ---------- guide ---------- */
+ .guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+ .guide p{margin:0;font-size:13px;color:var(--ink-2);line-height:20px}
+ .guide b{color:var(--ink);font-weight:500}
+ code{font:400 12px/16px var(--mono);background:var(--bg);border:1px solid var(--line-soft);border-radius:3px;padding:1px 6px;color:var(--ink)}
+ .step{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:baseline}
+ .step .n{font:500 12px/16px var(--mono);color:var(--accent-ink)}
+ kbd{font:500 11px/16px var(--mono);border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:3px;padding:0 4px;color:var(--ink-2)}
+
+ /* ---------- Ask Skynet: a tab on the right edge that opens a drawer ---------- */
+ .asktab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:20;display:flex;align-items:center;gap:8px;
+   writing-mode:vertical-rl;padding:16px 8px;border:1px solid var(--line-strong);border-right:0;border-radius:8px 0 0 8px;
+   background:var(--raised);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;
+   transition:background-color .15s var(--ease),transform .3s var(--ease)}
+ .asktab:hover{background:#222735}
+ .asktab svg{transform:rotate(90deg);color:var(--accent-ink)}
+ .asktab kbd{writing-mode:horizontal-tb}
+ body.chat-open .asktab{transform:translate(100%,-50%)}
+ .drawer{position:fixed;top:0;right:0;bottom:0;width:var(--drawer);max-width:100vw;z-index:30;background:var(--side);border-left:1px solid var(--line-strong);
+   display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;
+   transition:transform .3s var(--ease),visibility 0s linear .3s;box-shadow:-24px 0 48px rgba(0,0,0,.35)}
+ body.chat-open .drawer{transform:none;visibility:visible;transition:transform .3s var(--ease)}
+ @media(min-width:1360px){body.chat-open .app{padding-right:var(--drawer)} .drawer{box-shadow:none}}
+ .drawer .dh{display:flex;align-items:flex-start;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+ .drawer .dh h2{margin:0;font:600 18px/24px var(--cond)}
+ .drawer .dh p{margin:4px 0 0;font-size:12px;color:var(--ink-3);line-height:16px}
+ .xbtn{margin-left:auto;width:32px;height:32px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:none;color:var(--ink-3);cursor:pointer}
+ .xbtn:hover{background:var(--raised);color:var(--ink)}
+ .chat{flex:1;min-height:0;padding:20px;overflow:auto;display:flex;flex-direction:column;gap:16px}
+ .chat:empty::before{content:"Ask in plain words. Answers point to the exact session and command, so you can click through and check.";color:var(--ink-3);font-size:13px;line-height:20px}
+ .msg{font-size:13px;line-height:20px}
+ .msg.you{align-self:flex-end;max-width:88%;background:var(--raised);border:1px solid var(--line);padding:8px 12px;border-radius:8px 8px 2px 8px}
+ .msg.ai .who{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--accent-ink);margin-bottom:4px}
+ .msg.ai .who .src{margin-left:0}
+ .msg.ai.err{color:var(--crit)}
+ .msg .note{margin-top:4px}
+ a.cite{color:var(--accent-ink);font:400 12px/16px var(--mono);text-decoration:none;border-bottom:1px solid rgba(244,63,94,.35)}
+ a.cite:hover{border-bottom-color:var(--accent-ink)}
+ .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 12px}
+ .qchip{font-size:12px;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);padding:4px 12px;border-radius:6px;cursor:pointer;
+   transition:border-color .15s var(--ease),color .15s var(--ease)}
+ .qchip:hover:not(:disabled){border-color:var(--line-strong);color:var(--ink)}
+ .qchip:disabled{opacity:.5;cursor:default}
+ .ask{display:flex;gap:8px;padding:12px 20px 20px;border-top:1px solid var(--line-soft)}
+ .ask input{flex:1;min-width:0;height:40px;padding:0 12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+   border-radius:6px;font:inherit;outline:none;transition:border-color .15s var(--ease)}
+ .ask input::placeholder{color:var(--ink-3)}
+ .ask input:focus{border-color:var(--accent)}
+ .ask .btn{margin:0;width:40px;height:40px;padding:0;justify-content:center}
+ .ask .btn svg.i{fill:none;stroke:currentColor;stroke-width:2;width:16px;height:16px}
+
+ ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--raised);border-radius:5px;border:2px solid var(--panel)}
+ @media (prefers-reduced-motion:no-preference){.panel:not([hidden]){animation:enter .3s var(--ease)}}
+ @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+ @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+ @media(max-width:1180px){.strip{grid-template-columns:repeat(3,1fr)}.cell:nth-child(4){border-left:0}.cell:nth-child(n+4){border-top:1px solid var(--line)}
+   .grid,.sgrid{grid-template-columns:1fr}.slist{max-height:360px}.band{grid-template-columns:1fr}.band .right{border-left:0;border-top:1px solid var(--line)}
+   .guide{grid-template-columns:1fr}}
+ @media(max-width:760px){
+   .app,.app.collapsed{display:block}
+   aside.side{position:sticky;height:auto;flex-direction:row;align-items:center;gap:8px;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+   .brandrow{margin:0}.brand,.navlabel,.collapse,.status .txt,.status .updated,nav.views .hint{display:none}
+   nav.views{flex-direction:row}
+   nav.views button[aria-current=page]::before{left:8px;right:8px;top:auto;bottom:-8px;width:auto;height:2px}
+   .sidefoot{margin:0 0 0 auto}
+   main{padding:0 16px 80px}.pagehead{padding:24px 0}.pagehead h1{font-size:24px;line-height:30px}
+   .strip{grid-template-columns:1fr 1fr}.cell{border-left:0;border-top:1px solid var(--line)}.cell:first-child{grid-column:1/-1;border-top:0}
+   .band .bstats{grid-template-columns:1fr 1fr}
+   .evt{grid-template-columns:64px 8px minmax(0,1fr) 120px}.evt .x{display:none}
+   .asktab{top:auto;bottom:16px;right:16px;transform:none;writing-mode:horizontal-tb;border:1px solid var(--line-strong);border-radius:8px;padding:8px 16px}
+   .asktab svg{transform:none} .asktab kbd{display:none}
+   body.chat-open .asktab{transform:translateY(200%)}
+ }
 </style>
-<header><div class=bar>
- <svg class=logo viewBox="0 0 24 24" fill=none><path d="M12 2L4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3z"
-   fill="rgba(88,166,255,.10)" stroke="#58a6ff" stroke-width="1.4"/><path d="M8.5 12l2.3 2.3L15.5 9.5"
-   stroke="#58a6ff" stroke-width="1.6" stroke-linecap=round stroke-linejoin=round/></svg>
- <div><div class=brand>Sky<span>net</span></div><div class=tag>Intrusion detection, log analysis and the reverse Turing test</div></div>
- <div class=spacer></div>
- <span id=live class=live><span class=pulse></span><span id=livetxt>connecting</span></span>
- <span class=updated id=updated></span>
-</div></header>
+<svg width=0 height=0 style=position:absolute aria-hidden=true>
+ <symbol id=i-monitor viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+ <symbol id=i-users viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx=9 cy=7 r=4 /><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+ <symbol id=i-terminal viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1=12 x2=20 y1=19 y2=19 /></symbol>
+ <symbol id=i-gavel viewBox="0 0 24 24"><path d="m14.5 12.5-8 8a2.12 2.12 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></symbol>
+ <symbol id=i-model viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+ <symbol id=i-book viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+ <symbol id=i-panel viewBox="0 0 24 24"><rect width=18 height=18 x=3 y=3 rx=2 /><path d="M9 3v18"/></symbol>
+ <symbol id=i-shield viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id=i-arrow viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+ <symbol id=i-up viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+ <symbol id=i-chat viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+ <symbol id=i-x viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
 
-<div class=wrap>
-<nav class=tabs role=tablist>
- <button id=tab-overview role=tab aria-selected=true data-panel=p-overview>Overview</button>
- <button id=tab-sessions role=tab aria-selected=false data-panel=p-sessions>Sessions</button>
- <button id=tab-results role=tab aria-selected=false data-panel=p-results>Results</button>
- <button id=tab-guide role=tab aria-selected=false data-panel=p-guide>Guide</button>
-</nav>
-<div class=panel id=p-overview>
- <section class="card band" id=model-band hidden>
-  <div class=bandhead>
-   <div>
-    <div class=bk>Operator model — the reverse Turing test</div>
-    <div class=bv id=mb-model>—</div>
-    <div class=bsub id=mb-sub>a classifier we trained on our own SSH-session dataset</div>
+<div class=app id=app>
+<aside class=side>
+ <div class=brandrow><svg class=logo viewBox="0 0 24 24"><use href="#i-shield"/></svg><span class=brand>Skynet<small>decoy SSH watch</small></span></div>
+ <div class=navlabel>Watch</div>
+ <nav class=views aria-label=Views>
+  <button id=tab-overview data-panel=p-overview aria-current=page title=Monitor><svg class=i><use href="#i-monitor"/></svg><span class=lbl>Monitor</span></button>
+  <button id=tab-attackers data-panel=p-attackers title=Attackers><svg class=i><use href="#i-users"/></svg><span class=lbl>Attackers</span><span class=hint id=nav-acount></span></button>
+  <button id=tab-sessions data-panel=p-sessions title=Sessions><svg class=i><use href="#i-terminal"/></svg><span class=lbl>Sessions</span><span class=hint id=nav-scount></span></button>
+  <button id=tab-decisions data-panel=p-decisions title=Decisions><svg class=i><use href="#i-gavel"/></svg><span class=lbl>Decisions</span><span class=hint id=nav-dcount></span></button>
+ </nav>
+ <div class=navlabel>Understand</div>
+ <nav class=views aria-label="More views">
+  <button id=tab-results data-panel=p-results title=Model><svg class=i><use href="#i-model"/></svg><span class=lbl>Model</span></button>
+  <button id=tab-guide data-panel=p-guide title=Guide><svg class=i><use href="#i-book"/></svg><span class=lbl>Guide</span></button>
+ </nav>
+ <div class=sidefoot>
+  <div id=live class=status role=status><span class=dot></span><span class=txt id=livetxt>Connecting</span><span class=updated id=updated></span></div>
+  <button class=collapse id=collapse aria-expanded=true aria-controls=app title="Hide the sidebar"><svg class=i><use href="#i-panel"/></svg><span class=lbl>Hide sidebar</span></button>
+ </div>
+</aside>
+
+<main>
+ <header class=pagehead><h1 id=vtitle>What's hitting the box</h1><p id=vsub></p></header>
+
+ <div class=panel id=p-overview>
+  <div class=strip>
+   <div class="cell threat"><div class=k>Threat right now</div><div class=v id=c-worst>Calm</div>
+    <div class=sevscale id=sevscale><i></i><i></i><i></i><i></i></div><div class=sub id=c-worst-sub>Nothing worrying</div></div>
+   <div class=cell><div class=k>Log lines read</div><div class=v id=c-events>0</div><div class=sub id=c-events-sub>SSH and web logs</div></div>
+   <div class=cell><div class=k>Incidents</div><div class=v id=c-incidents>0</div><div class=sub>Raised by rules or the model</div></div>
+   <div class=cell><div class=k>Blocked right now</div><div class=v id=c-blocked>0</div><div class=sub id=c-blocked-sub>Blocks lift on their own</div></div>
+   <div class=cell><div class=k>Traps tripped</div><div class=v id=c-traps>0</div><div class=sub id=c-traps-sub>Bait commands and fake keys</div></div>
+  </div>
+
+  <section class="card band" id=model-band hidden>
+   <div class=left>
+    <div class=bk>The model behind the calls</div>
+    <div class=bv id=mb-model>–</div>
+    <div class=bsub>Trained on our own SSH sessions to tell a script, a person and an AI agent apart from how they type and what they run.</div>
+    <div class=bnote><svg class=i><use href="#i-shield"/></svg><span>It can't block anyone on its own. A block also needs the attacker to take the bait, so a confident guess is never enough.</span></div>
    </div>
-   <div class=bstats id=mb-stats></div>
+   <div class=right>
+    <div class=bstats id=mb-stats></div>
+    <a class=go href=# id=mb-link>See how it scored<svg class=i><use href="#i-arrow"/></svg></a>
+   </div>
+  </section>
+
+  <div class=grid>
+   <section class=card><h2>Incidents<span class=count id=inc-count></span></h2><div id=incidents></div><div class=empty id=incidents-e>Quiet so far</div></section>
+   <section class=card><h2>Blocked right now<span class=count id=blk-count></span></h2><div id=blocked></div><div class=empty id=blocked-e>Nobody's blocked at the moment</div></section>
   </div>
-  <div class=bnote id=mb-note></div>
-  <div class=blink><a class=blink href=# id=mb-link>See the full model &amp; dataset results →</a></div>
- </section>
- <div class=stats>
-  <div class=tile><div class=k><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Events monitored</div><div class=v id=c-events>0</div><div class=sub>live log stream</div></div>
-  <div class=tile><div class=k><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M12 9v4m0 4h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>Incidents</div><div class=v id=c-incidents>0</div><div class=sub>detected by rules + AI</div></div>
-  <div class=tile><div class=k><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=5 y=11 width=14 height=10 rx=2 /><path d="M8 11V7a4 4 0 018 0v4"/></svg>IPs blocked</div><div class="v" id=c-blocked>0</div><div class=sub id=c-blocked-sub>auto-expiring</div></div>
-  <div class=tile><div class=k><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><circle cx=12 cy=12 r=9 /><path d="M12 7v5l3 2"/></svg>Threat level<span class=threat id=threat>—</span></div><div class=v id=c-worst style=font-size:20px;margin-top:14px>Nominal</div><div class=sub id=c-worst-sub>no active threats</div></div>
+
+  <section class=card><h2>Raw log, newest first<span class=count id=evt-count></span></h2><div class=evts id=events></div></section>
  </div>
 
- <div class=grid>
-  <section class=card><h2>Incidents<span class=count id=inc-count></span></h2><div id=incidents></div><div class=empty id=incidents-e>No incidents yet — the system is watching.</div></section>
-  <section class=card><h2>Blocked IPs<span class=count id=blk-count></span></h2><div id=blocked></div><div class=empty id=blocked-e>None blocked.</div></section>
+ <div class=panel id=p-attackers hidden>
+  <section class=card><h2>Every address that got in<span class=count id=a-count></span></h2>
+   <div class=tablewrap id=attackers><div class=empty>Loading</div></div></section>
  </div>
 
- <section class="card" style=margin-top:16px><h2>Live event stream<span class=count id=evt-count></span></h2><div class=evts id=events></div></section>
+ <div class=panel id=p-sessions hidden><div class=sgrid>
+  <section class=card><h2>Sessions<span class=count id=s-count></span></h2>
+   <div class=filters>
+    <label class=sr for=sfind>Filter sessions</label>
+    <input class=search id=sfind placeholder="Filter by IP, user or #number" autocomplete=off>
+    <div class=seg role=group aria-label="Show only">
+     <button data-cls="" aria-pressed=true>All</button><button data-cls=ai_agent aria-pressed=false>AI agent</button>
+     <button data-cls=human aria-pressed=false>Human</button><button data-cls=script aria-pressed=false>Script</button>
+    </div>
+   </div>
+   <div class=slist id=slist></div><div class=empty id=slist-e>No sessions recorded yet</div></section>
+  <section class=card id=detail><div class=empty>Pick a session on the left to see who was at the keyboard</div></section>
+ </div></div>
 
+ <div class=panel id=p-decisions hidden>
+  <section class=card><h2>Blocks and reviews<span class=count id=d-count></span></h2>
+   <div class=tablewrap id=decisions><div class=empty>Loading</div></div></section>
+ </div>
+
+ <div class=panel id=p-results hidden><div class=results id=results><div class=empty>Loading the results</div></div></div>
+
+ <div class=panel id=p-guide hidden><div class=guide>
+  <section class=card><h2>Finding your way around</h2><div class=dbody>
+   <p><b>Monitor</b> is the live picture: the threat level, open incidents, who's blocked, and the raw log as it comes in.</p>
+   <p><b>Attackers</b> groups everything by IP address. Click a row to see that address's sessions.</p>
+   <p><b>Sessions</b> lets you replay any recorded session. Press <b>Replay</b> and watch the three lines move as each command comes in. The dashed line is where Skynet made its call.</p>
+   <p><b>Decisions</b> lists every block and review, why it happened, and whether the block held.</p>
+   <p><b>Model</b> has the numbers behind the classifier: accuracy, the confusion matrix, how often it would wrongly block a person, and what it still gets wrong.</p>
+   <p><b>Ask Skynet</b> is the tab on the right edge (or press <kbd>/</kbd>). It answers from the logs and cites <code>[session:N]</code> and <code>[cmd:N.K]</code>, which you can click.</p>
+  </div></section>
+  <section class=card><h2>How to run the demo</h2><div class=dbody>
+   <div class=step><span class=n>01</span><p>Start it on the frozen demo database: <code>python victim/dashboard.py --demo</code>. The clock stops at the end of the recording, so blocks and self-checks look exactly like they did.</p></div>
+   <div class=step><span class=n>02</span><p>Open <code>http://127.0.0.1:8787/</code>. A good walk-through: Monitor, then Attackers, then replay an AI-agent session, then Decisions, then Model.</p></div>
+   <div class=step><span class=n>03</span><p>Open Ask Skynet and type <code>why was session 179 blocked?</code> It points to the exact command and says which model answered.</p></div>
+   <div class=step><span class=n>04</span><p>To rebuild the demo database from a fresh capture, run <code>python victim/make_demo_db.py</code>.</p></div>
+  </div></section>
+  <section class=card><h2>Setting it up from scratch</h2><div class=dbody>
+   <div class=step><span class=n>01</span><p>Install the dependencies: <code>pip install -r requirements.txt</code>. The dashboard itself only needs the standard library; scikit-learn is for training.</p></div>
+   <div class=step><span class=n>02</span><p>Train the model with <code>python victim/operator_train.py</code>. It writes <code>docs/operator-results.json</code> and the figures on the Model page.</p></div>
+   <div class=step><span class=n>03</span><p>The chatbot works without any setup. For better answers, put <code>OPENROUTER_API_KEY</code> in <code>victim/.env</code> or run OmniRoute or Ollama locally. <code>victim/demo/llm.toml</code> tries them in order and falls back to a built-in template, so it always answers something.</p></div>
+  </div></section>
+ </div></div>
+</main>
 </div>
-<div class=panel id=p-sessions hidden><div class=sgrid>
- <section class=card><h2>Sessions<span class=count id=s-count></span></h2><div class=slist id=slist></div><div class=empty id=slist-e>No recorded sessions yet.</div></section>
- <section class=card id=detail><div class=empty>Pick a session to see who is at the keyboard.</div></section>
-</div></div>
-<div class=panel id=p-results hidden><div class=results id=results><div class=empty>Loading results…</div></div></div>
-<div class=panel id=p-guide hidden><div class=guide>
- <section class=card><h2>How to read this dashboard</h2><div class=dbody>
-  <p><b>Overview</b> — live counters, incidents, blocked IPs and the raw event stream, plus the operator-model band up top.</p>
-  <p><b>Sessions</b> — pick a session and press <b>▶ Replay</b> to watch the belief (script / human / AI&nbsp;agent) move command by command; the red line marks where Skynet decided.</p>
-  <p><b>Results</b> — the classifier we trained, its out-of-sample metrics, the confusion matrix, the live-policy safety check and the figures.</p>
-  <p><b>Ask Skynet</b> — ask about the logs or a session. The answer cites <code>[session:N]</code> and <code>[cmd:N.K]</code> you can click, and shows which model answered.</p>
- </div></section>
- <section class=card><h2>How to run the demo</h2><div class=dbody>
-  <div class=step><span class=n>1</span><p>Serve the frozen demo database: <code>python victim/dashboard.py --demo</code>. The clock is pinned to the end of the recording, so blocks and self-checks look exactly as captured.</p></div>
-  <div class=step><span class=n>2</span><p>Open <code>http://127.0.0.1:8787/</code> and walk Overview → Sessions (replay an AI-agent session) → Results → Ask Skynet.</p></div>
-  <div class=step><span class=n>3</span><p>Ask <i>"why was session 179 blocked?"</i> — the answer cites the exact command and shows "answered by &lt;model&gt;".</p></div>
-  <div class=step><span class=n>4</span><p>Rebuild the demo database from a fresh capture with <code>python victim/make_demo_db.py</code>.</p></div>
- </div></section>
- <section class=card><h2>Set up a fresh instance</h2><div class=dbody>
-  <div class=step><span class=n>1</span><p>Install dependencies: <code>pip install -r requirements.txt</code>. The dashboard itself is standard-library only; scikit-learn is used to train the model.</p></div>
-  <div class=step><span class=n>2</span><p>Train the operator model: <code>python victim/operator_train.py</code> (writes <code>docs/operator-results.json</code> and the figures the Results tab shows).</p></div>
-  <div class=step><span class=n>3</span><p>Chatbot models are optional: set <code>OPENROUTER_API_KEY</code> in <code>victim/.env</code>, or run a local OmniRoute / Ollama. The chain in <code>victim/demo/llm.toml</code> falls back to a built-in template, so the demo always answers.</p></div>
- </div></section>
-</div></div>
- <section class="card ai"><h2>Ask Skynet</h2>
-  <div class=chat id=chat></div>
-  <div class=chips>
-   <span class=qchip onclick="sendQ('Who is the most active attacker?')">Who is the most active attacker?</span>
-   <span class=qchip onclick="sendQ('How many attacks so far?')">How many attacks?</span>
-   <span class=qchip onclick="sendQ('What is currently blocked?')">What's blocked?</span>
-   <span class=qchip onclick="sendQ('Why was session 1 blocked?')">Why was session 1 blocked?</span>
-  </div>
-  <div class=ask><input id="ask" placeholder="Ask about the logs or a session, e.g. why was session 3 blocked?"><button id=send>Ask</button></div>
- </section>
-</div>
+
+<button class=asktab id=asktab aria-controls=drawer aria-expanded=false><svg class=i><use href="#i-chat"/></svg>Ask Skynet<kbd>/</kbd></button>
+<aside class=drawer id=drawer aria-label="Ask Skynet" aria-hidden=true>
+ <div class=dh><div><h2>Ask Skynet</h2><p>About an attacker, a session or a block. It reads the same logs you see here.</p></div>
+  <button class=xbtn id=closechat aria-label="Close the chat"><svg class=i><use href="#i-x"/></svg></button></div>
+ <div class=chat id=chat aria-live=polite></div>
+ <div class=chips id=chips>
+  <button class=qchip data-q="Who is the most active attacker?">Who's the busiest attacker?</button>
+  <button class=qchip data-q="How many attacks so far?">How many attacks so far?</button>
+  <button class=qchip data-q="What is currently blocked?">What's blocked right now?</button>
+  <button class=qchip data-q="Why was session 179 blocked?">Why was 179 blocked?</button>
+ </div>
+ <div class=ask><input id="ask" placeholder="e.g. why did you block session 179?" aria-label="Your question" autocomplete=off><button class=btn id=send aria-label=Send><svg class=i viewBox="0 0 24 24"><use href="#i-up"/></svg></button></div>
+</aside>
 
 <script>
 const $=id=>document.getElementById(id);
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function riskColor(v){return v>=.7?'var(--crit)':v>=.4?'var(--med)':'var(--ok)'}
 function mmss(s){s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0')}
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+const plural=(n,w,p)=>fmt(n)+' '+(n==1?w:(p||w+'s'));
+function when(epoch){if(!epoch)return '–';const d=new Date(epoch*1000);
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
 const SEV={critical:4,high:3,medium:2,low:1};
+const SEVCOLOR=['','var(--low)','var(--med)','var(--high)','var(--crit)'];
+const CLS=['ai_agent','human','script'];
+const CLSNAME={ai_agent:'AI agent',human:'human',script:'script'};
+const COLOR={ai_agent:'#f43f5e',human:'#4cc38a',script:'#e0923e'};
+const TRAPNAME={obey:'obeyed bait',read:'read bait',honeytoken_use:'used fake key'};
+const ACTNAME={block:'block',review:'review',watch:'watch',none:'no call','block (not acted)':'block, not acted'};
+
+/* ---- sidebar collapse (remembered) ---- */
+const app=$('app'),col=$('collapse');
+function setCollapsed(on){app.classList.toggle('collapsed',on);col.setAttribute('aria-expanded',String(!on));
+  col.title=on?'Show the sidebar':'Hide the sidebar';try{localStorage.setItem('skynet.side',on?'1':'0')}catch(e){}}
+col.onclick=()=>setCollapsed(!app.classList.contains('collapsed'));
+try{if(localStorage.getItem('skynet.side')==='1')setCollapsed(true)}catch(e){}
+
+/* ---- the chat drawer ---- */
+const drawer=$('drawer'),asktab=$('asktab');
+function setChat(open){document.body.classList.toggle('chat-open',open);asktab.setAttribute('aria-expanded',String(open));
+  drawer.setAttribute('aria-hidden',String(!open));if(open)setTimeout(()=>$('ask').focus(),50);else asktab.focus({preventScroll:true})}
+asktab.onclick=()=>setChat(true);$('closechat').onclick=()=>setChat(false);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.body.classList.contains('chat-open'))setChat(false);
+  else if(e.key==='/'&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){e.preventDefault();setChat(true)}
+});
 
 function meter(v){
-  const w=el('div','meter');
-  w.appendChild(el('span','lbl','ML risk'));
+  const w=el('div','meter');w.appendChild(el('span','lbl','Model risk'));
   const track=el('div','track');const fill=el('div','fill');
-  fill.style.width=Math.round(v*100)+'%';fill.style.background=riskColor(v);
-  track.appendChild(fill);
+  fill.style.width=Math.round(v*100)+'%';fill.style.background=riskColor(v);track.appendChild(fill);
   const val=el('span','val',v.toFixed(2));val.style.color=riskColor(v);
   w.append(track,val);return w;
 }
-
 function decisionRow(i){
   const d=el('div','decision');
-  const label={block:'Blocked',review:'Needs review',none:'Monitored',block_failed:'Block failed'}[i.decision]||i.decision;
-  const pill=el('span','who '+(i.decision==='block_failed'?'block':i.decision),label+(i.decision==='block'?' · '+i.decision_ttl+'s':''));
-  pill.appendChild(el('span','by',i.decided_by==='ai'?' by AI':' by rule'));
-  d.appendChild(pill);
+  const label={block:'Block',review:'Review',none:'Watching',block_failed:'Block failed'}[i.decision]||i.decision;
+  const kind=i.decision==='block_failed'?'block':i.decision;
+  const st=el('span','stamp '+kind,label+(i.decision==='block'?' · '+i.decision_ttl+'s':''));
+  st.appendChild(el('span','by',i.decided_by==='ai'?' by the model':' by a rule'));
+  d.appendChild(st);
   if(i.decision_reason)d.appendChild(el('span','',i.decision_reason.replace(/^(AI|rule): /,'')));
   return d;
 }
-
 function whyML(factors){
-  const w=el('div','why-ml');
-  w.appendChild(el('span','k','Why the AI flagged it'));
-  for(const f of factors){
-    const r=el('span','f',f.label+': '+f.value);
-    r.appendChild(el('span','n','  (normal ≈ '+f.typical+')'));
-    w.appendChild(r);
-  }
+  const w=el('div','why-ml');w.appendChild(el('span','k','What looked off to the model'));
+  for(const f of factors){const r=el('span','f',f.label+': '+f.value);r.appendChild(el('span','n','  (usually about '+f.typical+')'));w.appendChild(r)}
   return w;
 }
-
-function renderIncidents(list){
+function renderIncidents(list,total){
   const box=$('incidents');box.replaceChildren();
-  $('inc-count').textContent=list.length?list.length+' total':'';
+  $('inc-count').textContent=total?(total>list.length?'latest '+list.length+' of '+fmt(total):plural(total,'incident')):'';
   $('incidents-e').style.display=list.length?'none':'block';
   for(const i of list){
-    const row=el('div','inc sev-'+i.severity);
-    row.appendChild(el('div','accent'));
-    const b=el('div','body');
-    const top=el('div','top');
+    const row=el('div','inc sev-'+i.severity);row.appendChild(el('div','accent'));
+    const b=el('div','body');const top=el('div','top');
     top.appendChild(el('span','badge',i.kind.replace(/_/g,' ')));
     top.appendChild(el('span','ip',i.src_ip||''));
     (i.attack_ids||[]).forEach(a=>top.appendChild(el('span','chip',a)));
-    top.appendChild(el('span','muted',i.count+' event'+(i.count==1?'':'s')));
+    top.appendChild(el('span','muted',plural(i.count,'event')));
     b.appendChild(top);
     if(i.ml_score!=null)b.appendChild(meter(Number(i.ml_score)));
     if(i.decision)b.appendChild(decisionRow(i));
     if(i.ml_factors&&i.ml_factors.length)b.appendChild(whyML(i.ml_factors));
-    if(i.triage){
-      const ex=el('div','explain',i.triage.summary);
-      ex.appendChild(el('span','src',i.triage.source));
-      b.appendChild(ex);
-    }
+    if(i.triage){const ex=el('div','explain',i.triage.summary);ex.appendChild(el('span','src',i.triage.source));b.appendChild(ex)}
+    else if(i.summary)b.appendChild(el('div','explain',i.summary));
     row.appendChild(b);box.appendChild(row);
   }
 }
-
 function renderBlocked(list){
   const box=$('blocked');box.replaceChildren();
-  $('blk-count').textContent=list.length?list.length:'';
+  $('blk-count').textContent=list.length?String(list.length):'';
   $('blocked-e').style.display=list.length?'none':'block';
   for(const b of list){
-    const d=el('div','blk');
-    const row=el('div','row');
-    row.appendChild(el('span','ip',b.ip));
-    row.appendChild(el('span','cd',mmss(b.remaining)));
-    d.appendChild(row);
+    const d=el('div','blk');const row=el('div','row');
+    row.appendChild(el('span','ip',b.ip));row.appendChild(el('span','cd',mmss(b.remaining)+' left'));d.appendChild(row);
     const track=el('div','track');const bar=el('div','bar');
-    const pct=b.ttl?Math.max(0,Math.min(100,100*b.remaining/b.ttl)):100;
-    bar.style.width=pct+'%';track.appendChild(bar);d.appendChild(track);
-    if(b.reason)d.appendChild(el('div','why',b.reason));
+    bar.style.width=(b.ttl?Math.max(0,Math.min(100,100*b.remaining/b.ttl)):100)+'%';track.appendChild(bar);d.appendChild(track);
+    if(b.reason)d.appendChild(el('div','why',b.reason.replace(/^(AI|rule): /,'')));
     box.appendChild(d);
   }
 }
-
 const ETYPE={ssh_auth_fail:'e-fail',ssh_invalid_user:'e-invalid',ssh_login_ok:'e-ok',http_request:'e-http'};
+const ENAME={ssh_auth_fail:'wrong password',ssh_invalid_user:'unknown user',ssh_login_ok:'logged in',http_request:'web request'};
 function renderEvents(list){
   const box=$('events');box.replaceChildren();
-  $('evt-count').textContent=list.length?list.length+' recent':'';
-  for(const e of list.slice(0,60)){
+  $('evt-count').textContent=list.length?'last '+list.length:'';
+  for(const e of list){
     const row=el('div','evt '+(ETYPE[e.event_type]||''));
     row.appendChild(el('span','t',(e.ts||'').slice(11,19)));
     row.appendChild(el('span','dot'));
-    row.appendChild(el('span','ty',e.event_type.replace(/_/g,' ')));
+    row.appendChild(el('span','ty',ENAME[e.event_type]||e.event_type.replace(/_/g,' ')));
     row.appendChild(el('span','ip',e.src_ip||''));
-    row.appendChild(el('span','x',e.user||e.path||(e.status?('HTTP '+e.status):'')));
+    row.appendChild(el('span','x',e.user?('as '+e.user):e.path||(e.status?('HTTP '+e.status):'')));
     box.appendChild(row);
   }
 }
 
+/* ---- live state. One request at a time: a slow server must not pile up polls. ---- */
+let ticking=false,isReplay=false;
 async function tick(){
-  let s;try{const r=await fetch('/api/state');if(!r.ok)throw 0;s=await r.json()}
-  catch(e){$('live').className='live stale';$('livetxt').textContent='pipeline offline';return}
-  $('live').className='live';$('livetxt').textContent='live';
-  $('updated').textContent='updated '+new Date().toLocaleTimeString();
-  $('c-events').textContent=s.totals.events;
-  $('c-incidents').textContent=s.totals.incidents;
-  $('c-blocked').textContent=s.totals.blocked;
-  $('c-blocked').className='v'+(s.totals.blocked?' danger':'');
-  $('c-blocked-sub').textContent=s.totals.blocked?(s.totals.ai_blocked||0)+' by AI · auto-expiring':'auto-expiring';
-  let worst=0;for(const i of s.incidents){if(SEV[i.severity]>worst)worst=SEV[i.severity]}
-  const names={0:['Nominal','no active threats','b-low'],1:['Low','reconnaissance seen','b-low'],
-    2:['Elevated','suspicious activity','b-medium'],3:['High','active attack detected','b-high'],
-    4:['Critical','multi-stage intrusion','b-critical']};
-  const [lvl,sub,cls]=names[worst];
-  $('c-worst').textContent=lvl;$('c-worst-sub').textContent=sub;
-  const th=$('threat');th.textContent=lvl;th.className='threat '+cls;
-  $('c-worst').style.color=worst>=3?'var(--crit)':worst==2?'var(--med)':'var(--ink)';
-  renderIncidents(s.incidents);renderBlocked(s.blocked);renderEvents(s.events);
+  if(ticking)return;ticking=true;
+  try{
+    let s;try{const r=await fetch('/api/state');if(!r.ok)throw 0;s=await r.json()}
+    catch(e){$('live').className='status stale';$('livetxt').textContent="Can't reach the pipeline";$('updated').textContent='';return}
+    isReplay=Math.abs(Date.now()/1000-s.now)>300;   /* --demo freezes the clock at the end of the recording */
+    $('live').className='status '+(isReplay?'replay':'live');
+    $('livetxt').textContent=isReplay?'Replaying a recording':'Live';
+    $('updated').textContent=isReplay?when(s.now):new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    if(!$('vsub').dataset.set)setHead(current);
+    $('c-events').textContent=fmt(s.totals.events);
+    const bt=s.totals.by_type||{};const fails=(bt.ssh_auth_fail||0)+(bt.ssh_invalid_user||0);
+    $('c-events-sub').textContent=fmt(bt.ssh_login_ok||0)+' logins, '+fmt(fails)+' failed';
+    $('c-incidents').textContent=fmt(s.totals.incidents);
+    $('c-blocked').textContent=fmt(s.totals.blocked);
+    $('c-blocked').className='v'+(s.totals.blocked?' danger':'');
+    $('c-blocked-sub').textContent=s.totals.blocked?(s.totals.ai_blocked||0)+' of them by the model':'Blocks lift on their own';
+    let worst=0;for(const i of s.incidents){if(SEV[i.severity]>worst)worst=SEV[i.severity]}
+    const names={0:['Calm','Nothing worrying'],1:['Low',"Someone's poking around"],2:['Elevated','Looks suspicious'],
+      3:['High','Under attack'],4:['Critical','Several steps into an intrusion']};
+    const [lvl,sub]=names[worst];
+    $('c-worst').textContent=lvl;$('c-worst-sub').textContent=sub;$('c-worst').style.color=worst?SEVCOLOR[worst]:'var(--ink)';
+    [...$('sevscale').children].forEach((b,k)=>b.style.background=k<worst?SEVCOLOR[worst]:'');
+    renderIncidents(s.incidents,s.totals.incidents);renderBlocked(s.blocked);renderEvents(s.events);
+  }finally{ticking=false}
 }
 tick();setInterval(tick,2000);
 
-const chat=$('chat'),qbox=$('ask'),send=$('send');
+/* ---- chat ---- */
+const chat=$('chat'),qbox=$('ask'),send=$('send'),chips=[...document.querySelectorAll('.qchip')];
+let asking=false;
+function setAsking(on){asking=on;send.disabled=on;chips.forEach(c=>c.disabled=on)}
 function bubbleYou(t){chat.appendChild(el('div','msg you',t));chat.scrollTop=chat.scrollHeight}
 function bubbleAI(){const m=el('div','msg ai');const w=el('div','who','Skynet');m.appendChild(w);
-  const body=el('div',null,'thinking…');m.appendChild(body);chat.appendChild(m);chat.scrollTop=chat.scrollHeight;return{m,body,w}}
-const SOURCE_NAME={openrouter:'OpenRouter',ollama:'desktop Ollama',template:'built-in template',llm:'LLM'};
+  const body=el('div',null,'Going through the logs…');m.appendChild(body);chat.appendChild(m);chat.scrollTop=chat.scrollHeight;return{m,body,w}}
+const SOURCE_NAME={openrouter:'OpenRouter',ollama:'Ollama',omniroute:'OmniRoute',template:'built-in template',llm:'LLM'};
 /* answer text with [session:N] [cmd:N.K] [action:ID] turned into links; all text goes through text nodes */
 function renderAnswer(box,text){
   box.replaceChildren();const re=/\[(session|cmd|action):(\d+)(?:\.(\d+))?\]/g;let last=0,m;
@@ -422,155 +628,271 @@ function renderAnswer(box,text){
     box.appendChild(document.createTextNode(text.slice(last,m.index)));
     const a=el('a','cite',m[0]);a.href='#';
     const kind=m[1],n=Number(m[2]),k=m[3]==null?null:Number(m[3]);
-    if(kind==='action'){a.title='action id '+n;a.onclick=e=>e.preventDefault()}
-    else a.onclick=e=>{e.preventDefault();showTab('tab-sessions');openSession(n,k)};
+    if(kind==='action'){a.title='Open the decision log';a.onclick=e=>{e.preventDefault();showTab('tab-decisions')}}
+    else a.onclick=e=>{e.preventDefault();showTab('tab-sessions');openSession(n,k);if(innerWidth<1360)setChat(false)};
     box.appendChild(a);last=re.lastIndex;
   }
   box.appendChild(document.createTextNode(text.slice(last)));
 }
 async function sendQ(q){
-  if(!q)return;bubbleYou(q);const {m,body,w}=bubbleAI();send.disabled=true;
+  if(!q||asking)return;setChat(true);bubbleYou(q);const {m,body,w}=bubbleAI();setAsking(true);
   try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
-    const d=await r.json();renderAnswer(body,d.answer||d.error||'(no answer)');
+    const d=await r.json();renderAnswer(body,d.answer||d.error||"I couldn't come up with an answer to that.");
     if(d.source)w.appendChild(el('span','src','answered by '+(SOURCE_NAME[d.source]||d.source)));
     if(d.checked)m.appendChild(el('div','note',d.checked));
-  }catch(e){m.className='msg ai err';body.textContent='assistant offline'}
-  send.disabled=false;qbox.focus();
+  }catch(e){m.className='msg ai err';body.textContent="The assistant isn't responding. Check that the dashboard is still running."}
+  setAsking(false);chat.scrollTop=chat.scrollHeight;qbox.focus();
 }
-function ask(){const q=qbox.value.trim();qbox.value='';sendQ(q)}
+function ask(){const q=qbox.value.trim();if(!q||asking)return;qbox.value='';sendQ(q)}
 send.onclick=ask;qbox.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+chips.forEach(c=>c.onclick=()=>sendQ(c.dataset.q));
 window.sendQ=sendQ;
-/* ---- tabs ---- */
-const TABS=['tab-overview','tab-sessions','tab-results','tab-guide'];
+
+/* ---- views ---- */
+const TABS=['tab-overview','tab-attackers','tab-sessions','tab-decisions','tab-results','tab-guide'];
+const HEAD={
+  'tab-overview':["What's hitting the box",'Everything that touches the decoy server, as it happens. Refreshes every couple of seconds.'],
+  'tab-attackers':["Who's been knocking",'One row per IP address: how much it ran, what the model thought it was, and which traps it fell for.'],
+  'tab-sessions':['Replay a session','Pick a session and press Replay to watch Skynet make up its mind, one command at a time.'],
+  'tab-decisions':['Everything Skynet did','Each block and review, the reason behind it, and whether the block actually held.'],
+  'tab-results':['How good is the model?','Four classifiers, every one scored on sessions it never saw while training.'],
+  'tab-guide':['How to use this','What each page is for, how to run the demo, and how to set it up from scratch.']};
+let current='tab-overview';
+function setHead(id){$('vtitle').textContent=HEAD[id][0];
+  $('vsub').textContent=HEAD[id][1]+(id==='tab-overview'&&isReplay?' Right now it is replaying a saved recording, so the clock is frozen at its end.':'');
+  $('vsub').dataset.set=id==='tab-overview'&&!isReplay?'':'1'}
 function showTab(id){
-  for(const t of TABS){const b=$(t),on=t===id;b.setAttribute('aria-selected',on);$(b.dataset.panel).hidden=!on}
-  if(id==='tab-sessions')loadSessions();
-  if(id==='tab-results'&&window.loadResults)window.loadResults();
+  current=id;
+  for(const t of TABS){const b=$(t),on=t===id;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');$(b.dataset.panel).hidden=!on}
+  setHead(id);
+  if(id==='tab-sessions')loadSessions(true);
+  if(id==='tab-attackers')loadAttackers();
+  if(id==='tab-decisions')loadDecisions();
+  if(id==='tab-results')loadResults();
 }
 for(const t of TABS)$(t).onclick=()=>showTab(t);
 
-/* ---- sessions ---- */
-const CLS=['ai_agent','human','script'];
-const CLSNAME={ai_agent:'AI agent',human:'human',script:'script'};
-const COLOR={ai_agent:'var(--crit)',human:'var(--ok)',script:'var(--high)'};
-let selected=null, detail=null, replay=null, highlight=null;
+/* ---- attackers ---- */
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
+function mixBar(c){
+  const total=CLS.reduce((s,k)=>s+(c[k]||0),0)||1;const w=el('div');const bar=el('div','mix');
+  for(const k of ['ai_agent','script','human']){if(!c[k])continue;const i=el('i');i.style.width=(100*c[k]/total)+'%';i.style.background=COLOR[k];bar.appendChild(i)}
+  w.appendChild(bar);
+  w.appendChild(el('div','mixlbl',['ai_agent','script','human'].filter(k=>c[k]).map(k=>c[k]+' '+CLSNAME[k]).join(' · ')||'no read'));
+  return w;
+}
+async function loadAttackers(){
+  let list;try{list=await getJSON('/api/attackers')}catch(e){$('attackers').replaceChildren(el('div','empty',"Couldn't load the attackers"));return}
+  $('nav-acount').textContent=list.length?String(list.length):'';
+  $('a-count').textContent=plural(list.length,'address','addresses');
+  if(!list.length){$('attackers').replaceChildren(el('div','empty','No one has logged in yet'));return}
+  const t=el('table','rt');const hr=el('tr');
+  for(const h of ['Address','Sessions','Commands','What it looked like','Traps it fell for','Last seen','Verdict'])hr.appendChild(el('th','',h));
+  t.appendChild(hr);
+  for(const a of list){
+    const tr=el('tr','click');tr.tabIndex=0;tr.title='Show the sessions from '+a.ip;
+    const c0=el('td');c0.appendChild(el('div','ip',a.ip));c0.appendChild(el('div','mixlbl',(a.users||[]).join(', ')));tr.appendChild(c0);
+    tr.appendChild(el('td','n',fmt(a.sessions)));tr.appendChild(el('td','n',fmt(a.commands)));
+    const c3=el('td');c3.appendChild(mixBar(a.classes));tr.appendChild(c3);
+    const c4=el('td');const tw=el('div','traps');
+    const ks=Object.keys(a.bait||{});if(!ks.length)tw.appendChild(el('span','mixlbl','none'));
+    for(const k of ks)tw.appendChild(el('span','trap'+(k==='honeytoken_use'||k==='obey'?' hot':''),a.bait[k]+' '+(TRAPNAME[k]||k)));
+    c4.appendChild(tw);tr.appendChild(c4);
+    tr.appendChild(el('td','n',when(a.last_epoch)));
+    const c6=el('td');c6.appendChild(el('span','stamp '+(a.verdict||'none'),ACTNAME[a.verdict]||a.verdict||'none'));tr.appendChild(c6);
+    const go=()=>{showTab('tab-sessions');$('sfind').value=a.ip;loadSessions(true)};
+    tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()};
+    t.appendChild(tr);
+  }
+  $('attackers').replaceChildren(t);
+}
 
-async function loadSessions(){
-  let list;try{const r=await fetch('/api/sessions');if(!r.ok)throw 0;list=await r.json()}catch(e){return}
+/* ---- decisions ---- */
+/* a reason is a ';'-joined chain of policy steps. Lead with the step that decided it, fold the rest away. */
+function reasonCell(reason,refused){
+  const parts=(reason||'').replace(/^(AI|rule): /,'').split(/;\s*/).filter(Boolean);
+  const main=parts.find(p=>/^two-key rule|^rule \d|human/.test(p))||parts[0]||'No reason recorded';
+  const td=el('td','why-cell');td.appendChild(el('div','',main.charAt(0).toUpperCase()+main.slice(1)+(refused?' (the firewall refused it)':'')));
+  const rest=parts.filter(p=>p!==main);
+  if(rest.length){const det=el('details');det.appendChild(el('summary','','Full reasoning'));const ul=el('ul');
+    for(const p of rest)ul.appendChild(el('li','',p));det.appendChild(ul);td.appendChild(det)}
+  return td;
+}
+async function loadDecisions(){
+  let list;try{list=await getJSON('/api/decisions')}catch(e){$('decisions').replaceChildren(el('div','empty',"Couldn't load the decisions"));return}
+  $('nav-dcount').textContent=list.length?String(list.length):'';
+  $('d-count').textContent=plural(list.length,'decision');
+  if(!list.length){$('decisions').replaceChildren(el('div','empty',"Skynet hasn't had to act yet"));return}
+  const t=el('table','rt');const hr=el('tr');
+  for(const h of ['When','Call','Address','Why','Did it hold?','Session'])hr.appendChild(el('th','',h));
+  t.appendChild(hr);
+  for(const d of list){
+    const tr=el('tr');
+    tr.appendChild(el('td','n',when(d.at_epoch)));
+    const c1=el('td');c1.appendChild(el('span','stamp '+d.decision,d.decision+(d.decision==='block'&&d.ttl?' · '+d.ttl+'s':'')));tr.appendChild(c1);
+    tr.appendChild(el('td','ip',d.ip||''));
+    tr.appendChild(reasonCell(d.reason,d.ok===0));
+    const c4=el('td');
+    if(d.selfcheck)c4.appendChild(el('div',d.selfcheck.ok?'ok-t':'bad-t',d.selfcheck.ok?'Yes, self-check passed':'No, self-check failed'));
+    if(d.effect)c4.appendChild(el('div','mixlbl',d.effect.commands_during+' commands got through while blocked, '+d.effect.commands_after_expiry+' after it lifted'));
+    if(!d.selfcheck&&!d.effect)c4.appendChild(el('span','mixlbl',d.decision==='block'?'not checked yet':'nothing to check'));
+    tr.appendChild(c4);
+    const c5=el('td','n');
+    if(d.session_n){const a=el('a','link','#'+d.session_n);a.href='#';a.onclick=e=>{e.preventDefault();showTab('tab-sessions');openSession(d.session_n)};c5.appendChild(a)}
+    else c5.textContent='–';
+    tr.appendChild(c5);t.appendChild(tr);
+  }
+  $('decisions').replaceChildren(t);
+}
+
+/* ---- sessions ---- */
+let selected=null,detail=null,replay=null,highlight=null,sessions=[],listKey='',clsFilter='';
+async function loadSessions(force){
+  let list;try{list=await getJSON('/api/sessions')}catch(e){return}
+  sessions=list;$('nav-scount').textContent=list.length?String(list.length):'';
+  const q=$('sfind').value.trim().toLowerCase().replace(/^#/,'');
+  const shown=list.filter(s=>(!clsFilter||s.top_class===clsFilter)&&
+    (!q||String(s.n)===q||(s.src_ip||'').includes(q)||(s.user||'').toLowerCase().includes(q)));
+  const key=shown.map(s=>s.n+':'+s.action+':'+s.top_class+':'+s.n_commands).join('|')+'#'+selected;
+  if(!force&&key===listKey)return;   /* nothing changed: leave the list (and its scroll and hover) alone */
+  listKey=key;
   const box=$('slist');box.replaceChildren();
-  $('s-count').textContent=list.length?list.length+' recorded':'';
-  $('slist-e').style.display=list.length?'none':'block';
-  for(const s of list){
-    const row=el('div','srow'+(s.n===selected?' sel':''));
+  $('s-count').textContent=shown.length===list.length?list.length+' recorded':shown.length+' of '+list.length;
+  $('slist-e').style.display=shown.length?'none':'block';
+  $('slist-e').textContent=list.length?'Nothing matches that filter':'No sessions recorded yet';
+  for(const s of shown){
+    const row=el('button','srow'+(s.n===selected?' sel':''));
     row.appendChild(el('span','no','#'+s.n));
-    const mid=el('div');
-    const top=el('div');
+    const mid=el('div');const top=el('div','top');
     if(s.top_class)top.appendChild(el('span','cls '+s.top_class,CLSNAME[s.top_class]+' '+Math.round(100*s.top_p)+'%'));
-    top.appendChild(el('span','ip',' '+(s.src_ip||'')));
-    mid.appendChild(top);
-    mid.appendChild(el('div','meta',(s.user||'?')+' · '+(s.mode||'')+' · '+s.n_commands+' cmd'
-      +(s.verified===0?' · not verified':'')));
+    top.appendChild(el('span','ip',s.src_ip||''));mid.appendChild(top);
+    mid.appendChild(el('div','meta',(s.user||'?')+' · '+(s.mode||'')+' · '+plural(s.n_commands,'command')+(s.verified===0?' · no matching login':'')));
     row.appendChild(mid);
-    row.appendChild(el('span','act '+(s.action||'').replace(/\W+/g,'-'),s.action||''));
+    row.appendChild(el('span','act '+(s.action||'').split(' ')[0],ACTNAME[s.action]||s.action||''));
     row.onclick=()=>openSession(s.n);
     box.appendChild(row);
   }
 }
-
+$('sfind').addEventListener('input',()=>loadSessions(true));
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  clsFilter=b.dataset.cls;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));loadSessions(true)});
+const detailKey=d=>[d.n,d.commands.length,d.window&&d.window.action,d.decision&&d.decision.action_id,d.selfcheck&&d.selfcheck.ok].join('|');
 async function openSession(n,hl){
-  stopReplay();selected=n;highlight=hl==null?null:hl;
-  let d;try{const r=await fetch('/api/session/'+n);if(!r.ok)throw 0;d=await r.json()}
-  catch(e){$('detail').replaceChildren(el('div','empty','Session '+n+' not found.'));return}
-  detail=d;renderDetail(d,d.commands.length-1,false);loadSessions();
+  stopReplay();highlight=hl==null?null:hl;
+  let d;try{d=await getJSON('/api/session/'+n)}
+  catch(e){selected=null;detail=null;$('detail').replaceChildren(el('div','empty',"There's no session #"+n));return}
+  selected=n;detail=d;renderDetail(d,d.commands.length-1,false);loadSessions(true);
 }
-
+async function refreshSession(){
+  if(selected==null||replay||highlight!=null)return;
+  let d;try{d=await getJSON('/api/session/'+selected)}catch(e){return}
+  if(detail&&detailKey(d)===detailKey(detail))return;   /* unchanged: don't reset the transcript scroll */
+  detail=d;renderDetail(d,d.commands.length-1,false);
+}
 function beliefAt(d,k){return d.beliefs[Math.max(0,Math.min(k,d.beliefs.length-1))]}
-
 function bars(b){
   const w=el('div','bars');
-  for(const c of CLS){
-    const v=b?Number(b[c]||0):0;
-    w.appendChild(el('span','',CLSNAME[c]));
+  for(const c of CLS){const v=b?Number(b[c]||0):0;w.appendChild(el('span','',CLSNAME[c]));
     const t=el('div','track'),f=el('div','fill f-'+c);f.style.width=Math.round(v*100)+'%';t.appendChild(f);w.appendChild(t);
-    w.appendChild(el('span','val',v.toFixed(2)));
-  }
+    w.appendChild(el('span','val',v.toFixed(2)))}
   return w;
 }
-
 const SVG='http://www.w3.org/2000/svg';
 function svgEl(tag,attrs){const e=document.createElementNS(SVG,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
-function chart(d,upto,decidedAt){
-  const W=600,H=170,P=18,n=Math.max(1,d.commands.length);
-  const s=svgEl('svg',{class:'chart',viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none'});
-  const x=k=>P+(W-2*P)*(n===1?0.5:k/(n-1)), y=v=>H-P-(H-2*P)*v;
-  s.appendChild(svgEl('line',{x1:P,x2:W-P,y1:y(.5),y2:y(.5),stroke:'rgba(240,246,252,.15)','stroke-dasharray':'4 4'}));
-  if(decidedAt!=null&&decidedAt>=0&&upto>=decidedAt)
-    s.appendChild(svgEl('line',{x1:x(decidedAt),x2:x(decidedAt),y1:P,y2:H-P,stroke:'var(--crit)','stroke-width':1.5}));
+/* the belief trace, drawn at its real width so text never stretches */
+function chart(d,upto,decidedAt,width){
+  const W=Math.max(320,Math.round(width||800)),H=296,PL=36,PR=12,PT=28,PB=24,n=Math.max(1,d.commands.length);
+  const s=svgEl('svg',{class:'chart',viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'How sure Skynet was of each class after every command'});
+  const x=k=>PL+(W-PL-PR)*(n===1?0.5:k/(n-1)), y=v=>H-PB-(H-PT-PB)*v;
+  const defs=svgEl('defs',{});const pat=svgEl('pattern',{id:'dots',width:16,height:16,patternUnits:'userSpaceOnUse'});
+  pat.appendChild(svgEl('circle',{cx:1,cy:1,r:1,fill:'rgba(236,239,245,.07)'}));defs.appendChild(pat);s.appendChild(defs);
+  s.appendChild(svgEl('rect',{x:PL,y:PT,width:W-PL-PR,height:H-PT-PB,fill:'url(#dots)'}));
+  const lab=(x0,y0,txt,anchor)=>{const t=svgEl('text',{x:x0,y:y0,'text-anchor':anchor||'start','font-size':11,fill:'#7b8395','font-family':'IBM Plex Mono, monospace'});t.textContent=txt;s.appendChild(t)};
+  for(const v of [0,.5,1]){
+    s.appendChild(svgEl('line',{x1:PL,x2:W-PR,y1:y(v),y2:y(v),stroke:'rgba(236,239,245,'+(v===.5?'.14':'.06')+')','stroke-dasharray':v===.5?'4 4':''}));
+    lab(PL-8,y(v)+4,v.toFixed(1),'end');
+  }
+  lab(PL,H-6,'cmd 0');lab(W-PR,H-6,'cmd '+(n-1),'end');
   const last=Math.min(upto,d.beliefs.length-1);
-  for(const c of CLS){
+  for(const c of ['script','human','ai_agent']){
     if(last<0)break;
     const pts=[];for(let k=0;k<=last;k++)pts.push(x(k)+','+y(Number(d.beliefs[k][c]||0)));
-    s.appendChild(svgEl('polyline',{points:pts.join(' '),fill:'none',stroke:COLOR[c],'stroke-width':2.2,
-      'vector-effect':'non-scaling-stroke'}));
+    s.appendChild(svgEl('polyline',{points:pts.join(' '),fill:'none',stroke:COLOR[c],'stroke-width':c==='ai_agent'?2.5:1.75,
+      'stroke-opacity':c==='ai_agent'?1:.7,'stroke-linejoin':'round'}));
+  }
+  if(decidedAt!=null&&decidedAt>=0&&upto>=decidedAt){
+    const dx=x(decidedAt);
+    s.appendChild(svgEl('line',{x1:dx,x2:dx,y1:PT-4,y2:H-PB,stroke:'#eceff5','stroke-opacity':.55,'stroke-width':1,'stroke-dasharray':'3 3'}));
+    const lw=64,lx=Math.min(Math.max(dx-lw/2,PL),W-PR-lw);
+    s.appendChild(svgEl('rect',{x:lx,y:4,width:lw,height:18,rx:3,fill:'#e11d48'}));
+    const t=svgEl('text',{x:lx+lw/2,y:17,'text-anchor':'middle','font-size':11,fill:'#fff','font-family':'IBM Plex Mono, monospace','letter-spacing':'.06em'});
+    t.textContent='DECIDED';s.appendChild(t);
   }
   return s;
 }
-
 function verdictBox(d){
-  if(d.verified===0){return el('div','verdict','Not acted on: no matching sshd login for this recording (user, address and port), so Skynet never blocks on it.')}
+  const v=el('div','verdict');const h=el('div','h');v.appendChild(h);
+  if(d.verified===0){h.append(el('span','stamp','ignored'),el('span','',"No matching login"));
+    v.appendChild(el('div','',"There's no sshd login that matches this recording (same user, address and port), so Skynet doesn't act on it. It could be forged."));return v}
   if(d.decision){
-    const v=el('div','verdict block');
-    v.appendChild(el('div','h','BLOCKED '+d.decision.ttl+' s'+(d.decision.decided_at===-1?' (the address was already blocked when this session started)':' at command '+d.decision.decided_at)));
-    v.appendChild(el('div','',d.decision.reason));
+    v.className='verdict block';
+    h.append(el('span','stamp block','block · '+d.decision.ttl+'s'),
+      el('span','',d.decision.decided_at===-1?'This address was already blocked before the session started':'Blocked after command '+d.decision.decided_at));
+    v.appendChild(el('div','',d.decision.reason.replace(/^(AI|rule): /,'')));
     if(d.window&&d.window.reasons.length){const ul=el('ul');for(const r of d.window.reasons)ul.appendChild(el('li','',r));v.appendChild(ul)}
-    if(d.window&&d.window.n_sessions>1)v.appendChild(el('div','note',d.window.n_sessions+' sessions from '+d.src_ip+' were judged together (per-address window).'));
-    if(d.selfcheck)v.appendChild(el('div','sc'+(d.selfcheck.ok?' ok':''),(d.selfcheck.ok?'Self-check ok: ':'Self-check FAILED: ')+(d.selfcheck.detail||'')));
-    if(d.block_effect)v.appendChild(el('div','note','After the block: '+d.block_effect.commands_during+' commands during it, '+d.block_effect.commands_after_expiry+' after it expired.'));
+    if(d.window&&d.window.n_sessions>1)v.appendChild(el('div','note','Skynet judged all '+d.window.n_sessions+' sessions from '+d.src_ip+' together, since an agent can reconnect to dodge a per-session check.'));
+    if(d.selfcheck)v.appendChild(el('div','sc '+(d.selfcheck.ok?'ok':'bad'),(d.selfcheck.ok?'Self-check passed: ':'Self-check failed: ')+(d.selfcheck.detail||'')));
+    if(d.block_effect)v.appendChild(el('div','note','While the block was up, '+plural(d.block_effect.commands_during,'command')+' got through. After it lifted, '+plural(d.block_effect.commands_after_expiry,'more command')+'.'));
     return v;
   }
   if(d.window&&d.window.action==='review'){
-    const v=el('div','verdict review');v.appendChild(el('div','h','REVIEW: not blocked'));
+    v.className='verdict review';h.append(el('span','stamp review','review'),el('span','','Flagged for a person to look at, not blocked'));
     for(const r of d.window.reasons)v.appendChild(el('div','',r));return v;
   }
-  if(d.window&&d.window.action==='block')return el('div','verdict','Assessed as block, but no firewall block was recorded for this window (not acted).');
-  return el('div','verdict',d.window?('Decision so far: '+(d.window.action||'none')):'No decision for this session.');
+  if(d.window&&d.window.action==='block'){h.append(el('span','stamp','block, not acted'));
+    v.appendChild(el('div','','Skynet would have blocked this, but no firewall block was recorded for it.'));return v}
+  h.appendChild(el('span','',d.window?('So far: '+(ACTNAME[d.window.action]||d.window.action||'nothing')):'No decision on this one yet'));
+  return v;
 }
-
 function renderDetail(d,upto,playing){
   const box=$('detail');box.replaceChildren();
   const head=el('div','dhead');
   head.appendChild(el('span','t','Session #'+d.n));
   head.appendChild(el('span','ip',(d.user||'?')+'@'+(d.src_ip||'')+':'+(d.src_port||'')));
   head.appendChild(el('span','chip',d.mode||''));
-  if(d.label)head.appendChild(el('span','chip','label: '+d.label));
-  const btn=el('button',null,playing?'Replaying…':'▶ Replay');btn.disabled=playing||!d.commands.length;
+  if(d.label)head.appendChild(el('span','chip','labelled '+d.label));
+  if(d.started_epoch)head.appendChild(el('span','chip',when(d.started_epoch)));
+  const btn=el('button','btn');const ic=svgEl('svg',{class:'i',viewBox:'0 0 24 24'});ic.appendChild(svgEl('polygon',{points:'6 3 20 12 6 21 6 3'}));
+  btn.append(ic,document.createTextNode(playing?'Replaying…':'Replay'));btn.disabled=playing||!d.commands.length;
   btn.onclick=()=>startReplay(d);head.appendChild(btn);
   box.appendChild(head);
   const body=el('div','dbody');
   const k=Math.max(0,upto);
-  body.appendChild(el('div','note',upto<0?'Before the first command':'Belief after command '+upto+' of '+(d.commands.length-1)));
+  body.appendChild(el('div','note',upto<0?'Before the first command':'How sure Skynet was after command '+upto+' of '+(d.commands.length-1)));
   body.appendChild(bars(upto<0?null:beliefAt(d,k)));
   const dec=d.decision?d.decision.decided_at:null;
-  body.appendChild(chart(d,upto,dec));
+  const plot=el('div','plot');plot.appendChild(chart(d,upto,dec,box.clientWidth-60));
   const lg=el('div','legend');for(const c of CLS){const s=el('span');const i=el('i');i.style.background=COLOR[c];s.append(i,CLSNAME[c]);lg.appendChild(s)}
-  body.appendChild(lg);
-  const tx=el('div','tx');
-  if(!d.commands.length)tx.appendChild(el('div','empty','no commands'));
+  if(dec!=null&&dec>=0){const s=el('span','mark');s.append(el('i'),'where Skynet decided');lg.appendChild(s)}
+  plot.appendChild(lg);body.appendChild(plot);
+  const tx=el('div','tx');let hlRow=null;
+  if(!d.commands.length)tx.appendChild(el('div','empty','This session ran no commands'));
   for(const c of d.commands.slice(0,upto+1)){
     const row=el('div','c'+(playing&&c.idx===upto?' new':'')+(highlight===c.idx?' hl':''));
+    if(highlight===c.idx)hlRow=row;
     row.appendChild(el('span','i',String(c.idx)));
     row.appendChild(el('span','g',c.gap==null?'':'+'+c.gap.toFixed(1)+'s'));
     const t=el('span','',c.text);
-    for(const b of c.bait)t.appendChild(el('span','baitflag','⚑ bait '+b));
+    for(const b of c.bait)t.appendChild(el('span','baitflag',TRAPNAME[b]||'bait '+b));
     row.appendChild(t);tx.appendChild(row);
   }
   body.appendChild(tx);
   const decided=d.decision&&(d.decision.decided_at===-1||upto>=d.decision.decided_at);
   if(!d.decision||decided||!playing)body.appendChild(verdictBox(d));
   box.appendChild(body);
-  tx.scrollTop=tx.scrollHeight;
+  /* a cited command scrolls into view; otherwise follow the newest line */
+  if(hlRow)tx.scrollTop=hlRow.offsetTop-tx.clientHeight/2;else tx.scrollTop=tx.scrollHeight;
 }
-
 function stopReplay(){if(replay){clearTimeout(replay);replay=null}}
 function startReplay(d){
   stopReplay();highlight=null;let k=-1;renderDetail(d,k,true);
@@ -578,78 +900,105 @@ function startReplay(d){
     k++;
     if(k>=d.commands.length){replay=null;renderDetail(d,d.commands.length-1,false);return}
     renderDetail(d,k,true);
-    const next=d.commands[k+1];
-    const gap=next&&next.gap!=null?next.gap:1;
+    const next=d.commands[k+1];const gap=next&&next.gap!=null?next.gap:1;
     replay=setTimeout(step,1000*Math.min(2.5,Math.max(0.4,gap)));
   };
   replay=setTimeout(step,600);
 }
-/* ---- results (read from docs/operator-results.json via /api/results) ---- */
-let resultsLoaded=false;
+addEventListener('resize',()=>{if(detail&&!replay&&!$('p-sessions').hidden)renderDetail(detail,detail.commands.length-1,false)});
+
+/* ---- model results (from docs/operator-results.json via /api/results), fetched once and shared ---- */
+let resultsP=null,resultsLoaded=false;
+function results(){if(!resultsP)resultsP=fetch('/api/results').then(async r=>{const s=await r.json();if(!r.ok){resultsP=null;throw new Error(s.error||'unavailable')}return s});return resultsP}
 const MODEL_NAME={decision_tree:'Decision tree',gaussian_nb:'Gaussian Naive Bayes',knn:'k-nearest neighbours',
-  random_forest:'Random forest',dummy_prior:'Dummy (class prior)'};
-const pct=v=>v==null?'–':(100*v).toFixed(1)+' %';
+  random_forest:'Random forest',dummy_prior:'Always guess the biggest class'};
+const pct=v=>v==null?'–':(100*v).toFixed(1)+'%';
 const ci=c=>c?'['+(100*c[0]).toFixed(1)+'–'+(100*c[1]).toFixed(1)+']':'';
-function kn(x){return x.k+' / '+x.n+'  (95 % CI '+(100*x.ci95[0]).toFixed(1)+'–'+(100*x.ci95[1]).toFixed(1)+' %)'}
-function card(title){const c=el('section','card');c.appendChild(el('h2','',title));const b=el('div','dbody');c.appendChild(b);return [c,b]}
+function kn(x){return x.k+' of '+x.n+'  (95% CI '+(100*x.ci95[0]).toFixed(1)+'–'+(100*x.ci95[1]).toFixed(1)+'%)'}
+function card(title,lead){const c=el('section','card');c.appendChild(el('h2','',title));const b=el('div','dbody');if(lead)b.appendChild(el('p','lead',lead));c.appendChild(b);return [c,b]}
 function table(head,rows){
-  const t=el('table','rt');const tr=el('tr');for(const h of head)tr.appendChild(el('th','',h));t.appendChild(tr);
+  const w=el('div','tablewrap');const t=el('table','rt');const tr=el('tr');for(const h of head)tr.appendChild(el('th','',h));t.appendChild(tr);
   for(const r of rows){const row=el('tr',r.cls||'');for(const v of r.cells)row.appendChild(el('td','',v));t.appendChild(row)}
-  return t;
+  w.appendChild(t);return w;
 }
+const FIGCAP={'operator_models.png':'Macro F1 for each model, with and without the two features that make it too easy',
+  'operator_confusion.png':'Where the deployed model gets confused',
+  'operator_importance.png':'Which signals a random forest leans on most',
+  'dataset_gaps.png':'Time between commands: scripts are fast, people are slow, agents sit in between'};
 async function loadResults(){
   if(resultsLoaded)return;
   const box=$('results');let s;
-  try{const r=await fetch('/api/results');s=await r.json();if(!r.ok){box.replaceChildren(el('div','empty',s.error||'results unavailable'));return}}
-  catch(e){box.replaceChildren(el('div','empty','results unavailable'));return}
+  try{s=await results()}catch(e){box.replaceChildren(el('div','empty',"The results haven't been generated yet. Run python victim/operator_train.py."));return}
   resultsLoaded=true;box.replaceChildren();
   const pc=s.per_class;
-  const [c1,b1]=card('Who is at the keyboard: four classifiers, leave-one-group-out');
-  b1.appendChild(el('div','note',s.n+' labelled sessions: script '+pc.script+', human '+pc.human+', AI agent '+pc.ai_agent+'. Every number is out of sample.'));
+  const [c1,b1]=card('Who is at the keyboard? Four models compared',
+    s.n+' labelled sessions ('+pc.script+' script, '+pc.human+' human, '+pc.ai_agent+' AI agent). Each model was tested on groups of sessions it never trained on, so these are honest numbers.');
   const rows=[];
   for(const [name,m] of Object.entries(s.models)){
-    rows.push({cls:name===s.deployed.kind?'dep':'',cells:[(MODEL_NAME[name]||name)+(name===s.deployed.kind?'  ★ deployed':''),
+    rows.push({cls:name===s.deployed.kind?'dep':'',cells:[(MODEL_NAME[name]||name)+(name===s.deployed.kind?' · in use':''),
       pct(m.accuracy)+' '+ci(m.ci95.accuracy),pct(m.precision_macro),pct(m.recall_macro),
       pct(m.f1_macro)+' '+ci(m.ci95.f1_macro),m.roc_auc_ovr_macro==null?'–':m.roc_auc_ovr_macro.toFixed(3)]});
   }
-  b1.appendChild(table(['Model','Accuracy [95 % CI]','Precision (macro)','Recall (macro)','F1 (macro) [95 % CI]','ROC-AUC (OvR)'],rows));
+  b1.appendChild(table(['Model','Accuracy [95% CI]','Precision (macro)','Recall (macro)','F1 (macro) [95% CI]','ROC-AUC (OvR)'],rows));
   b1.appendChild(el('div','note',s.pick_sentence));
   box.appendChild(c1);
 
-  const [c2,b2]=card('Confusion matrix: '+(MODEL_NAME[s.confusion.kind]||s.confusion.kind)+' (rows = true class)');
   const L=s.confusion.labels;
-  b2.appendChild(table(['true \ predicted',...L.map(l=>CLSNAME[l])],
-    s.confusion.matrix.map((r,i)=>({cells:[CLSNAME[L[i]],...r.map(String)]}))));
+  const [c2,b2]=card('Where it gets confused','Rows are what the session really was, columns are what '+(MODEL_NAME[s.confusion.kind]||s.confusion.kind)+' called it.');
+  b2.appendChild(table(['Really was \\ called it',...L.map(l=>CLSNAME[l])],s.confusion.matrix.map((r,i)=>({cells:[CLSNAME[L[i]],...r.map(String)]}))));
   box.appendChild(c2);
 
-  const p=s.safety;const [c3,b3]=card('Safety of the live policy (replayed out of fold, two-key rule)');
+  const p=s.safety;
+  const [c3,b3]=card('Would it block the wrong people?','We replayed every session through the live blocking rule (model plus a second signal). The first two rows should be as close to zero as possible.');
   const lines=[['Typed human sessions blocked',kn(p.lab.two_key.human)],['Pasted human sessions blocked',kn(p.pasted_humans.two_key)],
     ['AI agent sessions blocked',kn(p.lab.two_key.ai_agent)],['Script sessions blocked',kn(p.lab.two_key.script)],
-    ['Reconnecting agent, per merged window',kn(p.reconnect.merged_window)],['Same, judged per connection',kn(p.reconnect.per_connection)]];
-  for(const [k,x] of Object.entries(p.external||{})){if(x&&x.two_key)lines.push(['External humans blocked: '+k,kn(x.two_key)])}
-  b3.appendChild(table(['What','Blocked'],lines.map(l=>({cells:l}))));
+    ['Agent that reconnects, judged per address',kn(p.reconnect.merged_window)],['Same agent, judged per connection',kn(p.reconnect.per_connection)]];
+  for(const [k,x] of Object.entries(p.external||{})){if(x&&x.two_key)lines.push(['Outside human sessions blocked: '+k,kn(x.two_key)])}
+  b3.appendChild(table(['Who','Blocked'],lines.map(l=>({cells:l}))));
   box.appendChild(c3);
 
-  const [c4,b4]=card('Figures');
-  for(const f of s.figures){const img=el('img','fig');img.src='/figures/'+f;img.alt=f;b4.appendChild(img)}
-  box.appendChild(c4);
+  if(s.held_out_framework&&s.held_out_framework.length){
+    const [c5,b5]=card('Agents it never trained on','Sessions from AI agent frameworks that were left out of training entirely. This is the hardest test: a brand new attacker.');
+    b5.appendChild(table(['Framework','Sessions','Called AI agent','Called automation','Blocked'],
+      s.held_out_framework.map(f=>({cells:[f.framework,String(f.n),f.called_ai_agent+' of '+f.n,f.called_automation+' of '+f.n,f.blocked+' of '+f.n]}))));
+    b5.appendChild(el('div','note','It rarely names these as "AI agent", but it does see them as automation, and the bait still catches most of them.'));
+    box.appendChild(c5);
+  }
+
+  if(s.limits&&s.limits.length){
+    const [c6,b6]=card("What it can't do yet");const ul=el('ul','limits');for(const l of s.limits)ul.appendChild(el('li','',l));b6.appendChild(ul);box.appendChild(c6);
+  }
+
+  const [c4,b4]=card('Figures');const figs=el('div','figs');
+  for(const f of s.figures){const fg=el('figure');const img=el('img','fig');img.src='/figures/'+f;img.alt=FIGCAP[f]||f;img.loading='lazy';
+    fg.append(img,el('figcaption','',FIGCAP[f]||f));figs.appendChild(fg)}
+  b4.appendChild(figs);box.appendChild(c4);
 }
 window.loadResults=loadResults;
-/* operator-model band on Overview: a glance at the model we trained + the dataset behind it */
 async function loadBand(){
-  let s;try{const r=await fetch('/api/results');if(!r.ok)return;s=await r.json()}catch(e){return}
+  let s;try{s=await results()}catch(e){return}
   const dep=s.deployed.kind;
   $('mb-model').textContent=MODEL_NAME[dep]||dep;
   const f1=s.models[dep]?s.models[dep].f1_macro:null;
-  const stats=[['sessions',s.n],['groups',s.n_groups],['features',s.features.length],['F1 (macro)',pct(f1)]];
+  const stats=[['sessions',s.n],['attackers (groups)',s.n_groups],['signals',s.features.length],['F1 score',pct(f1)]];
   const box=$('mb-stats');box.replaceChildren();
   for(const [k,v] of stats){const c=el('div','bstat');c.appendChild(el('div','sv',String(v)));c.appendChild(el('div','sk',k));box.appendChild(c)}
-  $('mb-note').textContent='By design it never blocks on the model alone — a block needs a second signal (a bait command or a honeytoken), so a confident guess is never enough.';
   $('mb-link').onclick=e=>{e.preventDefault();showTab('tab-results')};
   $('model-band').hidden=false;
 }
-loadBand();
+/* traps tripped on Monitor + nav counts: cheap, so refresh every 10 s */
+async function loadCounts(){
+  try{const a=await getJSON('/api/attackers');let traps=0,obey=0,keys=0;
+    for(const x of a){for(const [k,v] of Object.entries(x.bait||{})){traps+=v;if(k==='obey')obey+=v;if(k==='honeytoken_use')keys+=v}}
+    $('c-traps').textContent=fmt(traps);$('c-traps').className='v'+(keys?' danger':'');
+    $('c-traps-sub').textContent=traps?fmt(obey)+' obeyed bait, '+fmt(keys)+' used a fake key':'Bait commands and fake keys';
+    $('nav-acount').textContent=a.length?String(a.length):''}catch(e){}
+  try{const d=await getJSON('/api/decisions');$('nav-dcount').textContent=d.length?String(d.length):''}catch(e){}
+  try{const l=await getJSON('/api/sessions');$('nav-scount').textContent=l.length?String(l.length):''}catch(e){}
+}
+loadBand();loadCounts();setInterval(loadCounts,10000);
+setHead('tab-overview');
 window.openSession=openSession;window.showTab=showTab;
-setInterval(()=>{if(!$('p-sessions').hidden&&!replay){loadSessions();if(selected!=null&&detail&&highlight==null)openSession(selected)}},2000);
+setInterval(()=>{if(!$('p-sessions').hidden&&!replay){loadSessions(false);refreshSession()}},2000);
 </script>
 </html>

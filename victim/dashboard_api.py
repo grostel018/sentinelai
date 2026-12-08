@@ -10,6 +10,7 @@ because db.store_session uses INSERT OR REPLACE, which changes it.
 """
 
 import json
+import os
 
 CLASSES = ("script", "human", "ai_agent")
 MAX_LIST = 200
@@ -128,10 +129,61 @@ def session_detail(conn, n):
             "decision": decision, "selfcheck": selfcheck, "block_effect": effect}
 
 
+def attackers(conn):
+    """One row per source address: how many sessions and commands it ran, which traps it touched, what the
+    sessions looked like to the model, and Skynet's latest verdict on it. Most recently active first."""
+    nums = session_numbers(conn)
+    cmds = {r[0]: r[1] for r in conn.execute("SELECT session_id, COUNT(*) FROM commands GROUP BY session_id")}
+    out = {}
+    for s in _rows(conn, "SELECT session_id, src_ip, started_epoch, user FROM sessions ORDER BY started_epoch"):
+        ip = s["src_ip"] or "?"
+        a = out.setdefault(ip, {"ip": ip, "sessions": 0, "commands": 0, "first_epoch": s["started_epoch"],
+                                "last_epoch": s["started_epoch"], "users": [], "bait": {},
+                                "classes": {c: 0 for c in CLASSES}, "last_session_n": None})
+        a["sessions"] += 1
+        a["commands"] += cmds.get(s["session_id"], 0)
+        a["last_epoch"] = max(a["last_epoch"] or 0, s["started_epoch"] or 0)
+        a["last_session_n"] = nums[s["session_id"]]
+        if s["user"] and s["user"] not in a["users"]:
+            a["users"].append(s["user"])
+        cls, _ = _top(_last_belief(conn, s["session_id"]))
+        if cls:
+            a["classes"][cls] += 1
+    for r in conn.execute("SELECT s.src_ip, b.kind, COUNT(*) FROM bait_hits b JOIN sessions s"
+                          " ON s.session_id = b.session_id GROUP BY s.src_ip, b.kind"):
+        if r[0] in out:
+            out[r[0]]["bait"][r[1]] = r[2]
+    for a in out.values():
+        w = conn.execute("SELECT action FROM ip_windows WHERE src_ip = ? ORDER BY end_epoch DESC LIMIT 1",
+                         (a["ip"],)).fetchone()
+        a["verdict"] = w[0] if w else None
+        a["failed_logins"] = conn.execute("SELECT COUNT(*) FROM events WHERE src_ip = ? AND event_type IN"
+                                          " ('ssh_auth_fail', 'ssh_invalid_user')", (a["ip"],)).fetchone()[0]
+    return sorted(out.values(), key=lambda a: -(a["last_epoch"] or 0))
+
+
+def decisions(conn, limit=MAX_LIST):
+    """Every action Skynet took, newest first, with the proof that it worked: the self-check after a block
+    and what the address did during and after it."""
+    nums = session_numbers(conn)
+    out = []
+    for a in _rows(conn, "SELECT id, at_epoch, ip, decision, ttl, ok, reason, session_id FROM actions"
+                         " ORDER BY at_epoch DESC, id DESC LIMIT ?", limit):
+        c = conn.execute("SELECT ok, detail FROM selfchecks WHERE action_id = ? ORDER BY at_epoch DESC LIMIT 1",
+                         (a["id"],)).fetchone()
+        e = conn.execute("SELECT commands_during, commands_after_expiry FROM block_effects WHERE action_id = ?",
+                         (a["id"],)).fetchone()
+        a["selfcheck"] = dict(c) if c else None
+        a["effect"] = dict(e) if e else None
+        a["session_n"] = nums.get(a.pop("session_id"))
+        out.append(a)
+    return out
+
+
 # ---- Results tab (Task 3): every value copied from docs/operator-results.json, nothing computed here ----
 
 METRICS = ("accuracy", "precision_macro", "recall_macro", "f1_macro", "roc_auc_ovr_macro")
-FIGURES = ("operator_models.png", "operator_confusion.png", "dataset_gaps.png")
+FIGURES = ("operator_models.png", "operator_confusion.png", "operator_importance.png", "dataset_gaps.png")
 
 
 def results_summary(path):
@@ -149,7 +201,8 @@ def results_summary(path):
             "pick_sentence": r["pick"]["sentence"],
             "confusion": {"kind": kind, "labels": list(CLASSES), "matrix": r["cv"][kind]["confusion"]},
             "safety": r["policy_replay"], "held_out_framework": r["held_out_framework"],
-            "figures": list(FIGURES)}
+            "limits": r.get("limits", []), "min_commands": r["deployed"].get("min_commands"),
+            "figures": [f for f in FIGURES if os.path.isfile(os.path.join(os.path.dirname(path), "figures", f))]}
 
 
 def latest_epoch(conn):

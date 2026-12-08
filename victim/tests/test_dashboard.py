@@ -156,6 +156,15 @@ class SessionsHttpTest(unittest.TestCase):
         self.assertEqual(self.code("/api/session/abc"), 400)
         self.assertEqual(self.code("/api/session/0"), 400)
 
+    def test_api_attackers_and_decisions(self):
+        status, body = self.get("/api/attackers")
+        self.assertEqual(status, 200)
+        self.assertTrue(json.loads(body))
+        status, body = self.get("/api/decisions")
+        self.assertEqual(status, 200)
+        self.assertEqual({d["decision"] for d in json.loads(body)}, {"block", "review"})
+        self.assertEqual(self.code("/api/attackers", "PUT"), 501)
+
     def test_page_title_and_tabs(self):
         status, body = self.get("/")
         self.assertIn("<title>Skynet</title>", body)

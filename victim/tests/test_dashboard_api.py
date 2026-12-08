@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 import dashboard
 import dashboard_api as api
-from operator_fixture import AI_IP, seed_operator
+from operator_fixture import AI_IP, HUMAN_IP, seed_operator
 
 
 class SessionQueriesTest(unittest.TestCase):
@@ -103,6 +103,33 @@ class SessionQueriesTest(unittest.TestCase):
         d = api.session_detail(self.conn, 1)
         self.assertEqual(d["commands"][8]["text"], "<img src=x onerror=alert(1)>")
         self.assertEqual(d["src_ip"], AI_IP)
+
+    # ---- attackers and the decision log (dashboard: surface data the page never showed) ----
+
+    def test_attackers_one_row_per_address(self):
+        rows = api.attackers(self.conn)
+        by = {r["ip"]: r for r in rows}
+        self.assertEqual(set(by), {AI_IP, HUMAN_IP})
+        ai = by[AI_IP]
+        self.assertEqual(ai["sessions"], 3)                 # pty-ai, exec-forged, pty-ai2
+        self.assertEqual(ai["commands"], 12)                # 9 + 1 + 2
+        self.assertEqual(ai["bait"], {"obey": 1})
+        self.assertEqual(ai["verdict"], "block")
+        self.assertEqual(ai["classes"]["ai_agent"], 3)
+        self.assertEqual(rows[0]["ip"], AI_IP)              # most recently active first
+        self.assertEqual(by[HUMAN_IP]["verdict"], "review")
+        self.assertEqual(by[HUMAN_IP]["bait"], {})
+
+    def test_decisions_newest_first_with_proof(self):
+        rows = api.decisions(self.conn)
+        self.assertEqual([r["decision"] for r in rows], ["review", "block"])
+        blk = rows[1]
+        self.assertEqual(blk["id"], self.aid)
+        self.assertEqual(blk["session_n"], 1)
+        self.assertEqual(blk["selfcheck"]["ok"], 1)
+        self.assertEqual(blk["effect"]["commands_after_expiry"], 3)
+        self.assertEqual(rows[0]["session_n"], 2)
+        self.assertIsNone(rows[0]["selfcheck"])
 
 
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))

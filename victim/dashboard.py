@@ -68,7 +68,9 @@ def state(conn, now):
         "SELECT event_type, COUNT(*) n FROM events GROUP BY event_type")}
     ai_blocked = sum(b["reason"].startswith("AI:") for b in blocked)
     return {"now": now, "totals": {"events": conn.execute("SELECT COUNT(*) FROM events").fetchone()[0],
-                                   "incidents": len(incidents), "blocked": len(blocked), "ai_blocked": ai_blocked,
+                                   # the table total, not len(incidents): that list is capped at 50 rows
+                                   "incidents": conn.execute("SELECT COUNT(*) FROM incidents").fetchone()[0],
+                                   "blocked": len(blocked), "ai_blocked": ai_blocked,
                                    "by_type": counts},
             "incidents": incidents, "blocked": blocked, "events": events}
 
@@ -127,6 +129,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(lambda c: state(c, type(self).now_fn()))
         if path == "/api/sessions":
             return self._json(dashboard_api.sessions_list)
+        if path == "/api/attackers":
+            return self._json(dashboard_api.attackers)
+        if path == "/api/decisions":
+            return self._json(dashboard_api.decisions)
         if path.startswith("/api/session/"):
             raw = path[len("/api/session/"):]
             if not raw.isdigit() or int(raw) < 1:

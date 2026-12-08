@@ -312,9 +312,16 @@ def plot_gaps(st, path):
     ax.set_yticks(range(1, len(classes) + 1), [f"{c}  (n={len(st['gaps'][c])})" for c in classes])
     ax.invert_yaxis()
     ax.set_xscale("log")
-    from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
-    ax.xaxis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}"))
+    from matplotlib.ticker import FixedLocator, LogLocator, NullFormatter
+    # Labels on whole decades only, written as readable durations; the 2x/5x steps stay as unlabelled minor
+    # ticks. Labelling 1-2-5 on every decade made the labels overlap across six decades.
+    decades = [1e-3, 1e-2, 1e-1, 1, 10, 100, 1000]
+    lo, hi = min(min(d) for d in data), max(max(d) for d in data)
+    shown = [t for t in decades if lo / 10 <= t <= hi * 10]
+    names = {1e-3: "1 ms", 1e-2: "10 ms", 1e-1: "0.1 s", 1: "1 s", 10: "10 s", 100: "100 s", 1000: "1000 s"}
+    ax.xaxis.set_major_locator(FixedLocator(shown))
+    ax.set_xticklabels([names[t] for t in shown])
+    ax.xaxis.set_minor_locator(LogLocator(base=10, subs=(2.0, 5.0)))
     ax.xaxis.set_minor_formatter(NullFormatter())
     ax.set_xlabel("seconds between consecutive commands (log scale)")
     ax.set_title("Command gap per class", loc="left", fontsize=11)
