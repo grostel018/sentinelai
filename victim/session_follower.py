@@ -20,12 +20,13 @@ The dashboard only reads these tables.
 import glob
 import os
 import time
+from dataclasses import replace
 
 import db
 from bait import session_hits
 from operator_model import belief_timeline
 from response_policy import decide
-from sessions import RECORDING_PARTS, load_recording
+from sessions import RECORDING_PARTS, Session, load_recording
 
 SETTLE_S = 2.0
 
@@ -62,6 +63,42 @@ def _last_activity(s):
             if v is not None:
                 t = max(t, v)
     return s.started_epoch + t
+
+
+def ip_windows(sessions, gap_s):
+    """Sessionization by inactivity gap, per source IP (self-review audit 4, A4): sessions of one IP, oldest
+    first, stay in one window while the next one starts at most gap_s after the window's last activity.
+    Returns [[Session, ...], ...]: windows ordered by IP, then by start."""
+    by_ip = {}
+    for s in sorted(sessions, key=lambda x: (x.src_ip, x.started_epoch, x.session_id)):
+        by_ip.setdefault(s.src_ip, []).append(s)
+    out = []
+    for group in by_ip.values():
+        cur, last = [], None
+        for s in group:
+            if cur and s.started_epoch - last > gap_s + 1e-9:
+                out.append(cur)
+                cur, last = [], None
+            cur.append(s)
+            last = _last_activity(s) if last is None else max(last, _last_activity(s))
+        out.append(cur)
+    return out
+
+
+def merge_window(group):
+    """One Session for a window: every command in absolute start order, times from the first session's start,
+    re-indexed from 0. A split connection merges back to its original command stream (absolute times kept).
+    mode is pty if any session is; label None (a window has no ground truth)."""
+    first = min(group, key=lambda s: s.started_epoch)
+    t0 = first.started_epoch
+    shift = lambda v, s: None if v is None else v + s.started_epoch - t0
+    cmds = sorted(((s.started_epoch + c.t_start, k, c, s) for k, s in enumerate(group) for c in s.commands),
+                  key=lambda x: (x[0], x[1], x[2].index))
+    merged = tuple(replace(c, index=i, t_start=shift(c.t_start, s), t_enter=shift(c.t_enter, s),
+                           output_end=shift(c.output_end, s)) for i, (_, _, c, s) in enumerate(cmds))
+    return Session(session_id=f"win-{first.src_ip}-{int(t0)}", user=first.user, src_ip=first.src_ip,
+                   src_port=first.src_port, started_epoch=t0,
+                   mode="pty" if any(s.mode == "pty" for s in group) else "exec", commands=merged, label=None)
 
 
 class SessionFollower:

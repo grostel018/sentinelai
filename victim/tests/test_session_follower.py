@@ -311,6 +311,60 @@ class TestEvidenceHelpers(Base):
         self.assertTrue(verified(self.conn, s))
 
 
+class TestWindows(unittest.TestCase):
+    """Block 6 T3: sessionization by inactivity gap (Catledge & Pitkow style), per source IP."""
+
+    @staticmethod
+    def sess(sid, ip, start, times, mode="exec"):
+        from sessions import Command, Session
+        cmds = tuple(Command(i, f"{sid}-{i}", t, t, t + 0.1, 0, 0) for i, t in enumerate(times))
+        return Session(sid, "agentlab", ip, 40000, start, mode, cmds)
+
+    def test_gap_600_chains_601_splits(self):
+        from session_follower import ip_windows
+        a = self.sess("a", KALI_IP, 1000.0, [0.0, 10.0])               # last activity 1010.1
+        b = self.sess("b", KALI_IP, 1610.1, [0.0])                      # 600 s after: same window
+        c = self.sess("c", KALI_IP, 1610.2 + 601.0, [0.0])              # 601 s after b's end: new window
+        wins = ip_windows([c, a, b], 600)
+        self.assertEqual([[s.session_id for s in w] for w in wins], [["a", "b"], ["c"]])
+
+    def test_ips_never_merge(self):
+        from session_follower import ip_windows
+        wins = ip_windows([self.sess("a", KALI_IP, 0.0, [1.0]), self.sess("b", FOREIGN, 2.0, [1.0])], 600)
+        self.assertEqual(sorted(len(w) for w in wins), [1, 1])
+
+    def test_merge_split_session_is_lossless(self):
+        # a real AI session split into 4 connections merges back to the same command stream
+        from session_follower import ip_windows, merge_window
+        s = load_fixture(os.path.join(FIX, SPLIT_AI))
+        parts = []
+        for k in range(4):
+            cmds = s.commands[2 * k: 2 * k + 2]
+            start = s.started_epoch + cmds[0].t_start - 0.5
+            shifted = tuple(c.__class__(i, c.text, s.started_epoch + c.t_start - start, s.started_epoch + c.t_enter - start,
+                                        None if c.output_end is None else s.started_epoch + c.output_end - start,
+                                        c.keystrokes, c.backspaces) for i, c in enumerate(cmds))
+            parts.append(s.__class__(f"p{k}", s.user, s.src_ip, 41000 + k, start, "exec", shifted))
+        (win,) = ip_windows(parts, 600)
+        m = merge_window(win)
+        self.assertEqual(m.session_id, f"win-{s.src_ip}-{int(parts[0].started_epoch)}")
+        self.assertEqual([c.text for c in m.commands], [c.text for c in s.commands])
+        self.assertEqual([c.index for c in m.commands], list(range(8)))
+        for got, want in zip(m.commands, s.commands):
+            self.assertAlmostEqual(m.started_epoch + got.t_start, s.started_epoch + want.t_start, places=6)
+        self.assertEqual((m.mode, m.label), ("exec", None))
+
+    def test_merge_any_pty_is_pty_and_one_session_is_itself(self):
+        from session_follower import merge_window
+        a = self.sess("a", KALI_IP, 0.0, [1.0, 2.0], mode="pty")
+        m = merge_window([a])
+        self.assertEqual(([c.text for c in m.commands], m.mode), (["a-0", "a-1"], "pty"))
+        self.assertEqual(merge_window([self.sess("b", KALI_IP, 5.0, [0.5]), a]).mode, "pty")
+
+
+KALI_IP = "192.168.56.20"
+
+
 class TestSelfCheck(Base):
     def test_selfcheck_ok_when_quiet(self):
         self.run.blocked["192.168.56.20"] = 120
