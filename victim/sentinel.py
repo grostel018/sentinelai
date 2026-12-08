@@ -30,6 +30,7 @@ import db
 import ml
 from detector import Detector
 from envload import load_env
+from events import SSH_LOGIN_OK
 from ml_detector import MLDetector
 from parser import parse_line
 from responder import Responder
@@ -68,6 +69,8 @@ class Pipeline:
 
     def feed_event(self, event):
         db.insert_event(self.conn, event)
+        if event.event_type == SSH_LOGIN_OK and event.src_port is not None:
+            db.insert_login(self.conn, event.ts.timestamp(), event.user, event.src_ip, event.src_port)
         self.events += 1
         ml_incidents, ml_score = (self.ml_detector.feed(event) if self.ml_detector else ([], None))
         for inc in list(self.detector.feed(event)) + ml_incidents:
@@ -81,6 +84,22 @@ class Pipeline:
         event = parse_line(line)
         if event is not None:
             self.feed_event(event)
+
+
+def backfill_logins(conn, path):
+    """Store every sshd login already in an auth log (startup: sessions opened before a restart must still
+    match their login). Returns the number of Accepted lines read; storing twice adds nothing."""
+    n = 0
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                e = parse_line(line)
+                if e is not None and e.event_type == SSH_LOGIN_OK and e.src_port is not None:
+                    db.insert_login(conn, e.ts.timestamp(), e.user, e.src_ip, e.src_port)
+                    n += 1
+    except OSError:
+        return 0
+    return n
 
 
 def announce(inc, incident_id):

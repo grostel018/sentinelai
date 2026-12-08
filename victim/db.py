@@ -96,6 +96,17 @@ CREATE TABLE IF NOT EXISTS bait_hits (
     kind          TEXT NOT NULL,
     command_index INTEGER
 );
+-- Block 6: sshd "Accepted ... for <user> from <ip> port <port>" lines. A session recording is acted on only
+-- when it matches one of these (the recording files are writable by the recorded user; auth.log is not).
+CREATE TABLE IF NOT EXISTS logins (
+    id       INTEGER PRIMARY KEY,
+    ts_epoch REAL NOT NULL,
+    user     TEXT NOT NULL,
+    src_ip   TEXT NOT NULL,
+    src_port INTEGER NOT NULL,
+    UNIQUE (ts_epoch, user, src_ip, src_port)
+);
+CREATE INDEX IF NOT EXISTS idx_logins_ip_port ON logins (src_ip, src_port);
 CREATE TABLE IF NOT EXISTS selfchecks (
     id         INTEGER PRIMARY KEY,
     action_id  INTEGER REFERENCES actions(id),
@@ -236,6 +247,21 @@ def session_actions(conn):
     for r in conn.execute("SELECT session_id, decision FROM actions WHERE session_id IS NOT NULL"):
         out.setdefault(r["session_id"], set()).add(r["decision"])
     return out
+
+
+def insert_login(conn, ts_epoch, user, ip, port):
+    conn.execute("INSERT OR IGNORE INTO logins (ts_epoch, user, src_ip, src_port) VALUES (?,?,?,?)",
+                 (ts_epoch, user, ip, port))
+    conn.commit()
+
+
+def find_login(conn, user, ip, port, started_epoch, before_s=5.0, after_s=3600.0):
+    """The sshd login nearest to a recording's start with the same user, client IP and port, with
+    login_ts - before_s <= started_epoch <= login_ts + after_s; None if there is none."""
+    return conn.execute(
+        "SELECT * FROM logins WHERE user = ? AND src_ip = ? AND src_port = ? AND ts_epoch >= ? AND ts_epoch <= ?"
+        " ORDER BY ABS(ts_epoch - ?) LIMIT 1",
+        (user, ip, port, started_epoch - after_s, started_epoch + before_s, started_epoch)).fetchone()
 
 
 def insert_selfcheck(conn, action_id, result, at_epoch):

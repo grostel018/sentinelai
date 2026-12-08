@@ -5,7 +5,7 @@ parser.py — turn raw log lines into Event objects (see docs/adr/ADR-001-event-
 SSH (auth.log, journald ISO8601 format):
   Failed password for [invalid user] <user> from <ip> port <n> ssh2   -> ssh_auth_fail
   Invalid user <user> from <ip> port <n>                              -> ssh_invalid_user
-  Accepted password|publickey for <user> from <ip> port <n> ssh2      -> ssh_login_ok
+  Accepted password|publickey for <user> from <ip> port <n> ssh2      -> ssh_login_ok (keeps the port)
 
 nginx (access.log, combined format):
   <ip> - - [10/Oct/2026:20:00:06 +0300] "<method> <path> <proto>" <status> <bytes> "<referer>" "<ua>"
@@ -36,7 +36,7 @@ _SSH_PREFIX = re.compile(
 
 _FAILED = re.compile(r"^Failed password for (?:invalid user )?(?P<user>.+) from (?P<ip>\S+) port \d+ ssh2$")
 _INVALID = re.compile(r"^Invalid user (?P<user>.*) from (?P<ip>\S+) port \d+$")
-_ACCEPTED = re.compile(r"^Accepted (?:password|publickey) for (?P<user>.+) from (?P<ip>\S+) port \d+ ssh2(?:: .*)?$")
+_ACCEPTED = re.compile(r"^Accepted (?:password|publickey) for (?P<user>.+) from (?P<ip>\S+) port (?P<port>\d+) ssh2(?:: .*)?$")
 
 _RULES = ((_FAILED, SSH_AUTH_FAIL), (_INVALID, SSH_INVALID_USER), (_ACCEPTED, SSH_LOGIN_OK))
 
@@ -47,6 +47,12 @@ def _valid_ip(text: str) -> bool:
         return True
     except ValueError:
         return False
+
+
+def _port(hit):
+    """Client port of an Accepted line (only that pattern captures it), else None."""
+    port = hit.groupdict().get("port")
+    return int(port) if port else None
 
 
 def parse_ssh_line(line: str) -> Optional[Event]:
@@ -66,7 +72,8 @@ def parse_ssh_line(line: str) -> Optional[Event]:
         if ts.tzinfo is None:
             return None
         return Event(ts=ts, source=SSH, event_type=event_type, src_ip=hit["ip"],
-                     user=hit["user"], host=m["host"], raw=line.rstrip("\r\n"))
+                     user=hit["user"], host=m["host"], src_port=_port(hit),
+                     raw=line.rstrip("\r\n"))
     return None
 
 

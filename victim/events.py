@@ -31,6 +31,7 @@ class Event:
     path: Optional[str] = None    # nginx only
     status: Optional[int] = None  # nginx only
     user_agent: Optional[str] = None  # nginx only
+    src_port: Optional[int] = None    # ssh login_ok only: client port, joins a login to its session recording
     raw: str = ""                 # original line, kept for audit and tests
 
     def to_dict(self):
