@@ -50,7 +50,12 @@ def _window_action(conn, s):
     if not s.get("window_id") or not s.get("verified"):
         return None
     r = conn.execute("SELECT action FROM ip_windows WHERE window_id = ?", (s["window_id"],)).fetchone()
-    return r[0] if r else None
+    if not r:
+        return None
+    if r[0] == "block" and not conn.execute("SELECT 1 FROM actions WHERE window_id = ? AND decision = 'block'",
+                                            (s["window_id"],)).fetchone():
+        return "block (not acted)"     # assessed as block, but no firewall block was recorded for the window
+    return r[0]
 
 
 def sessions_list(conn):

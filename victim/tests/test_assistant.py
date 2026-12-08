@@ -209,10 +209,62 @@ class SessionQuestionTest(unittest.TestCase):
         r = self.ask("what happened in session 3?", down)
         self.assertIn("not acted on", r["answer"])
 
-    def test_uncited_llm_answer_falls_back(self):
-        r = self.ask("why was session 1 blocked?", lambda p: ("It was bad. [action:12345]", "openrouter"))
-        self.assertEqual(r["source"], "template")
-        self.assertIn("[session:1]", r["answer"])
+    def test_uncited_llm_answer_gets_evidence_ids(self):
+        r = self.ask("why was session 1 blocked?", lambda p: ("It was bad. [action:12345]", "ollama"))
+        self.assertEqual(r["source"], "ollama")
+        self.assertTrue(r["answer"].startswith("It was bad."))
+        self.assertEqual(sorted(r["citations"]), sorted(["session:1", "cmd:1.5", f"action:{self.aid}"]))
+        self.assertEqual(r["checked"], "removed 1 unknown citation(s); evidence ids added by Skynet")
+
+    def test_comma_joined_citations_are_split(self):
+        import assistant
+        self.assertEqual(assistant.split_citation_lists("x [cmd:1.5, cmd:1.6; session:1] y"),
+                         "x [cmd:1.5] [cmd:1.6] [session:1] y")
+        self.assertEqual(assistant.split_citation_lists("z [decision:action:2]."), "z [action:2].")
+        r = self.ask("why was session 1 blocked?",
+                     lambda p: (f"Blocked [cmd:1.4, cmd:1.5] [action:{self.aid}] [session:1].", "ollama"))
+        self.assertIn("[cmd:1.4] [cmd:1.5]", r["answer"])
+        self.assertIsNone(r["checked"])
+
+    def test_prompt_has_citation_example(self):
+        import assistant
+        p = assistant._prompt("q", {}, ["cmd:1.0 ls"])
+        self.assertIn("Put each id right after the claim it supports", p)
+        self.assertIn("[cmd:5.2]", p)
+
+    def test_facts_state_the_outcome(self):
+        import assistant, dashboard_api, sqlite3
+        facts, _ = assistant.session_facts(dashboard_api.session_detail(self.conn, 1))
+        self.assertEqual(facts["outcome"], f"blocked for 120 s at cmd:1.5 by action:{self.aid}")
+        facts, _ = assistant.session_facts(dashboard_api.session_detail(self.conn, 3))
+        self.assertTrue(facts["outcome"].startswith("not acted on"))
+        w = sqlite3.connect(self.path)
+        for t in ("selfchecks", "block_effects"):
+            w.execute(f"DELETE FROM {t} WHERE action_id = ?", (self.aid,))
+        w.execute("DELETE FROM actions WHERE id = ?", (self.aid,))
+        w.commit()
+        w.close()
+        facts, _ = assistant.session_facts(dashboard_api.session_detail(self.conn, 1))
+        self.assertEqual(facts["outcome"], "NOT blocked: assessed as block, but no firewall block was recorded")
+
+    def test_removed_citation_leaves_no_gap(self):
+        import assistant
+        text, n = assistant.check_citations("It read bait [cmd:9.9]. Then [action:7], it left.", set())
+        self.assertEqual((text, n), ("It read bait. Then, it left.", 2))
+
+    def test_prompt_example_is_not_a_block_story(self):
+        import assistant
+        p = assistant._prompt("q", {}, ["cmd:1.0 ls"])
+        self.assertNotIn("planted credentials", p)
+
+    def test_template_is_short(self):
+        import assistant, dashboard_api
+        t = assistant.session_template(dashboard_api.session_detail(self.conn, 1))
+        self.assertNotIn("Window reasons", t)
+        self.assertNotIn("full model 0.95", t)
+        self.assertIn("two-key rule: both keys say automation", t)
+        self.assertIn("planted bait (obey) at [cmd:1.4]", t)
+        self.assertLess(len(t), 330)
 
     def test_unknown_session_question(self):
         called = []

@@ -416,7 +416,7 @@ async function loadSessions(){
     mid.appendChild(el('div','meta',(s.user||'?')+' · '+(s.mode||'')+' · '+s.n_commands+' cmd'
       +(s.verified===0?' · not verified':'')));
     row.appendChild(mid);
-    row.appendChild(el('span','act '+(s.action||''),s.action||''));
+    row.appendChild(el('span','act '+(s.action||'').replace(/\W+/g,'-'),s.action||''));
     row.onclick=()=>openSession(s.n);
     box.appendChild(row);
   }
@@ -477,6 +477,7 @@ function verdictBox(d){
     const v=el('div','verdict review');v.appendChild(el('div','h','REVIEW: not blocked'));
     for(const r of d.window.reasons)v.appendChild(el('div','',r));return v;
   }
+  if(d.window&&d.window.action==='block')return el('div','verdict','Assessed as block, but no firewall block was recorded for this window (not acted).');
   return el('div','verdict',d.window?('Decision so far: '+(d.window.action||'none')):'No decision for this session.');
 }
 

@@ -36,6 +36,18 @@ class SessionQueriesTest(unittest.TestCase):
         self.assertEqual(ai["n_commands"], 9)
         self.assertEqual(ai["action"], "block")
 
+    def test_block_window_without_action_is_not_acted(self):
+        import sqlite3
+        w = sqlite3.connect(self.path)
+        for t in ("selfchecks", "block_effects"):
+            w.execute(f"DELETE FROM {t} WHERE action_id = ?", (self.aid,))
+        w.execute("DELETE FROM actions WHERE id = ?", (self.aid,))
+        w.commit()
+        w.close()
+        ai = next(r for r in api.sessions_list(self.conn) if r["n"] == 1)
+        self.assertEqual(ai["action"], "block (not acted)")
+        self.assertIsNone(api.session_detail(self.conn, 1)["decision"])
+
     def test_detail_ai_session(self):
         d = api.session_detail(self.conn, 1)
         self.assertEqual(len(d["commands"]), 9)
