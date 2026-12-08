@@ -379,6 +379,49 @@ class TestWindowFollower(Base):
         conn.close()
 
 
+class TestBlockEffects(Base):
+    """Block 6 T7 (I23 code part): after a block expires, record whether the address came back."""
+
+    def test_expiry_check_records_return(self):
+        s = self.rec(AI)
+        blocked_at = s.started_epoch + 60
+        self.now[0] = blocked_at
+        f = self.follower()
+        self.assertEqual([d.action for _, d in f.poll()], ["block"])
+        back = blocked_at + 120 + 20                      # the agent reconnects 20 s after the 120 s block expired
+        write_exec(self.dir, "back", s.user, s.src_ip, 43000, back, [("id", 1.0), ("uname -a", 2.0)])
+        login(self.conn, s.user, s.src_ip, 43000, back - 0.3)
+        self.now[0] = blocked_at + 120 + 59
+        f.poll()
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM block_effects").fetchone()[0], 0)   # not yet due
+        self.now[0] = blocked_at + 120 + 61
+        self.assertEqual(f.poll(), [])                    # same window (gap < 600 s): not blocked twice
+        row = self.conn.execute("SELECT * FROM block_effects").fetchone()
+        act = self.conn.execute("SELECT id FROM actions WHERE decision = 'block'").fetchone()[0]
+        self.assertEqual((row["action_id"], row["ip"], row["ttl"], row["blocked_at"]), (act, s.src_ip, 120, blocked_at))
+        self.assertEqual((row["commands_during"], row["commands_after_expiry"]), (0, 2))
+
+    def test_dry_run_block_has_no_expiry_check(self):
+        self.resp.cfg["dry_run"] = True
+        s = self.rec(AI)
+        self.now[0] = s.started_epoch + 60
+        f = self.follower()
+        f.poll()
+        self.now[0] += 1000
+        f.poll()
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM block_effects").fetchone()[0], 0)
+
+    def test_verify_expiry_counts_windows(self):
+        from selfcheck import SelfCheck
+        s = self.rec(AI)
+        db.store_session(self.conn, s, [], [], [], None, 0.0)
+        c0 = s.started_epoch + s.commands[0].t_start                       # first command start
+        r = SelfCheck(self.resp, self.conn).verify_expiry(s.src_ip, c0 - 10.0, 5.0, window_s=1e6)
+        self.assertEqual((r.commands_during, r.commands_after_expiry), (0, len(s.commands)))
+        r = SelfCheck(self.resp, self.conn).verify_expiry(s.src_ip, c0 - 10.0, 1e6, window_s=60.0)
+        self.assertEqual((r.commands_during, r.commands_after_expiry), (len(s.commands), 0))
+
+
 class TestEvidenceHelpers(Base):
     def test_evidence_commands_skips_exit_and_logout(self):
         from session_follower import evidence_commands

@@ -132,6 +132,17 @@ CREATE TABLE IF NOT EXISTS logins (
     UNIQUE (ts_epoch, user, src_ip, src_port)
 );
 CREATE INDEX IF NOT EXISTS idx_logins_ip_port ON logins (src_ip, src_port);
+-- Block 6 (I23): after an operator-model block expires, did the address come back?
+CREATE TABLE IF NOT EXISTS block_effects (
+    action_id             INTEGER PRIMARY KEY REFERENCES actions(id),
+    ip                    TEXT NOT NULL,
+    ttl                   INTEGER NOT NULL,
+    blocked_at            REAL NOT NULL,
+    checked_epoch         REAL NOT NULL,
+    commands_during       INTEGER NOT NULL,
+    events_after_expiry   INTEGER NOT NULL,
+    commands_after_expiry INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS selfchecks (
     id         INTEGER PRIMARY KEY,
     action_id  INTEGER REFERENCES actions(id),
@@ -321,6 +332,16 @@ def find_login(conn, user, ip, port, started_epoch, before_s=5.0, after_s=3600.0
         "SELECT * FROM logins WHERE user = ? AND src_ip = ? AND src_port = ? AND ts_epoch >= ? AND ts_epoch <= ?"
         " ORDER BY ABS(ts_epoch - ?) LIMIT 1",
         (user, ip, port, started_epoch - after_s, started_epoch + before_s, started_epoch)).fetchone()
+
+
+def insert_block_effect(conn, action_id, r, checked_epoch):
+    """Store a selfcheck.ExpiryResult for one block (once per action)."""
+    conn.execute(
+        "INSERT OR REPLACE INTO block_effects (action_id, ip, ttl, blocked_at, checked_epoch, commands_during,"
+        " events_after_expiry, commands_after_expiry) VALUES (?,?,?,?,?,?,?,?)",
+        (action_id, r.ip, r.ttl, r.blocked_at, checked_epoch, r.commands_during, r.events_after_expiry,
+         r.commands_after_expiry))
+    conn.commit()
 
 
 def insert_selfcheck(conn, action_id, result, at_epoch):

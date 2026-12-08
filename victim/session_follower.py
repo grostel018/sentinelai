@@ -17,7 +17,9 @@ Each poll, every recording whose files changed (st_mtime_ns + size, and anything
   4. block / review are acted on ONCE per window: the actions table remembers what was done (window_id),
      so a re-read, a reconnect, a second poll or a restart never blocks twice. Windows whose last command is
      older than act_window_s are stored but never acted on (a restart re-reads old recordings),
-  5. check_after_s after each block, SelfCheck.verify records whether it worked (selfchecks table).
+  5. check_after_s after each block, SelfCheck.verify records whether it worked (selfchecks table), and
+     expiry_window_s after the block expired, SelfCheck.verify_expiry records whether the address came back
+     (block_effects table; real blocks only, not dry runs).
 The dashboard only reads these tables.
 """
 
@@ -107,7 +109,7 @@ def merge_window(group):
 
 class SessionFollower:
     def __init__(self, session_dir, conn, model, catalog, operator_cfg, responder, selfcheck, whitelist=(),
-                 clock=time.time, act_window_s=600.0, check_after_s=30.0):
+                 clock=time.time, act_window_s=600.0, check_after_s=30.0, expiry_window_s=60.0):
         self.dir = session_dir
         self.conn = conn
         self.model = model
@@ -119,6 +121,8 @@ class SessionFollower:
         self.clock = clock
         self.act_window_s = act_window_s
         self.check_after_s = check_after_s
+        self.expiry_window_s = expiry_window_s
+        self._expiry = []                               # (action_id, ip, blocked_at, ttl) awaiting the expiry check
         self.gap_s = float(operator_cfg.get("policy", {}).get("ip_window_gap_s", 600))
         self._sig = {}
         self._sessions = {}                             # meta path -> (Session, verified) as last parsed
@@ -154,6 +158,7 @@ class SessionFollower:
             done.add("block")
             if record["decision"] == "block" and record["ok"] and not self.responder.cfg.get("dry_run"):
                 self._pending.append((action_id, ip, now))
+                self._expiry.append((action_id, ip, now, decision.ttl))
             return True
         if decision.action == "review" and not done:
             record = {"ip": ip, "decision": "review", "ttl": 0, "ok": True, "reason": reason,
@@ -187,6 +192,11 @@ class SessionFollower:
         self._pending = [p for p in self._pending if p not in due]
         for action_id, ip, blocked_at in due:
             db.insert_selfcheck(self.conn, action_id, self.selfcheck.verify(ip, blocked_at, self.check_after_s), now)
+        due = [e for e in self._expiry if now >= e[2] + e[3] + self.expiry_window_s]
+        self._expiry = [e for e in self._expiry if e not in due]
+        for action_id, ip, blocked_at, ttl in due:
+            db.insert_block_effect(self.conn, action_id,
+                                   self.selfcheck.verify_expiry(ip, blocked_at, ttl, self.expiry_window_s), now)
 
     def _store(self, meta, s, v, now):
         hits, beliefs, timing, csets, decision = self._assess(s, v)
