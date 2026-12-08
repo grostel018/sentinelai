@@ -159,8 +159,23 @@ class SessionsHttpTest(unittest.TestCase):
     def test_page_title_and_tabs(self):
         status, body = self.get("/")
         self.assertIn("<title>Skynet</title>", body)
-        for ident in ("tab-overview", "tab-sessions", "tab-results", 'id="ask"'):
+        for ident in ("tab-overview", "tab-sessions", "tab-results", "tab-guide", 'id="ask"'):
             self.assertIn(ident, body)
+
+    def test_overview_showcases_the_trained_model(self):
+        # the model we trained + the dataset it learned from are surfaced on the first screen,
+        # not buried in the Results tab
+        status, body = self.get("/")
+        self.assertIn("p-guide", body)           # Guide panel exists
+        self.assertIn("model-band", body)        # Overview band that pulls up the operator model/dataset
+
+    def test_guide_has_setup_and_demo_content(self):
+        # the Guide teaches how to use the dashboard, run the demo, and set up a fresh instance
+        status, body = self.get("/")
+        low = body.lower()
+        self.assertIn("run the demo", low)
+        self.assertIn("make_demo_db", low)
+        self.assertIn("pip install", low)
 
     def test_session_text_never_in_innerhtml(self):
         import re

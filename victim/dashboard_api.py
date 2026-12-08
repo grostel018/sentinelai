@@ -143,7 +143,8 @@ def results_summary(path):
         models[name] = {k: m[k] for k in METRICS if k in m}
         models[name]["ci95"] = m.get("ci95", {})
     kind = r["deployed"]["kind"]
-    return {"n": r["n"], "per_class": r["per_class"], "models": models,
+    return {"n": r["n"], "n_groups": r["n_groups"], "features": r["features"],
+            "per_class": r["per_class"], "models": models,
             "deployed": {"kind": kind, "threshold": r["deployed"]["threshold"]},
             "pick_sentence": r["pick"]["sentence"],
             "confusion": {"kind": kind, "labels": list(CLASSES), "matrix": r["cv"][kind]["confusion"]},

@@ -148,6 +148,15 @@ class ResultsSummaryTest(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             api.results_summary(os.path.join(REPO, "nope.json"))
 
+    def test_results_carry_dataset_headline(self):
+        # the Overview band needs the dataset size at a glance: groups and feature count
+        import json
+        with open(RESULTS, encoding="utf-8") as f:
+            r = json.load(f)
+        s = api.results_summary(RESULTS)
+        self.assertEqual(s["n_groups"], r["n_groups"])
+        self.assertEqual(s["features"], r["features"])
+
 
 if __name__ == "__main__":
     unittest.main()

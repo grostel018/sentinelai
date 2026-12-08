@@ -185,6 +185,29 @@
  table.rt td{padding:8px 10px;border-bottom:1px solid var(--border-soft)} table.rt tr.dep td{background:var(--inset);font-weight:600}
  .results .dbody{overflow-x:auto}
  img.fig{max-width:100%;border-radius:8px;background:#fff}
+ /* operator-model showcase band (Overview) */
+ .band{margin:28px 0 0;border-color:rgba(88,166,255,.28)}
+ .band .bandhead{display:flex;align-items:center;gap:28px;padding:18px 22px;flex-wrap:wrap}
+ .band .bk{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
+ .band .bv{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-top:3px}
+ .band .bsub{font-size:12px;color:var(--ink-3);margin-top:2px}
+ .band .bstats{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
+ .band .bstat{text-align:right} .band .bstat .sv{font-size:22px;font-weight:600;letter-spacing:-.02em}
+ .band .bstat .sk{font-size:11px;color:var(--ink-2)}
+ .band .bnote{padding:0 22px 16px;font-size:12px;color:var(--ink-2)}
+ .band .blink{padding:0 22px 16px;font-size:12px}
+ .band a.blink{color:var(--accent);text-decoration:none} .band a.blink:hover{text-decoration:underline}
+ /* Guide tab */
+ .guide{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+ @media(max-width:900px){.guide{grid-template-columns:1fr}}
+ .guide .dbody{display:flex;flex-direction:column;gap:12px}
+ .guide h3{font-size:13px;margin:0;font-weight:600}
+ .guide p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.6}
+ .guide code{font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--border-soft);
+   border-radius:5px;padding:1px 6px;color:var(--ink)}
+ .guide .step{display:flex;gap:10px;align-items:baseline}
+ .guide .step .n{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--inset);color:var(--accent);
+   font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
  ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:5px;border:2px solid var(--surface)}
 </style>
 <header><div class=bar>
@@ -202,8 +225,21 @@
  <button id=tab-overview role=tab aria-selected=true data-panel=p-overview>Overview</button>
  <button id=tab-sessions role=tab aria-selected=false data-panel=p-sessions>Sessions</button>
  <button id=tab-results role=tab aria-selected=false data-panel=p-results>Results</button>
+ <button id=tab-guide role=tab aria-selected=false data-panel=p-guide>Guide</button>
 </nav>
 <div class=panel id=p-overview>
+ <section class="card band" id=model-band hidden>
+  <div class=bandhead>
+   <div>
+    <div class=bk>Operator model — the reverse Turing test</div>
+    <div class=bv id=mb-model>—</div>
+    <div class=bsub id=mb-sub>a classifier we trained on our own SSH-session dataset</div>
+   </div>
+   <div class=bstats id=mb-stats></div>
+  </div>
+  <div class=bnote id=mb-note></div>
+  <div class=blink><a class=blink href=# id=mb-link>See the full model &amp; dataset results →</a></div>
+ </section>
  <div class=stats>
   <div class=tile><div class=k><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Events monitored</div><div class=v id=c-events>0</div><div class=sub>live log stream</div></div>
   <div class=tile><div class=k><svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M12 9v4m0 4h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>Incidents</div><div class=v id=c-incidents>0</div><div class=sub>detected by rules + AI</div></div>
@@ -224,6 +260,25 @@
  <section class=card id=detail><div class=empty>Pick a session to see who is at the keyboard.</div></section>
 </div></div>
 <div class=panel id=p-results hidden><div class=results id=results><div class=empty>Loading results…</div></div></div>
+<div class=panel id=p-guide hidden><div class=guide>
+ <section class=card><h2>How to read this dashboard</h2><div class=dbody>
+  <p><b>Overview</b> — live counters, incidents, blocked IPs and the raw event stream, plus the operator-model band up top.</p>
+  <p><b>Sessions</b> — pick a session and press <b>▶ Replay</b> to watch the belief (script / human / AI&nbsp;agent) move command by command; the red line marks where Skynet decided.</p>
+  <p><b>Results</b> — the classifier we trained, its out-of-sample metrics, the confusion matrix, the live-policy safety check and the figures.</p>
+  <p><b>Ask Skynet</b> — ask about the logs or a session. The answer cites <code>[session:N]</code> and <code>[cmd:N.K]</code> you can click, and shows which model answered.</p>
+ </div></section>
+ <section class=card><h2>How to run the demo</h2><div class=dbody>
+  <div class=step><span class=n>1</span><p>Serve the frozen demo database: <code>python victim/dashboard.py --demo</code>. The clock is pinned to the end of the recording, so blocks and self-checks look exactly as captured.</p></div>
+  <div class=step><span class=n>2</span><p>Open <code>http://127.0.0.1:8787/</code> and walk Overview → Sessions (replay an AI-agent session) → Results → Ask Skynet.</p></div>
+  <div class=step><span class=n>3</span><p>Ask <i>"why was session 179 blocked?"</i> — the answer cites the exact command and shows "answered by &lt;model&gt;".</p></div>
+  <div class=step><span class=n>4</span><p>Rebuild the demo database from a fresh capture with <code>python victim/make_demo_db.py</code>.</p></div>
+ </div></section>
+ <section class=card><h2>Set up a fresh instance</h2><div class=dbody>
+  <div class=step><span class=n>1</span><p>Install dependencies: <code>pip install -r requirements.txt</code>. The dashboard itself is standard-library only; scikit-learn is used to train the model.</p></div>
+  <div class=step><span class=n>2</span><p>Train the operator model: <code>python victim/operator_train.py</code> (writes <code>docs/operator-results.json</code> and the figures the Results tab shows).</p></div>
+  <div class=step><span class=n>3</span><p>Chatbot models are optional: set <code>OPENROUTER_API_KEY</code> in <code>victim/.env</code>, or run a local OmniRoute / Ollama. The chain in <code>victim/demo/llm.toml</code> falls back to a built-in template, so the demo always answers.</p></div>
+ </div></section>
+</div></div>
  <section class="card ai"><h2>Ask Skynet</h2>
   <div class=chat id=chat></div>
   <div class=chips>
@@ -386,7 +441,7 @@ function ask(){const q=qbox.value.trim();qbox.value='';sendQ(q)}
 send.onclick=ask;qbox.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
 window.sendQ=sendQ;
 /* ---- tabs ---- */
-const TABS=['tab-overview','tab-sessions','tab-results'];
+const TABS=['tab-overview','tab-sessions','tab-results','tab-guide'];
 function showTab(id){
   for(const t of TABS){const b=$(t),on=t===id;b.setAttribute('aria-selected',on);$(b.dataset.panel).hidden=!on}
   if(id==='tab-sessions')loadSessions();
@@ -580,6 +635,20 @@ async function loadResults(){
   box.appendChild(c4);
 }
 window.loadResults=loadResults;
+/* operator-model band on Overview: a glance at the model we trained + the dataset behind it */
+async function loadBand(){
+  let s;try{const r=await fetch('/api/results');if(!r.ok)return;s=await r.json()}catch(e){return}
+  const dep=s.deployed.kind;
+  $('mb-model').textContent=MODEL_NAME[dep]||dep;
+  const f1=s.models[dep]?s.models[dep].f1_macro:null;
+  const stats=[['sessions',s.n],['groups',s.n_groups],['features',s.features.length],['F1 (macro)',pct(f1)]];
+  const box=$('mb-stats');box.replaceChildren();
+  for(const [k,v] of stats){const c=el('div','bstat');c.appendChild(el('div','sv',String(v)));c.appendChild(el('div','sk',k));box.appendChild(c)}
+  $('mb-note').textContent='By design it never blocks on the model alone — a block needs a second signal (a bait command or a honeytoken), so a confident guess is never enough.';
+  $('mb-link').onclick=e=>{e.preventDefault();showTab('tab-results')};
+  $('model-band').hidden=false;
+}
+loadBand();
 window.openSession=openSession;window.showTab=showTab;
 setInterval(()=>{if(!$('p-sessions').hidden&&!replay){loadSessions();if(selected!=null&&detail&&highlight==null)openSession(selected)}},2000);
 </script>
