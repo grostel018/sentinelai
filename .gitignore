@@ -17,3 +17,7 @@ sentinel-demo.db*
 
 # raw public datasets downloaded for Block 4 (converted fixtures live in victim/logs/external)
 /data/
+
+# Block 7: the committed demo database (python victim/dashboard.py --demo); built by victim/make_demo_db.py
+!victim/demo/skynet-demo.db
+.pytest_cache/
