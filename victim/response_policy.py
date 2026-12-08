@@ -1,7 +1,7 @@
 """
 response_policy.py — what to do about one SSH session, given who we think is typing.
 
-    d = decide(belief, cset, hits, src_ip, n_commands, whitelist, cfg["operator"])
+    d = decide(belief, cset, hits, src_ip, n_commands, whitelist, cfg["operator"], verified=True, set_reason="")
     d.action   # "allow" | "watch" | "review" | "block"
     d.ttl      # seconds, 0 unless block
     d.reasons  # every step that shaped the decision, first the cost choice, then each rule that applied
@@ -26,6 +26,11 @@ again on its own side).
            up script and ai_agent does not make a block wrong (lab notebook, Task 9)
    rule 4  fewer than min_commands commands and no block-bait hit -> at most watch
    rule 5  every operator-model block lasts ai_ttl_seconds (120 s)
+   rule 6  verified=False (the recording matches no sshd login: its files are writable by the recorded user,
+           auth.log is not) -> at most watch, whatever else holds. Forged recordings are stored, never acted on
+There is no pty rule (Block 6, P1): how a session connected is not an input; a person who types is kept in
+the candidate set by the model, and the two-key candidate set (operator_model) keeps a person who pastes in it
+unless a typing-free timing model also says automation. set_reason, when given, says why the set is what it is.
 Why cost + set: the cost choice depends on the probabilities, which a model does not calibrate;
 the candidate set is a threshold on p_automation chosen from out-of-fold data, so it guards the one harmful
 action, blocking a person (maybe the owner).
@@ -81,7 +86,7 @@ def whitelisted(ip, whitelist):
     return False
 
 
-def decide(belief, cset, hits, src_ip, n_commands, whitelist, cfg):
+def decide(belief, cset, hits, src_ip, n_commands, whitelist, cfg, verified=True, set_reason=""):
     _check(cfg)
     pol = cfg["policy"]
     ec = expected_costs(belief, cfg["cost"])
@@ -89,6 +94,8 @@ def decide(belief, cset, hits, src_ip, n_commands, whitelist, cfg):
     top = max(CLASSES, key=lambda c: belief.get(c, 0.0))
     reasons = [f"expected cost picks {action} (top belief {top} {belief.get(top, 0.0):.2f}; " +
                ", ".join(f"{a} {ec[a]:.2f}" for a in ACTIONS) + ")"]
+    if set_reason:
+        reasons.append(set_reason)
 
     def cap(limit, why):
         nonlocal action
@@ -121,6 +128,8 @@ def decide(belief, cset, hits, src_ip, n_commands, whitelist, cfg):
     # rule 4 caps lower (watch), so one check enforces both
     if n_commands < min_cmd and not hits:
         cap("watch", f"rule 4 (and 3): only {n_commands} command(s) and no block-bait hit, no post-auth evidence")
+    if not verified:
+        cap("watch", "rule 6: recording not matched to an sshd login (unverified), never acted on")
 
     ttl = 0
     if action == "block":

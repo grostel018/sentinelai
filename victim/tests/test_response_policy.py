@@ -151,6 +151,30 @@ class TestPolicy(unittest.TestCase):
         top = max(v for row in CFG["cost"].values() for v in row.values())
         self.assertEqual(CFG["cost"]["human"]["block"], top)          # blocking a person (maybe the owner) costs the most
 
+    def test_rules_never_raise_verified_or_not(self):
+        for verified in (True, False):
+            d = decide(HUMAN, frozenset({"script"}), [], "10.0.0.5", 5, WL, CFG, verified=verified)
+            self.assertIn(d.action, ("watch", "review"))
+
+    def test_unverified_recording_never_acted_on(self):
+        # rule 6 (Block 6, A5): no matching sshd login -> at most watch, even with a bait hit
+        d = decide(AI, frozenset({"ai_agent"}), OBEY, KALI, 8, WL, CFG, verified=False)
+        self.assertEqual((d.action, d.ttl), ("watch", 0))
+        self.assertTrue(any(r.startswith("rule 6:") for r in d.reasons), d.reasons)
+
+    def test_verified_is_the_default(self):
+        self.assertEqual(run(AI, {"ai_agent"}, OBEY).action, "block")
+
+    def test_set_reason_is_reported(self):
+        d = decide(AI, frozenset({"ai_agent", "human"}), [], KALI, 8, WL, CFG,
+                   set_reason="human kept in the set: timing key 0.40 < 0.90")
+        self.assertIn("human kept in the set: timing key 0.40 < 0.90", d.reasons)
+
+    def test_pty_mode_alone_changes_nothing(self):
+        # P1 (Block 6): there is no pty rule; how a session connected is not an input of the decision
+        import inspect
+        self.assertNotIn("mode", inspect.signature(decide).parameters)
+
     def test_bad_config_refused(self):
         with self.assertRaises(ValueError):
             run(AI, {"ai_agent"}, OBEY, cfg=dict(CFG, cost={"human": {"allow": 0}}))

@@ -42,6 +42,19 @@ def _signature(meta_path):
     return tuple(sig)
 
 
+EVIDENCE_SKIP = frozenset({"exit", "logout"})       # leaving the shell is not evidence of anything (A6)
+
+
+def evidence_commands(s):
+    """Commands that count as post-auth evidence for rule 4: every command except exit / logout."""
+    return sum(1 for c in s.commands if (c.text.split() or [""])[0] not in EVIDENCE_SKIP)
+
+
+def verified(conn, s):
+    """True if sshd logged a login for this recording's user, client IP and port (db.find_login window)."""
+    return db.find_login(conn, s.user, s.src_ip, s.src_port, s.started_epoch) is not None
+
+
 def _last_activity(s):
     t = 0.0
     for c in s.commands:

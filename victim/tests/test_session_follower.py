@@ -292,6 +292,25 @@ class TestAuditReproductions(Base):
         self.assertEqual(self.run.blocked, {})
 
 
+class TestEvidenceHelpers(Base):
+    def test_evidence_commands_skips_exit_and_logout(self):
+        from session_follower import evidence_commands
+        from sessions import Command, Session
+        cmds = [Command(i, t, float(i), float(i), None, 0, 0)
+                for i, t in enumerate(["uname -a", "exit", "logout", "exit 0", "  exit", "[history]", "exitcode"])]
+        s = Session("x", "intruder", FOREIGN, 1, 0.0, "exec", tuple(cmds))
+        self.assertEqual(evidence_commands(s), 3)          # uname -a, [history] (a recalled command), exitcode
+
+    def test_verified_needs_matching_login(self):
+        from session_follower import verified
+        s = load_fixture(os.path.join(FIX, AI))
+        self.assertFalse(verified(self.conn, s))
+        login(self.conn, s.user, s.src_ip, s.src_port + 1, s.started_epoch)     # other port
+        self.assertFalse(verified(self.conn, s))
+        login(self.conn, s.user, s.src_ip, s.src_port, s.started_epoch - 0.4)
+        self.assertTrue(verified(self.conn, s))
+
+
 class TestSelfCheck(Base):
     def test_selfcheck_ok_when_quiet(self):
         self.run.blocked["192.168.56.20"] = 120
