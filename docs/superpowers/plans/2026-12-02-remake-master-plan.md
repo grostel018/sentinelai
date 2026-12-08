@@ -352,7 +352,7 @@ typed human session from a non-whitelisted address never blocked, with log excer
 
 ---
 
-## Block 7 — Dashboard and assistant  *(type: product)*
+## Block 7 — Dashboard and assistant  *(type: product)* ✓ DONE 2026-12-08 (9382049)
 
 **Findings:** I15 (new work invisible), I12 (assistant = registered deliverable); old plan Tasks 11–12.
 
@@ -471,7 +471,7 @@ The source code goes to the teacher, who may run it, and the repo may go public 
   requirements), **Reproduce the results** (`pip install -r requirements.txt`, `python victim/operator_train.py`),
   **Full lab** (VMs, `deploy/lab-check.sh`, `deploy/deploy-victim.sh`; marked optional), layout, data
   sources, limits. Add `LICENSE` (MIT unless the student prefers otherwise).
-- **R2 No path runs without the VMs (Block 7).** Fixed by the committed demo DB + `--demo` (Block 7 above).
+- **R2 No path runs without the VMs (Block 7).** FIXED dd2a940, 384165a + demo DB rebuilt 9382049: the committed demo DB + `python victim/dashboard.py --demo` serve the dashboard, Results and chatbot from a fresh clone with no install.
   The demo DB is a filtered copy of the victim's DB: lab sessions only, no `logins`/`events` rows from the
   desktop or Tailscale addresses. `.gitignore` has `*.db`, so it needs an explicit `!` exception.
 - **R3 Docs are scattered (Block 10).** 18 files at `docs/` top level mix results, the student's course

@@ -48,11 +48,11 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 ### B. Story and scope
 11. **FIXED 4135517 (Block 2): question in `course-requirements.md` item 1.** Research question still marked "partial" in `course-requirements.md`, yet 14 tasks were planned on it.
 12. **WONTFIX (Block 2): the project has free scope (student, 2026-12-02); `docs/teacher-message.md` kept as an optional note.** Drift from the scope registered with the teacher ("automated log analysis + AI assistant/chatbot") to a
-    reverse Turing test; the assistant (registered deliverable) is the last half-day task.
+    reverse Turing test; the assistant (registered deliverable) is the last half-day task. **Block 7 part FIXED 857818d, 45fff3c: the assistant answers questions about sessions and the decisions, with datamarked session text and deterministic citation checks (OpenRouter -> desktop Ollama -> template).**
 13. **FIXED 7928157, 6ff7463 (Block 2): cut list in `story.md`, briefs trimmed.** Plan too big: 14 tasks in 3 weeks; dashboard, assistant, benchmark, laptop test, ADR, video still open
     before the 2026-12-12 freeze.
 14. **FIXED 7928157, 6ff7463 (Block 2): video + live replay, no laptop VM run.** Demo plan unclear: memory says "recorded video from the desktop", the plan still has laptop tasks (4b, 13).
-15. The new work is invisible: `dashboard.py` and `assistant.py` contain no session/operator code.
+15. **FIXED 4a14c2b..9382049 (Block 7): the Skynet dashboard reads the operator tables (`dashboard_api.py`: sessions, per-IP windows, decisions, results) and the assistant answers session questions from them with checked citations.** The new work is invisible: `dashboard.py` and `assistant.py` contain no session/operator code.
 16. Docs stale and contradicting: `project-guide.md`, `report.md`, `presentation.md` last changed 2026-10-24,
     `defense-prep.md` 2026-11-17; none mentions operator classification (weekly project-guide rule broken).
 17. **FIXED a7e7931, 0db4866 (Block 9): `literature-sources.md` rebuilt, 30 review papers (22 on LLM-agent detection, AI honeypots, bot vs human, reverse Turing tests, defensive injection; 8 baseline), ours-vs-theirs table.** Literature review mismatched: 26 sources on IDS / NSL-KDD / SSH brute force; nothing on LLM-agent
@@ -67,7 +67,7 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
     submitted source code may not install for the grader.
 21. **FIXED 9a7191c, c1fd465 (Block 1):** `bash deploy/lab-check.sh` + snapshots `block1-known-good-2026-12-03`, cold start measured. The lab breaks on every start (Hyper-V/VBS, Kali SSH hang, 27 h clock drift, NTP off after snapshot
     restore). A known-good snapshot + one "lab check" script would save most of it.
-22. **DECIDED 7928157 (Block 2): Skynet; renames MOVED to blocks 7, 10.** Three names: folder `automated_flag`, repo `sentinelai`, product Skynet / SentinelAI.
+22. **DECIDED 7928157 (Block 2): Skynet; renames MOVED to blocks 7, 10. Dashboard rename FIXED 4a14c2b (Block 7): the page title and header read Skynet.** Three names: folder `automated_flag`, repo `sentinelai`, product Skynet / SentinelAI.
 23. **Code part FIXED 7057a72 (Block 6): `block_effects` records commands during and after each block; first live row: 0 during, 11 after expiry (the frozen session resumed). Evidence across runs MOVED to Block 8.** 120 s blocks are unproven: never measured what an agent does after the block expires.
 24. **FIXED afc0f8d, dcbb36b (Block 3): the 38 sessions relabelled `script` (`label_source=ledger:owner_jobs`), `owner_jobs.py` deleted.** `owner_jobs.py` made 38 "owner" sessions out of scripts, teaching "one command = owner".
 25. **FIXED 57dd56f (Block 3): one rule, a class without training data is never ruled out of the set.** "Not modelled" special cases in model, conformal sets and policy exist only because `human` had no data.
