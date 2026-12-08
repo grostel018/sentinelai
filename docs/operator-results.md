@@ -139,6 +139,10 @@ Bot sets are scored by the deployed kind on all features with the deployed thres
 | cowrie_zenodo21260400 | script | deployed (all features) | 0.500 | 142/300 [41.6–53.2 %] | 142 / 0 / 158 | 155/300 [45.9–57.4 %] |
 | durand_ctf | human | timing-only, 1 s floored | – | 626/839 [71.5–77.5 %] | 34 / 626 / 179 | the model never blocks on its own (threshold null): 0 blocked is no evidence |
 | svabensky | human | timing-only, 1 s floored | – | 345/352 [95.9–99.2 %] | 1 / 345 / 6 | the model never blocks on its own (threshold null): 0 blocked is no evidence |
+| durand_ctf | human | deployed policy, Block 5 (full model alone) | 0.500 | – | – | 624/839 [71.3–77.3 %] |
+| durand_ctf | human | deployed policy, two keys (Block 6) | 0.500 / 0.900 | – | – | 256/839 [27.4–33.8 %] |
+| svabensky | human | deployed policy, Block 5 (full model alone) | 0.500 | – | – | 339/352 [93.8–98.0 %] |
+| svabensky | human | deployed policy, two keys (Block 6) | 0.500 / 0.900 | – | – | 41/352 [8.5–15.5 %] |
 
 ## 7. Bait: plain rule vs the old likelihood ratios
 
@@ -163,15 +167,45 @@ Sessions whose outcome differs between the plain rule and the old LRs at x1: 0.
 
 - kind: **gaussian_nb**, fitted on all 165 lab sessions (no hold-out: the threshold comes from out-of-fold predictions)
 - threshold: 0.500
-- no block decision before 3 commands; format v3 (`victim/model/operator.json`)
+- no block decision before 3 commands; format v4 (`victim/model/operator.json`)
+- timing key: Gaussian NB on 9 command-timing features, times floored to 1 s; human is ruled out only when both keys agree (section 10)
 
 ## 9. Limits
 
 - The human error rate rests on 9 typed sessions from 2 typists: 0 of 9 crossed the threshold out of sample (95 % CI 0.0–33.6 %).
 - The threshold is set from our own typed sessions; a typist who is much faster or pastes most commands may score closer to automation.
 - Typing features can be faked by an agent that types character by character with human-like delays; that would let it avoid a block, but cannot get a person blocked.
-- External human sets have command times at 1 s resolution and no keystrokes, so they test a timing-only model, not the deployed one.
+- External human sets have command times at 1 s resolution and no keystrokes; section 6 scores them with a timing-only model, section 10 through the deployed policy.
 - Reading time versus output size was not measured: our recordings keep no output size per command.
+- Pasted typed sessions: 1 of 9 lab human sessions, every line pasted, are still blocked by the two-key policy (section 10): a person who pastes a short burst of commands looks like a script on timing alone.
+- typed-4cmds pasted is blocked by the two-key policy (timing key max 1.000 at k >= 3).
+- An agent that paces its commands like a person (seconds apart, varied gaps) keeps human in the set and is never blocked on the model alone; only bait blocks it.
+- Sessions are joined per source IP: people behind one NAT address within ip_window_gap_s share a window, and an agent that changes its address between connections is not joined.
+
+## 10. Live policy replay (Block 6)
+
+The real `response_policy.decide` at every prefix, with out-of-fold probabilities of both keys, the session's bait hits, a non-whitelisted address (203.0.113.7) and a verified login. Block 5 policy: the full model alone (P(automation) >= 0.500), every command counted. Two-key policy (deployed): the full model AND the timing key (>= 0.900), exit / logout not counted. Sessions blocked at some prefix:
+
+| Sessions | Block 5 policy | Two-key policy (Block 6) |
+|---|---|---|
+| lab script | 34/81 [31.1–53.5 %] | 34/81 [31.1–53.5 %] |
+| lab human | 0/9 [0.0–33.6 %] | 0/9 [0.0–33.6 %] |
+| lab ai_agent | 63/75 [73.7–91.4 %] | 61/75 [70.7–89.4 %] |
+| lab human, every line pasted | 9/9 [66.4–100.0 %] | 1/9 [0.3–48.2 %] |
+| external durand_ctf (human, no keystrokes) | 624/839 [71.3–77.3 %] | 256/839 [27.4–33.8 %] |
+| external svabensky (human, no keystrokes) | 339/352 [93.8–98.0 %] | 41/352 [8.5–15.5 %] |
+| typed-4cmds (typed, never trained on) | 0/1 [0.0–97.5 %] | 0/1 [0.0–97.5 %] |
+| typed-4cmds pasted (typed, never trained on) | 1/1 [2.5–100.0 %] | 1/1 [2.5–100.0 %] |
+
+Reconnect stress: each of the 97 lab automation sessions with >= 3 commands split into one-command connections from the same address (two-key policy). Sessions blocked:
+
+| Decided on | Blocked |
+|---|---|
+| each connection alone (before Block 6) | 28/97 [20.1–39.0 %] |
+| the merged per-IP window (Block 6) | 95/97 [92.7–99.7 %] |
+| the session unsplit | 95/97 [92.7–99.7 %] |
+
+Merged window and unsplit session agree on 97 of 97.
 
 ## Figures
 

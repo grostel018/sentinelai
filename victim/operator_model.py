@@ -133,28 +133,7 @@ class OperatorModel:
 
     def explain_set(self, probs, p_timing=None):
         """(classes we cannot rule out, one-line reason): the two-key rule of the module docstring."""
-        pa = self.p_automation(probs)
-        full = self.threshold is not None and pa >= self.threshold
-        timing = p_timing is not None and self.timing_threshold is not None and p_timing >= self.timing_threshold
-        if full and timing:
-            s = {c for c in ("script", "ai_agent") if probs[c] > 0}
-            why = (f"two-key rule: both keys say automation (full model {pa:.2f} >= {self.threshold:.2f}, "
-                   f"timing key {p_timing:.2f} >= {self.timing_threshold:.2f}), human ruled out")
-        else:
-            s = {"human", max(CLASSES, key=lambda c: probs[c])}
-            if not full:
-                why = ("two-key rule: human kept in the set: full model never rules human out (threshold null)"
-                       if self.threshold is None else
-                       f"two-key rule: human kept in the set: full model {pa:.2f} < {self.threshold:.2f}")
-            elif p_timing is None:
-                why = "two-key rule: human kept in the set: timing key unknown"
-            elif self.timing_threshold is None:
-                why = "two-key rule: human kept in the set: timing key never rules human out (threshold null)"
-            else:
-                why = (f"two-key rule: human kept in the set: timing key {p_timing:.2f} < {self.timing_threshold:.2f} "
-                       f"(full model {pa:.2f} alone is not enough)")
-        s |= {c for c in CLASSES if c not in self.modelled}
-        return frozenset(s or {max(CLASSES, key=lambda c: probs[c])}), why
+        return two_key_set(probs, p_timing, self.threshold, self.timing_threshold, self.modelled)
 
     def candidate_set(self, probs, p_timing=None):
         """Classes we cannot rule out (see the module docstring); never empty."""
@@ -170,6 +149,35 @@ def timing_timeline(s, model):
         p = model.timing_proba(session_features(fs, [], upto=k))
         out.append(p["script"] + p["ai_agent"])
     return out
+
+
+def two_key_set(probs, p_timing, threshold, timing_threshold, modelled=CLASSES):
+    """(classes we cannot rule out, one-line reason). Human is ruled out only if the full model's P(automation)
+    reaches threshold AND the timing key's p_timing reaches timing_threshold (a None threshold never rules
+    human out). Classes the model was not trained on are never ruled out. The live follower
+    (OperatorModel.explain_set) and the policy replay of operator_eval share this one rule."""
+    pa = probs["script"] + probs["ai_agent"]
+    full = threshold is not None and pa >= threshold
+    timing = p_timing is not None and timing_threshold is not None and p_timing >= timing_threshold
+    if full and timing:
+        s = {c for c in ("script", "ai_agent") if probs[c] > 0}
+        why = (f"two-key rule: both keys say automation (full model {pa:.2f} >= {threshold:.2f}, "
+               f"timing key {p_timing:.2f} >= {timing_threshold:.2f}), human ruled out")
+    else:
+        s = {"human", max(CLASSES, key=lambda c: probs[c])}
+        if not full:
+            why = ("two-key rule: human kept in the set: full model never rules human out (threshold null)"
+                   if threshold is None else
+                   f"two-key rule: human kept in the set: full model {pa:.2f} < {threshold:.2f}")
+        elif p_timing is None:
+            why = "two-key rule: human kept in the set: timing key unknown"
+        elif timing_threshold is None:
+            why = "two-key rule: human kept in the set: timing key never rules human out (threshold null)"
+        else:
+            why = (f"two-key rule: human kept in the set: timing key {p_timing:.2f} < {timing_threshold:.2f} "
+                   f"(full model {pa:.2f} alone is not enough)")
+    s |= {c for c in CLASSES if c not in modelled}
+    return frozenset(s or {max(CLASSES, key=lambda c: probs[c])}), why
 
 
 def belief_timeline(s, model):

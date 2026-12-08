@@ -6,7 +6,7 @@ operator_train.py — train, evaluate and export the "who is at the keyboard" mo
     python victim/operator_train.py --sessions victim/logs/sessions --external victim/logs/external \
         --out victim/model/operator.json
 
-One command does it all: the deployed model (format v3, with its block threshold) and docs/operator-results.md
+One command does it all: the deployed model (format v4, with its block threshold and timing key) and docs/operator-results.md
 + .json + figures docs/figures/operator_*.png. Every number in the report is out of sample (operator_eval.py):
 a session is only scored by a model fitted without its group.
 
@@ -59,6 +59,7 @@ DEFAULT_OUT = os.path.join(HERE, "model", "operator.json")
 DEFAULT_LEDGERS = os.path.join(REPO, "attacker", "ledger*.jsonl")
 DOCS = os.path.join(REPO, "docs")
 FIXTURE = os.path.join(HERE, "tests", "data", "operator_model_fixture.json")
+CONFIG = os.path.join(HERE, "config.toml")             # [operator] policy and costs, for the live policy replay
 SHORTCUT_FEATURES = ("exec_mode", "has_typing")
 # Wider check: everything that describes the session's shape rather than the operator's behaviour
 # (a class collected in only one mode, e.g. all exec, could be recognised by these alone).
@@ -287,6 +288,12 @@ def load_external(ext_dir, catalog):
             if os.path.isfile(os.path.join(ext_dir, name, CSV_NAME))}
 
 
+def load_operator_cfg(path=CONFIG):
+    import tomllib
+    with open(path, "rb") as f:
+        return tomllib.load(f)["operator"]
+
+
 def threshold_rule():
     from operator_eval import FLOOR, MARGIN, MIN_COMMANDS
     return (f"block on the model alone only if P(script) + P(ai_agent) >= threshold; threshold = max over typed "
@@ -365,9 +372,30 @@ def limits(res):
             "may score closer to automation.",
             "Typing features can be faked by an agent that types character by character with human-like delays; "
             "that would let it avoid a block, but cannot get a person blocked.",
-            "External human sets have command times at 1 s resolution and no keystrokes, so they test a "
-            "timing-only model, not the deployed one.",
-            "Reading time versus output size was not measured: our recordings keep no output size per command."]
+            "External human sets have command times at 1 s resolution and no keystrokes; section 6 scores them "
+            "with a timing-only model, section 10 through the deployed policy.",
+            "Reading time versus output size was not measured: our recordings keep no output size per command."] \
+        + _replay_limits(res.get("policy_replay"))
+
+
+def _replay_limits(pr):
+    if not pr:
+        return []
+    L = []
+    p = pr["pasted_humans"]["two_key"]
+    if p["k"]:
+        L.append(f"Pasted typed sessions: {p['k']} of {p['n']} lab human sessions, every line pasted, are still "
+                 f"blocked by the two-key policy (section 10): a person who pastes a short burst of commands looks "
+                 f"like a script on timing alone.")
+    for t in pr["typed_extra"]:
+        if t["two_key"]["k"]:
+            L.append(f"{t['session']} is blocked by the two-key policy (timing key max "
+                     f"{_f(t['max_p_timing'])} at k >= 3).")
+    L.append("An agent that paces its commands like a person (seconds apart, varied gaps) keeps human in the "
+             "set and is never blocked on the model alone; only bait blocks it.")
+    L.append("Sessions are joined per source IP: people behind one NAT address within ip_window_gap_s share a "
+             "window, and an agent that changes its address between connections is not joined.")
+    return L
 
 
 def _render_cv(res):
@@ -461,7 +489,44 @@ def _render_external(res):
         L.append(f"| {name} | {e['true_class']} | {e['model']} | {_f(e['threshold'])} | {true} | "
                  f"{e['called_script']} / {e['called_human']} / {e['called_ai_agent']} | "
                  f"{_blocked_cell(e['would_block'], e['n'], e['threshold'])} |")
+    pr = res.get("policy_replay") or {}
+    for name, e in pr.get("external", {}).items():          # the row that matters live (Block 6 audit A7)
+        L.append(f"| {name} | human | deployed policy, Block 5 (full model alone) | {_f(pr['threshold'])} | – | – | "
+                 f"{_prop(e['block5']['k'], e['block5']['n'], e['block5']['ci95'])} |")
+        L.append(f"| {name} | human | deployed policy, two keys (Block 6) | {_f(pr['threshold'])} / "
+                 f"{_f(pr['timing_threshold'])} | – | – | {_prop(e['two_key']['k'], e['two_key']['n'], e['two_key']['ci95'])} |")
     return L + [""]
+
+
+def _render_policy_replay(res):
+    pr = res.get("policy_replay")
+    L = ["## 10. Live policy replay (Block 6)", ""]
+    if not pr:
+        return L + ["Not run.", ""]
+    c = lambda e: _prop(e["k"], e["n"], e["ci95"])
+    L += [f"The real `response_policy.decide` at every prefix, with out-of-fold probabilities of both keys, the "
+          f"session's bait hits, a non-whitelisted address ({pr['ip']}) and a verified login. Block 5 policy: the "
+          f"full model alone (P(automation) >= {_f(pr['threshold'])}), every command counted. Two-key policy "
+          f"(deployed): the full model AND the timing key (>= {_f(pr['timing_threshold'])}), exit / logout not "
+          f"counted. Sessions blocked at some prefix:", "",
+          "| Sessions | Block 5 policy | Two-key policy (Block 6) |", "|---|---|---|"]
+    for cl in CLASSES:
+        L.append(f"| lab {cl} | {c(pr['lab']['block5'][cl])} | {c(pr['lab']['two_key'][cl])} |")
+    L.append(f"| lab human, every line pasted | {c(pr['pasted_humans']['block5'])} | "
+             f"{c(pr['pasted_humans']['two_key'])} |")
+    for name, e in pr["external"].items():
+        L.append(f"| external {name} (human, no keystrokes) | {c(e['block5'])} | {c(e['two_key'])} |")
+    for t in pr["typed_extra"]:
+        L.append(f"| {t['session']} (typed, never trained on) | {c(t['block5'])} | {c(t['two_key'])} |")
+    r = pr["reconnect"]
+    L += ["", f"Reconnect stress: each of the {r['n']} lab automation sessions with >= 3 commands split into "
+          "one-command connections from the same address (two-key policy). Sessions blocked:", "",
+          "| Decided on | Blocked |", "|---|---|",
+          f"| each connection alone (before Block 6) | {c(r['per_connection'])} |",
+          f"| the merged per-IP window (Block 6) | {c(r['merged_window'])} |",
+          f"| the session unsplit | {c(r['unsplit'])} |", "",
+          f"Merged window and unsplit session agree on {r['merged_equals_unsplit']} of {r['n']}.", ""]
+    return L
 
 
 def _render_bait(res):
@@ -510,9 +575,12 @@ def render(res):
           "from out-of-fold predictions)",
           f"- threshold: {_f(d['threshold'])}" + (" (null: the model never blocks on its own)" if d["threshold"] is None
                                                   else ""),
-          f"- no block decision before {d['min_commands']} commands; format v3 (`victim/model/operator.json`)", "",
+          f"- no block decision before {d['min_commands']} commands; format v4 (`victim/model/operator.json`)",
+          f"- timing key: Gaussian NB on {len(COMMAND_TIMING_FEATURES)} command-timing features, times floored to "
+          f"1 s; human is ruled out only when both keys agree (section 10)", "",
           "## 9. Limits", ""] + [f"- {s}" for s in res["limits"]]
-    L += ["", "## Figures", "", "![Model comparison](figures/operator_models.png)", "",
+    L += [""] + _render_policy_replay(res)
+    L += ["## Figures", "", "![Model comparison](figures/operator_models.png)", "",
           "![Confusion matrix of the deployed kind](figures/operator_confusion.png)", "",
           "![Random Forest feature importance](figures/operator_importance.png)", ""]
     return "\n".join(L)
@@ -658,6 +726,8 @@ def run(rows, out_path, docs_dir=DOCS, fixture_path=FIXTURE, external=None, type
            "human_errors": {"nested": oe.nested_human_errors(human_max), "typist_out": oe.leave_one_typist_out(make, rows),
                             "typed_extra": typed},
            "external": _external(oe, make, rows, external, t), "bait": oe.bait_sensitivity(rows, prefix, t),
+           "policy_replay": oe.live_policy_replay(make, models["gaussian_nb"], rows, load_operator_cfg(), t,
+                                                  external=external, typed_extra=typed_extra),
            "deployed": {"kind": kind, "n_fit": len(rows), "threshold": t, "threshold_rule": threshold_rule(),
                         "min_commands": oe.MIN_COMMANDS}}
     res = _clean(res)

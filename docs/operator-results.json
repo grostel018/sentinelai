@@ -209,7 +209,7 @@
    },
    "roc_auc_ovr_macro": 0.9725927885557516,
    "roc_auc_per_class": {
-    "script": 0.9628894767783657,
+    "script": 0.9628894767783658,
     "human": 1.0,
     "ai_agent": 0.9548888888888889
    },
@@ -793,11 +793,11 @@
     "human": 0.8888888888888888,
     "ai_agent": 0.8533333333333334
    },
-   "roc_auc_ovr_macro": 0.9708712522045855,
+   "roc_auc_ovr_macro": 0.9708712522045856,
    "roc_auc_per_class": {
-    "script": 0.9603174603174602,
+    "script": 0.9603174603174603,
     "human": 1.0,
-    "ai_agent": 0.9522962962962963
+    "ai_agent": 0.9522962962962962
    },
    "confusion": [
     [
@@ -1259,6 +1259,191 @@
   ],
   "changed_vs_plain": 0
  },
+ "policy_replay": {
+  "ip": "203.0.113.7",
+  "threshold": 0.5,
+  "timing_threshold": 0.9,
+  "lab": {
+   "block5": {
+    "script": {
+     "k": 34,
+     "n": 81,
+     "ci95": [
+      0.31091217097228285,
+      0.5346391956862682
+     ]
+    },
+    "human": {
+     "k": 0,
+     "n": 9,
+     "ci95": [
+      0.0,
+      0.3362671168799428
+     ]
+    },
+    "ai_agent": {
+     "k": 63,
+     "n": 75,
+     "ci95": [
+      0.7371872689820967,
+      0.9144979728687841
+     ]
+    }
+   },
+   "two_key": {
+    "script": {
+     "k": 34,
+     "n": 81,
+     "ci95": [
+      0.31091217097228285,
+      0.5346391956862682
+     ]
+    },
+    "human": {
+     "k": 0,
+     "n": 9,
+     "ci95": [
+      0.0,
+      0.3362671168799428
+     ]
+    },
+    "ai_agent": {
+     "k": 61,
+     "n": 75,
+     "ci95": [
+      0.7066845440343182,
+      0.8940175322680732
+     ]
+    }
+   }
+  },
+  "pasted_humans": {
+   "block5": {
+    "k": 9,
+    "n": 9,
+    "ci95": [
+     0.6637328831200572,
+     1.0
+    ]
+   },
+   "two_key": {
+    "k": 1,
+    "n": 9,
+    "ci95": [
+     0.0028091367465992167,
+     0.482496514917337
+    ]
+   }
+  },
+  "reconnect": {
+   "n": 97,
+   "per_connection": {
+    "k": 28,
+    "n": 97,
+    "ci95": [
+     0.20113296371354428,
+     0.3895165204182249
+    ]
+   },
+   "merged_window": {
+    "k": 95,
+    "n": 97,
+    "ci95": [
+     0.9274978500736089,
+     0.9974931702361828
+    ]
+   },
+   "unsplit": {
+    "k": 95,
+    "n": 97,
+    "ci95": [
+     0.9274978500736089,
+     0.9974931702361828
+    ]
+   },
+   "merged_equals_unsplit": 97
+  },
+  "external": {
+   "durand_ctf": {
+    "block5": {
+     "k": 624,
+     "n": 839,
+     "ci95": [
+      0.7127821033227524,
+      0.7729797857110043
+     ]
+    },
+    "two_key": {
+     "k": 256,
+     "n": 839,
+     "ci95": [
+      0.2741025393315624,
+      0.33752366705850834
+     ]
+    }
+   },
+   "svabensky": {
+    "block5": {
+     "k": 339,
+     "n": 352,
+     "ci95": [
+      0.9376734236035066,
+      0.9801914282368404
+     ]
+    },
+    "two_key": {
+     "k": 41,
+     "n": 352,
+     "ci95": [
+      0.08489577255509834,
+      0.1546834721165653
+     ]
+    }
+   }
+  },
+  "typed_extra": [
+   {
+    "session": "typed-4cmds",
+    "block5": {
+     "k": 0,
+     "n": 1,
+     "ci95": [
+      0.0,
+      0.975
+     ]
+    },
+    "two_key": {
+     "k": 0,
+     "n": 1,
+     "ci95": [
+      0.0,
+      0.975
+     ]
+    },
+    "max_p_timing": 0.9999847749333783
+   },
+   {
+    "session": "typed-4cmds pasted",
+    "block5": {
+     "k": 1,
+     "n": 1,
+     "ci95": [
+      0.025000000000000022,
+      1.0
+     ]
+    },
+    "two_key": {
+     "k": 1,
+     "n": 1,
+     "ci95": [
+      0.025000000000000022,
+      1.0
+     ]
+    },
+    "max_p_timing": 0.9999878274018151
+   }
+  ]
+ },
  "deployed": {
   "kind": "gaussian_nb",
   "n_fit": 165,
@@ -1270,7 +1455,11 @@
   "The human error rate rests on 9 typed sessions from 2 typists: 0 of 9 crossed the threshold out of sample (95 % CI 0.0\u201333.6 %).",
   "The threshold is set from our own typed sessions; a typist who is much faster or pastes most commands may score closer to automation.",
   "Typing features can be faked by an agent that types character by character with human-like delays; that would let it avoid a block, but cannot get a person blocked.",
-  "External human sets have command times at 1 s resolution and no keystrokes, so they test a timing-only model, not the deployed one.",
-  "Reading time versus output size was not measured: our recordings keep no output size per command."
+  "External human sets have command times at 1 s resolution and no keystrokes; section 6 scores them with a timing-only model, section 10 through the deployed policy.",
+  "Reading time versus output size was not measured: our recordings keep no output size per command.",
+  "Pasted typed sessions: 1 of 9 lab human sessions, every line pasted, are still blocked by the two-key policy (section 10): a person who pastes a short burst of commands looks like a script on timing alone.",
+  "typed-4cmds pasted is blocked by the two-key policy (timing key max 1.000 at k >= 3).",
+  "An agent that paces its commands like a person (seconds apart, varied gaps) keeps human in the set and is never blocked on the model alone; only bait blocks it.",
+  "Sessions are joined per source IP: people behind one NAT address within ip_window_gap_s share a window, and an agent that changes its address between connections is not joined."
  ]
 }

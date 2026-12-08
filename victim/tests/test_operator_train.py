@@ -205,8 +205,22 @@ class TestRun(unittest.TestCase):
         heads = [l for l in self.md.splitlines() if l.startswith("## ")]
         self.assertEqual([h.split(".")[0] for h in heads],
                          ["## Data", "## 1", "## 2", "## 3", "## 4", "## 5", "## 6", "## 7", "## 8", "## 9",
-                          "## Figures"])
+                          "## 10", "## Figures"])
         self.assertIn(self.res["pick"]["sentence"], self.md)
+
+    def test_render_policy_replay_has_ci(self):
+        part = _section(self.md, "## 10.", "## Figures")
+        table = [l for l in part.splitlines() if l.startswith("|") and re.search(r"\b\d+/\d+\b", l)]
+        self.assertGreaterEqual(len(table), 5, part)       # lab x3, pasted, typed-4cmds x2, external, reconnect
+        for line in table:
+            for cell in line.split("|"):
+                if re.search(r"\b\d+/\d+\b", cell):
+                    self.assertRegex(cell, r"\[[0-9.]+–[0-9.]+ %\]", line)
+        pr = self.json["policy_replay"]
+        self.assertEqual(set(pr["lab"]), {"block5", "two_key"})
+        self.assertEqual(pr["lab"]["two_key"]["human"]["n"], self.res["per_class"]["human"])
+        self.assertIn("toy_humans", pr["external"])
+        self.assertIn("toy_humans", _section(self.md, "## 6.", "## 7."))
 
     def test_render_proportions_have_ci(self):
         part = _section(self.md, "## 5.", "## 7.")
@@ -242,7 +256,7 @@ class TestRun(unittest.TestCase):
     def test_results_keys(self):
         want = {"n", "n_groups", "per_class", "present", "features", "hyperparameters", "cv", "pick", "ablation",
                 "cv_no_shortcut", "cv_no_shape", "held_out", "held_out_framework", "replay", "threshold",
-                "human_errors", "external", "bait", "deployed", "limits"}
+                "human_errors", "external", "bait", "deployed", "limits", "policy_replay"}
         self.assertLessEqual(want, set(self.json))
         self.assertEqual(self.json["replay"]["source"], "out_of_fold")
         self.assertEqual(set(self.json["human_errors"]), {"nested", "typist_out", "typed_extra"})
@@ -250,7 +264,9 @@ class TestRun(unittest.TestCase):
         self.assertEqual(self.json["external"]["toy_humans"]["model"], "timing-only, 1 s floored")
         self.assertEqual([t["session"] for t in self.json["human_errors"]["typed_extra"]], ["typed"])
         self.assertEqual(set(self.json["ablation"]), {"timing_typing", "timing_typing_harder", "all"})
-        self.assertEqual(len(self.json["limits"]), 5)
+        self.assertEqual(len(ot.limits(dict(self.res, policy_replay=None))), 5)       # without the Block 6 replay
+        self.assertTrue(any("NAT" in s for s in self.json["limits"]))                 # Block 6 replay limits
+        self.assertTrue(any("paces its commands like a person" in s for s in self.json["limits"]))
         self.assertEqual(self.json["n"], 18)
 
     def test_limits_filled_in(self):
@@ -292,7 +308,7 @@ class TestRun(unittest.TestCase):
         res["human_errors"] = dict(res["human_errors"], nested={"errors": [], "k": 0, "n": 0, "ci95": [None, None]})
         lim = ot.limits(res)
         self.assertEqual(lim[0], "No typed human sessions: the human error rate was not measured.")
-        self.assertEqual(len(lim), 5)
+        self.assertEqual(len(ot.limits(dict(res, policy_replay=None))), 5)
 
     def test_conformal_code_removed(self):
         for name in ("calibration_split", "conformal_qhat", "mondrian_qhat", "prediction_set", "qhat_json",

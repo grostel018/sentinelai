@@ -19,6 +19,9 @@ never a fitted estimator, so a caller cannot hand in a model that was trained on
   timing_only_threshold(make, lab)        # threshold of the command-timing model on 1 s floored times
   external_human_scores(make, lab, ext)   # external humans: timing-only model, both sides floored to 1 s
   bait_sensitivity(rows, P, t)            # plain bait rule vs the old likelihood ratios at x0.1 / x1 / x10
+  oof_score(make, rows, items)            # derived sessions (pasted, split, merged) scored by their row's fold
+  policy_replay(rows, P, PT, cfg, t, tt)  # the real response_policy.decide at every prefix (Block 6)
+  live_policy_replay(...)                 # report section 10: lab, pasted, external, typed-4cmds, reconnects
 
 The live system replays the model after every command (operator_model.belief_timeline), so the threshold
 is set on the worst prefix of each typed human session, not on the full session alone.
@@ -33,8 +36,10 @@ from scipy.stats import binomtest
 from sklearn.metrics import f1_score
 
 from operator_features import COMMAND_TIMING_FEATURES, FEATURE_NAMES, floor_times, session_features, vector
+from operator_model import two_key_set
 from operator_train import _proba_in_classes, grouped_folds
-from response_policy import BLOCK_BAIT_KINDS
+from response_policy import BLOCK_BAIT_KINDS, decide
+from session_follower import evidence_commands, merge_window
 from sessions import CLASSES
 
 MARGIN = 0.05           # threshold = worst out-of-fold human P(automation) + MARGIN
@@ -373,3 +378,159 @@ def bait_sensitivity(rows, prefix, t, scales=(0.1, 1.0, 10.0)):
                for kind in OLD_BAIT_LR for sc in scales]
     changed = sum(a != b for a, b in zip(plain, lr_blocked(OLD_BAIT_LR)))
     return {"plain_rule": count(plain), "lr": lr_rows, "changed_vs_plain": changed}
+
+
+# ---------------------------------------------------------------- live policy replay (Block 6)
+
+REPLAY_IP = "203.0.113.7"       # TEST-NET-3 (RFC 5737): never whitelisted, so only the policy decides
+
+
+def paste_lines(s):
+    """The session as if every line had been pasted: its keys arrive with Enter (t_start = t_enter), no
+    backspaces, and a recalled line ("[history]") becomes a plain command. Output times are kept."""
+    return replace(s, commands=tuple(
+        replace(c, t_start=c.t_enter if c.t_enter is not None else c.t_start, backspaces=0,
+                text="ls" if c.text == "[history]" else c.text) for c in s.commands))
+
+
+def split_connections(s, hits=()):
+    """The reconnect stress (self-review audit 4): one connection per command, each starting 0.5 s before its
+    command, with the bait hits of that command re-indexed to 0. Returns [(Session, hits)]."""
+    out = []
+    for c in s.commands:
+        t0 = (c.t_start or 0.0) - 0.5
+        shift = lambda v: None if v is None else v - t0
+        cmd = replace(c, index=0, t_start=shift(c.t_start), t_enter=shift(c.t_enter), output_end=shift(c.output_end))
+        part = replace(s, session_id=f"{s.session_id}-c{c.index}", started_epoch=s.started_epoch + t0,
+                       commands=(cmd,))
+        out.append((part, [replace(h, command_index=0) for h in hits if h.command_index == c.index]))
+    return out
+
+
+def oof_score(make, rows, items, features=FEATURE_NAMES, res=None):
+    """Prefix probabilities (CLASSES order) of derived sessions: items = [(row index, Session)], each scored by
+    the model of the leave-one-group-out fold that tests that row, fitted on full vectors of the other groups.
+    res: floor training rows and items to res seconds first (the timing key)."""
+    train = floor_rows(rows, res) if res else rows
+    folds = grouped_folds([r["group"] for r in rows])
+    fold_of = {i: f for f, (_, te) in enumerate(folds) for i in te}
+    prefixes = _prefix_matrices([{"session": floor_times(s, res) if res else s} for _, s in items], features)
+    X, y = _full_X(train, features), np.array([r["label"] for r in rows])
+    out = [[] for _ in items]
+    for f, (tr, _) in enumerate(folds):
+        todo = [j for j, (i, _) in enumerate(items) if fold_of[i] == f and len(prefixes[j])]
+        if not todo:
+            continue
+        P = _proba_in_classes(make().fit(X[tr], y[tr]), np.vstack([prefixes[j] for j in todo]))
+        at = 0
+        for j in todo:
+            out[j] = P[at:at + len(prefixes[j])].tolist()
+            at += len(prefixes[j])
+    return out
+
+
+def _p_auto(P):
+    return [[sum(p[i] for i in _AUTO) for p in rowp] for rowp in P]
+
+
+def policy_replay(rows, oof_full, oof_timing, cfg, t_full, t_timing, ip=REPLAY_IP, whitelist=()):
+    """The live decision, replayed: at every prefix k the real response_policy.decide gets the belief oof_full[i]
+    [k-1], the two-key set (operator_model.two_key_set with oof_timing[i][k-1]), the bait hits of the first k
+    commands, a non-whitelisted IP, verified=True and the evidence count without exit / logout. oof_timing None
+    replays the Block 5 policy instead: the full key alone, every command counted. Returns per row
+    {"session_id", "label", "block_k"}: the first prefix that blocks, None if none does."""
+    out = []
+    for i, r in enumerate(rows):
+        s, hits, first = r["session"], r.get("hits", []), None
+        for k in range(1, len(s.commands) + 1):
+            belief = dict(zip(CLASSES, map(float, oof_full[i][k - 1])))
+            if oof_timing is None:
+                cset, why = two_key_set(belief, 1.0, t_full, 0.0)
+                n = k
+            else:
+                cset, why = two_key_set(belief, oof_timing[i][k - 1], t_full, t_timing)
+                n = evidence_commands(replace(s, commands=s.commands[:k]))
+            seen = [h for h in hits if h.command_index is None or h.command_index < k]
+            if decide(belief, cset, seen, ip, n, whitelist, cfg, verified=True, set_reason=why).action == "block":
+                first = k
+                break
+        out.append({"session_id": r.get("session_id", s.session_id), "label": r["label"], "block_k": first})
+    return out
+
+
+def _count(results, pred=lambda r: True):
+    sel = [r for r in results if pred(r)]
+    k = sum(r["block_k"] is not None for r in sel)
+    return {"k": k, "n": len(sel), "ci95": exact_ci(k, len(sel))}
+
+
+def _both_policies(rows, P, PT, cfg, t, tt):
+    return {"block5": policy_replay(rows, P, None, cfg, t, tt), "two_key": policy_replay(rows, P, PT, cfg, t, tt)}
+
+
+def _fit_all_score(make, lab_rows, sessions, features, res=None):
+    """Fit once on all lab rows, score each session after every prefix (external sets, typed-4cmds)."""
+    train = floor_rows(lab_rows, res) if res else lab_rows
+    est = make().fit(_full_X(train, features), np.array([r["label"] for r in lab_rows]))
+    prefixes = _prefix_matrices([{"session": floor_times(s, res) if res else s} for s in sessions], features)
+    return [_proba_in_classes(est, p).tolist() if len(p) else [] for p in prefixes]
+
+
+def live_policy_replay(make, make_timing, rows, cfg, t, tt=TIMING_KEY, external=None, typed_extra=()):
+    """Report section 10: the deployed policy (two keys) against the Block 5 policy (full key alone), replayed
+    with the real decide. make: the deployed full model; make_timing: the timing key (Gaussian NB)."""
+    lab = [(i, r["session"]) for i, r in enumerate(rows)]
+    humans = [i for i, r in enumerate(rows) if r["label"] == "human"]
+    auto = [i for i, r in enumerate(rows) if r["label"] != "human" and len(r["session"].commands) >= MIN_COMMANDS]
+    pasted = [(i, paste_lines(rows[i]["session"])) for i in humans]
+    splits = {i: split_connections(rows[i]["session"], rows[i].get("hits", [])) for i in auto}
+    parts = [(i, p) for i in auto for p, _ in splits[i]]
+    merged = [(i, merge_window([p for p, _ in splits[i]])) for i in auto]
+    items = lab + pasted + parts + merged
+    P = oof_score(make, rows, items)
+    PT = _p_auto(oof_score(make_timing, rows, items, COMMAND_TIMING_FEATURES, res=TIME_RESOLUTION))
+    a, b, c = len(lab), len(lab) + len(pasted), len(lab) + len(pasted) + len(parts)
+
+    def as_rows(sel, hits_of):
+        return [{"session_id": s.session_id, "label": rows[i]["label"], "session": s, "hits": hits_of(j, i)}
+                for j, (i, s) in enumerate(sel)]
+    lab_res = _both_policies(rows, P[:a], PT[:a], cfg, t, tt)
+    pasted_res = _both_policies(as_rows(pasted, lambda j, i: rows[i].get("hits", [])), P[a:b], PT[a:b], cfg, t, tt)
+    part_hits = [h for i in auto for _, h in splits[i]]
+    part_res = policy_replay(as_rows(parts, lambda j, i: part_hits[j]), P[b:c], PT[b:c], cfg, t, tt)
+    merged_res = policy_replay(as_rows(merged, lambda j, i: rows[i].get("hits", [])), P[c:], PT[c:], cfg, t, tt)
+    whole = {r["session_id"]: r for r in lab_res["two_key"]}
+
+    per_conn, at = [], 0
+    for i in auto:
+        n = len(splits[i])
+        per_conn.append({"block_k": next((k for k in (r["block_k"] for r in part_res[at:at + n]) if k), None)})
+        at += n
+    out = {
+        "ip": REPLAY_IP, "threshold": t, "timing_threshold": tt,
+        "lab": {pol: {cl: _count(res, lambda r, cl=cl: r["label"] == cl) for cl in CLASSES}
+                for pol, res in lab_res.items()},
+        "pasted_humans": {pol: _count(res) for pol, res in pasted_res.items()},
+        "reconnect": {"n": len(auto), "per_connection": _count(per_conn), "merged_window": _count(merged_res),
+                      "unsplit": _count([whole[rows[i]["session_id"]] for i in auto]),
+                      "merged_equals_unsplit": sum((m["block_k"] is None) == (whole[rows[i]["session_id"]]["block_k"] is None)
+                                                   for i, m in zip(auto, merged_res))},
+        "external": {}, "typed_extra": [],
+    }
+    for name, ext in sorted((external or {}).items()):
+        if not ext or {r["label"] for r in ext} != {"human"}:
+            continue
+        ss = [r["session"] for r in ext]
+        EP = _fit_all_score(make, rows, ss, FEATURE_NAMES)
+        ET = _p_auto(_fit_all_score(make_timing, rows, ss, COMMAND_TIMING_FEATURES, res=TIME_RESOLUTION))
+        res = _both_policies(ext, EP, ET, cfg, t, tt)
+        out["external"][name] = {pol: _count(r) for pol, r in res.items()}
+    for s in typed_extra:
+        for name, sess in ((s.session_id, s), (s.session_id + " pasted", paste_lines(s))):
+            EP = _fit_all_score(make, rows, [sess], FEATURE_NAMES)
+            ET = _p_auto(_fit_all_score(make_timing, rows, [sess], COMMAND_TIMING_FEATURES, res=TIME_RESOLUTION))
+            row = [{"session_id": name, "label": "human", "session": sess, "hits": []}]
+            res = _both_policies(row, EP, ET, cfg, t, tt)
+            out["typed_extra"].append({"session": name, **{pol: _count(r) for pol, r in res.items()},
+                                       "max_p_timing": max(ET[0][MIN_COMMANDS - 1:], default=None)})
+    return out

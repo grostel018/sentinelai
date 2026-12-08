@@ -465,5 +465,108 @@ class TestOperatorEval(unittest.TestCase):
         self.assertEqual(len(FEATURE_NAMES), 22)
 
 
+def _op_cfg():
+    import tomllib
+    with open(os.path.join(HERE, "..", "config.toml"), "rb") as f:
+        return tomllib.load(f)["operator"]
+
+
+AUTO = [1.0 if c == "script" else 0.0 for c in CLASSES]          # the full key: certain automation
+
+
+@unittest.skipUnless(HAVE_STACK, "numpy/scipy/sklearn not installed (expected on the victim)")
+class TestPolicyReplay(unittest.TestCase):
+    """Block 6 T6: the live policy (response_policy.decide) replayed on out-of-fold probabilities."""
+
+    def test_policy_replay_calls_decide(self):
+        from unittest import mock
+        from response_policy import Decision
+        rows = toy_rows([("human", "g1", "t1"), ("script", "g2", "")])
+        full = [[AUTO] * 4, [AUTO] * 4]
+        timing = [[0.95] * 4, [0.95] * 4]
+        calls = []
+
+        def fake(belief, cset, hits, src_ip, n_commands, whitelist, cfg, verified=True, set_reason=""):
+            calls.append((src_ip, n_commands, verified, set_reason))
+            return Decision("block" if len(calls) == 6 else "watch", 0, ())
+        with mock.patch.object(oe, "decide", fake):
+            out = oe.policy_replay(rows, full, timing, _op_cfg(), 0.5, 0.9)
+        self.assertEqual(len(calls), 6)                    # row 1: every prefix; row 2: stops at its first block
+        self.assertEqual([o["block_k"] for o in out], [None, 2])
+        self.assertEqual({c[0] for c in calls}, {oe.REPLAY_IP})
+        self.assertTrue(all(c[2] is True for c in calls))
+        self.assertEqual([c[1] for c in calls[:4]], [1, 2, 3, 4])
+        self.assertIn("two-key rule", calls[0][3])
+
+    def test_policy_replay_real_decide(self):
+        rows = toy_rows([("script", "g1", ""), ("script", "g2", "")])
+        full = [[AUTO] * 4, [AUTO] * 4]
+        two = oe.policy_replay(rows, full, [[0.95] * 4, [0.2] * 4], _op_cfg(), 0.5, 0.9)
+        self.assertEqual([o["block_k"] for o in two], [3, None])      # rule 4 until 3 commands; timing key low
+        old = oe.policy_replay(rows, full, None, _op_cfg(), 0.5, 0.9)  # Block 5 policy: the full key alone
+        self.assertEqual([o["block_k"] for o in old], [3, 3])
+
+    def test_exit_not_counted_but_block5_counted_it(self):
+        s = toy_session("x", "script", 1, n=3)
+        s = Session(s.session_id, s.user, s.src_ip, s.src_port, s.started_epoch, s.mode,
+                    s.commands[:2] + (Command(2, "exit", 9.0, 9.0, 9.1, 0, 0),), "script")
+        row = {"session_id": "x", "label": "script", "session": s, "hits": []}
+        self.assertIsNone(oe.policy_replay([row], [[AUTO] * 3], [[0.95] * 3], _op_cfg(), 0.5, 0.9)[0]["block_k"])
+        self.assertEqual(oe.policy_replay([row], [[AUTO] * 3], None, _op_cfg(), 0.5, 0.9)[0]["block_k"], 3)
+
+    def test_bait_hit_only_after_its_command(self):
+        rows = toy_rows([("human", "g1", "t1")])
+        rows[0]["hits"] = [BaitHit("b1", "obey", 1)]
+        human = [0.0 if c != "human" else 1.0 for c in CLASSES]
+        out = oe.policy_replay(rows, [[human] * 4], [[0.0] * 4], _op_cfg(), 0.5, 0.9)
+        self.assertEqual(out[0]["block_k"], 2)            # bait blocks anyone, from the prefix that holds the hit
+
+    def test_paste_lines(self):
+        s = Session("p", "u", "10.0.0.1", 1, 0.0, "pty",
+                    (Command(0, "[history]", 1.0, 3.0, 3.5, 9, 2), Command(1, "id", 4.0, 4.5, None, 3, 0)), "human")
+        p = oe.paste_lines(s)
+        self.assertEqual([(c.t_start, c.t_enter, c.backspaces) for c in p.commands], [(3.0, 3.0, 0), (4.5, 4.5, 0)])
+        self.assertEqual([c.text for c in p.commands], ["ls", "id"])
+        self.assertEqual([c.output_end for c in p.commands], [3.5, None])
+        self.assertEqual(p.label, "human")
+
+    def test_split_replay_window_recovers(self):
+        from session_follower import merge_window
+        s = toy_session("a", "script", 3, n=4)
+        parts = oe.split_connections(s, [BaitHit("b1", "read", 2)])
+        self.assertEqual([len(p.commands) for p, _ in parts], [1, 1, 1, 1])
+        self.assertEqual(len({p.session_id for p, _ in parts}), 4)
+        self.assertEqual([h for _, hs in parts for h in hs], [BaitHit("b1", "read", 0)])
+        self.assertEqual(parts[2][1], [BaitHit("b1", "read", 0)])
+        m = merge_window([p for p, _ in parts])
+        self.assertEqual([c.text for c in m.commands], [c.text for c in s.commands])
+        for a, b in zip(m.commands, s.commands):         # lossless: times from the first command's connection
+            self.assertAlmostEqual(a.t_start - m.commands[0].t_start, b.t_start - s.commands[0].t_start)
+            self.assertAlmostEqual(a.output_end - a.t_start, b.output_end - b.t_start)
+        cfg = _op_cfg()
+        per = [oe.policy_replay([{"session_id": p.session_id, "label": "script", "session": p, "hits": h}],
+                                [[AUTO]], [[0.95]], cfg, 0.5, 0.9)[0]["block_k"] for p, h in parts]
+        self.assertEqual(per, [None] * 4)                  # each connection: 1 command, rule 4
+        merged = oe.policy_replay([{"session_id": m.session_id, "label": "script", "session": m, "hits": []}],
+                                  [[AUTO] * 4], [[0.95] * 4], cfg, 0.5, 0.9)
+        self.assertEqual(merged[0]["block_k"], 3)
+
+    def test_oof_score_matches_oof_prefix_proba(self):
+        from sklearn.naive_bayes import GaussianNB
+        rows = toy_rows([(c, f"g{i}", "t1" if c == "human" else "") for i, c in enumerate(CLASSES * 3)])
+        want = oe.oof_prefix_proba(GaussianNB, rows)
+        got = oe.oof_score(GaussianNB, rows, [(i, r["session"]) for i, r in enumerate(rows)])
+        for a, b in zip(want, got):
+            np.testing.assert_allclose(a, b)
+
+    def test_oof_score_uses_the_rows_fold(self):
+        rows = toy_rows([("human", "g1", "t1"), ("script", "g2", ""), ("ai_agent", "g3", "")])
+        Recorder.log = []
+        oe.oof_score(recorder_factory(), rows, [(0, oe.paste_lines(rows[0]["session"]))])
+        fit = [m for m in Recorder.log if m.scored]
+        self.assertEqual(len(fit), 1)
+        self.assertNotIn(tuple(map(float, rows[0]["x"])), fit[0].fitted)    # its own group never in the fit
+
+
 if __name__ == "__main__":
     unittest.main()
