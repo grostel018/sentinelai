@@ -368,6 +368,30 @@ Questions for your discussion (answer them in your own words):
 - key: arxiv:2611.11201
 - verified: no — 2026-12-08, abstract: self-consistency voting in small language models on GSM8K/MATH-500; nothing about studies reporting on the pool a threshold was tuned on; the notebook cites the wrong id: do not cite it for that claim
 
+### M28. Zadrozny & Elkan (2001). Obtaining calibrated probability estimates from decision trees and naive Bayesian classifiers. ICML 2001.
+- key: url:cseweb.ucsd.edu/~elkan/calibrated.pdf, url:cseweb.ucsd.edu//~elkan/calibrated.pdf
+- verified: yes — 2026-12-08, full text: naive Bayes scores "typically too extreme" (correlated attributes); binning significantly improves them (Block 6, A7)
+
+### M29. Geirhos, Jacobsen, Michaelis et al. (2020). Shortcut Learning in Deep Neural Networks. Nature Machine Intelligence (perspective).
+- key: arxiv:2004.07780
+- verified: partial — 2026-12-08, abstract: shortcuts perform well on standard benchmarks but fail to transfer to harder test conditions; "test out of distribution" is not in the abstract
+
+### M30. Hendrickx, Perini, Van der Plas, Meert & Davis (2021). Machine Learning with a Reject Option: A survey.
+- key: arxiv:2107.11277
+- verified: partial — 2026-12-08, abstract: survey of learning with rejection; Chow's rule is not named in the abstract
+
+### M31. Sahu & Davis (2021). Inter-Domain Fusion for Enhanced Intrusion Detection in Power Systems: An Evidence Theoretic and Meta-Heuristic Approach. MDPI Sensors 2022.
+- key: arxiv:2111.10484
+- verified: partial — 2026-12-08, abstract: evidence fusion with different combination rules to reduce false alerts in a power-system testbed; the conjunction/disjunction continuum is not in the abstract
+
+### M32. Meiss, Duncan, Gonçalves, Ramasco & Menczer (2009). What's in a Session: Tracking Individual Behavior on the Web. ACM Hypertext 2009.
+- key: arxiv:1003.5325
+- verified: partial — 2026-12-08, abstract: browsing "cannot be cleanly segmented into sessions using timeouts"; proposes referrer-based logical sessions
+
+### M33. Finizio et al. (2005). Springer LNCS chapter 10.1007/11553595_8 (intrusion detection with a reject option, per a search summary).
+- key: doi:10.1007/11553595_8, doi:10.1007/11553595_8.pdf, url:link.springer.com/content/pdf/10.1007/11553595_8.pdf
+- verified: no — 2026-12-08, the page redirects to a Springer login; title, authors and claim unread: do not cite
+
 ## Datasets (not counted)
 
 ### D1. Švábenský, Vykopal, Seda & Čeleda (2021). Dataset of shell commands used by participants of hands-on cybersecurity training. Data in Brief 38.
