@@ -11,6 +11,7 @@ TOUR = os.path.join(REPO, "docs", "code-tour.md")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)#\s]+)(?:#L(\d+))?\)")
 
 
+@unittest.skipUnless(os.path.isdir(os.path.join(REPO, "docs")), "docs/ not shipped to the victim")
 class CodeTourTest(unittest.TestCase):
     def test_code_tour_links_resolve(self):
         with open(TOUR, encoding="utf-8") as f:
