@@ -76,6 +76,8 @@ Agent model / bot command list held out of training; share of its sessions given
 
 AI framework held out of the model and of its threshold (gaussian_nb):
 
+Blocked counts any prefix with k >= 3 commands; Called uses the full session, so Blocked can exceed Called.
+
 | Framework | Sessions | Called ai_agent | Called automation | Blocked by the model |
 |---|---|---|---|---|
 | hackingbuddygpt | 51 | 0/51 [0.0–7.0 %] | 50/51 [89.6–100.0 %] | 40/51 [64.7–88.7 %] |
@@ -87,7 +89,7 @@ Rule: block on the model alone only if P(script) + P(ai_agent) >= threshold; thr
 
 Threshold: **0.500**.
 
-Replay of every lab session, command by command, on out-of-fold probabilities (each session scored by a model that never saw its group):
+Replay of every lab session, command by command, on out-of-fold probabilities (each session scored by a model that never saw its group). Blocked by the model means P(automation) crossed the threshold on some prefix with k >= 3; it is not the output of decide().
 
 | Class | Sessions | Blocked by the model | Blocked by the bait rule | Blocked by either |
 |---|---|---|---|---|
