@@ -40,6 +40,26 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(rows[1]["t_end"], 230.0)
         self.assertNotEqual(rows[0]["run_id"], rows[1]["run_id"])
 
+    def test_ledger_uses_src_env(self):
+        saved = {k: os.environ.pop(k, None) for k in ("SKYNET_SRC_IP", "SKYNET_TAG")}
+        try:
+            row = ledger.append(self.path, "script", "t", "testuser", 1.0, 2.0)
+            self.assertEqual(row["src_ip"], "192.168.56.20")
+            self.assertNotIn("tag", row)
+            os.environ["SKYNET_SRC_IP"] = "192.168.56.33"
+            os.environ["SKYNET_TAG"] = "bench-f2b"
+            row = ledger.append(self.path, "script", "t", "testuser", 1.0, 2.0)
+            self.assertEqual(row["src_ip"], "192.168.56.33")
+            self.assertEqual(row["tag"], "bench-f2b")
+            self.assertEqual(ledger.read(self.path)[-1]["tag"], "bench-f2b")
+            row = ledger.append(self.path, "script", "t", "testuser", 1.0, 2.0, src_ip="192.168.56.44")
+            self.assertEqual(row["src_ip"], "192.168.56.44")      # an explicit address wins
+        finally:
+            for k, v in saved.items():
+                os.environ.pop(k, None)
+                if v is not None:
+                    os.environ[k] = v
+
     def test_rejects_unknown_label(self):
         with self.assertRaises(ValueError):
             ledger.append(self.path, "hacker", "x", "testuser", 1.0, 2.0)
