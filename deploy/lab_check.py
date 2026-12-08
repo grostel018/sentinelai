@@ -172,7 +172,7 @@ def run_checks(run=subprocess.run):
         times["victim"] = _clock(x, VICTIM)
         if times["victim"] is None:
             return x.failed("clock_victim", VICTIM)
-        return skew_check("clock_victim", *times["victim"], fix=f"ssh {VICTIM} sudo chronyc makestep")
+        return skew_check("clock_victim", *times["victim"], fix="python deploy/lab_clock.py")
 
     def clock_kali():
         kali_t = _clock(x, KALI)

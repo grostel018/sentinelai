@@ -140,7 +140,7 @@ logs → tailer → parser → detector (rules)  ┐
 
 **Setup (desktop, before presenting):**
 ```bash
-python deploy/demo.py            # starts dashboard + live pipeline
+python victim/dashboard.py --demo   # replay dashboard + chatbot, no VMs (live lab: bash deploy/demo-shots.sh)
 ```
 Open `http://127.0.0.1:8787/` and have it on screen.
 

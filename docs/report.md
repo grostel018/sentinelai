@@ -183,6 +183,6 @@ It helps to be clear about what in this project is strong and what is modest, ra
 ## Appendix — how to run it
 
 - **Offline demo (no VMs):** `python3 victim/sentinel.py --no-llm --replay victim/logs/ssh-bruteforce-01.log`
-- **Full live demo (on the desktop):** `python deploy/demo.py`, then open `http://127.0.0.1:8787/` and run attacks from the attacker machine.
+- **Demo (no VMs):** `python victim/dashboard.py --demo`, then open `http://127.0.0.1:8787/`. **Live lab demo (desktop):** `bash deploy/demo-shots.sh`.
 - **Train the ML and reproduce the evaluation:** `python3 victim/ml_train.py && python3 victim/evaluate.py`
 - **Run the tests:** `python -m unittest discover -s victim/tests`

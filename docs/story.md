@@ -107,7 +107,8 @@ builds toward this file. Outline only: the report prose is written by the studen
 ## Demo plan
 
 - **Option A: recorded video + live replay.**
-- Video, recorded on the desktop by 12-12 (Block 8), shots in order:
+- Video, recorded on the desktop by 12-12 (Block 8), silently (OBS; voice added later if wanted), driven by
+  `bash deploy/demo-shots.sh` (`--dry-run` lists the commands); shots in order:
   1. lab check passes (`bash deploy/lab-check.sh`);
   2. AI agent attacks from Kali; the dashboard shows its belief rising per command;
   3. bait hit; block with reasons; self-check ok;
