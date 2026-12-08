@@ -99,6 +99,13 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
    empty their own recording). Fix: act only when sshd's root-written `Accepted ... from IP port P` line in
    auth.log matches the recording's user, IP and port.
 6. Minor: `exit` counts as a command of evidence.
+7. **A7 (found 2026-12-08 in the Block 5 audit, owned by Block 6). The deployed model blocks everyone without
+   keystroke timing.** The Block 5 Gaussian NB gives P(automation) = 1.000 to any session without typing
+   features: 963/963 external human sessions with >= 3 commands (Durand 624, Švábenský 339) and 9/9 typed lab
+   sessions once every line is pasted (leave-one-session-out) would be blocked. Block 5's report scored the
+   external humans only with a separate timing-only model, so its "0/9 humans blocked" held only for people who
+   type. Cause: the 4 typing features are present in 9/9 humans and absent in all 156 automated sessions
+   (shortcut learning; NB counts the redundant signal four times). Fix: two-key rule (Block 6 P6).
 
 ### Checked and ruled out
 - Disconnect lines fooling the self-check: the parser makes events only from failed / invalid / accepted

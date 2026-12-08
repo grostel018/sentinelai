@@ -36,13 +36,16 @@ builds toward this file. Outline only: the report prose is written by the studen
 
 | Who is typing | Evidence | Response |
 |---|---|---|
-| script or ai_agent | model confident | block automatically (short block, self-check) |
+| script or ai_agent | both keys confident: the full model AND the typing-free timing key (Block 6 two-key rule), on a recording matched to an sshd login, decided once per source-IP window | block automatically (short block, self-check, return check after expiry) |
 | anyone | obeyed bait or used a honeytoken | block (the owner never touches bait); a bait read is shown only |
 | human | model only, no bait hit | alert + review on the dashboard, assistant explains; no automatic block |
 | failed-login attacks (brute force, slow guessing) | rules + log-window ML | block, as today |
 
-- Stopgap: a typed (pty) session without a bait hit is not blocked until Block 5 measures the human error rate;
-  Block 6 drops the rule if that rate is 0 (otherwise an AI agent could dodge a block by asking for a pty).
+- Limits of the policy (Block 6, `docs/operator-results.md` section 10):
+  - a person who pastes every command can look like automation to both keys: 1 of 9 pasted typed lab sessions
+    would be blocked (out of fold), and the pasted copy of typed-4cmds is blocked;
+  - an agent that types with human rhythm keeps human in the set and reaches review, not block (only bait blocks it);
+  - one NAT address shared by a person and an agent gets one verdict (sessions are joined per source IP).
 
 ## Name
 
@@ -72,6 +75,8 @@ builds toward this file. Outline only: the report prose is written by the studen
 | Human error rate out of sample (k/n, CI) | DONE (Block 5) | `docs/operator-results.md` | `python victim/operator_train.py` |
 | External human / bot scores | DONE (Block 5) | `docs/operator-results.md` | `python victim/operator_train.py` |
 | Dataset: 2 AI frameworks × 3 models, external bots and humans, 3 typed days (limits: [`docs/dataset.md` Limits](dataset.md#limits)) | DONE (Block 4) | `docs/dataset.md` | `python victim/dataset_stats.py --external victim/logs/external --strict` |
+| Humans blocked by the live policy, replayed out of fold (two-key): lab typed 0/9, pasted 1/9, external no-keystroke Durand 256/839 and Švábenský 41/352 (Block 5 policy: 0/9, 9/9, 624/839, 339/352) | DONE (Block 6) | `docs/operator-results.md` section 10 | `python victim/operator_train.py` |
+| Reconnecting does not dodge a block: split one-command connections 28/97 blocked per connection, 95/97 per merged IP window (= unsplit) | DONE (Block 6) | `docs/operator-results.md` section 10 | `python victim/operator_train.py` |
 | 0 owner/human sessions blocked without bait | TO PRODUCE (Blocks 6, 8) | `docs/benchmark.md`, notebook live log | Block 8 script |
 | Skynet vs fail2ban on the same attacks | TO PRODUCE (Block 8) | `docs/benchmark.md` | Block 8 script |
 | NSL-KDD model comparison (baseline) | KEEP | `ml_study/results.md` | `python ml_study/nsl_kdd_study.py` |
