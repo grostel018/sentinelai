@@ -66,6 +66,20 @@ class SessionQueriesTest(unittest.TestCase):
         d = api.session_detail(self.conn, 5)
         self.assertEqual(d["decision"]["decided_at"], -1)
 
+    def test_detail_no_block_when_window_downgraded_to_review(self):
+        # A per-IP window can be re-assessed to 'review' after an earlier block action; a session in it
+        # was not ultimately blocked, so its detail must not carry the stale block (dashboard list agrees).
+        import sqlite3
+        wid = api.session_detail(self.conn, 1)["window"]["window_id"]
+        w = sqlite3.connect(self.path)
+        w.execute("UPDATE ip_windows SET action = 'review' WHERE window_id = ?", (wid,))
+        w.commit()
+        w.close()
+        d = api.session_detail(self.conn, 1)
+        self.assertEqual(d["window"]["action"], "review")
+        self.assertIsNone(d["decision"])
+        self.assertEqual(next(r for r in api.sessions_list(self.conn) if r["n"] == 1)["action"], "review")
+
     def test_detail_unverified_has_no_decision(self):
         d = api.session_detail(self.conn, 3)
         self.assertEqual(d["verified"], 0)

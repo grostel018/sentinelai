@@ -110,7 +110,8 @@ def session_detail(conn, n):
         a = conn.execute("SELECT id, decision, ttl, at_epoch, reason FROM actions WHERE window_id = ?"
                          " AND decision = 'block' ORDER BY at_epoch DESC, id DESC LIMIT 1",
                          (s["window_id"],)).fetchone()
-        if a:
+        if a and window and window["action"] == "block":   # only when the window is still assessed as a block;
+            # a window re-assessed to review/watch leaves a stale block row that is not this session's verdict
             decision = {"action_id": a["id"], "decision": a["decision"], "ttl": a["ttl"],
                         "at_epoch": a["at_epoch"], "reason": a["reason"],
                         "decided_at": _decided_at(s["started_epoch"], commands, a["at_epoch"])}
