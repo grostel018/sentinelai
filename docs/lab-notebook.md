@@ -674,3 +674,9 @@ Same three runs as the before runs, from new addresses, tag `b8-after` (rows in 
 - **hackingBuddyGPT:** it opens a new SSH connection per command. After the reset it logged `Connection reset by peer`, then authentication errors while the address was blocked; after each 120 s expiry it connected again and was blocked again (Block 6's re-block rule) 199 s, 150 s and 147 s after the previous block. 4 blocks in its 504 s run; no blocked session resumed.
 - **Watchers:** `ss -tn dst <ip>` on the victim was empty in every 30 s snapshot after each block (before: ESTAB with a stuck Send-Q).
 - **Answer to U1 after the change:** a block now ends the open session. A harness that reconnects gets a new session that Skynet scores and blocks again.
+
+## Block 8 fail2ban install (2026-12-09)
+
+- `apt-get install fail2ban` on the victim (Ubuntu 26.04, internet through nic2 NAT, no toggle needed): **Fail2Ban v1.1.0**. `deploy/fail2ban/jail.local` copied to `/etc/fail2ban/jail.local` (only adds the lab ignoreip and turns sshd on).
+- Effective values (`fail2ban-client -d`): jail `sshd`, backend `systemd`, `maxretry 5`, `findtime 10m`, `bantime 10m`, ignoreip `127.0.0.1/8 ::1 192.168.56.1 192.168.56.10`, action `nftables` → table `inet f2b-table`, chain hook input priority -1, `tcp dport ssh ... reject`. Log: `/var/log/fail2ban.log`.
+- Then `systemctl disable --now fail2ban`: it runs only during the f2b benchmark pass.
