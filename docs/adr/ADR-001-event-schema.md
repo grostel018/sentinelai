@@ -3,7 +3,7 @@
 **Status:** accepted · **Date:** 2026-10-10 · **Checklist item:** C12
 
 ## Context
-SentinelAI reads two log formats: SSH authentication lines (journald style, ISO8601 timestamps, `sshd-session`) and nginx access-log lines. The detector needs the same few fields from both: when, who, from where, what happened.
+Skynet reads two log formats: SSH authentication lines (journald style, ISO8601 timestamps, `sshd-session`) and nginx access-log lines. The detector needs the same few fields from both: when, who, from where, what happened.
 
 ## Decision
 Every parser returns an immutable `Event` (see `victim/events.py`) with these fields:

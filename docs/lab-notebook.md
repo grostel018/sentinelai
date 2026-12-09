@@ -1,4 +1,4 @@
-# SentinelAI — Lab Notebook
+# Skynet — Lab Notebook
 
 ## Day 1 — Repo & Tools
 - Created git repo, folders: lab/, src/, tests/, docs/, data/
@@ -207,7 +207,7 @@
 
 ## Self-review (2026-12-02)
 - Full write-up: [self-review-2026-12-02.md](dev/self-review-2026-12-02.md): 4 direction problems, 25 issues, and a live-path audit with 5 reproduced defects (a real typed session blocked as ai_agent from a non-whitelisted IP; new live path never deployed on the victim; `script` without `-f` hides typed sessions until exit; reconnecting every 2 commands dodges the policy; a forged recording blocks any IP). Proposed fix order at the end of that file
-- Remake master plan: [2026-12-02-remake-master-plan.md](superpowers/plans/2026-12-02-remake-master-plan.md): 10 blocks by type (lab & deploy, story, data ×2, model, live code, product, evaluation, academic ×2), each done in its own session that first writes and gets approval for its own block plan
+- Remake master plan: [2026-12-02-remake-master-plan.md](dev/superpowers/plans/2026-12-02-remake-master-plan.md): 10 blocks by type (lab & deploy, story, data ×2, model, live code, product, evaluation, academic ×2), each done in its own session that first writes and gets approval for its own block plan
 
 ## Block 1 research (2026-12-02): lab foundation and deployment
 - Starting state (measured 2026-12-02): desktop suite 336 tests OK, 21 skipped (Python 3.12.9); victim Ubuntu 26.04.1, Python 3.14.4, `script` from util-linux 2.41.3; Kali Python 3.14.8. Both VMs reachable by SSH key, clocks within ~0.6 s of the desktop, both "System clock synchronized: yes". Victim runs `~/sentinel-scratch` (tar copy, no checksum) and a stale git clone `~/sentinelai` at 48c292a. VirtualBox 7.2.12 at `D:\oracle virtualbox\VBoxManage.exe` (not on PATH); only snapshot on both VMs is `day1-clean`
