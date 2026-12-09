@@ -183,9 +183,12 @@ def gather_facts(conn, question=None, now=None):
     totals = {"events": sum(by_type.values()),
               "incidents": conn.execute("SELECT COUNT(*) FROM incidents").fetchone()[0]}
 
+    # severity is text: MAX() ranked it alphabetically (medium > low > high > critical) (audit 2026-12-09)
     top_ips = [dict(r) for r in conn.execute(
-        "SELECT src_ip, COUNT(*) incidents, MAX(severity) worst FROM incidents"
-        " GROUP BY src_ip ORDER BY incidents DESC LIMIT ?", (MAX_IPS,))]
+        "SELECT src_ip, COUNT(*) incidents, CASE MAX(CASE severity WHEN 'critical' THEN 4 WHEN 'high' THEN 3"
+        " WHEN 'medium' THEN 2 WHEN 'low' THEN 1 ELSE 0 END) WHEN 4 THEN 'critical' WHEN 3 THEN 'high'"
+        " WHEN 2 THEN 'medium' WHEN 1 THEN 'low' ELSE 'unknown' END worst FROM incidents"
+        " GROUP BY src_ip ORDER BY incidents DESC, src_ip LIMIT ?", (MAX_IPS,))]
 
     recent = []
     for r in conn.execute("SELECT kind, src_ip, severity, count, summary, attack_ids, last_ts"
@@ -196,7 +199,8 @@ def gather_facts(conn, question=None, now=None):
 
     active = {}
     for a in conn.execute("SELECT ip, decision, ttl, ok, at_epoch, reason FROM actions"
-                          " WHERE decision IN ('block','restored','adopted') AND ok=1 ORDER BY at_epoch"):
+                          " WHERE decision IN ('block','restored','adopted') AND ok=1"
+                          " AND COALESCE(detail, '') NOT LIKE 'dry run%' ORDER BY at_epoch"):   # a dry run blocks nothing
         remaining = int(a["at_epoch"] + a["ttl"] - now)
         if remaining > 0:
             active[a["ip"]] = {"ip": a["ip"], "remaining_seconds": remaining, "reason": a["reason"]}

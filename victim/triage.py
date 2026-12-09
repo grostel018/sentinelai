@@ -144,8 +144,10 @@ class Triager:
         backend = cfg.get("backend", "ollama")
         self.model = cfg.get("openrouter_model" if backend == "openrouter" else "ollama_model",
                              cfg.get("model", "local"))
-        llm_cfg = {k: v for k, v in cfg.items() if k in llm.DEFAULTS}
-        self._generate = generate or (lambda prompt: llm.generate(prompt, llm_cfg, fmt=SCHEMA))
+        # chain / fallback_to_ollama are not in llm.DEFAULTS but are llm settings: they used to be dropped, so the
+        # live triage ignored a configured chain (audit 2026-12-09)
+        llm_cfg = {k: v for k, v in cfg.items() if k in llm.DEFAULTS or k in ("chain", "fallback_to_ollama")}
+        self._generate = generate or (lambda prompt: llm.generate_with_source(prompt, llm_cfg, fmt=SCHEMA))
         self._cache = self._load_cache()
 
     def _load_cache(self):
@@ -171,8 +173,12 @@ class Triager:
         if key in self._cache:
             return {**self._cache[key], "source": "cache", "model": self.model}
         if self.enabled:
+            source = None
             try:
-                answer = validate(json.loads(self._generate(build_prompt(facts))))
+                out = self._generate(build_prompt(facts))
+                if isinstance(out, tuple):          # (text, backend that answered)
+                    out, source = out
+                answer = validate(json.loads(out))
             except Exception:           # network down, timeout, bad JSON: fall through to the template
                 answer = None
             if answer:
@@ -181,5 +187,5 @@ class Triager:
                     self._save_cache()
                 except OSError:
                     pass
-                return {**answer, "source": "llm", "model": self.model}
+                return {**answer, "source": "llm", "model": f"{source}" if source else self.model}
         return {**template_result(facts["kind"], facts), "source": "template", "model": None}

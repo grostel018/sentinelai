@@ -56,7 +56,10 @@ def _session(meta, mode, commands):
     return Session(session_id=str(meta.get("session_id", "")), user=str(meta.get("user", "")),
                    src_ip=str(meta.get("src_ip", "")), src_port=int(meta.get("src_port", 0) or 0),
                    started_epoch=float(meta.get("started_epoch", 0.0) or 0.0), mode=mode,
-                   commands=tuple(commands), label=meta.get("label"))
+                   commands=tuple(commands),
+                   # meta.json is written by the recorded user: only a known class is kept (a dict here made
+                   # store_session raise and stopped the follower's whole poll; audit 2026-12-09)
+                   label=meta.get("label") if meta.get("label") in CLASSES else None)
 
 
 def _strip_script_header(data):

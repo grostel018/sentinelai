@@ -72,9 +72,9 @@ def main(argv=None):
         print()
         return 0
     if args.cmd == "compare":
-        with open(args.local) as f:
+        with open(args.local, encoding="utf-8") as f:    # not the Windows ANSI code page
             local = json.load(f)
-        with open(args.remote) as f:
+        with open(args.remote, encoding="utf-8") as f:    # not the Windows ANSI code page
             remote = json.load(f)
         rows = compare(local, remote)
         counts = {s: 0 for s in STATUSES}

@@ -81,11 +81,7 @@ class Responder:
             left = int(self._until[incident.src_ip] - now)
             record.update(decision="none", ttl=0, reason=f"{reason}; already blocked for {left}s more, kept")
             return record
-        self._until[incident.src_ip] = now + ttl
-        if self.cfg["dry_run"]:
-            record["detail"] = "dry run: firewall not changed"
-            return record
-        return self._apply_block(record, incident.src_ip, ttl)
+        return self._commit(record, incident.src_ip, ttl, now)
 
     def respond_operator(self, ip, ttl, reason, session_id=None):
         """Block for the operator model (response_policy already applied its rules). Same guarantees as
@@ -101,11 +97,23 @@ class Responder:
             left = int(self._until[ip] - now)
             record.update(decision="none", ttl=0, detail=f"already blocked for {left}s more, kept")
             return record
-        self._until[ip] = now + ttl
+        return self._commit(record, ip, ttl, now)
+
+    def _commit(self, record, ip, ttl, now):
+        """Dry run or real block; the expiry is remembered only for a block that holds (audit 2026-12-09: a failed
+        block used to be remembered, so every later block of the address was skipped as 'already blocked')."""
         if self.cfg["dry_run"]:
+            self._until[ip] = now + ttl
             record["detail"] = "dry run: firewall not changed"
             return record
-        return self._apply_block(record, ip, ttl)
+        record = self._apply_block(record, ip, ttl)
+        if record["decision"] == "block":
+            self._until[ip] = now + ttl
+        return record
+
+    def remember(self, ip, until):
+        """A block the firewall already holds (restored at startup): never shorten it (audit 2026-12-09)."""
+        self._until[ip] = max(self._until.get(ip, 0), until)
 
     def _apply_block(self, record, ip, ttl):
         result = self.block(ip, ttl)

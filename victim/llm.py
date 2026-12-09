@@ -112,6 +112,13 @@ _down = {}                               # "host:port" -> time it may be tried a
 _now = time.monotonic
 
 
+def _with_scheme(url):
+    """'100.64.0.5:11434' (how a host is often written in SKYNET_OLLAMA_HOST) -> 'http://100.64.0.5:11434'. Without
+    a scheme urlsplit finds no host, so the backend was always 'down' (audit 2026-12-09)."""
+    url = (url or "").strip()
+    return url if "://" in url else "http://" + url
+
+
 def _url_of(name, cfg):
     return {"ollama": cfg["ollama_host"], "openrouter": cfg["openrouter_url"],
             "omniroute": cfg["omniroute_url"]}[name]
@@ -148,6 +155,10 @@ def _check_up(name, cfg):
     if name == "openrouter" and not os.environ.get("OPENROUTER_API_KEY"):
         return                                   # fails instantly on the missing key anyway
     url = _url_of(name, cfg)
+    try:
+        _host_port(url)
+    except ValueError as e:        # bad port in the config: this backend is unusable, the next one may work
+        raise LLMUnavailable(f"{name}: bad URL {url!r} ({e})")
     if is_down(url):
         raise LLMUnavailable(f"{name}: down (skipped, retried after a {DOWN_SECONDS}s cool-down)")
     host, _ = _host_port(url)
@@ -174,7 +185,7 @@ def _steps(cfg):
         entries = names
     steps = []
     for entry in entries:
-        name = entry["backend"] if isinstance(entry, dict) else entry
+        name = entry.get("backend") if isinstance(entry, dict) else entry
         if name not in _BACKENDS:
             continue
         model = entry.get("model") if isinstance(entry, dict) else None
@@ -190,6 +201,7 @@ def generate_with_source(prompt, config=None, fmt=None):
     when every step in the chain is down, and then uses its cache/template.
     """
     cfg = {**DEFAULTS, **(config or {})}
+    cfg["ollama_host"] = _with_scheme(cfg["ollama_host"])
     last = None
     for name, model in _steps(cfg):
         try:

@@ -30,7 +30,7 @@ def classify(line: str) -> str:
 
 def tail_file(path: str):
     try:
-        f = open(path, "r")
+        f = open(path, "r", encoding="utf-8", errors="replace")   # one bad byte in auth.log killed the watcher
     except PermissionError:
         sys.exit(f"[ERROR] Cannot read {path} — try: sudo python3 log_watcher.py")
     except FileNotFoundError:

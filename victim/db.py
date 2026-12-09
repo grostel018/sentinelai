@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS events (
     raw        TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_events_ip_ts ON events (src_ip, ts_epoch);
+CREATE INDEX IF NOT EXISTS idx_events_ts ON events (ts_epoch);   -- dashboard: newest events, every poll
 
 CREATE TABLE IF NOT EXISTS incidents (
     id          INTEGER PRIMARY KEY,
@@ -161,6 +162,10 @@ def connect(path=":memory:"):
     conn.execute("PRAGMA foreign_keys = ON")
     if path != ":memory:":
         conn.execute("PRAGMA journal_mode = WAL")  # dashboard can read while the pipeline writes
+        # every event is its own commit; with the default FULL each one waited for an fsync, so a hydra burst
+        # left the pipeline seconds behind the attack. NORMAL is safe in WAL (a power cut can drop only the
+        # newest commits, never corrupt the file) (audit 2026-12-09)
+        conn.execute("PRAGMA synchronous = NORMAL")
     conn.executescript(SCHEMA)
     _migrate(conn)
     return conn

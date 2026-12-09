@@ -25,6 +25,7 @@ The dashboard only reads these tables.
 
 import glob
 import os
+import sqlite3
 import time
 from dataclasses import replace
 
@@ -149,10 +150,14 @@ class SessionFollower:
         self._wid = db.session_windows(conn)            # session_id -> stable window id
         self._tl = {}                                   # cache key -> (start, mode, commands, beliefs, timing)
         self._pending = []                              # (action_id, ip, blocked_at) awaiting a self-check
+        self.errors = []                                # (meta path, error) of recordings that could not be stored
 
     def _changed(self):
         settle_since = time.time() - SETTLE_S          # file times are real wall-clock times
-        for meta in sorted(glob.glob(os.path.join(self.dir, "*.meta.json"))):
+        metas = sorted(glob.glob(os.path.join(self.dir, "*.meta.json")))
+        for gone in self._sig.keys() - set(metas):      # recordings removed (cleanup/rotation): forget their
+            del self._sig[gone]                         # signature so the map does not grow for the daemon's life
+        for meta in metas:
             sig = _signature(meta)
             fresh = any(x and x[0] / 1e9 >= settle_since for x in sig)
             if sig != self._sig.get(meta) or fresh:
@@ -299,8 +304,15 @@ class SessionFollower:
             # and a second file must not take over another recording's rows (final review I2)
             if s is None or not s.session_id or os.path.basename(meta)[: -len(".meta.json")] != s.session_id:
                 continue
-            v = self._verified(meta, s)
-            self._store(meta, s, v, now)
+            try:
+                v = self._verified(meta, s)
+                self._store(meta, s, v, now)
+            except (ValueError, TypeError, OverflowError, sqlite3.Error) as e:
+                # the files are attacker-writable: one bad recording (a src_port too big for SQLite, ...) is
+                # skipped, it must not abort the poll and hide every recording after it (audit 2026-12-09)
+                self.conn.rollback()
+                self.errors.append((meta, f"{type(e).__name__}: {e}"))
+                continue
             if v:
                 ips.add(s.src_ip)
                 changed.add(s.session_id)

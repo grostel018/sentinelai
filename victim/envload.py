@@ -27,7 +27,13 @@ def load_env(path=None):
             continue
         key, value = line.split("=", 1)
         key = key.strip()
-        value = value.strip().strip('"').strip("'")
+        if key.startswith("export "):              # shell style: export KEY=value (audit 2026-12-09)
+            key = key[len("export "):].strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]                    # one matching pair of quotes, kept as written inside
+        elif " #" in value:
+            value = value.split(" #", 1)[0].rstrip()   # unquoted inline comment
         if key and key not in os.environ:   # real environment takes precedence
             os.environ[key] = value
     return True

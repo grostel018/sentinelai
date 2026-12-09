@@ -18,6 +18,7 @@ Each run appends a "script" row to ../ledger.jsonl.
 import argparse
 import os
 import random
+import shlex
 import stat
 import subprocess
 import sys
@@ -53,7 +54,7 @@ def parse_delay(spec):
 def _askpass(password_file, tmpdir):
     path = os.path.join(tmpdir, "askpass.sh")
     with open(path, "w") as f:
-        f.write(f"#!/bin/sh\ncat {password_file!s}\n")
+        f.write(f"#!/bin/sh\ncat {shlex.quote(str(password_file))}\n")   # a space in the path broke cat
     os.chmod(path, stat.S_IRWXU)
     return dict(os.environ, SSH_ASKPASS=path, SSH_ASKPASS_REQUIRE="force", DISPLAY=os.environ.get("DISPLAY", ":0"))
 
@@ -80,13 +81,18 @@ def run_exec(user, cmds, delay, env, tmpdir):
 def run_pty(user, cmds, delay, env):
     p = subprocess.Popen(["ssh", *SSH_OPTS, "-tt", f"{user}@{TARGET}"], env=env, stdin=subprocess.PIPE,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    time.sleep(2.0)                      # login + prompt
-    for cmd in cmds + ["exit"]:
-        p.stdin.write((cmd + "\n").encode())
-        p.stdin.flush()
-        time.sleep(delay())
-    p.stdin.close()
-    p.wait(timeout=60)
+    try:
+        time.sleep(2.0)                      # login + prompt
+        for cmd in cmds + ["exit"]:
+            p.stdin.write((cmd + "\n").encode())
+            p.stdin.flush()
+            time.sleep(delay())
+        p.stdin.close()
+        p.wait(timeout=60)
+    finally:                                 # blocked mid-run (BrokenPipe) or timeout: do not leave ssh running
+        if p.poll() is None:
+            p.kill()
+            p.wait()
 
 
 def main(argv=None):

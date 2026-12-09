@@ -22,7 +22,9 @@ self-check 30 s after each block.
 import argparse
 import json
 import os
+import queue
 import sys
+import threading
 import time
 import tomllib
 
@@ -106,12 +108,46 @@ def announce(inc, incident_id):
     print(json.dumps(incident_dict(inc, incident_id)), flush=True)
 
 
-def make_handler(conn, responder, triager):
-    """Incident -> block decision -> LLM explanation. Blocking happens first so a slow LLM never delays it."""
+class TriageWorker:
+    """Runs the LLM triage on a background thread with its own database connection. The tail loop used to wait
+    for it: with a 20 s timeout per backend and a three-step chain, one incident could stop the reading of
+    every log for a minute, so a second attacker went unblocked meanwhile (audit 2026-12-09)."""
+
+    def __init__(self, db_path, triager):
+        self.db_path, self.triager = db_path, triager
+        self.queue = queue.Queue()
+        threading.Thread(target=self._run, daemon=True, name="triage").start()
+
+    def submit(self, inc, incident_id, record):
+        self.queue.put((inc, incident_id, record))
+
+    def _run(self):
+        conn = db.connect(self.db_path)
+        while True:
+            inc, incident_id, record = self.queue.get()
+            try:
+                triage = self.triager.triage(inc, record)
+                if triage:
+                    db.set_triage(conn, incident_id, triage)
+                    print(json.dumps({"id": incident_id, "triage": triage}), flush=True)
+            except Exception as e:      # noqa: BLE001  an explanation failing must not end the worker
+                print(f"[sentinel] triage of incident {incident_id} failed: {type(e).__name__}: {e}",
+                      file=sys.stderr, flush=True)
+            finally:
+                self.queue.task_done()
+
+
+def make_handler(conn, responder, triager, worker=None):
+    """Incident -> block decision -> LLM explanation. Blocking happens first so a slow LLM never delays it;
+    with a worker the explanation is written later, off the log-reading loop."""
     def handle(inc, incident_id, ml_score=None):
         record = responder.respond(inc)
         db.insert_action(conn, incident_id, record, time.time())
-        triage = triager.triage(inc, record) if triager else None
+        triage = None
+        if worker:
+            worker.submit(inc, incident_id, record)
+        elif triager:
+            triage = triager.triage(inc, record)
         if triage:
             db.set_triage(conn, incident_id, triage)
         out = incident_dict(inc, incident_id)
@@ -136,19 +172,39 @@ def replay(paths, pipeline):
         pipeline.feed_event(event)
 
 
-def follow(paths, pipeline, poll=0.5, tick=None, tick_every=1.0):
-    """Tail the logs; call tick() (the session follower) at most every tick_every seconds."""
-    tailers = [Tailer(p, poll=poll) for p in paths]
+def follow(paths, pipeline, poll=0.5, tick=None, tick_every=1.0, log=sys.stderr):
+    """Tail the logs; call tick() (the session follower) at most every tick_every seconds.
+    A log that does not exist yet (nginx not installed, auth.log mid-rotation at boot) is waited for and read from
+    its start once it appears, instead of stopping the whole pipeline. An error in tick() is reported and the
+    rules keep running: a bad recording must never switch off brute-force blocking (audit 2026-12-09)."""
+    tailers, waiting = [], []
+    for p in paths:
+        try:
+            tailers.append(Tailer(p, poll=poll))
+        except FileNotFoundError:
+            print(f"[sentinel] {p} does not exist yet; waiting for it", file=log, flush=True)
+            waiting.append(p)
     next_tick = 0.0
     try:
         while True:
             busy = False
+            for p in list(waiting):
+                try:
+                    tailers.append(Tailer(p, from_start=True, poll=poll))
+                    waiting.remove(p)
+                    print(f"[sentinel] {p} appeared; following it", file=log, flush=True)
+                except FileNotFoundError:
+                    pass
             for t in tailers:
                 for line in t.read_available():
                     pipeline.feed_line(line)
                     busy = True
             if tick and time.monotonic() >= next_tick:
-                tick()
+                try:
+                    tick()
+                except Exception as e:          # noqa: BLE001  the operator model must not take the rules down
+                    print(f"[sentinel] session follower error (rules keep running): {type(e).__name__}: {e}",
+                          file=log, flush=True)
                 next_tick = time.monotonic() + tick_every
             if not busy:
                 time.sleep(poll)
@@ -244,7 +300,9 @@ def main(argv=None):
             print(f"[sentinel] ML scorer off (no model/sklearn at {model_path})", file=sys.stderr)
 
     responder = Responder(resp_cfg)
-    handler = make_handler(conn, responder, Triager(llm_cfg))
+    db_path = args.db or cfg["paths"]["db"]
+    worker = TriageWorker(db_path, Triager(llm_cfg)) if not args.replay and db_path != ":memory:" else None
+    handler = make_handler(conn, responder, Triager(llm_cfg), worker)
     pipeline = Pipeline(conn, Detector(cfg["detector"]), ml_detector=ml_detector, on_incident=handler)
     tick = make_session_tick(args.sessions_dir, conn, cfg, responder, args.follow) if args.sessions_dir else None
 

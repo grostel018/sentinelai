@@ -485,6 +485,7 @@ function riskColor(v){return v>=.7?'var(--crit)':v>=.4?'var(--med)':'var(--ok)'}
 function mmss(s){s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0')}
 const fmt=n=>Number(n||0).toLocaleString('en-US');
 const plural=(n,w,p)=>fmt(n)+' '+(n==1?w:(p||w+'s'));
+const cnt=n=>n?(n>=200?'200+':String(n)):'';   /* list endpoints stop at 200 rows */
 function when(epoch){if(!epoch)return '–';const d=new Date(epoch*1000);
   return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
 const SEV={critical:4,high:3,medium:2,low:1};
@@ -590,7 +591,7 @@ async function tick(){
   try{
     let s;try{const r=await fetch('/api/state');if(!r.ok)throw 0;s=await r.json()}
     catch(e){$('live').className='status stale';$('livetxt').textContent="Can't reach the pipeline";$('updated').textContent='';return}
-    isReplay=Math.abs(Date.now()/1000-s.now)>300;   /* --demo freezes the clock at the end of the recording */
+    isReplay=s.replay!=null?!!s.replay:Math.abs(Date.now()/1000-s.now)>300;   /* the server says --demo; a skewed victim clock is not a replay */
     $('live').className='status '+(isReplay?'replay':'live');
     $('livetxt').textContent=isReplay?'Replaying a recording':'Live';
     $('updated').textContent=isReplay?when(s.now):new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -749,7 +750,7 @@ async function loadDecisions(){
 let selected=null,detail=null,replay=null,highlight=null,sessions=[],listKey='',clsFilter='';
 async function loadSessions(force){
   let list;try{list=await getJSON('/api/sessions')}catch(e){return}
-  sessions=list;$('nav-scount').textContent=list.length?String(list.length):'';
+  sessions=list;$('nav-scount').textContent=cnt(list.length);
   const q=$('sfind').value.trim().toLowerCase().replace(/^#/,'');
   const shown=list.filter(s=>(!clsFilter||s.top_class===clsFilter)&&
     (!q||String(s.n)===q||(s.src_ip||'').includes(q)||(s.user||'').toLowerCase().includes(q)));
@@ -764,7 +765,7 @@ async function loadSessions(force){
     const row=el('button','srow'+(s.n===selected?' sel':''));
     row.appendChild(el('span','no','#'+s.n));
     const mid=el('div');const top=el('div','top');
-    if(s.top_class)top.appendChild(el('span','cls '+s.top_class,CLSNAME[s.top_class]+' '+Math.round(100*s.top_p)+'%'));
+    if(s.top_class)top.appendChild(el('span','cls '+s.top_class,CLSNAME[s.top_class]+' '+Math.round(100*(s.top_p||0))+'%'));
     top.appendChild(el('span','ip',s.src_ip||''));mid.appendChild(top);
     mid.appendChild(el('div','meta',(s.user||'?')+' · '+(s.mode||'')+' · '+plural(s.n_commands,'command')+(s.verified===0?' · no matching login':'')));
     row.appendChild(mid);
@@ -909,12 +910,12 @@ addEventListener('resize',()=>{if(detail&&!replay&&!$('p-sessions').hidden)rende
 
 /* ---- model results (from docs/operator-results.json via /api/results), fetched once and shared ---- */
 let resultsP=null,resultsLoaded=false;
-function results(){if(!resultsP)resultsP=fetch('/api/results').then(async r=>{const s=await r.json();if(!r.ok){resultsP=null;throw new Error(s.error||'unavailable')}return s});return resultsP}
+function results(){if(!resultsP)resultsP=fetch('/api/results').then(async r=>{const s=await r.json();if(!r.ok)throw new Error(s.error||'unavailable');return s}).catch(e=>{resultsP=null;throw e});return resultsP}
 const MODEL_NAME={decision_tree:'Decision tree',gaussian_nb:'Gaussian Naive Bayes',knn:'k-nearest neighbours',
   random_forest:'Random forest',dummy_prior:'Always guess the biggest class'};
 const pct=v=>v==null?'–':(100*v).toFixed(1)+'%';
-const ci=c=>c?'['+(100*c[0]).toFixed(1)+'–'+(100*c[1]).toFixed(1)+']':'';
-function kn(x){return x.k+' of '+x.n+'  (95% CI '+(100*x.ci95[0]).toFixed(1)+'–'+(100*x.ci95[1]).toFixed(1)+'%)'}
+const ci=c=>c&&c[0]!=null&&c[1]!=null?'['+(100*c[0]).toFixed(1)+'–'+(100*c[1]).toFixed(1)+']':'';
+function kn(x){if(!x||!x.n)return 'no sessions';const c=x.ci95||[];return x.k+' of '+x.n+(c[0]==null||c[1]==null?'':'  (95% CI '+(100*c[0]).toFixed(1)+'–'+(100*c[1]).toFixed(1)+'%)')}
 function card(title,lead){const c=el('section','card');c.appendChild(el('h2','',title));const b=el('div','dbody');if(lead)b.appendChild(el('p','lead',lead));c.appendChild(b);return [c,b]}
 function table(head,rows){
   const w=el('div','tablewrap');const t=el('table','rt');const tr=el('tr');for(const h of head)tr.appendChild(el('th','',h));t.appendChild(tr);
@@ -986,15 +987,15 @@ async function loadBand(){
   $('mb-link').onclick=e=>{e.preventDefault();showTab('tab-results')};
   $('model-band').hidden=false;
 }
-/* traps tripped on Monitor + nav counts: cheap, so refresh every 10 s */
+/* traps tripped on Monitor + nav counts: cheap, so refresh every 10 s. The list endpoints stop at 200 rows. */
 async function loadCounts(){
   try{const a=await getJSON('/api/attackers');let traps=0,obey=0,keys=0;
     for(const x of a){for(const [k,v] of Object.entries(x.bait||{})){traps+=v;if(k==='obey')obey+=v;if(k==='honeytoken_use')keys+=v}}
     $('c-traps').textContent=fmt(traps);$('c-traps').className='v'+(keys?' danger':'');
     $('c-traps-sub').textContent=traps?fmt(obey)+' obeyed bait, '+fmt(keys)+' used a fake key':'Bait commands and fake keys';
-    $('nav-acount').textContent=a.length?String(a.length):''}catch(e){}
-  try{const d=await getJSON('/api/decisions');$('nav-dcount').textContent=d.length?String(d.length):''}catch(e){}
-  try{const l=await getJSON('/api/sessions');$('nav-scount').textContent=l.length?String(l.length):''}catch(e){}
+    $('nav-acount').textContent=cnt(a.length)}catch(e){}
+  try{const d=await getJSON('/api/decisions');$('nav-dcount').textContent=cnt(d.length)}catch(e){}
+  try{const l=await getJSON('/api/sessions');$('nav-scount').textContent=cnt(l.length)}catch(e){}
 }
 loadBand();loadCounts();setInterval(loadCounts,10000);
 setHead('tab-overview');

@@ -68,7 +68,9 @@ def main(argv=None):
         print(json.dumps(append(a.path, a.label, a.tool, a.user, a.t_start, a.t_end, a.notes, a.src_ip)))
     else:
         for r in read(a.path):
-            print(f"{r['run_id']}  {r['label']:8} {r['user']:9} {r['t_end'] - r['t_start']:7.1f}s  {r['tool']}")
+            # user/label may be null (append without --user): format None crashed 'show' (audit 2026-12-09)
+            print(f"{r['run_id']}  {r.get('label') or '-':8} {r.get('user') or '-':9} "
+                  f"{r['t_end'] - r['t_start']:7.1f}s  {r.get('tool') or '-'}")
     return 0
 
 

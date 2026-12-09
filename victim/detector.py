@@ -47,6 +47,7 @@ ATTACK_IDS = {
 
 _KEEP_SECONDS = 3600   # history kept per (IP, signal); older entries are dropped
 _MAX_EVIDENCE = 10
+_PURGE_EVERY = 1000    # events between sweeps of addresses that went quiet (memory stays bounded on a long run)
 
 
 @dataclass(frozen=True)
@@ -70,11 +71,28 @@ class Detector:
         self.cfg = {**DEFAULTS, **(config or {})}
         self._seen = defaultdict(list)   # (ip, signal) -> sorted [(ts, raw)]
         self._last_fired = {}            # (ip, kind) -> ts of last incident
+        self._fired_first = {}           # (ip, kind) -> first event ts of that incident (correlation start)
+        self._fed, self._newest = 0, None
+
+    def _purge(self):
+        """Forget addresses with no signal inside the history horizon (audit 2026-12-09: every address ever seen
+        used to stay in memory for the life of the process; a public victim sees thousands a day)."""
+        horizon = self._newest - timedelta(seconds=max(_KEEP_SECONDS, self.cfg["correlation_seconds"],
+                                                       self.cfg["cooldown_seconds"]))
+        for key in [k for k, v in self._seen.items() if not v or v[-1][0] < horizon]:
+            del self._seen[key]
+        for key in [k for k, ts in self._last_fired.items() if ts < horizon]:
+            del self._last_fired[key]
+            self._fired_first.pop(key, None)
 
     def feed(self, event):
         """Process one Event; return a list of new Incidents (usually empty)."""
         if not event.src_ip:
             return []
+        self._newest = event.ts if self._newest is None else max(self._newest, event.ts)
+        self._fed += 1
+        if self._fed % _PURGE_EVERY == 0:
+            self._purge()
         signal = self._signal(event)
         if signal is None:
             return []
@@ -95,6 +113,7 @@ class Detector:
 
         incidents = [self._incident(kind, event.src_ip, window_entries, secs)]
         self._last_fired[(event.src_ip, kind)] = latest
+        self._fired_first[(event.src_ip, kind)] = window_entries[0][0]
         incidents += self._correlate(event.src_ip, kind, latest, window_entries)
         return incidents
 
@@ -144,7 +163,8 @@ class Detector:
         if not self._cooldown_ok(ip, CORRELATED, latest):
             return []
         self._last_fired[(ip, CORRELATED)] = latest
-        first = min(prior, window_entries[0][0])
+        # the earlier stage started at its own first event, not when its incident fired (audit 2026-12-09)
+        first = min(self._fired_first.get((ip, other), prior), window_entries[0][0])
         return [Incident(
             kind=CORRELATED, src_ip=ip, first_ts=first, last_ts=max(prior, latest),
             count=len(window_entries), severity=SEVERITY[CORRELATED], attack_ids=ATTACK_IDS[CORRELATED],

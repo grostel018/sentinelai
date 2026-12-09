@@ -26,8 +26,12 @@ def session_numbers(conn):
     return {sid: i + 1 for i, sid in enumerate(ids)}
 
 
+MAX_SESSION_N = 2 ** 62     # SQLite integers are 64-bit: a larger OFFSET raised OverflowError (audit 2026-12-09)
+REAL_BLOCK = "decision = 'block' AND COALESCE(detail, '') NOT LIKE 'dry run%'"   # a dry run never touched the firewall
+
+
 def session_id_for(conn, n):
-    if not isinstance(n, int) or isinstance(n, bool) or n < 1:
+    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= MAX_SESSION_N:
         return None
     r = conn.execute("SELECT session_id FROM sessions ORDER BY started_epoch, session_id LIMIT 1 OFFSET ?",
                      (n - 1,)).fetchone()
@@ -53,7 +57,7 @@ def _window_action(conn, s):
     r = conn.execute("SELECT action FROM ip_windows WHERE window_id = ?", (s["window_id"],)).fetchone()
     if not r:
         return None
-    if r[0] == "block" and not conn.execute("SELECT 1 FROM actions WHERE window_id = ? AND decision = 'block'",
+    if r[0] == "block" and not conn.execute(f"SELECT 1 FROM actions WHERE window_id = ? AND {REAL_BLOCK}",
                                             (s["window_id"],)).fetchone():
         return "block (not acted)"     # assessed as block, but no firewall block was recorded for the window
     return r[0]
@@ -108,8 +112,8 @@ def session_detail(conn, n):
         if w:
             window = dict(w)
             window["reasons"] = json.loads(window["reasons"]) if window["reasons"] else []
-        a = conn.execute("SELECT id, decision, ttl, at_epoch, reason FROM actions WHERE window_id = ?"
-                         " AND decision = 'block' ORDER BY at_epoch DESC, id DESC LIMIT 1",
+        a = conn.execute(f"SELECT id, decision, ttl, at_epoch, reason FROM actions WHERE window_id = ?"
+                         f" AND {REAL_BLOCK} ORDER BY at_epoch DESC, id DESC LIMIT 1",
                          (s["window_id"],)).fetchone()
         if a and window and window["action"] == "block":   # only when the window is still assessed as a block;
             # a window re-assessed to review/watch leaves a stale block row that is not this session's verdict

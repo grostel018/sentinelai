@@ -67,7 +67,10 @@ def load_whitelist(path=WHITELIST_FILE):
             for line in f:
                 line = line.split("#", 1)[0].strip()
                 if line:
-                    nets.append(ipaddress.ip_network(line, strict=False))
+                    try:
+                        nets.append(ipaddress.ip_network(line, strict=False))
+                    except ValueError:     # a typo must refuse cleanly (JSON), not crash with a traceback
+                        raise Refused(f"whitelist {path}: bad entry {line!r}; refusing to run")
     except FileNotFoundError:
         raise Refused(f"whitelist {path} is missing; refusing to run without one")
     return nets

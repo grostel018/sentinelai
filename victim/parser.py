@@ -3,9 +3,10 @@
 parser.py — turn raw log lines into Event objects (see docs/adr/ADR-001-event-schema.md).
 
 SSH (auth.log, journald ISO8601 format):
-  Failed password for [invalid user] <user> from <ip> port <n> ssh2   -> ssh_auth_fail
+  Failed password|keyboard-interactive/pam for [invalid user] <user> from <ip> port <n> ssh2  -> ssh_auth_fail
   Invalid user <user> from <ip> port <n>                              -> ssh_invalid_user
-  Accepted password|publickey for <user> from <ip> port <n> ssh2      -> ssh_login_ok (keeps the port)
+  Accepted password|publickey|keyboard-interactive/pam for <user> from <ip> port <n> ssh2
+                                                                      -> ssh_login_ok (keeps the port)
 
 nginx (access.log, combined format):
   <ip> - - [10/Oct/2026:20:00:06 +0300] "<method> <path> <proto>" <status> <bytes> "<referer>" "<ua>"
@@ -34,9 +35,13 @@ _SSH_PREFIX = re.compile(
     r"^(?P<ts>\d{4}-\d{2}-\d{2}T\S+) (?P<host>\S+) sshd(?:-session)?\[\d+\]: (?P<msg>.*)$"
 )
 
-_FAILED = re.compile(r"^Failed password for (?:invalid user )?(?P<user>.+) from (?P<ip>\S+) port \d+ ssh2$")
+# keyboard-interactive/pam: what sshd logs when password logins go through PAM (KbdInteractiveAuthentication yes);
+# without it such logins never verified a recording and such failures never counted (audit 2026-12-09)
+_METHOD = r"(?:password|keyboard-interactive/pam)"
+_FAILED = re.compile(r"^Failed " + _METHOD + r" for (?:invalid user )?(?P<user>.+) from (?P<ip>\S+) port \d+ ssh2$")
 _INVALID = re.compile(r"^Invalid user (?P<user>.*) from (?P<ip>\S+) port \d+$")
-_ACCEPTED = re.compile(r"^Accepted (?:password|publickey) for (?P<user>.+) from (?P<ip>\S+) port (?P<port>\d+) ssh2(?:: .*)?$")
+_ACCEPTED = re.compile(r"^Accepted (?:password|publickey|keyboard-interactive/pam) for (?P<user>.+) from (?P<ip>\S+) "
+                       r"port (?P<port>\d+) ssh2(?:: .*)?$")
 
 _RULES = ((_FAILED, SSH_AUTH_FAIL), (_INVALID, SSH_INVALID_USER), (_ACCEPTED, SSH_LOGIN_OK))
 

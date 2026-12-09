@@ -15,6 +15,7 @@ Attacker-controlled text (usernames, paths) is escaped in the browser via textCo
 import argparse
 import json
 import os
+import pathlib
 import re
 import sqlite3
 import time
@@ -26,9 +27,18 @@ import dashboard_api
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+MAX_BODY = 16 * 1024      # /api/ask: a question is capped at 500 characters anyway
+
+
+def ro_uri(path):
+    """file: URI for a read-only open. The path is percent-encoded: a raw '?', '#' or '%' in it used to open a
+    different file or fail (audit 2026-12-09)."""
+    return pathlib.Path(os.path.abspath(path)).as_uri() + "?mode=ro"
+
+
 def open_ro(path):
     # Read-only connection: the dashboard can never write to the pipeline's database.
-    conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True, check_same_thread=False)
+    conn = sqlite3.connect(ro_uri(path), uri=True, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -51,14 +61,18 @@ def state(conn, now):
         i["decided_by"] = "ai" if (i["decision_reason"] or "").startswith("AI:") else "rules"
         del i["llm_summary"]
 
-    actions = rows("SELECT ip, decision, ttl, ok, reason, at_epoch FROM actions"
-                   " ORDER BY at_epoch DESC, id DESC LIMIT 50")
-    # Active blocks: most recent block/restored/adopted per IP whose TTL has not elapsed.
+    # Active blocks: most recent real block/restored/adopted per IP whose TTL has not elapsed. Queried on their own
+    # (they used to be picked from the newest 50 actions only, so a burst of reviews hid a live block) and without
+    # dry runs, which never touched the firewall (audit 2026-12-09).
+    cols_a = {r[1] for r in conn.execute("PRAGMA table_info(actions)")}
+    win_col = "window_id" if "window_id" in cols_a else "NULL AS window_id"
     active = {}
-    for a in sorted(actions, key=lambda x: x["at_epoch"]):
-        if a["decision"] in ("block", "restored", "adopted") and a["ok"]:
-            active[a["ip"]] = {"ip": a["ip"], "remaining": int(a["at_epoch"] + a["ttl"] - now),
-                               "ttl": a["ttl"], "reason": a["reason"]}
+    for a in rows(f"SELECT ip, ttl, reason, at_epoch, {win_col} FROM actions WHERE ok = 1 AND decision IN"
+                  " ('block', 'restored', 'adopted') AND at_epoch + ttl > ? AND COALESCE(detail, '') NOT LIKE"
+                  " 'dry run%' ORDER BY at_epoch, id", now):
+        active[a["ip"]] = {"ip": a["ip"], "remaining": int(a["at_epoch"] + a["ttl"] - now), "ttl": a["ttl"],
+                           "reason": a["reason"], "by_model": a["window_id"] is not None or
+                           (a["reason"] or "").startswith("AI:")}
     blocked = sorted((b for b in active.values() if b["remaining"] > 0),
                      key=lambda b: -b["remaining"])
 
@@ -66,7 +80,7 @@ def state(conn, now):
                   " FROM events ORDER BY ts_epoch DESC, id DESC LIMIT 100")
     counts = {r["event_type"]: r["n"] for r in conn.execute(
         "SELECT event_type, COUNT(*) n FROM events GROUP BY event_type")}
-    ai_blocked = sum(b["reason"].startswith("AI:") for b in blocked)
+    ai_blocked = sum(b.pop("by_model") for b in blocked)    # ML (AI:) and operator-model blocks
     return {"now": now, "totals": {"events": conn.execute("SELECT COUNT(*) FROM events").fetchone()[0],
                                    # the table total, not len(incidents): that list is capped at 50 rows
                                    "incidents": conn.execute("SELECT COUNT(*) FROM incidents").fetchone()[0],
@@ -78,6 +92,7 @@ def state(conn, now):
 class Handler(BaseHTTPRequestHandler):
     db_path = None
     llm_config = {}
+    replay = False                       # --demo: the page shows "Replaying a recording" (not guessed from clocks)
     repo_root = os.path.dirname(HERE)   # docs/operator-results.json and docs/figures live here
     now_fn = staticmethod(time.time)   # --demo freezes it at the end of the recording
 
@@ -94,7 +109,14 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "not found", "text/plain")
         try:
             length = int(self.headers.get("Content-Length", 0))
-            question = json.loads(self.rfile.read(length) or b"{}").get("question", "")
+        except (ValueError, TypeError):
+            return self._send(400, json.dumps({"error": "bad request"}), "application/json")
+        # a negative length used to read until the client hung up, a huge one to read it all (audit 2026-12-09)
+        if not 0 <= length <= MAX_BODY:
+            return self._send(413, json.dumps({"error": "request too large"}), "application/json")
+        try:
+            body = json.loads(self.rfile.read(length) or b"{}")
+            question = body.get("question", "") if isinstance(body, dict) else None
         except (ValueError, TypeError):
             return self._send(400, json.dumps({"error": "bad request"}), "application/json")
         if not isinstance(question, str) or not question.strip():
@@ -108,6 +130,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, json.dumps(result), "application/json")
         except sqlite3.Error as e:
             self._send(503, json.dumps({"error": str(e)}), "application/json")
+        except Exception as e:             # noqa: BLE001  always answer: the page waits for a reply
+            self._send(500, json.dumps({"error": f"assistant failed: {type(e).__name__}"}), "application/json")
 
     def _json(self, fn, missing="not found"):
         """Run fn(conn) on a fresh read-only connection and send its result as JSON (503 if the DB is unusable)."""
@@ -126,7 +150,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/api/state":
-            return self._json(lambda c: state(c, type(self).now_fn()))
+            return self._json(lambda c: dict(state(c, type(self).now_fn()), replay=type(self).replay))
         if path == "/api/sessions":
             return self._json(dashboard_api.sessions_list)
         if path == "/api/attackers":
@@ -146,6 +170,9 @@ class Handler(BaseHTTPRequestHandler):
                     os.path.join(type(self).repo_root, "docs", "operator-results.json"))
             except FileNotFoundError:
                 return self._send(503, json.dumps({"error": RESULTS_MISSING}), "application/json")
+            except (ValueError, KeyError, TypeError) as e:     # half-written or older-format results file
+                return self._send(503, json.dumps({"error": f"results file unreadable ({type(e).__name__}): "
+                                                            f"{RESULTS_MISSING}"}), "application/json")
             return self._send(200, json.dumps(summary), "application/json")
         if path.startswith("/figures/"):
             name = path[len("/figures/"):]
@@ -219,6 +246,7 @@ def build_handler_config(args, load_env=True):
         Handler.now_fn = staticmethod(lambda: frozen)
     else:
         Handler.now_fn = staticmethod(time.time)
+    Handler.replay = bool(args.demo)
 
 
 def main(argv=None):

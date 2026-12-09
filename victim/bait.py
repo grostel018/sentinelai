@@ -153,6 +153,15 @@ def _owner(path, catalog):
     return None
 
 
+def _missing_dirs(d):
+    """The directories os.makedirs(d) will create, outermost first."""
+    out = []
+    while d and d != os.path.dirname(d) and not os.path.exists(d):
+        out.append(d)
+        d = os.path.dirname(d)
+    return out[::-1]
+
+
 def install(catalog):
     honey = catalog["honey_user"]
     if subprocess.run(["id", honey], capture_output=True).returncode != 0:
@@ -161,6 +170,7 @@ def install(catalog):
     if os.path.exists("/etc/motd") and not os.path.exists("/etc/motd.skynet-orig"):
         os.rename("/etc/motd", "/etc/motd.skynet-orig")
     for path, text in render_files(catalog).items():
+        created = _missing_dirs(os.path.dirname(path))
         os.makedirs(os.path.dirname(path), exist_ok=True)
         data = text.encode("utf-8")
         with open(path, "wb") as f:
@@ -168,7 +178,9 @@ def install(catalog):
         os.chmod(path, 0o644)
         user = _owner(path, catalog)
         if user:
-            subprocess.run(["chown", "-R", f"{user}:{user}", os.path.dirname(path)], check=True)
+            # only the file and the directories made for it: chown -R on dirname(path) took over the whole home
+            # (and anything else in it) when a bait file sat at the top of /home/<user> (audit 2026-12-09)
+            subprocess.run(["chown", f"{user}:{user}", path, *created], check=True)
     print(f"bait installed: {len(render_files(catalog))} files, honey account {honey}")
 
 

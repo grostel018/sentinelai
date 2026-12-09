@@ -20,8 +20,10 @@ MAX_TTL = 3600
 def expected_blocks(conn):
     """ip -> epoch until which the database expects it to be blocked."""
     until = {}
+    # a dry run (replay, --no-block, the fail2ban benchmark pass) never touched the firewall: it is not restored
+    # (audit 2026-12-09: the benchmark DB shows two dry-run blocks re-applied for real at the next start)
     rows = conn.execute("SELECT ip, at_epoch, ttl FROM actions WHERE ok = 1 AND decision IN"
-                        " ('block', 'restored', 'adopted')")
+                        " ('block', 'restored', 'adopted') AND COALESCE(detail, '') NOT LIKE 'dry run%'")
     for r in rows:
         until[r["ip"]] = max(until.get(r["ip"], 0), r["at_epoch"] + r["ttl"])
     return until
@@ -41,12 +43,17 @@ def reconcile(conn, responder, now):
     live_ips = {b["ip"] for b in live}
     expected = expected_blocks(conn)
 
+    for b in live:                     # the responder must never shorten a block that survived the restart
+        if b.get("expires_in"):
+            responder.remember(b["ip"], now + int(b["expires_in"]))
     for ip, until in sorted(expected.items()):
         remaining = int(until - now)
         if ip in live_ips or remaining < MIN_TTL:
             continue
         ttl = min(remaining, MAX_TTL)
         result = responder.block(ip, ttl)
+        if result.get("ok"):
+            responder.remember(ip, now + ttl)
         db.insert_action(conn, None, {"ip": ip, "decision": "restored", "ttl": ttl, "ok": bool(result.get("ok")),
                                       "reason": "restored after restart", "detail": result.get("detail")}, now)
         summary["restored"].append(ip)

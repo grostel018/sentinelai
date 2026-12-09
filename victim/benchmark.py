@@ -18,6 +18,7 @@ import argparse
 import calendar
 import json
 import os
+import pathlib
 import re
 import sqlite3
 import sys
@@ -261,8 +262,14 @@ def load_inputs(inputs):
     with open(os.path.join(inputs, "ledger.jsonl"), encoding="utf-8") as f:
         ledger_rows = [json.loads(line) for line in f if line.strip()]
     f2b_path = os.path.join(inputs, "fail2ban.log")
-    lines = open(f2b_path, encoding="utf-8", errors="replace").read().splitlines() if os.path.exists(f2b_path) else []
-    conn = sqlite3.connect(f"file:{os.path.abspath(os.path.join(inputs, 'sentinel.db'))}?mode=ro", uri=True)
+    lines = []
+    if os.path.exists(f2b_path):
+        with open(f2b_path, encoding="utf-8", errors="replace") as f:    # closed, not left to the GC
+            lines = f.read().splitlines()
+    db_path = pathlib.Path(os.path.abspath(os.path.join(inputs, "sentinel.db")))
+    if not db_path.exists():        # mode=ro on a missing file gives an opaque "unable to open database file"
+        raise SystemExit(f"benchmark: {db_path} not found")
+    conn = sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True)
     return conn, ledger_rows, parse_fail2ban_log(lines, int(meta["utc_offset_s"]))
 
 

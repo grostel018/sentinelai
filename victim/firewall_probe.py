@@ -65,8 +65,9 @@ def demo_block_unblock():
     print(f"  [v] Rule removed: {TEST_IP not in out}")
 
 def block_ip(ip):
-    _, out, _ = run(["iptables", "-L", "INPUT", "-n"])
-    if ip in out:
+    # exact rule check: the old substring test said 10.0.0.1 was blocked when 10.0.0.12 was (audit 2026-12-09)
+    rc, _, _ = run(["iptables", "-C", "INPUT", "-s", ip, "-j", "DROP"])
+    if rc == 0:
         print(f"  [=] {ip} already blocked")
         return True
     rc, _, err = run(["iptables", "-I", "INPUT", "-s", ip, "-j", "DROP"])

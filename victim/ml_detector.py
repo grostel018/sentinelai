@@ -53,6 +53,7 @@ class MLDetector:
         self._long = {}         # ip -> [SSH auth events within the long window]
         self._last_fired = {}   # ip -> ts of last ml_anomaly
         self._last_prob = {}    # ip -> P(attack) of the last ml_anomaly
+        self._fed = 0
         esc = self.cfg["escalate_prob"]
         self.escalate_prob = esc if esc is not None else getattr(model, "block_prob", None)
 
@@ -65,6 +66,9 @@ class MLDetector:
         if self.model is None or not self._relevant(event):
             return [], None
         ip = event.src_ip
+        self._fed += 1
+        if self._fed % 1000 == 0:
+            self._purge(event.ts)
         buf = self._buf.setdefault(ip, [])
         buf.append(event)
         _trim(buf, event.ts, self.cfg["window_seconds"])
@@ -101,6 +105,22 @@ class MLDetector:
                 evidence=tuple(e.raw for e in events[-10:] if e.raw),
                 risk=float(risk), attack_prob=prob, factors=factors))
         return incidents, float(risk)
+
+    def _purge(self, now):
+        """Forget addresses idle for longer than every window and the cooldown (audit 2026-12-09: per-IP state
+        used to grow for the life of the process)."""
+        horizon = now - timedelta(seconds=max(self.cfg["window_seconds"], self.cfg["long_window_seconds"] or 0,
+                                              self.cfg["cooldown_seconds"]))
+        for ip in list(self._buf):
+            buf, long = self._buf[ip], self._long.get(ip, [])
+            last = max([e.ts for e in buf[-1:] + long[-1:]], default=None)
+            if last is None or last < horizon:
+                self._buf.pop(ip, None)
+                self._long.pop(ip, None)
+                fired = self._last_fired.get(ip)
+                if fired is None or fired < horizon:
+                    self._last_fired.pop(ip, None)
+                    self._last_prob.pop(ip, None)
 
     def _attack_prob(self, events):
         fn = getattr(self.model, "attack_probability", None)

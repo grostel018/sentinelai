@@ -13,6 +13,7 @@ a fresh clone with no -wal/-shm files. Standard library only.
 
 import ipaddress
 import os
+import pathlib
 import sqlite3
 import sys
 
@@ -45,11 +46,15 @@ def _in_net(value, net):
 def make_demo(src, dst, keep_net="192.168.56.0/24"):
     """Write the filtered copy of src to dst (replacing it) and return the number of rows kept per table."""
     net = ipaddress.ip_network(keep_net)
+    if os.path.abspath(src) == os.path.abspath(dst):
+        # dst is deleted first, so src == dst would destroy the only copy (audit 2026-12-09)
+        raise ValueError(f"source and destination are the same file: {src}")
     os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
     for suffix in ("", "-wal", "-shm"):
         if os.path.exists(dst + suffix):
             os.remove(dst + suffix)
-    source = sqlite3.connect(f"file:{src}?mode=ro", uri=True)
+    # as_uri() percent-encodes '?', '#' and spaces, which a raw f"file:{src}" would read as URI syntax
+    source = sqlite3.connect(pathlib.Path(os.path.abspath(src)).as_uri() + "?mode=ro", uri=True)
     source.row_factory = sqlite3.Row
     out = db.connect(dst)
     src_tables = {r[0] for r in source.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
