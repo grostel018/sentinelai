@@ -680,3 +680,9 @@ Same three runs as the before runs, from new addresses, tag `b8-after` (rows in 
 - `apt-get install fail2ban` on the victim (Ubuntu 26.04, internet through nic2 NAT, no toggle needed): **Fail2Ban v1.1.0**. `deploy/fail2ban/jail.local` copied to `/etc/fail2ban/jail.local` (only adds the lab ignoreip and turns sshd on).
 - Effective values (`fail2ban-client -d`): jail `sshd`, backend `systemd`, `maxretry 5`, `findtime 10m`, `bantime 10m`, ignoreip `127.0.0.1/8 ::1 192.168.56.1 192.168.56.10`, action `nftables` → table `inet f2b-table`, chain hook input priority -1, `tcp dport ssh ... reject`. Log: `/var/log/fail2ban.log`.
 - Then `systemctl disable --now fail2ban`: it runs only during the f2b benchmark pass.
+
+## Block 8 snapshots + cold-start rehearsal (2026-12-09)
+
+- **Offline snapshots** `block8-known-good-2026-12-09` taken on both VMs (powered off from inside first): `Rostelserver` (UUID 1180575b) and `kali-linux-2026.2-virtualbox-amd64` (UUID 5282aeaa). State: T4 kill code deployed (0679d80, redeployed bd1c30d), fail2ban 1.1.0 installed+disabled, benchmark done.
+- **Cold-start rehearsal** from the snapshot (details in `docs/demo-rehearsal.md`): Kali SSH-ready 56 s, victim 147 s; deploy rc 0; lab-check all OK; sentinel + dashboard up; shots 1–5 pass (agent .20 blocked + self-check ok; bot .38 blocked; human→review proven by the benchmark's reviewed .46/.47). Cold → dashboard ≈ 3.5 min.
+- **Still the student's:** the silent OBS recording and the laptop `--demo` check (path/size go here when done).
