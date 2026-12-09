@@ -94,8 +94,8 @@ numbered 1–25 across A/B/C), **A1–A6** = section 3 confirmed defects, **U1**
 | 4 | Data | Data diversity and collection | 1, 3 | 12-04 → 12-08 | ☑ [plan](2026-12-02-block-4-data-diversity.md) |
 | 5 | Model | Model and evaluation remake | 3 (rerun after 4) | 12-04, rerun 12-08 | ☑ [plan](2026-12-06-block-5-model-eval.md) |
 | 6 | Live code | Live response hardening | 1, 3, 5 | 12-05 → 12-07, done 12-08 | ☑ [plan](2026-12-08-block-6-live-hardening.md) |
-| 7 | Product | Dashboard and assistant | 6 | 12-08 → 12-10 | ☐ |
-| 8 | Evaluation | Benchmark, block effect and demo | 1, 6, 7 | 12-10 → 12-12 | ☐ |
+| 7 | Product | Dashboard and assistant | 6 | 12-08 → 12-10 | ☑ [plan](2026-12-08-block-7-dashboard-assistant.md) |
+| 8 | Evaluation | Benchmark, block effect and demo | 1, 6, 7 | 12-10 → 12-12 | ☑ [plan](2026-12-09-block-8-benchmark-demo.md) |
 | 9 | Academic | Literature rebuild and citation check | 2 | 12-03 → 12-08 | ☑ [plan](2026-12-07-block-9-literature.md) |
 | 10 | Academic | Docs refresh and report/slides support | 2, 5, 8, 9 | 12-11 → 12-16 | ☐ |
 
@@ -492,9 +492,9 @@ The source code goes to the teacher, who may run it, and the repo may go public 
   in `victim/logs/external/` is redistributable (Zenodo 21260400 and Švábenský CC BY 4.0, Durand CC0): add
   a `THIRD_PARTY.md` with attribution; (e) `letmein` and the bait passwords are deliberate lab-only decoys
   on a host-only network: the README says so.
-- **R6 Stale demo scripts (Block 8 decides, Block 10 cleans).** `deploy/demo.py` / `demo.ps1` and the root
-  `sentinel-demo.db` are from the pre-remake demo (synthetic brute force). Either point them at the current
-  pipeline or delete them, so a reader finds one demo path.
+- **R6 Stale demo scripts. FIXED c8ce44d (Block 8 T7):** `deploy/demo.py`, `demo.ps1`, `demo-config.toml` and the root
+  `sentinel-demo.db` (pre-remake synthetic brute force) deleted; `docs/presentation.md` and `docs/report.md` now point at
+  `python victim/dashboard.py --demo` and `bash deploy/demo-shots.sh`, so a reader finds one demo path.
 - **R7 Submission package (Block 10).** The emailed code is `git archive` of the tagged commit (so ignored
   files, `.env` and local DBs never leak), plus the README quick start; checked by unzipping into an empty
   folder and running the quick start.

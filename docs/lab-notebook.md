@@ -686,3 +686,13 @@ Same three runs as the before runs, from new addresses, tag `b8-after` (rows in 
 - **Offline snapshots** `block8-known-good-2026-12-09` taken on both VMs (powered off from inside first): `Rostelserver` (UUID 1180575b) and `kali-linux-2026.2-virtualbox-amd64` (UUID 5282aeaa). State: T4 kill code deployed (0679d80, redeployed bd1c30d), fail2ban 1.1.0 installed+disabled, benchmark done.
 - **Cold-start rehearsal** from the snapshot (details in `docs/demo-rehearsal.md`): Kali SSH-ready 56 s, victim 147 s; deploy rc 0; lab-check all OK; sentinel + dashboard up; shots 1–5 pass (agent .20 blocked + self-check ok; bot .38 blocked; human→review proven by the benchmark's reviewed .46/.47). Cold → dashboard ≈ 3.5 min.
 - **Still the student's:** the silent OBS recording and the laptop `--demo` check (path/size go here when done).
+
+## Block 8 result (2026-12-09)
+
+Three questions answered, all from generated/recorded evidence:
+
+1. **Does a short block end an open session?** Before the change a 120 s drop block only paused the Kali session (3/3 agent runs resumed after expiry, socket stuck ESTAB). With `kill_sessions` (ss -K) it ends it: 3/3 closed, 0 commands after expiry; mini-swe-agent dies on `Socket is closed`, hackingBuddyGPT reconnects and is blocked again (Block 6's rule). Table: `docs/benchmark.md` Block effect; rows `attacker/ledger-kali-b8.jsonl`.
+2. **Skynet vs fail2ban on the same attacks** (one pass each, one run per attack — small lab, not a field test). fail2ban bans the hydra burst (10.4 s) and sees but does not ban the slow guessing; it is blind to the bots and the agent (they use the right password, no failed logins). Skynet blocks the bots (3.4/3.7 s) and the agent (13.5 s), does not see the pure guessing, and never blocks a human. Table: `docs/benchmark.md` Attacks.
+3. **Are humans ever blocked without a bait hit?** No: 4/4 typed human sessions (intruder + deploy, both passes) were reviewed, not blocked. `docs/benchmark.md` Innocent sessions.
+
+Also: fail2ban 1.1.0 installed and disabled (runs only in the f2b pass); both VMs snapshotted `block8-known-good-2026-12-09`; cold-start demo rehearsal passed (`docs/demo-rehearsal.md`). Still the student's: the silent demo recording and the laptop `--demo` check.
