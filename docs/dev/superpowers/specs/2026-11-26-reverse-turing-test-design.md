@@ -249,7 +249,7 @@ report is not all left to week 13.
    `docs/research/2026-11-26-improvement-research.md` (sources, course mapping);
    `docs/adr/ADR-001..003`; `docs/project-guide.md`; `docs/course-requirements.md`.
 2. Invoke `superpowers:writing-plans` to turn sections 5–7 into a task-by-task plan saved under
-   `docs/superpowers/plans/`, one task per row of the schedule, each with its test and "done when".
+   `docs/dev/superpowers/plans/`, one task per row of the schedule, each with its test and "done when".
 3. Then start day 1 (section 7). Day 1 is mostly the student's hands-on setup (Hyper-V, sudoers,
    VMs on); Claude prepares the exact commands and checks the results.
 

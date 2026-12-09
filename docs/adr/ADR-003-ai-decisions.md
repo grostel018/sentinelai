@@ -3,7 +3,7 @@
 **Status:** accepted · **Date:** 2026-10-24 · **Changes:** the "ML is advisory and never blocks" rule from ADR-002 and the first ML milestone
 
 ## Context
-Until now the ML (an Isolation Forest) only raised advisory alerts and the LLM only wrote a generic paragraph per incident type. Neither changed what SentinelAI *did*: every block came from a rule. For an "AI for intrusion detection" project, the AI has to make the detection, the decision, or the explanation measurably better. Two facts from the calibration run on 2026-10-24 shaped the design:
+Until now the ML (an Isolation Forest) only raised advisory alerts and the LLM only wrote a generic paragraph per incident type. Neither changed what Skynet *did*: every block came from a rule. For an "AI for intrusion detection" project, the AI has to make the detection, the decision, or the explanation measurably better. Two facts from the calibration run on 2026-10-24 shaped the design:
 
 1. **"Unusual" is not "malicious".** Replayed through the live detector, 23 of 37 normal long admin sessions were flagged as anomalous. A block rule on the anomaly score alone would have locked out real users, while stealth attacks peaked at risk 0.87 and would have slipped under a 0.9 threshold. The anomaly score cannot separate the two.
 2. **Window length decides what the live detector can see.** With 60–180 s between attempts, very slow brute force never filled the 120 s window, so the live system missed it even though the model could separate it offline. A naive 900 s window then flagged *every* normal admin session (200/200), because the model had only learned short normal sessions.
@@ -29,7 +29,7 @@ Three roles, each measurable:
 - The LLM never decides. It cannot be prompt-injected into blocking or unblocking anyone, because it never sees attacker text and its output is never executed.
 
 ## Consequences
-- **Measured result** (`docs/ai-impact.md`, 700 attacks and 1000 normal users never seen in training): attacks blocked rise from 57% (rules only) to 100%. Normal users blocked: 9 of 1000, for 2 minutes each; 287 of 1000 sent to review, which is the analyst workload this design costs.
+- **Measured result on synthetic data** (`docs/ai-impact.md`, a seeded synthetic test of 700 attacks and 1000 normal users never seen in training; later labelled synthetic and dropped as a report headline, because its attack generators match the rules — see ADR-004): the AI layer blocked substantially more of the attacks than the rules alone, 9 of 1000 normal users were blocked for 2 minutes each, and 287 of 1000 were sent to review, which is the analyst workload this design costs.
 - An attack style the classifier has never seen is more likely to go to review than to be blocked automatically. `ai_impact.py` measures this with a leave-one-attack-type-out test: very slow brute force left out of training is still detected 100% of the time but blocked only 2% of the time. That is the intended failure direction.
 - Model files from the first milestone (version 1) still load but have no classifier, so the AI only reviews and never blocks. Run `python3 victim/ml_train.py` to retrain.
 - Rules-only and advisory-only operation remain one flag away: `--no-ml` and `--no-ai-decisions`. This is also how the difference is demonstrated.

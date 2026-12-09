@@ -3,7 +3,7 @@
 Notes kept aside for later. Nothing here is decided. Sources are checked at search level only
 (abstracts, docs, articles); verify numbers in the originals before citing them in the report.
 
-## 1. Honest state of SentinelAI's AI (from the code and docs/ai-impact.md)
+## 1. Honest state of Skynet's AI (from the code and docs/ai-impact.md)
 
 - The AI already blocks on its own (ADR-003): Random Forest P(attack) >= 0.875 -> 120 s block.
 - Weak points a jury will see:
@@ -85,13 +85,13 @@ Effort: S ~1 session, M 2-3, L a week+.
 
 ## 3. How the market does it (Linux servers)
 
-- **Edge blockers:** fail2ban (rules), CrowdSec (YAML scenarios + community blocklist + bouncers). SentinelAI sits here today.
+- **Edge blockers:** fail2ban (rules), CrowdSec (YAML scenarios + community blocklist + bouncers). Skynet sits here today.
 - **HIDS:** OSSEC / Wazuh — log analysis, file integrity, rootkit checks, vuln scan; mostly rules.
 - **Kernel runtime / EDR:** Falco (syscall rules via eBPF); CrowdStrike, SentinelOne, Defender for Endpoint all use eBPF sensors on Linux. AI = static ML on files, behavioural AI on process trees (SentinelOne Storyline on-agent; CrowdStrike cloud Threat Graph).
 - **SIEM / UEBA:** per-host and per-user baselining; Elastic ships Linux ML jobs ("rare process for this host / fleet"), anomaly score 0-100 -> alert.
 - **AI SOC agents:** Microsoft Security Copilot triage agent is GA (phishing, now identity and cloud alerts, explains every verdict). Survey: 57% of teams review every AI verdict; 30% auto-execute even low-risk actions.
 - **Pattern:** AI rarely blocks on anomaly alone; rules + ML layered; data scale (crowd) is the real advantage; events grouped into one story; LLMs triage and explain; beware "ML-washing".
-- **SentinelAI's design (ADR-003) matches this practice** — useful for the defense.
+- **Skynet's design (ADR-003) matches this practice** — useful for the defense.
 
 ## 4. What practitioners say (HN, forums, threat reports)
 

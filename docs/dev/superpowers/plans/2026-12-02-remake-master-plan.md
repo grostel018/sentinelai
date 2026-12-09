@@ -6,7 +6,7 @@
 > open decisions, then superpowers:writing-plans for the block plan, then superpowers:executing-plans or
 > superpowers:subagent-driven-development to carry it out.
 
-**Goal:** fix every finding in `docs/self-review-2026-12-02.md` and land one coherent, defensible project
+**Goal:** fix every finding in `docs/dev/self-review-2026-12-02.md` and land one coherent, defensible project
 for the 2026-12-17 presentation: a live SSH "reverse Turing test" (human, script or AI agent?) that never
 blocks a human, with honest results and a report the student writes.
 
@@ -15,13 +15,13 @@ responder/nft -> self-check -> dashboard/assistant), but three classes instead o
 login account instead of time matching, per-IP evidence, a real deploy step, and one story around the
 operator study.
 
-**Spec:** `docs/self-review-2026-12-02.md` (findings) + `docs/superpowers/specs/2026-11-26-reverse-turing-test-design.md`
+**Spec:** `docs/dev/self-review-2026-12-02.md` (findings) + `docs/dev/superpowers/specs/2026-11-26-reverse-turing-test-design.md`
 (original design; where they disagree, the self-review wins). Supersedes the open tasks of
-`docs/superpowers/plans/2026-11-26-reverse-turing-test.md`.
+`docs/dev/superpowers/plans/2026-11-26-reverse-turing-test.md`.
 
 ## Finding IDs used below
 
-From `docs/self-review-2026-12-02.md`: **D1–D4** = section 1 (direction), **I1–I25** = section 2 (issues,
+From `docs/dev/self-review-2026-12-02.md`: **D1–D4** = section 1 (direction), **I1–I25** = section 2 (issues,
 numbered 1–25 across A/B/C), **A1–A6** = section 3 confirmed defects, **U1** = the unresolved block test,
 **H1** = the data-hygiene note.
 
@@ -59,13 +59,13 @@ numbered 1–25 across A/B/C), **A1–A6** = section 3 confirmed defects, **U1**
 
 ## Block protocol (every block session, in this order)
 
-1. **Read**: this master plan, `docs/self-review-2026-12-02.md`, the block brief below, and the files it
+1. **Read**: this master plan, `docs/dev/self-review-2026-12-02.md`, the block brief below, and the files it
    lists. Run the full test suite to see the starting state.
 2. **Research**: web search the block's topics (CLAUDE.md rule); write findings with links into
    `docs/lab-notebook.md` under "Block N research (date)".
 3. **Decide**: if the brief lists open decisions, use superpowers:brainstorming with the user to settle
    them. Record each decision in the block plan.
-4. **Plan**: write `docs/superpowers/plans/2026-12-XX-block-N-<slug>.md` with superpowers:writing-plans.
+4. **Plan**: write `docs/dev/superpowers/plans/2026-12-XX-block-N-<slug>.md` with superpowers:writing-plans.
    It must:
    - list **every finding ID** of the block with the task that fixes it and the test/evidence that proves it,
    - name exact files, signatures, values and tests (no "TBD", no "handle edge cases"),
@@ -73,7 +73,7 @@ numbered 1–25 across A/B/C), **A1–A6** = section 3 confirmed defects, **U1**
    - state what is out of scope (and which block owns it).
 5. **Stop and ask the user to approve the block plan.** No code before approval.
 6. **Execute** the plan (TDD, small commits, full suite green).
-7. **Close**: in `docs/self-review-2026-12-02.md`, mark each fixed finding `FIXED <commit>` (or `MOVED to
+7. **Close**: in `docs/dev/self-review-2026-12-02.md`, mark each fixed finding `FIXED <commit>` (or `MOVED to
    block N` / `WONTFIX: reason`); tick the block in the status table below; add a short result note to the
    lab notebook; commit.
 
@@ -97,7 +97,7 @@ numbered 1–25 across A/B/C), **A1–A6** = section 3 confirmed defects, **U1**
 | 7 | Product | Dashboard and assistant | 6 | 12-08 → 12-10 | ☑ [plan](2026-12-08-block-7-dashboard-assistant.md) |
 | 8 | Evaluation | Benchmark, block effect and demo | 1, 6, 7 | 12-10 → 12-12 | ☑ [plan](2026-12-09-block-8-benchmark-demo.md) |
 | 9 | Academic | Literature rebuild and citation check | 2 | 12-03 → 12-08 | ☑ [plan](2026-12-07-block-9-literature.md) |
-| 10 | Academic | Docs refresh and report/slides support | 2, 5, 8, 9 | 12-11 → 12-16 | ☐ |
+| 10 | Academic | Docs refresh and report/slides support | 2, 5, 8, 9 | done 12-09 | ☑ [plan](2026-12-09-block-10-docs-refresh.md) |
 
 Blocks 1 and 2 can start now, in parallel sessions (no shared files); Block 9 can start in parallel too,
 reading Block 2's draft question. Block 3 starts once Block 2's class decision is made. The student's typed
@@ -476,7 +476,7 @@ The source code goes to the teacher, who may run it, and the repo may go public 
   desktop or Tailscale addresses. `.gitignore` has `*.db`, so it needs an explicit `!` exception.
 - **R3 Docs are scattered (Block 10).** 18 files at `docs/` top level mix results, the student's course
   tracking and Claude's working files. Target: `docs/README.md` index (start here: story, dataset, results,
-  code tour, lab notebook); Claude process files (`docs/superpowers/`, `docs/agents/`, `self-review`,
+  code tour, lab notebook); Claude process files (`docs/dev/superpowers/`, `docs/dev/agents/`, `self-review`,
   `week*-report`, `week3-brief`, `teacher-message`) move under `docs/dev/`; `CLAUDE.md` and
   `.claude/launch.json` stay (harmless) or move, the student decides.
 - **R4 `.gitignore` (Block 10).** Secrets are covered (`.env`, keys, `*.pem`, `*.db`) and history is clean
@@ -523,11 +523,11 @@ The source code goes to the teacher, who may run it, and the repo may go public 
 ## Kickoff prompt template (paste into a new session, replace N)
 
 ```
-Block N of docs/superpowers/plans/2026-12-02-remake-master-plan.md.
-Follow the "Block protocol" in that file exactly. Read the master plan, docs/self-review-2026-12-02.md,
+Block N of docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md.
+Follow the "Block protocol" in that file exactly. Read the master plan, docs/dev/self-review-2026-12-02.md,
 the Block N brief and the files it names; run the test suite. Do the web research and write it into
 docs/lab-notebook.md. If the brief lists open decisions, settle them with me first (brainstorming).
 Then write the block plan with superpowers:writing-plans to
-docs/superpowers/plans/<today>-block-N-<slug>.md, covering every finding ID of the block with a task and a
+docs/dev/superpowers/plans/<today>-block-N-<slug>.md, covering every finding ID of the block with a task and a
 check that would fail without the fix. Do not write any code until I approve that plan.
 ```

@@ -1,21 +1,20 @@
-# SentinelAI Project Guide
+# Skynet Project Guide (repository: `sentinelai`)
 
-*Last updated: 2026-10-17. The full attack→detect→block→expire loop, the dashboard, the LLM layer and the ML scorer all exist and are tested (the plan's MVP, Weeks 4–8, reached early). Updated at each milestone; see the progress log at the bottom.*
+*Last updated: 2026-12-09. The product is **Skynet**; the git repository is `sentinelai`. The current main study is the operator classifier that decides, from one SSH session, whether a human, a script, or an AI agent is at the keyboard (a reverse Turing test; see ADR-004 and `docs/operator-results.md`). The earlier attack-detection pipeline (rules plus log-window ML, ADR-003) is the foundation it runs on and is described in full below. Updated at each milestone; see the progress log at the bottom.*
 
 This guide explains what the project is, how the pieces fit together, what each file does, and why certain decisions were made. It is written so you can read it cold, without having followed the code as it was written.
 
 ---
 
-## 1. What SentinelAI is
+## 1. What Skynet is
 
-SentinelAI is an automated security guard for a server. In the lab, the server is an Ubuntu VM (the **victim**, `192.168.56.10`) and an attacker VM runs Kali Linux (`192.168.56.20`). SentinelAI:
+Skynet is an automated security guard for a server, built in two layers. In the lab, the server is an Ubuntu VM (the **victim**, `192.168.56.10`) and an attacker VM runs Kali Linux (`192.168.56.20`).
 
-1. reads the victim's logs as they are written,
-2. decides when an IP address is attacking (for example, guessing SSH passwords),
-3. blocks that IP at the firewall automatically, for a limited time,
-4. later adds machine learning and an LLM to help judge and explain incidents.
+The **foundation** (built first) reads the victim's logs as they are written, decides when an IP address is attacking (for example, guessing SSH passwords), blocks that IP at the firewall automatically for a limited time, and adds machine learning and an LLM to help judge and explain incidents.
 
-The research contribution is the **evaluation**: how well do plain rules perform compared with ML, an LLM, and all three combined, and how do you keep the AI part safe (for example, the LLM may advise but never block on its own). Blocking an IP after repeated failures is a solved problem; the evaluation and the safety design are what make this a project.
+The **current main study** sits on top. Once someone is logged in over SSH, Skynet watches the session and classifies who is behind it: a human, a plain script, or an AI agent. This is a reverse Turing test, and the point is to block automation while never locking out a real person. The label for each training session comes from the account it logged in with, so it cannot leak into a feature. The three classes, the model scores, and the safety policy are in `docs/operator-results.md` and ADR-004.
+
+The research contribution is the **evaluation and the safety design**: how well the three classes can be told apart, how the response is built so a human is never blocked on the model alone, and how plain rules compare with ML and an LLM. Blocking an IP after repeated failures is a solved problem; the classification, the evaluation, and the safety design are what make this a project. The LLM only explains and answers questions; it never decides or blocks.
 
 ## 2. The pipeline
 
@@ -132,7 +131,7 @@ Real captured logs. They are test fixtures now and become labelled datasets for 
 | `test_sentinel.py`, `test_triage.py`, `test_dashboard.py` | The full runner; LLM safety (injected text never reaches the model) and offline fallback; the read-only web view. |
 | `test_features.py`, `test_ml.py` | Feature extraction and synthetic data; model training and scoring (skipped where sklearn is absent, e.g. the victim). |
 
-Run them all: `python -m unittest discover -s victim/tests`. As of 2026-10-17 there are 138, all passing on the desktop and the victim.
+Run them all: `python -m unittest discover -s victim/tests`. The suite runs green (`OK`), with the sklearn-dependent tests skipped where sklearn is absent (for example on the victim) and one expected failure.
 
 ### Documents (`docs/`)
 | File | What it is |
@@ -251,9 +250,11 @@ The VMs have no internet by default. To pull from GitHub on a VM, toggle its NAT
 | 2026-10-10 | Week 3 complete: `tailer.py`, `events.py`, `parser.py` (SSH and nginx), ADR-001, 34 tests passing on Windows and the victim VM. Found that both benign samples are contaminated. |
 | 2026-10-17 | Weeks 4–8 compressed into one session for the ~2-week prototype deadline. Detector, SQLite storage, `sentinel-nft` enforcer (ADR-002), responder, startup reconciliation, runner, read-only dashboard, advisory LLM triage, and ML scorer + evaluation. **Gate A verified live:** Hydra from Kali auto-blocked in ~1 s, block self-expired. 138 tests passing. |
 | 2026-10-17 | Stealth evaluation added (3 scenarios in `docs/evaluation.md`), incl. a real captured slow run. Finding: rules and ML are complementary — ML recovers slow brute force that rules miss (recall 0.00 → 1.00). Demo decision: record it from the desktop as a video rather than run live on the laptop. Longer-term idea noted: an installable attack-catching tool (separate project, to brainstorm after the presentation). 140 tests. |
-| 2026-10-24 | **The AI now decides, not just advises (ADR-003).** Detect → decide → explain: Isolation Forest detects (new 900 s window catches very slow attacks live), Random Forest decides P(attack) with a threshold calibrated on validation data, short 120 s AI blocks or human review, and explanations that name the unusual behaviour and say what was done. New `ai_impact.py` measures rules-only vs advisory vs AI-decides (`docs/ai-impact.md`). Dashboard shows who decided and why. Fixed a later short block shortening an earlier long one. Result: attacks blocked 57% → 100%, 9 of 1000 normal users get a 2-minute block, and the real human-typo log goes to review. Lesson: "typo streak" normal users train the decider only; training the detector on them blinded it to slow brute force. 194 tests. |
+| 2026-10-24 | **The AI now decides, not just advises (ADR-003).** Detect → decide → explain: Isolation Forest detects (new 900 s window catches very slow attacks live), Random Forest decides P(attack) with a threshold calibrated on validation data, short 120 s AI blocks or human review, and explanations that name the unusual behaviour and say what was done. New `ai_impact.py` measures rules-only vs advisory vs AI-decides (`docs/ai-impact.md`). Dashboard shows who decided and why. Fixed a later short block shortening an earlier long one. Result on a seeded synthetic test (later labelled synthetic and dropped as a headline, because its attack generators match the rules; see `docs/ai-impact.md`): the AI layer blocked more of the slow attacks than the rules alone, a small number of normal users got a 2-minute block, and the real human-typo log went to review. Lesson: "typo streak" normal users train the decider only; training the detector on them blinded it to slow brute force. 194 tests. |
 | 2026-10-10 | Week 3 follow-ups: clean baseline `benign-03.log` captured, `.gitattributes` added, port 80 confirmed free of conflict, VM stability assessed. |
 | 2026-12-09 | **Blocks 7–8 done: the dashboard, the benchmark, and a block that actually ends the attack.** The dashboard now shows what Skynet saw and why, and a chatbot answers "why was this blocked?" in plain words. Two new findings, both measured live from Kali, not claimed: (1) a 2-minute block used to only *pause* an attacker's open connection — it came back when the block expired — so Skynet now also closes the connection; the AI agents we tested either died on the spot or had to keep reconnecting (and were blocked again each time). (2) We ran our own attacks twice, once against the standard tool **fail2ban** and once against Skynet. fail2ban catches a fast password-guessing burst but is blind to an attacker who already has the right password (a stolen-credential bot or an AI agent); Skynet catches those by how they behave. Neither tool ever blocked a real person typing. We also installed fail2ban, snapshotted both machines in a known-good state, and rehearsed the demo from a cold start. Still to do by hand: record the demo video and test the dashboard on the demo laptop. |
+| 2026-12-09 | **Block 9: the operator classifier (the current main study).** Skynet now classifies a logged-in SSH session as human, script, or AI agent. On lab data the deployed model (gaussian Naive Bayes) reaches a macro F1 of 0.952, and in the replay of the live two-key policy it blocked none of the nine real typed human sessions while still blocking most of the automation. Held-out AI frameworks and two external human datasets the model never trained on landed mostly on the right side. See `docs/operator-results.md` and ADR-004. |
+| 2026-12-09 | **Block 10: docs refresh for the report and defense.** Added a root `README.md` and `LICENSE`, a `docs/README.md` index with the process files moved under `docs/dev/`, a numbers pack (`docs/numbers-pack.md`) that maps every headline number to its source file and command, `THIRD_PARTY.md` for the external datasets, and ADR-004. Rebuilt `defense-prep.md` and `presentation.md` on the 3-class results, reduced `report.md` to a section skeleton the student fills in, and labelled the old synthetic AI-impact study as synthetic. The product is named Skynet throughout; the repository stays `sentinelai`. |
 
 ## 11. Course submission requirements (MANDATORY)
 

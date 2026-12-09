@@ -1,4 +1,4 @@
-> **Superseded (2026-12-02):** open work now follows [2026-12-02-remake-master-plan.md](2026-12-02-remake-master-plan.md) (blocks 1–10, from docs/self-review-2026-12-02.md). This file stays as the record of Tasks 0–10.
+> **Superseded (2026-12-02):** open work now follows [2026-12-02-remake-master-plan.md](2026-12-02-remake-master-plan.md) (blocks 1–10, from docs/dev/self-review-2026-12-02.md). This file stays as the record of Tasks 0–10.
 
 # Skynet reverse Turing test — Implementation Plan
 
@@ -10,7 +10,7 @@
 
 **Tech Stack:** Python 3.14 stdlib on the victim; Python 3.12 + scikit-learn 1.9.1 (+ MAPIE, desktop only) for training; util-linux `script`; hackingBuddyGPT for the AI attacker, driven by free cloud models (OmniRoute gateway or OpenRouter) and by local Ollama on the desktop GPU; fail2ban for the baseline.
 
-**Spec:** `docs/superpowers/specs/2026-11-26-reverse-turing-test-design.md`
+**Spec:** `docs/dev/superpowers/specs/2026-11-26-reverse-turing-test-design.md`
 
 ## Global Constraints
 

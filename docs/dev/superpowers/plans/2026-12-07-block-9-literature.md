@@ -8,7 +8,7 @@
 
 **Tech Stack:** Markdown; Python 3.12 stdlib `unittest` + `re` + `pathlib` (desktop); web fetch for verification.
 
-**Spec:** `docs/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 9 brief, Block protocol), `docs/self-review-2026-12-02.md` (I17, I18), `docs/story.md` (research question, section map), lab notebook "Block 9 research (2026-12-07)".
+**Spec:** `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 9 brief, Block protocol), `docs/dev/self-review-2026-12-02.md` (I17, I18), `docs/story.md` (research question, section map), lab notebook "Block 9 research (2026-12-07)".
 
 ## Global Constraints
 
@@ -67,7 +67,7 @@ Replacement pool if one of N1–N22 fails a body check in Task 2 (take in this o
 - Create: `victim/tests/test_citations.py` — parser for the source list, key extraction from docs, the Done-when checks.
 - Rewrite: `docs/literature-sources.md` — new machine-readable layout (below), notes only.
 - Modify: `docs/lab-notebook.md` — "Block 9 verification log" and "Block 9 result" sections.
-- Modify: `docs/story.md` (lines 19–22 "Closest work"), `docs/course-requirements.md` (items 2 and 7 status), `docs/self-review-2026-12-02.md` (I17, I18), master plan status row 9.
+- Modify: `docs/story.md` (lines 19–22 "Closest work"), `docs/course-requirements.md` (items 2 and 7 status), `docs/dev/self-review-2026-12-02.md` (I17, I18), master plan status row 9.
 
 ### `docs/literature-sources.md` layout (parsed by the test)
 
@@ -207,7 +207,7 @@ Failure messages print the offending dict/list, so a failing run is the to-do li
 ### Task 5: Close the block
 
 **Files:**
-- Modify: `docs/self-review-2026-12-02.md` (issues 17, 18), `docs/superpowers/plans/2026-12-02-remake-master-plan.md` (status row 9), `docs/lab-notebook.md` ("Block 9 result")
+- Modify: `docs/dev/self-review-2026-12-02.md` (issues 17, 18), `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md` (status row 9), `docs/lab-notebook.md` ("Block 9 result")
 
 - [ ] **Step 1: Done-when checks** (all must hold):
   - `python -m unittest tests.test_citations -v` → 9 OK (20–30 review, ≥ 8 new-theme, flag per source, no unlisted citation in any doc, no unverifiable source in report-bound docs).

@@ -14,12 +14,12 @@ Status key: ✅ done · 🟡 partial · ❌ not started
 
 - [x] **1. Research question & aim** — the problem, the research question, the goal. ✅ *Can an AI agent analysing SSH logs and sessions recognise who an intruder is (human, script or AI agent) and choose a response for each — blocking automated attackers and bait-touching humans automatically — without ever locking out the legitimate owner?* Aim, claims and section map: [`story.md`](story.md).
 - [ ] **2. Literature review of 20–30 academic papers** — summarize their methods and findings. 🟡 **30 sources checked (22 on the new themes, 8 baseline)**, notes in [`literature-sources.md`](literature-sources.md) with a verified flag each (Block 9; `partial` items still to read in the paper). Prose: the student.
-- [ ] **3. Algorithms used + why** — 🟡 moving to the operator study (Blocks 3–5): 3 classes human/script/ai_agent, decision tree / Naive Bayes / KNN / random forest. The NSL-KDD study (Random Forest, Logistic Regression, Linear SVM, Isolation Forest, `ml_study/`) stays as a baseline section.
-- [ ] **4. Dataset introduction** — 🟡 moving to the operator study (Blocks 3–4): our lab session dataset, `docs/dataset.md`. NSL-KDD stats (`ml_study/results.md`, `figures/`) stay as a baseline section.
-- [ ] **5. Model selection & parameters** — 🟡 moving to the operator study (Block 5, `docs/operator-results.md`). NSL-KDD hyperparameters stay in `ml_study/results.md` as a baseline section.
-- [ ] **6. Experimental results** — 🟡 moving to the operator study (Block 5): Accuracy/Precision/Recall/F1/ROC-AUC, out-of-sample. NSL-KDD results (`ml_study/`) stay as a baseline section.
+- [ ] **3. Algorithms used + why** — ✅ data done, prose the student's: the operator study uses 3 classes human/script/ai_agent with decision tree / Naive Bayes / KNN / random forest (`docs/operator-results.md`, ADR-004). The NSL-KDD study (Random Forest, Logistic Regression, Linear SVM, Isolation Forest, `ml_study/`) stays as a baseline section.
+- [ ] **4. Dataset introduction** — ✅ data done, prose the student's: our lab session dataset is documented in `docs/dataset.md`. NSL-KDD stats (`ml_study/results.md`, `figures/`) stay as a baseline section.
+- [ ] **5. Model selection & parameters** — ✅ data done, prose the student's: in `docs/operator-results.md` (§1). NSL-KDD hyperparameters stay in `ml_study/results.md` as a baseline section.
+- [ ] **6. Experimental results** — ✅ data done, prose the student's: Accuracy/Precision/Recall/F1/ROC-AUC, out-of-sample (leave-one-group-out), in `docs/operator-results.md`; every headline number maps to its source in `docs/numbers-pack.md`. NSL-KDD results (`ml_study/`) stay as a baseline section.
 - [ ] **7. Comparison with literature** — compare our results to the reviewed papers. 🟡 Comparison table "ours vs theirs" in [`literature-sources.md`](literature-sources.md) (Block 9); our numbers from Blocks 5/8 (NSL-KDD rows already filled); the student writes the discussion.
-- [ ] **8. General evaluation & conclusion** — answer to the research question, key findings, strengths, limitations. 🟡 *(answer to the new question after Blocks 5, 6, 8)*
+- [ ] **8. General evaluation & conclusion** — answer to the research question, key findings, strengths, limitations. 🟡 The findings, strengths and limits are in `docs/operator-results.md` (§9) and `docs/story.md`; the student writes the conclusion prose.
 
 ## B. Project report — academic structure (mandatory sections)
 
@@ -49,9 +49,9 @@ Status key: ✅ done · 🟡 partial · ❌ not started
 
 ## Work plan
 
-See [`story.md`](story.md) "Writing timeline" and the status table in [`superpowers/plans/2026-12-02-remake-master-plan.md`](superpowers/plans/2026-12-02-remake-master-plan.md).
+See [`story.md`](story.md) "Writing timeline" and the status table in [`dev/superpowers/plans/2026-12-02-remake-master-plan.md`](dev/superpowers/plans/2026-12-02-remake-master-plan.md).
 
 ## Decisions still needed from the student
 
 - **Q1 / Q6 (supervisor):** the department's exact report format/rules, and confirmation that an ML scorer + LLM assistant satisfies the required AI component.
-- Scope: free (no approval needed, student 2026-12-02); [`teacher-message.md`](teacher-message.md) is an optional courtesy note. Presentation date is known: Thu 2026-12-17 15:15.
+- Scope: free (no approval needed, student 2026-12-02); [`teacher-message.md`](dev/teacher-message.md) is an optional courtesy note. Presentation date is known: Thu 2026-12-17 15:15.

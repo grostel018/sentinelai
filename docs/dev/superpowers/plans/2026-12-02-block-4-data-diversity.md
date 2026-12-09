@@ -16,7 +16,7 @@ MIT) driven through a small environment adapter of ours that keeps one interacti
 **Tech Stack:** Python 3.12 desktop / Python 3.14 victim (stdlib only), Kali Python ≥ 3.10 for the agents,
 mini-swe-agent 2.4.6 (PyPI, MIT), paramiko on Kali, `unittest`, existing OmniRoute gateway and Ollama.
 
-**Spec:** `docs/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 4 brief) + `docs/self-review-2026-12-02.md`
+**Spec:** `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 4 brief) + `docs/dev/self-review-2026-12-02.md`
 (I1, I2, I3, I7) + `docs/story.md`. Research: `docs/lab-notebook.md`, "External human data, checked" and
 "Block 4 research (2026-12-02)".
 
@@ -254,7 +254,7 @@ Tests that need mini-swe-agent or paramiko are skipped where they are missing (d
 - [ ] `python victim/dataset_stats.py --external victim/logs/external --strict` exits 0, or every unmet target is in `docs/dataset.md` "Limits" with its reason and the student's OK.
 - [ ] Full suite green; `bash deploy/deploy-victim.sh` → all checksums equal and the victim suite green (`label_sessions.py` changed).
 - [ ] Done-when, against the brief: `docs/dataset.md` shows ≥ 2 AI frameworks, an external bot source, typed human sessions on ≥ 3 days from 2 typists, both external human sets converted, class counts at target.
-- [ ] `docs/self-review-2026-12-02.md`: I1, I2, I3 → `FIXED <commit> (data); held-out scores in Block 5`; I7 → `FIXED <commit> (Block 4 part)`. Master plan row 4 ticked with this plan's link. Notebook "Block 4 result (date)". `docs/story.md` claim list links the "Limits" section. Commit `Block 4 closed`.
+- [ ] `docs/dev/self-review-2026-12-02.md`: I1, I2, I3 → `FIXED <commit> (data); held-out scores in Block 5`; I7 → `FIXED <commit> (Block 4 part)`. Master plan row 4 ticked with this plan's link. Notebook "Block 4 result (date)". `docs/story.md` claim list links the "Limits" section. Commit `Block 4 closed`.
 
 ## Self-review (anti-shortcut checklist)
 

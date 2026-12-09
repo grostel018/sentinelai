@@ -17,7 +17,7 @@ the report. One command regenerates everything: `python victim/operator_train.py
 **Tech Stack:** Python 3.12 desktop (scikit-learn 1.9.1, numpy, scipy, matplotlib, pinned in `requirements.txt`);
 victim Python 3.14 stdlib only; `unittest`.
 
-**Spec:** `docs/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 5 brief) + `docs/self-review-2026-12-02.md`
+**Spec:** `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 5 brief) + `docs/dev/self-review-2026-12-02.md`
 (D3, I4, I5, I6, I7, A1, I1–I3) + `docs/story.md`. Research: `docs/lab-notebook.md` "Block 5 research (2026-12-06)",
 "Features that are hard to fake", "Typed vs pasted lines", "External human data, checked".
 
@@ -100,7 +100,7 @@ section 14 Discussion):
 | `victim/tests/test_operator_{features,model,train}.py`, `test_response_policy.py`, `test_session_follower.py`, the test that loads `config.toml` | tests | updated |
 | `victim/tests/data/operator_model_fixture.json` | committed model copy | v3 (Task 2), regenerated (Task 8) |
 | `docs/operator-results.{md,json}`, `docs/figures/operator_*.png` | generated | regenerated |
-| `docs/story.md`, `docs/self-review-2026-12-02.md`, master plan, `docs/lab-notebook.md` | docs | Task 9 |
+| `docs/story.md`, `docs/dev/self-review-2026-12-02.md`, master plan, `docs/lab-notebook.md` | docs | Task 9 |
 
 ---
 
@@ -324,10 +324,10 @@ def test_results_keys(self):                # JSON has every key listed above; r
 ### Task 9: Close
 
 **Files:**
-- Modify: `docs/story.md`, `docs/self-review-2026-12-02.md`, `docs/superpowers/plans/2026-12-02-remake-master-plan.md`, `docs/lab-notebook.md`
+- Modify: `docs/story.md`, `docs/dev/self-review-2026-12-02.md`, `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md`, `docs/lab-notebook.md`
 
 - [ ] **Step 1:** `docs/story.md`. In the claim list, "Operator macro F1 + 95 % CI (3 classes)" and "Held-out framework / bot scores" become DONE (Block 5). Add two rows, "Human error rate out of sample (k/n, CI)" and "External human / bot scores", each with source `docs/operator-results.md` and command `python victim/operator_train.py`. The "Statistics" cut line says "calibrated threshold (Block 5)". The response-policy bait row says "obey or honeytoken use blocks; a read is shown only".
-- [ ] **Step 2:** `docs/self-review-2026-12-02.md`: mark D3, I4, I5 and I6 `FIXED <commit>`. Add "Block 5 part FIXED <commit>" to I7. For A1 add "model side FIXED <commit> (human error rate k/n handed to Block 6)", or "MEASURED, pty rule stays (Block 6)" if Task 8 Step 3 failed.
+- [ ] **Step 2:** `docs/dev/self-review-2026-12-02.md`: mark D3, I4, I5 and I6 `FIXED <commit>`. Add "Block 5 part FIXED <commit>" to I7. For A1 add "model side FIXED <commit> (human error rate k/n handed to Block 6)", or "MEASURED, pty rule stays (Block 6)" if Task 8 Step 3 failed.
 - [ ] **Step 3:** In the master plan, set status row 5 to ☑ with the plan link. In the lab notebook, add "Block 5 result (date)" with the Task 8 Step 2 numbers and the Block 6 hand-off line ("human error rate k/n: keep/drop the pty rule").
 - [ ] **Step 4: Redeploy if the lab is up** — `bash deploy/lab-check.sh`, then `bash deploy/deploy-victim.sh`: all checksums equal, victim suite OK, v3 model shipped. If the VMs are off, write "not deployed, Block 6 deploys first" in the notebook.
 - [ ] **Step 5: Commit** — `"Block 5 closed: D3, I4, I5, I6 fixed, I7/A1 model side; human error rate for Block 6"`.
