@@ -18,6 +18,8 @@ Regenerating commands (run on the desktop with the requirements installed):
 | Accuracy (deployed) | 0.933 [0.877–0.976] | operator-results.md §1 | OP |
 | ROC-AUC OvR (deployed) | 0.968 | operator-results.md §1 | OP |
 | Per-class F1 (deployed) | human 1.000, script 0.936, ai_agent 0.921 | operator-results.md §1 | OP |
+| Calibration (deployed) | mean confidence 1.000 vs accuracy 0.933; 11 of 11 errors at confidence >= 0.99; Brier 0.133, ECE 0.066 | operator-results.md §1 "Calibration of the probabilities" | OP |
+| Automated-vs-human calibration (what blocks act on) | Brier P(auto) 0.000 | operator-results.md §1 | OP |
 | "Tree models tie" (why not RF) | random_forest macro F1 0.939; diff vs gaussian_nb CI [-0.018, 0.073] | operator-results.md §1 | OP |
 | Block threshold | 0.500 | operator-results.md §5 | OP |
 

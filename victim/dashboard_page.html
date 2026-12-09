@@ -925,6 +925,7 @@ function table(head,rows){
 const FIGCAP={'operator_models.png':'Macro F1 for each model, with and without the two features that make it too easy',
   'operator_confusion.png':'Where the deployed model gets confused',
   'operator_importance.png':'Which signals a random forest leans on most',
+  'operator_calibration.png':'Does a 90 % mean 90 %? Points on the dashed line are honest probabilities',
   'dataset_gaps.png':'Time between commands: scripts are fast, people are slow, agents sit in between'};
 async function loadResults(){
   if(resultsLoaded)return;
@@ -957,6 +958,19 @@ async function loadResults(){
   for(const [k,x] of Object.entries(p.external||{})){if(x&&x.two_key)lines.push(['Outside human sessions blocked: '+k,kn(x.two_key)])}
   b3.appendChild(table(['Who','Blocked'],lines.map(l=>({cells:l}))));
   box.appendChild(c3);
+
+  const cb=s.calibration;
+  if(cb&&cb.mean_confidence!=null&&cb.accuracy!=null){
+    const [c7,b7]=card('How sure is it, and is it right to be?','The blocking rule acts on the model's probability, so we also check whether a "99 % sure" is really right 99 % of the time. Tested on sessions the model never trained on.');
+    b7.appendChild(table(['Measure','Value'],[
+      {cells:['Average confidence in its answer',pct(cb.mean_confidence)]},
+      {cells:['How often that answer is right',pct(cb.accuracy)]},
+      {cells:['Wrong answers given at 99 % or more',(cb.n_wrong_confident??'–')+' of '+(cb.n_wrong??'–')]},
+      {cells:['Brier score (0 is perfect)',cb.brier==null?'–':cb.brier.toFixed(3)]},
+      {cells:['Calibration error, '+cb.n_bins+' equal-size bins (0 is perfect)',cb.ece_top==null?'–':cb.ece_top.toFixed(3)]}]));
+    b7.appendChild(el('div','note',cb.mean_confidence-cb.accuracy>0.02?'It is more sure of itself than it should be. That is why the blocking threshold was set on real human sessions, not read as a plain chance.':'Its confidence roughly matches how often it is right.'));
+    box.appendChild(c7);
+  }
 
   if(s.held_out_framework&&s.held_out_framework.length){
     const [c5,b5]=card('Agents it never trained on','Sessions from AI agent frameworks that were left out of training entirely. This is the hardest test: a brand new attacker.');

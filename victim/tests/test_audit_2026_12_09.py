@@ -221,7 +221,8 @@ class DashboardPost(unittest.TestCase):
         self.addCleanup(self.srv.shutdown)
 
     def post(self, body):
-        req = urllib.request.Request(f"http://127.0.0.1:{self.srv.server_port}/api/ask", data=body, method="POST")
+        req = urllib.request.Request(f"http://127.0.0.1:{self.srv.server_port}/api/ask", data=body, method="POST",
+                                     headers={"Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=5) as r:
                 return r.status

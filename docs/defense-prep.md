@@ -75,6 +75,9 @@ The label comes from the login account, not from anything the model reads, so th
 **Why two keys before a block, and why never block a human on the model alone?**
 Early on, the model would block anyone without typing features, so a real person who pasted could be blocked. The rule now needs two independent signals (the full model and a typing-free timing model) to agree, and if "human" is in the prediction set it goes to review instead of a block. Only bait or a honeytoken blocks regardless.
 
+**Your model says 100 % on almost everything. Can you trust its probabilities?**
+No, and we measured it. Naive Bayes is known to push its scores to 0 or 1. Out of sample, it averages 1.000 confidence while it is right 93.3 % of the time, and all 11 of its mistakes (AI agents it called scripts) come at 99 % or more. The split that matters for blocking, automated versus human, is clean. That is why the block threshold is set on real out-of-fold human sessions instead of reading the probability as a chance. Table and reliability diagram: `docs/operator-results.md` §1, "Calibration of the probabilities".
+
 **What did the teacher say about the project?**
 (Fill this in with the teacher's actual feedback before the defense.)
 

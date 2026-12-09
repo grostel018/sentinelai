@@ -107,6 +107,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path.split("?")[0] != "/api/ask":
             return self._send(404, "not found", "text/plain")
+        # JSON only: a browser sends text/plain or form posts cross-site without a CORS preflight, so any page
+        # open in the same browser could spend the LLM key; a JSON post needs a preflight we never answer (bug 59)
+        if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
+            return self._send(415, json.dumps({"error": "send the question as application/json"}),
+                              "application/json")
         try:
             length = int(self.headers.get("Content-Length", 0))
         except (ValueError, TypeError):
