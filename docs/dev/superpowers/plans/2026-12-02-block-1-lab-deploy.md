@@ -8,7 +8,7 @@
 
 **Tech Stack:** Git Bash (desktop), OpenSSH, tar, Python 3.12 (desktop) / 3.14 stdlib (victim), util-linux `script` 2.41.3, VirtualBox 7.2.12 (`D:\oracle virtualbox\VBoxManage.exe`).
 
-**Spec:** `docs/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 1 brief) + `docs/self-review-2026-12-02.md` (A2, A3, I20, I21). Research: `docs/lab-notebook.md`, "Block 1 research (2026-12-02)".
+**Spec:** `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 1 brief) + `docs/dev/self-review-2026-12-02.md` (A2, A3, I20, I21). Research: `docs/lab-notebook.md`, "Block 1 research (2026-12-02)".
 
 ## Decisions (settled with the user, 2026-12-02)
 
@@ -189,7 +189,7 @@ Checks in `main` (every ssh: `-o BatchMode=yes -o ConnectTimeout=5`, subprocess 
 ### Task 8: Close the block (protocol step 7)
 
 - [ ] **Step 1:** Full desktop suite OK; last deploy all `equal` + victim suite OK; `bash deploy/lab-check.sh` exit 0.
-- [ ] **Step 2:** `docs/self-review-2026-12-02.md`: mark A2, A3, I20, I21 `FIXED <commit>`.
+- [ ] **Step 2:** `docs/dev/self-review-2026-12-02.md`: mark A2, A3, I20, I21 `FIXED <commit>`.
 - [ ] **Step 3:** Master plan status table: Block 1 ☑ with a link to this plan; notebook "Block 1 result (date)" with the deploy summary, the live `-f` sizes, cold-start lab-check output, snapshot names, and the connection-test session id for Block 3.
 - [ ] **Step 4:** Commit `Block 1 closed: deploy, script -f, lab-check, requirements, snapshots`.
 

@@ -47,7 +47,7 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 
 ### B. Story and scope
 11. **FIXED 4135517 (Block 2): question in `course-requirements.md` item 1.** Research question still marked "partial" in `course-requirements.md`, yet 14 tasks were planned on it.
-12. **WONTFIX (Block 2): the project has free scope (student, 2026-12-02); `docs/teacher-message.md` kept as an optional note.** Drift from the scope registered with the teacher ("automated log analysis + AI assistant/chatbot") to a
+12. **WONTFIX (Block 2): the project has free scope (student, 2026-12-02); `docs/dev/teacher-message.md` kept as an optional note.** Drift from the scope registered with the teacher ("automated log analysis + AI assistant/chatbot") to a
     reverse Turing test; the assistant (registered deliverable) is the last half-day task. **Block 7 part FIXED 857818d, 45fff3c: the assistant answers questions about sessions and the decisions, with datamarked session text and deterministic citation checks (OpenRouter -> desktop Ollama -> template).**
 13. **FIXED 7928157, 6ff7463 (Block 2): cut list in `story.md`, briefs trimmed.** Plan too big: 14 tasks in 3 weeks; dashboard, assistant, benchmark, laptop test, ADR, video still open
     before the 2026-12-12 freeze.

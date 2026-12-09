@@ -1,6 +1,6 @@
 # Block 6 — Live response hardening: plan (revised after the Block 5 audit)
 
-> Master plan: `2026-12-02-remake-master-plan.md` (Block 6). Findings: `docs/self-review-2026-12-02.md`.
+> Master plan: `2026-12-02-remake-master-plan.md` (Block 6). Findings: `docs/dev/self-review-2026-12-02.md`.
 > Research: `docs/lab-notebook.md` "Block 6 research (2026-12-08)", "Block 5 audit at the start of Block 6",
 > "Block 6 research, part 2: the methods behind each fix". Execute with superpowers:executing-plans, TDD, one
 > commit per task, full suite (`cd victim && python -m unittest discover -s tests`; 516 at start) green at every
@@ -100,7 +100,7 @@ report's limits (P6 lowers, not removes, the risk: 3/9 pasted).
 - Test: `test_expiry_check_records_return`.
 
 ### T8 — Docs
-`docs/self-review-2026-12-02.md`: add A7 (text from the audit, with numbers). `docs/story.md`: delete the "Stopgap"
+`docs/dev/self-review-2026-12-02.md`: add A7 (text from the audit, with numbers). `docs/story.md`: delete the "Stopgap"
 bullet; policy row "script or ai_agent: both keys confident -> block"; limits: "a person who pastes every command can
 look like automation to both keys: 3 of 9 pasted typed sessions would be blocked (out of fold)"; "an agent that types
 with human rhythm reaches review, not block"; "one NAT address shared by a person and an agent gets one verdict".

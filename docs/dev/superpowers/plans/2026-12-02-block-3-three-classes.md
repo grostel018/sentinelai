@@ -14,7 +14,7 @@ can never be ruled out of the prediction set, so until typed human data exists t
 **Tech Stack:** Python 3.14 stdlib on the victim, Python 3.12 + scikit-learn 1.9.1 on the desktop, `unittest`, bash,
 OpenSSH `Match User`.
 
-**Spec:** `docs/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 3 brief) + `docs/self-review-2026-12-02.md`
+**Spec:** `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 3 brief) + `docs/dev/self-review-2026-12-02.md`
 + `docs/story.md` ("Response policy"). Research: `docs/lab-notebook.md`, "Block 3 research (2026-12-02)".
 
 ## Decisions (settled with the student, 2026-12-02)
@@ -288,7 +288,7 @@ def test_training_rows_carry_no_bait(self):           # bait homes differ by acc
 - [ ] **Step 2:** The student picks the intruder password. On the victim: `SKYNET_INTRUDER_PW=… sudo -E bash ~/sentinelai/deploy/install-capture.sh install`, then `sudo bash ~/sentinelai/deploy/install-bait.sh`. Check `sudo sshd -T -C user=intruder,host=x,addr=192.168.56.20 | grep -i forcecommand` → `forcecommand /usr/local/bin/skynet-record-shell`; the same with `user=kali` → no skynet forcecommand.
 - [ ] **Step 3: Live D1 check.** The student, from the desktop, with no ledger: `ssh intruder@192.168.56.10`, types `ls`, `whoami`, `exit`. Copy the recordings: `scp -r kali@192.168.56.10:/var/log/skynet-sessions <scratch>/rec`; run `python victim/label_sessions.py --rec-dir <scratch>/rec --fixtures "victim/logs/sessions/*.json" --out victim/logs/sessions`. Expected: the new session is in `labels.csv` as `human,account,lab` with empty `run_id`; H1 and the flush check printed as excluded; `test_migration_keeps_every_v1_session` still OK. The student decides whether this session stays as the first `human` row or goes into `excluded.csv` ("Block 3 live check").
 - [ ] **Step 4:** `python victim/dataset_stats.py`; full suite OK.
-- [ ] **Step 5: Close.** `docs/self-review-2026-12-02.md`: mark D1, D2, I24, I25, H1 `FIXED <commit>`; I7 `targets restated <commit>; sample size MOVED to blocks 4, 5`. Master plan: tick Block 3 with a link to this plan. Notebook "Block 3 result (date)": migration counts, the leak check's planted-leak failure, the `operator.json` note (format migration with 2 classes present, not a result), the rule "connection tests use the `kali` account, never a lab account", the two `sshd -T` lines, the live session's `labels.csv` row. Commit `Block 3 closed: three classes, labels by account`.
+- [ ] **Step 5: Close.** `docs/dev/self-review-2026-12-02.md`: mark D1, D2, I24, I25, H1 `FIXED <commit>`; I7 `targets restated <commit>; sample size MOVED to blocks 4, 5`. Master plan: tick Block 3 with a link to this plan. Notebook "Block 3 result (date)": migration counts, the leak check's planted-leak failure, the `operator.json` note (format migration with 2 classes present, not a result), the rule "connection tests use the `kali` account, never a lab account", the two `sshd -T` lines, the live session's `labels.csv` row. Commit `Block 3 closed: three classes, labels by account`.
 
 **Done when** (master plan): full suite green on the new classes; `labels.csv` regenerated with no lost session except H1 and the decided exclusions (`test_migration_keeps_every_v1_session`); a plain `ssh intruder@victim` session is labelled `human` with no ledger (Task 7 Step 3).
 

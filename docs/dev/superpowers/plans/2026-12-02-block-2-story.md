@@ -6,12 +6,12 @@
 report-writing timeline, written where every later block reads them, so Blocks 3–10 build toward the same story.
 
 **Architecture:** documents only, no code. `docs/story.md` is the single source for the story;
-`docs/course-requirements.md` points to it; `docs/teacher-message.md` holds the scope-change message (English +
+`docs/course-requirements.md` points to it; `docs/dev/teacher-message.md` holds the scope-change message (English +
 Turkish) that the student edits and sends; the Block 3–10 briefs in the master plan are edited to match.
 
 **Tech Stack:** Markdown; Git Bash `grep` for the checks.
 
-**Spec:** `docs/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 2 brief) + `docs/self-review-2026-12-02.md`
+**Spec:** `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 2 brief) + `docs/dev/self-review-2026-12-02.md`
 (D4, I8–I14, I22). Research: `docs/lab-notebook.md`, "Block 2 research (2026-12-02)".
 
 ## Decisions (settled with the user, 2026-12-02)
@@ -36,7 +36,7 @@ Turkish) that the student edits and sends; the Block 3–10 briefs in the master
 | I9 NSL-KDD unrelated | 1, 2 | story.md section map puts NSL-KDD in "baseline" only; course-requirements items 3–6 point to the operator study (Task 2 Step 2) |
 | I10 three ML systems | 1 | story.md section map gives each ML system one role: main study / baseline / background (Task 1 Step 3) |
 | I11 research question partial | 1, 2 | course-requirements item 1 is ✅ and contains the question (Task 2 Step 2) |
-| I12 drift from registered scope | 4 | `docs/teacher-message.md` has `## English` and `## Türkçe` (Task 4 Step 2); sending is the student's step, tracked in course-requirements |
+| I12 drift from registered scope | 4 | `docs/dev/teacher-message.md` has `## English` and `## Türkçe` (Task 4 Step 2); sending is the student's step, tracked in course-requirements |
 | I13 plan too big | 1, 3 | story.md "Cuts" lists keep / trim / cut; Block 5, 7, 8 briefs carry the trims (Task 3 Step 2) |
 | I14 demo plan unclear | 1, 3 | story.md "Demo plan" = video + replay; Block 8 brief has no laptop VM run (Task 3 Step 2) |
 | I22 three names | 1, 3 | story.md "Name" = Skynet; Block 7 and 10 briefs carry the renames (Task 3 Step 2) |
@@ -128,7 +128,7 @@ Run: `grep -nE 'main study|baseline|background' docs/story.md` → the operator 
   - "Work plan (priority order, for ~end of October)" → one line pointing to `story.md` "Writing timeline" and the
     master plan status table.
   - "Decisions still needed": remove "The assigned presentation date" (known: Thu 2026-12-17 15:15); add "The
-    student sends the scope-change message (`docs/teacher-message.md`)".
+    student sends the scope-change message (`docs/dev/teacher-message.md`)".
 
 - [ ] **Step 2: Verify**
 
@@ -142,7 +142,7 @@ Run: `grep -n 'teacher-message.md' docs/course-requirements.md` → 1 line
 ### Task 3: Later block briefs match the story
 
 **Files:**
-- Modify: `docs/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 3–10 briefs)
+- Modify: `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 3–10 briefs)
 
 - [ ] **Step 1: Edit these brief lines**
   - Block 3 "Decisions": add "Decided in Block 2: classes `human`, `script`, `ai_agent`; owner typed sessions =
@@ -174,10 +174,10 @@ Run: `grep -n 'ai-impact.md.*synthetic' <file>` → Block 10 line
 
 - [ ] **Step 3: Commit** — `git commit -am "Block 2: later block briefs follow the story (policy, cuts, demo, name)"`
 
-### Task 4: `docs/teacher-message.md`
+### Task 4: `docs/dev/teacher-message.md`
 
 **Files:**
-- Create: `docs/teacher-message.md`
+- Create: `docs/dev/teacher-message.md`
 
 - [ ] **Step 1: Write** a one-line note at the top ("draft: rewrite in your own words; you send it"), then
   `## English` and `## Türkçe`, each ≤ 150 words, same content: the project was registered as "automated log
@@ -188,15 +188,15 @@ Run: `grep -n 'ai-impact.md.*synthetic' <file>` → Block 10 line
 
 - [ ] **Step 2: Verify**
 
-Run: `grep -nE '^## (English|Türkçe)' docs/teacher-message.md` → 2 lines
+Run: `grep -nE '^## (English|Türkçe)' docs/dev/teacher-message.md` → 2 lines
 Read both against story.md "Cuts": nothing cut (laptop live run, Docker, decoy shell, CrowdSec) is promised.
 
-- [ ] **Step 3: Commit** — `git add docs/teacher-message.md && git commit -m "Block 2: scope-change message draft for the teacher, EN + TR (I12)"`
+- [ ] **Step 3: Commit** — `git add docs/dev/teacher-message.md && git commit -m "Block 2: scope-change message draft for the teacher, EN + TR (I12)"`
 
 ### Task 5: Close the block
 
 **Files:**
-- Modify: `docs/self-review-2026-12-02.md`, `docs/superpowers/plans/2026-12-02-remake-master-plan.md`,
+- Modify: `docs/dev/self-review-2026-12-02.md`, `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md`,
   `docs/lab-notebook.md`
 
 - [ ] **Step 1:** Self-review markers: D4 `DECIDED <commit> (timeline in story.md; prose = student)`; I8 `DECIDED

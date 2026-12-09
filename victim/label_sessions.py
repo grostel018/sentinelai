@@ -1,7 +1,7 @@
 """
 label_sessions.py — give recorded sessions their ground-truth class from the login account.
 
-Each lab account is one class source (Block 3, docs/superpowers/plans/2026-12-02-block-3-three-classes.md):
+Each lab account is one class source (Block 3, docs/dev/superpowers/plans/2026-12-02-block-3-three-classes.md):
     intruder -> human (typed intruder sessions, any IP)     deploy   -> human (the owner, typed)
     testuser -> script (bots)                               agentlab -> ai_agent
 Sessions that start on or after ACCOUNT_LABELS_FROM get the label of their account (label_source "account");

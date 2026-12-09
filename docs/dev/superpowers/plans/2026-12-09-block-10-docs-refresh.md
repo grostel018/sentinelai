@@ -8,7 +8,7 @@
 
 **Tech Stack:** Markdown; Python 3.14 stdlib (victim) / sklearn desktop only for regeneration; `git archive`; `grep`. No new dependencies.
 
-**Spec:** `docs/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 10 brief, around line 440; repo-readiness findings R1, R3–R7 around line 464) + `docs/self-review-2026-12-02.md` (findings I16, D4, I19, I8, I22). Research: `docs/lab-notebook.md` "Block 10 research (2026-12-09)". Canonical claims/numbers source: `docs/story.md` (Claim list + Section map), `docs/operator-results.md`, `docs/benchmark.md`, `docs/dataset.md`.
+**Spec:** `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md` (Block 10 brief, around line 440; repo-readiness findings R1, R3–R7 around line 464) + `docs/dev/self-review-2026-12-02.md` (findings I16, D4, I19, I8, I22). Research: `docs/lab-notebook.md` "Block 10 research (2026-12-09)". Canonical claims/numbers source: `docs/story.md` (Claim list + Section map), `docs/operator-results.md`, `docs/benchmark.md`, `docs/dataset.md`.
 
 ## Global Constraints
 
@@ -38,7 +38,7 @@ Surface these before/at approval; the block proceeds with the stated default unl
 
 ## Review Focus (most likely to bite)
 
-1. **A moved doc leaves dead links.** Moving `docs/superpowers/`, `self-review`, `week*-report`, `teacher-message` under `docs/dev/` breaks every relative link and the master plan's kickoff template. → Task 3 greps the whole tree for the old paths and fixes each; the consistency sweep (Task 13) re-greps for broken `](` links.
+1. **A moved doc leaves dead links.** Moving `docs/dev/superpowers/`, `self-review`, `week*-report`, `teacher-message` under `docs/dev/` breaks every relative link and the master plan's kickoff template. → Task 3 greps the whole tree for the old paths and fixes each; the consistency sweep (Task 13) re-greps for broken `](` links.
 2. **Regenerating `ai-impact.md` re-introduces a bare `57 % → 100 %` or drops the synthetic label.** → Task 6 edits the generator, regenerates, and asserts the synthetic label is in the first lines AND that `defense-prep.md`/`presentation.md` have no such headline.
 3. **A number in `defense-prep.md`/slides has no `numbers-pack.md` row** (the exact I8 failure). → Task 5/13 extract every number token from both docs and fail if any lacks a source row.
 4. **A rewritten doc still carries an old class or the SentinelAI-only framing.** → Task 13 greps all `docs/**` + README for `owner`-as-class, `SentinelAI` (as the product name), `advis`/"never blocks on its own", 4-class language.
@@ -68,7 +68,7 @@ Surface these before/at approval; the block proceeds with the stated default unl
 ## File structure
 
 **Create:** `README.md`, `LICENSE`, `THIRD_PARTY.md` (repo root); `docs/README.md` (index); `docs/numbers-pack.md`; `docs/adr/ADR-004-operator-classification.md`; `docs/dev/` (moved working files).
-**Modify (rebuild):** `docs/defense-prep.md`, `docs/presentation.md`, `docs/report.md`, `docs/project-guide.md`; `victim/ai_impact.py` (label line) → regenerates `docs/ai-impact.md`; `docs/course-requirements.md` (status refresh); `.gitignore` (only if a gap remains); `docs/self-review-2026-12-02.md` + master-plan status table (close step).
+**Modify (rebuild):** `docs/defense-prep.md`, `docs/presentation.md`, `docs/report.md`, `docs/project-guide.md`; `victim/ai_impact.py` (label line) → regenerates `docs/ai-impact.md`; `docs/course-requirements.md` (status refresh); `.gitignore` (only if a gap remains); `docs/dev/self-review-2026-12-02.md` + master-plan status table (close step).
 **Verify only:** `docs/figures/*`, `docs/operator-results.md`, `docs/benchmark.md`, `docs/story.md`, `docs/dataset.md`.
 
 ---
@@ -103,8 +103,8 @@ Surface these before/at approval; the block proceeds with the stated default unl
 
 **Files:** Create `docs/README.md`; `git mv` working files into `docs/dev/`.
 
-- [ ] **Step 1 — Move working files** with `git mv` (preserves history): `docs/self-review-2026-12-02.md`, `docs/week1-report.md`, `docs/week3-brief.md`, `docs/teacher-message.md`, `docs/agents/` (if present), and `docs/superpowers/` → under `docs/dev/` (i.e. `docs/dev/superpowers/...`, `docs/dev/self-review-2026-12-02.md`, …). `CLAUDE.md` and `.claude/launch.json` **stay** (harmless; R3 leaves this to the student — default keep).
-- [ ] **Step 2 — Fix every reference to a moved path.** `grep -rn 'docs/superpowers\|docs/self-review\|docs/week1-report\|docs/week3-brief\|docs/teacher-message\|docs/agents' --include=*.md --include=*.py .` and rewrite each hit to its `docs/dev/...` path. Includes the master plan's kickoff template and the Finding→block tables, and this plan's own Spec path once moved. (Note: this plan file moves with `docs/superpowers/` — update links accordingly.)
+- [ ] **Step 1 — Move working files** with `git mv` (preserves history): `docs/dev/self-review-2026-12-02.md`, `docs/dev/week1-report.md`, `docs/dev/week3-brief.md`, `docs/dev/teacher-message.md`, `docs/dev/agents/` (if present), and `docs/dev/superpowers/` → under `docs/dev/` (i.e. `docs/dev/superpowers/...`, `docs/dev/self-review-2026-12-02.md`, …). `CLAUDE.md` and `.claude/launch.json` **stay** (harmless; R3 leaves this to the student — default keep).
+- [ ] **Step 2 — Fix every reference to a moved path.** `grep -rn 'docs/dev/superpowers\|docs/self-review\|docs/dev/week1-report\|docs/dev/week3-brief\|docs/dev/teacher-message\|docs/dev/agents' --include=*.md --include=*.py .` and rewrite each hit to its `docs/dev/...` path. Includes the master plan's kickoff template and the Finding→block tables, and this plan's own Spec path once moved. (Note: this plan file moves with `docs/dev/superpowers/` — update links accordingly.)
 - [ ] **Step 3 — Write `docs/README.md`** = the "start here" index: Story (`story.md`), Dataset (`dataset.md`), Results (`operator-results.md`, `benchmark.md`, `ai-impact.md`), Code tour (`code-tour.md`), Numbers pack (`numbers-pack.md`), ADRs (`adr/`), Lab notebook (`lab-notebook.md`), and a "Dev / process files" line pointing at `docs/dev/`.
 - [ ] **Step 4 — Check:** `test -f docs/README.md`; `test -d docs/dev/superpowers`; link check — resolve every `](...)` target in `docs/*.md` + README against the tree, finds no missing target (also in Task 13).
 - [ ] **Step 5 — Run the suite** (`cd victim && python -m unittest discover -s tests`) to confirm no moved path broke a test fixture reference. Expected `OK skipped=27 xfail=1`.

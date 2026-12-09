@@ -206,7 +206,7 @@
 - Task 10 desktop result: 13 follower/self-check tests (act once, restart-safe via the actions table, sessions older than 10 min stored but never acted on, self-check after 30 s, broken recordings skipped); mutation check: removing any of these guards fails a test. Smoke run of the real `sentinel.py --follow ... --sessions-dir ... --no-block` on a time-shifted AI recording: one block decision (120 s, set {ai_agent}, "1 bait hit") with 5 beliefs stored. Live run on the victim still to do (VM off 2026-12-01)
 
 ## Self-review (2026-12-02)
-- Full write-up: [self-review-2026-12-02.md](self-review-2026-12-02.md): 4 direction problems, 25 issues, and a live-path audit with 5 reproduced defects (a real typed session blocked as ai_agent from a non-whitelisted IP; new live path never deployed on the victim; `script` without `-f` hides typed sessions until exit; reconnecting every 2 commands dodges the policy; a forged recording blocks any IP). Proposed fix order at the end of that file
+- Full write-up: [self-review-2026-12-02.md](dev/self-review-2026-12-02.md): 4 direction problems, 25 issues, and a live-path audit with 5 reproduced defects (a real typed session blocked as ai_agent from a non-whitelisted IP; new live path never deployed on the victim; `script` without `-f` hides typed sessions until exit; reconnecting every 2 commands dodges the policy; a forged recording blocks any IP). Proposed fix order at the end of that file
 - Remake master plan: [2026-12-02-remake-master-plan.md](superpowers/plans/2026-12-02-remake-master-plan.md): 10 blocks by type (lab & deploy, story, data ×2, model, live code, product, evaluation, academic ×2), each done in its own session that first writes and gets approval for its own block plan
 
 ## Block 1 research (2026-12-02): lab foundation and deployment
@@ -241,7 +241,7 @@
 - Response policy: script/ai_agent (confident) → block; any bait/honeytoken hit → block; human with model evidence only → alert + review; failed-login attacks → rules + ML as before. Classes for Block 3: `human`, `script`, `ai_agent`, owner typed sessions = `human`
 - Name: Skynet (class schedule name); folder and repo keep their names
 - Demo: recorded video from the desktop + live replay and assistant on the laptop; no laptop VM run
-- Cuts accepted (story.md "Cuts"); later block briefs edited to match; teacher message drafted EN + TR in [teacher-message.md](teacher-message.md), the student sends it. Synthetic "57 % → 100 %" claim dropped (removal in Block 10)
+- Cuts accepted (story.md "Cuts"); later block briefs edited to match; teacher message drafted EN + TR in [teacher-message.md](dev/teacher-message.md), the student sends it. Synthetic "57 % → 100 %" claim dropped (removal in Block 10)
 
 ## Block 3 research (2026-12-02): three classes, labels by account
 - Starting state: desktop suite `Ran 368 tests ... OK (skipped=22)`, branch `reverse-turing-test` at 135a2f6. `labels.csv`: 129 rows = ai_agent 47 (agentlab), owner 39 (deploy, all exec, 1 command each: 38 `owner_jobs` runs + 1 ledger-less `uname -sr` on 2026-11-26 22:47 UTC+3), script 43 (testuser, 21 pty / 22 exec), human 0. Deployed `victim/model/operator.json` and the test fixture `operator_model_fixture.json` are trained on labels `['ai_agent','owner','script']`, so any CLASSES change without a format change makes `proba_from_export` raise (`CLASSES.index('owner')`)

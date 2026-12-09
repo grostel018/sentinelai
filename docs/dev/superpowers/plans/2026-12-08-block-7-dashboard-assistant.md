@@ -17,7 +17,7 @@ a frozen clock, so the same code runs live on the desktop and as a replay on the
 **Tech Stack:** Python 3.11+ standard library only (`http.server`, `sqlite3`, `tomllib`, `urllib`), plain
 HTML/CSS/JS, `unittest`. LLM: OpenRouter (hosted) -> Ollama (desktop, over Tailscale) -> built-in template.
 
-**Spec:** `docs/superpowers/plans/2026-12-02-remake-master-plan.md` → "Block 7" (decisions taken with the
+**Spec:** `docs/dev/superpowers/plans/2026-12-02-remake-master-plan.md` → "Block 7" (decisions taken with the
 student 2026-12-08) and "Repo-readiness findings" R2; research in `docs/lab-notebook.md` → "Block 7
 research (2026-12-08)"; visual reference `docs/design/dashboard-mockup.html` (layout only: no theme
 toggle, no speeds, no "four classifiers" panel).
@@ -318,7 +318,7 @@ toggle, no speeds, no "four classifiers" panel).
 - [ ] **Step 5: Rebuild the demo DB** (Task 4 Step 5) so the replay holds this run and the injection
   session; fresh-clone check again; commit.
 - [ ] **Step 6: Close (block protocol step 7).** Notebook "Block 7 result (date)"; in
-  `docs/self-review-2026-12-02.md` mark **I15** `FIXED <commits> (Block 7)`, **I12** Block 7 part `FIXED
+  `docs/dev/self-review-2026-12-02.md` mark **I15** `FIXED <commits> (Block 7)`, **I12** Block 7 part `FIXED
   <commit>`, **I22** dashboard rename `FIXED <commit>`; in the master plan mark **R2** `FIXED <commit>` and
   tick Block 7; full suite green; commit `Block 7: result, findings marked, block ticked`.
 
