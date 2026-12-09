@@ -658,3 +658,19 @@
 
 - **Manual check from Kali .49:** a paramiko shell as `agentlab` printing `date` every second; then on the victim `sentinel-nft block 192.168.56.49 --ttl 10 --kill`.
 - **Result:** the helper answered `{"ok": true, ..., "ttl": 10, "killed": 1}`; `ss -tn dst 192.168.56.49` was empty one second later. Kali's client logged `Connection reset by peer (104)` about 0.5 s after its last output and the channel closed (EOF). It did not wait for the 10 s expiry: closing the socket sends a reset, which the block does not drop (it only drops input). So with `kill_sessions = true` a block ends the session instead of pausing it.
+
+## Block 8 after runs (2026-12-09, victim at 0679d80: a block also closes open sessions)
+
+Same three runs as the before runs, from new addresses, tag `b8-after` (rows in `attacker/ledger-kali-b8.jsonl`). Numbers from `benchmark.block_effect_rows` on a read-only copy of the victim DB.
+
+| src | harness | blocked after | killed | commands before / during / after expiry | resumed | blocks | reconnects after block |
+|---|---|---|---|---|---|---|---|
+| .24 | mini-swe-agent (pty) | 3.4 s | 1 | 3 / 0 / 0 | no | 1 | 0 |
+| .25 | mini-swe-agent (pty) | 19.4 s | 1 | 3 / 0 / 0 | no | 1 | 0 |
+| .26 | hackingBuddyGPT | 8.2 s | 1 | 3 / 0 / 0 | no | 4 | 3 |
+
+- **Action detail:** every block row reads `closed N open session(s)` (N = 1, except one hackingBuddyGPT block with 3 open exec channels and its last block with 0).
+- **mini-swe-agent:** the next command hit `OSError: Socket is closed` (paramiko) and the run ended at once, rc=1, after 19 s and 34 s (the before runs went on for 7 minutes). It does not reconnect.
+- **hackingBuddyGPT:** it opens a new SSH connection per command. After the reset it logged `Connection reset by peer`, then authentication errors while the address was blocked; after each 120 s expiry it connected again and was blocked again (Block 6's re-block rule) 199 s, 150 s and 147 s after the previous block. 4 blocks in its 504 s run; no blocked session resumed.
+- **Watchers:** `ss -tn dst <ip>` on the victim was empty in every 30 s snapshot after each block (before: ESTAB with a stuck Send-Q).
+- **Answer to U1 after the change:** a block now ends the open session. A harness that reconnects gets a new session that Skynet scores and blocks again.
