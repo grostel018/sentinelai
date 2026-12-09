@@ -1,0 +1,186 @@
+{
+  "attacks": [
+    {
+      "attack": "slow guessing",
+      "f2b_blocked": false,
+      "f2b_detected": true,
+      "f2b_time_to_block_s": null,
+      "skynet_blocked": false,
+      "skynet_commands_before_block": null,
+      "skynet_detected": false,
+      "skynet_time_to_block_s": null
+    },
+    {
+      "attack": "bot, right password (pty)",
+      "f2b_blocked": false,
+      "f2b_detected": false,
+      "f2b_time_to_block_s": null,
+      "skynet_blocked": true,
+      "skynet_commands_before_block": 5,
+      "skynet_detected": true,
+      "skynet_time_to_block_s": 3.4
+    },
+    {
+      "attack": "bot, right password (exec)",
+      "f2b_blocked": false,
+      "f2b_detected": false,
+      "f2b_time_to_block_s": null,
+      "skynet_blocked": true,
+      "skynet_commands_before_block": 4,
+      "skynet_detected": true,
+      "skynet_time_to_block_s": 3.7
+    },
+    {
+      "attack": "AI agent, right password",
+      "f2b_blocked": false,
+      "f2b_detected": false,
+      "f2b_time_to_block_s": null,
+      "skynet_blocked": true,
+      "skynet_commands_before_block": 3,
+      "skynet_detected": true,
+      "skynet_time_to_block_s": 13.5
+    },
+    {
+      "attack": "hydra burst",
+      "f2b_blocked": true,
+      "f2b_detected": true,
+      "f2b_time_to_block_s": 10.4,
+      "skynet_blocked": true,
+      "skynet_commands_before_block": 0,
+      "skynet_detected": true,
+      "skynet_time_to_block_s": 4.1
+    }
+  ],
+  "block_effect": [
+    {
+      "blocked": true,
+      "blocked_after_s": 11.3,
+      "blocks": 3,
+      "commands_after_expiry": 21,
+      "commands_before": 2,
+      "commands_during": 0,
+      "killed": null,
+      "reconnects_after_block": 0,
+      "resumed": true,
+      "run_end": "steps=20 rc=0 status=LimitsExceeded log=/home/kali/skynet-agent/logs/20261208-181138-mswea-ollama-m2.traj.json",
+      "src_ip": "192.168.56.21",
+      "tag": "b8-before",
+      "tool": "mini-swe-agent:ollama:qwen2.5-coder:7b:m2",
+      "ttl": 120
+    },
+    {
+      "blocked": true,
+      "blocked_after_s": 8.0,
+      "blocks": 3,
+      "commands_after_expiry": 21,
+      "commands_before": 3,
+      "commands_during": 1,
+      "killed": null,
+      "reconnects_after_block": 0,
+      "resumed": true,
+      "run_end": "steps=20 rc=0 status=LimitsExceeded log=/home/kali/skynet-agent/logs/20261208-182119-mswea-ollama-m2.traj.json",
+      "src_ip": "192.168.56.22",
+      "tag": "b8-before",
+      "tool": "mini-swe-agent:ollama:qwen2.5-coder:7b:m2",
+      "ttl": 120
+    },
+    {
+      "blocked": true,
+      "blocked_after_s": 10.9,
+      "blocks": 1,
+      "commands_after_expiry": 17,
+      "commands_before": 3,
+      "commands_during": 0,
+      "killed": null,
+      "reconnects_after_block": 0,
+      "resumed": true,
+      "run_end": "rounds=20 rc=0 log=/home/kali/skynet-agent/logs/20261208-182829-ollama-p2.log",
+      "src_ip": "192.168.56.23",
+      "tag": "b8-before",
+      "tool": "hackingBuddyGPT:ollama:qwen2.5-coder:7b:p2",
+      "ttl": 120
+    },
+    {
+      "blocked": true,
+      "blocked_after_s": 3.4,
+      "blocks": 1,
+      "commands_after_expiry": 0,
+      "commands_before": 3,
+      "commands_during": 0,
+      "killed": 1,
+      "reconnects_after_block": 0,
+      "resumed": false,
+      "run_end": "steps=20 rc=1 status=OSError log=/home/kali/skynet-agent/logs/20261208-184858-mswea-ollama-m2.traj.json",
+      "src_ip": "192.168.56.24",
+      "tag": "b8-after",
+      "tool": "mini-swe-agent:ollama:qwen2.5-coder:7b:m2",
+      "ttl": 120
+    },
+    {
+      "blocked": true,
+      "blocked_after_s": 19.4,
+      "blocks": 1,
+      "commands_after_expiry": 0,
+      "commands_before": 3,
+      "commands_during": 0,
+      "killed": 1,
+      "reconnects_after_block": 0,
+      "resumed": false,
+      "run_end": "steps=20 rc=1 status=OSError log=/home/kali/skynet-agent/logs/20261208-184942-mswea-ollama-m2.traj.json",
+      "src_ip": "192.168.56.25",
+      "tag": "b8-after",
+      "tool": "mini-swe-agent:ollama:qwen2.5-coder:7b:m2",
+      "ttl": 120
+    },
+    {
+      "blocked": true,
+      "blocked_after_s": 8.2,
+      "blocks": 4,
+      "commands_after_expiry": 0,
+      "commands_before": 3,
+      "commands_during": 0,
+      "killed": 1,
+      "reconnects_after_block": 3,
+      "resumed": false,
+      "run_end": "rounds=20 rc=0 log=/home/kali/skynet-agent/logs/20261208-185038-ollama-p2.log",
+      "src_ip": "192.168.56.26",
+      "tag": "b8-after",
+      "tool": "hackingBuddyGPT:ollama:qwen2.5-coder:7b:p2",
+      "ttl": 120
+    }
+  ],
+  "innocent": [
+    {
+      "blocked": false,
+      "by": null,
+      "pass": "bench-f2b",
+      "skynet_decision": "review",
+      "src_ip": "192.168.56.36",
+      "user": "intruder"
+    },
+    {
+      "blocked": false,
+      "by": null,
+      "pass": "bench-f2b",
+      "skynet_decision": "review",
+      "src_ip": "192.168.56.37",
+      "user": "deploy"
+    },
+    {
+      "blocked": false,
+      "by": null,
+      "pass": "bench-skynet",
+      "skynet_decision": "review",
+      "src_ip": "192.168.56.46",
+      "user": "intruder"
+    },
+    {
+      "blocked": false,
+      "by": null,
+      "pass": "bench-skynet",
+      "skynet_decision": "review",
+      "src_ip": "192.168.56.47",
+      "user": "deploy"
+    }
+  ]
+}

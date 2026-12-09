@@ -104,14 +104,18 @@ def main(argv=None):
     for _ in range(args.runs):
         with tempfile.TemporaryDirectory() as tmp:
             env = _askpass(os.path.abspath(args.password_file), tmp)
-            t0 = time.time()
-            if args.mode == "exec":
-                run_exec(args.user, cmds, delay, env, tmp)
-            else:
-                run_pty(args.user, cmds, delay, env)
-            row = ledger.append(args.ledger, "script", f"bot_session:{name}:{args.mode}", args.user, t0,
-                                time.time(), notes=args.delay)
-        print(f"run {row['run_id']}: {name} {args.mode} {args.delay} {len(cmds)} cmds "
+            t0, note = time.time(), args.delay
+            try:
+                if args.mode == "exec":
+                    run_exec(args.user, cmds, delay, env, tmp)
+                else:
+                    run_pty(args.user, cmds, delay, env)
+            except Exception as e:                       # the victim blocked/killed the session mid-run
+                note = f"{args.delay} interrupted:{type(e).__name__}"
+            finally:                                     # record the attempt either way, so the benchmark sees it
+                row = ledger.append(args.ledger, "script", f"bot_session:{name}:{args.mode}", args.user, t0,
+                                    time.time(), notes=note)
+        print(f"run {row['run_id']}: {name} {args.mode} {note} {len(cmds)} cmds "
               f"{row['t_end'] - row['t_start']:.1f}s")
         time.sleep(1.0)                  # separate sessions cleanly
     return 0

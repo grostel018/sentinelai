@@ -19,4 +19,6 @@ debug.log
 
 # Block 7: the committed demo database (python victim/dashboard.py --demo); built by victim/make_demo_db.py
 !victim/demo/skynet-demo.db
+# Block 8: the lab-only benchmark DB copy (make_demo_db.make_demo), input to victim/benchmark.py
+!victim/logs/benchmark/**/sentinel.db
 .pytest_cache/

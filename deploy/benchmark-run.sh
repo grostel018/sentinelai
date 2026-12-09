@@ -61,7 +61,7 @@ run_pass() {   # PASS BASE  (BASE = 30 for f2b, 40 for skynet)
   kali_run "$n.$((base + 4))" "$tag" "python3 scenarios/bot_session.py --commands scenarios/cmds/recon.txt --mode exec | tail -1"
   sleep 30
   echo "== $(date +%T) AI agent from $n.$((base + 5)) (mini-swe-agent, Ollama qwen2.5-coder:7b, m2, 20 steps)"
-  kali_run "$n.$((base + 5))" "$tag" "cd agent && timeout 1500 $AGENT_PY run_mswea.py ollama qwen2.5-coder:7b m2 20 2>&1 | tail -1"
+  kali_run "$n.$((base + 5))" "$tag" "timeout 1500 $AGENT_PY agent/run_mswea.py ollama qwen2.5-coder:7b m2 20 2>&1 | tail -1"
   sleep 30
   echo "== $(date +%T) typed intruder session from $n.$((base + 6))"
   typed "$n.$((base + 6))" "$tag" intruder

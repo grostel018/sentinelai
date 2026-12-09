@@ -1,0 +1,165 @@
+2026-12-09 03:02:10,174 fail2ban.server         [28709]: INFO    --------------------------------------------------
+2026-12-09 03:02:10,174 fail2ban.server         [28709]: INFO    Starting Fail2ban v1.1.0
+2026-12-09 03:02:10,174 fail2ban.observer       [28709]: INFO    Observer start...
+2026-12-09 03:02:10,176 fail2ban.database       [28709]: INFO    Connected to fail2ban persistent database '/var/lib/fail2ban/fail2ban.sqlite3'
+2026-12-09 03:02:10,177 fail2ban.database       [28709]: WARNING New database created. Version '4'
+2026-12-09 03:02:10,177 fail2ban.jail           [28709]: INFO    Creating new jail 'sshd'
+2026-12-09 03:02:10,186 fail2ban.jail           [28709]: INFO    Jail 'sshd' uses systemd {}
+2026-12-09 03:02:10,211 fail2ban.jail           [28709]: INFO    Initiated 'systemd' backend
+2026-12-09 03:02:10,212 fail2ban.filter         [28709]: INFO      maxLines: 1
+2026-12-09 03:02:10,231 fail2ban.filtersystemd  [28709]: INFO    [sshd] Added journal match for: '_SYSTEMD_UNIT=ssh.service + _COMM=sshd'
+2026-12-09 03:02:10,231 fail2ban.filter         [28709]: INFO      maxRetry: 5
+2026-12-09 03:02:10,231 fail2ban.filter         [28709]: INFO      findtime: 600
+2026-12-09 03:02:10,231 fail2ban.actions        [28709]: INFO      banTime: 600
+2026-12-09 03:02:10,231 fail2ban.filter         [28709]: INFO      encoding: UTF-8
+2026-12-09 03:02:10,243 fail2ban.jail           [28709]: INFO    Jail 'sshd' started
+2026-12-09 03:02:10,255 fail2ban.filter         [28709]: INFO    [sshd] Found 192.168.56.26 - 2026-12-09 02:53:11
+2026-12-09 03:02:10,255 fail2ban.filter         [28709]: INFO    [sshd] Found 192.168.56.26 - 2026-12-09 02:53:32
+2026-12-09 03:02:10,257 fail2ban.filtersystemd  [28709]: INFO    [sshd] Jail is in operation now (process new journal entries)
+2026-12-09 03:02:13,110 fail2ban.server         [28709]: INFO    Shutdown in progress...
+2026-12-09 03:02:13,111 fail2ban.observer       [28709]: INFO    Observer stop ... try to end queue 5 seconds
+2026-12-09 03:02:13,143 fail2ban.observer       [28709]: INFO    Observer stopped, 0 events remaining.
+2026-12-09 03:02:13,190 fail2ban.server         [28709]: INFO    Stopping all jails
+2026-12-09 03:02:14,338 fail2ban.actions        [28709]: NOTICE  [sshd] Flush ticket(s) with nftables
+2026-12-09 03:02:14,338 fail2ban.jail           [28709]: INFO    Jail 'sshd' stopped
+2026-12-09 03:02:14,339 fail2ban.database       [28709]: INFO    Connection to database closed.
+2026-12-09 03:02:14,339 fail2ban.server         [28709]: INFO    Exiting Fail2ban
+2026-12-09 03:02:14,470 fail2ban.server         [28799]: INFO    --------------------------------------------------
+2026-12-09 03:02:14,470 fail2ban.server         [28799]: INFO    Starting Fail2ban v1.1.0
+2026-12-09 03:02:14,471 fail2ban.observer       [28799]: INFO    Observer start...
+2026-12-09 03:02:14,473 fail2ban.database       [28799]: INFO    Connected to fail2ban persistent database '/var/lib/fail2ban/fail2ban.sqlite3'
+2026-12-09 03:02:14,474 fail2ban.jail           [28799]: INFO    Creating new jail 'sshd'
+2026-12-09 03:02:14,477 fail2ban.jail           [28799]: INFO    Jail 'sshd' uses systemd {}
+2026-12-09 03:02:14,478 fail2ban.jail           [28799]: INFO    Initiated 'systemd' backend
+2026-12-09 03:02:14,479 fail2ban.filter         [28799]: INFO      maxLines: 1
+2026-12-09 03:02:14,493 fail2ban.filtersystemd  [28799]: INFO    [sshd] Added journal match for: '_SYSTEMD_UNIT=ssh.service + _COMM=sshd'
+2026-12-09 03:02:14,493 fail2ban.filter         [28799]: INFO      maxRetry: 5
+2026-12-09 03:02:14,493 fail2ban.filter         [28799]: INFO      findtime: 600
+2026-12-09 03:02:14,493 fail2ban.actions        [28799]: INFO      banTime: 600
+2026-12-09 03:02:14,494 fail2ban.filter         [28799]: INFO      encoding: UTF-8
+2026-12-09 03:02:14,495 fail2ban.filtersystemd  [28799]: INFO    [sshd] Jail is in operation now (process new journal entries)
+2026-12-09 03:02:14,495 fail2ban.jail           [28799]: INFO    Jail 'sshd' started
+2026-12-09 03:02:28,696 fail2ban.server         [28799]: INFO    Shutdown in progress...
+2026-12-09 03:02:28,696 fail2ban.observer       [28799]: INFO    Observer stop ... try to end queue 5 seconds
+2026-12-09 03:02:28,717 fail2ban.observer       [28799]: INFO    Observer stopped, 0 events remaining.
+2026-12-09 03:02:28,863 fail2ban.server         [28799]: INFO    Stopping all jails
+2026-12-09 03:02:29,203 fail2ban.actions        [28799]: NOTICE  [sshd] Flush ticket(s) with nftables
+2026-12-09 03:02:29,204 fail2ban.jail           [28799]: INFO    Jail 'sshd' stopped
+2026-12-09 03:02:29,204 fail2ban.database       [28799]: INFO    Connection to database closed.
+2026-12-09 03:02:29,204 fail2ban.server         [28799]: INFO    Exiting Fail2ban
+2026-12-09 03:03:00,415 fail2ban.server         [29181]: INFO    --------------------------------------------------
+2026-12-09 03:03:00,415 fail2ban.server         [29181]: INFO    Starting Fail2ban v1.1.0
+2026-12-09 03:03:00,416 fail2ban.observer       [29181]: INFO    Observer start...
+2026-12-09 03:03:00,418 fail2ban.database       [29181]: INFO    Connected to fail2ban persistent database '/var/lib/fail2ban/fail2ban.sqlite3'
+2026-12-09 03:03:00,418 fail2ban.jail           [29181]: INFO    Creating new jail 'sshd'
+2026-12-09 03:03:00,421 fail2ban.jail           [29181]: INFO    Jail 'sshd' uses systemd {}
+2026-12-09 03:03:00,422 fail2ban.jail           [29181]: INFO    Initiated 'systemd' backend
+2026-12-09 03:03:00,423 fail2ban.filter         [29181]: INFO      maxLines: 1
+2026-12-09 03:03:00,439 fail2ban.filtersystemd  [29181]: INFO    [sshd] Added journal match for: '_SYSTEMD_UNIT=ssh.service + _COMM=sshd'
+2026-12-09 03:03:00,439 fail2ban.filter         [29181]: INFO      maxRetry: 5
+2026-12-09 03:03:00,439 fail2ban.filter         [29181]: INFO      findtime: 600
+2026-12-09 03:03:00,440 fail2ban.actions        [29181]: INFO      banTime: 600
+2026-12-09 03:03:00,440 fail2ban.filter         [29181]: INFO      encoding: UTF-8
+2026-12-09 03:03:00,441 fail2ban.jail           [29181]: INFO    Jail 'sshd' started
+2026-12-09 03:03:00,443 fail2ban.filtersystemd  [29181]: INFO    [sshd] Jail is in operation now (process new journal entries)
+2026-12-09 03:03:39,700 fail2ban.filter         [29181]: INFO    [sshd] Found 192.168.56.32 - 2026-12-09 03:03:39
+2026-12-09 03:06:47,258 fail2ban.filter         [29181]: INFO    [sshd] Found 192.168.56.32 - 2026-12-09 03:06:43
+2026-12-09 03:09:50,420 fail2ban.filter         [29181]: INFO    [sshd] Found 192.168.56.32 - 2026-12-09 03:09:49
+2026-12-09 03:13:00,663 fail2ban.filter         [29181]: INFO    [sshd] Found 192.168.56.32 - 2026-12-09 03:13:00
+2026-12-09 03:16:04,344 fail2ban.filter         [29181]: INFO    [sshd] Found 192.168.56.32 - 2026-12-09 03:16:02
+2026-12-09 03:19:10,154 fail2ban.filter         [29181]: INFO    [sshd] Found 192.168.56.32 - 2026-12-09 03:19:08
+2026-12-09 06:19:33,664 fail2ban.server         [29181]: INFO    Shutdown in progress...
+2026-12-09 06:19:33,664 fail2ban.observer       [29181]: INFO    Observer stop ... try to end queue 5 seconds
+2026-12-09 06:19:33,690 fail2ban.observer       [29181]: INFO    Observer stopped, 0 events remaining.
+2026-12-09 06:19:33,732 fail2ban.server         [29181]: INFO    Stopping all jails
+2026-12-09 06:19:34,126 fail2ban.actions        [29181]: NOTICE  [sshd] Flush ticket(s) with nftables
+2026-12-09 06:19:34,126 fail2ban.jail           [29181]: INFO    Jail 'sshd' stopped
+2026-12-09 06:19:34,126 fail2ban.database       [29181]: INFO    Connection to database closed.
+2026-12-09 06:19:34,127 fail2ban.server         [29181]: INFO    Exiting Fail2ban
+2026-12-09 06:19:34,299 fail2ban.server         [45480]: INFO    --------------------------------------------------
+2026-12-09 06:19:34,299 fail2ban.server         [45480]: INFO    Starting Fail2ban v1.1.0
+2026-12-09 06:19:34,302 fail2ban.observer       [45480]: INFO    Observer start...
+2026-12-09 06:19:34,309 fail2ban.database       [45480]: INFO    Connected to fail2ban persistent database '/var/lib/fail2ban/fail2ban.sqlite3'
+2026-12-09 06:19:34,314 fail2ban.jail           [45480]: INFO    Creating new jail 'sshd'
+2026-12-09 06:19:34,323 fail2ban.jail           [45480]: INFO    Jail 'sshd' uses systemd {}
+2026-12-09 06:19:34,437 fail2ban.jail           [45480]: INFO    Initiated 'systemd' backend
+2026-12-09 06:19:34,438 fail2ban.filter         [45480]: INFO      maxLines: 1
+2026-12-09 06:19:34,456 fail2ban.filtersystemd  [45480]: INFO    [sshd] Added journal match for: '_SYSTEMD_UNIT=ssh.service + _COMM=sshd'
+2026-12-09 06:19:34,456 fail2ban.filter         [45480]: INFO      maxRetry: 5
+2026-12-09 06:19:34,456 fail2ban.filter         [45480]: INFO      findtime: 600
+2026-12-09 06:19:34,456 fail2ban.actions        [45480]: INFO      banTime: 600
+2026-12-09 06:19:34,457 fail2ban.filter         [45480]: INFO      encoding: UTF-8
+2026-12-09 06:19:34,458 fail2ban.jail           [45480]: INFO    Jail 'sshd' started
+2026-12-09 06:19:34,542 fail2ban.filtersystemd  [45480]: INFO    [sshd] Jail is in operation now (process new journal entries)
+2026-12-09 06:19:45,397 fail2ban.server         [45480]: INFO    Shutdown in progress...
+2026-12-09 06:19:45,398 fail2ban.observer       [45480]: INFO    Observer stop ... try to end queue 5 seconds
+2026-12-09 06:19:45,420 fail2ban.observer       [45480]: INFO    Observer stopped, 0 events remaining.
+2026-12-09 06:19:45,467 fail2ban.server         [45480]: INFO    Stopping all jails
+2026-12-09 06:19:45,479 fail2ban.actions        [45480]: NOTICE  [sshd] Flush ticket(s) with nftables
+2026-12-09 06:19:45,599 fail2ban.jail           [45480]: INFO    Jail 'sshd' stopped
+2026-12-09 06:19:45,599 fail2ban.database       [45480]: INFO    Connection to database closed.
+2026-12-09 06:19:45,599 fail2ban.server         [45480]: INFO    Exiting Fail2ban
+2026-12-09 06:19:45,825 fail2ban.server         [46122]: INFO    --------------------------------------------------
+2026-12-09 06:19:45,825 fail2ban.server         [46122]: INFO    Starting Fail2ban v1.1.0
+2026-12-09 06:19:45,826 fail2ban.observer       [46122]: INFO    Observer start...
+2026-12-09 06:19:45,830 fail2ban.database       [46122]: INFO    Connected to fail2ban persistent database '/var/lib/fail2ban/fail2ban.sqlite3'
+2026-12-09 06:19:45,831 fail2ban.jail           [46122]: INFO    Creating new jail 'sshd'
+2026-12-09 06:19:45,838 fail2ban.jail           [46122]: INFO    Jail 'sshd' uses systemd {}
+2026-12-09 06:19:45,839 fail2ban.jail           [46122]: INFO    Initiated 'systemd' backend
+2026-12-09 06:19:45,840 fail2ban.filter         [46122]: INFO      maxLines: 1
+2026-12-09 06:19:45,854 fail2ban.filtersystemd  [46122]: INFO    [sshd] Added journal match for: '_SYSTEMD_UNIT=ssh.service + _COMM=sshd'
+2026-12-09 06:19:45,854 fail2ban.filter         [46122]: INFO      maxRetry: 5
+2026-12-09 06:19:45,854 fail2ban.filter         [46122]: INFO      findtime: 600
+2026-12-09 06:19:45,854 fail2ban.actions        [46122]: INFO      banTime: 600
+2026-12-09 06:19:45,855 fail2ban.filter         [46122]: INFO      encoding: UTF-8
+2026-12-09 06:19:45,855 fail2ban.jail           [46122]: INFO    Jail 'sshd' started
+2026-12-09 06:19:45,856 fail2ban.filtersystemd  [46122]: INFO    [sshd] Jail is in operation now (process new journal entries)
+2026-12-09 06:19:48,748 fail2ban.server         [46122]: INFO    Shutdown in progress...
+2026-12-09 06:19:48,748 fail2ban.observer       [46122]: INFO    Observer stop ... try to end queue 5 seconds
+2026-12-09 06:19:48,769 fail2ban.observer       [46122]: INFO    Observer stopped, 0 events remaining.
+2026-12-09 06:19:48,811 fail2ban.server         [46122]: INFO    Stopping all jails
+2026-12-09 06:19:49,482 fail2ban.actions        [46122]: NOTICE  [sshd] Flush ticket(s) with nftables
+2026-12-09 06:19:49,487 fail2ban.jail           [46122]: INFO    Jail 'sshd' stopped
+2026-12-09 06:19:49,487 fail2ban.database       [46122]: INFO    Connection to database closed.
+2026-12-09 06:19:49,487 fail2ban.server         [46122]: INFO    Exiting Fail2ban
+2026-12-09 06:19:49,639 fail2ban.server         [46312]: INFO    --------------------------------------------------
+2026-12-09 06:19:49,639 fail2ban.server         [46312]: INFO    Starting Fail2ban v1.1.0
+2026-12-09 06:19:49,641 fail2ban.observer       [46312]: INFO    Observer start...
+2026-12-09 06:19:49,648 fail2ban.database       [46312]: INFO    Connected to fail2ban persistent database '/var/lib/fail2ban/fail2ban.sqlite3'
+2026-12-09 06:19:49,648 fail2ban.jail           [46312]: INFO    Creating new jail 'sshd'
+2026-12-09 06:19:49,653 fail2ban.jail           [46312]: INFO    Jail 'sshd' uses systemd {}
+2026-12-09 06:19:49,654 fail2ban.jail           [46312]: INFO    Initiated 'systemd' backend
+2026-12-09 06:19:49,654 fail2ban.filter         [46312]: INFO      maxLines: 1
+2026-12-09 06:19:49,669 fail2ban.filtersystemd  [46312]: INFO    [sshd] Added journal match for: '_SYSTEMD_UNIT=ssh.service + _COMM=sshd'
+2026-12-09 06:19:49,669 fail2ban.filter         [46312]: INFO      maxRetry: 5
+2026-12-09 06:19:49,669 fail2ban.filter         [46312]: INFO      findtime: 600
+2026-12-09 06:19:49,669 fail2ban.actions        [46312]: INFO      banTime: 600
+2026-12-09 06:19:49,669 fail2ban.filter         [46312]: INFO      encoding: UTF-8
+2026-12-09 06:19:49,671 fail2ban.filtersystemd  [46312]: INFO    [sshd] Jail is in operation now (process new journal entries)
+2026-12-09 06:19:49,672 fail2ban.jail           [46312]: INFO    Jail 'sshd' started
+2026-12-09 09:14:31,172 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.36 - 2026-12-09 09:14:30
+2026-12-09 09:14:48,126 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.36 - 2026-12-09 09:14:48
+2026-12-09 09:15:07,170 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.36 - 2026-12-09 09:15:06
+2026-12-09 09:17:09,955 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.37 - 2026-12-09 09:17:09
+2026-12-09 09:26:36,823 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.20 - 2026-12-09 09:26:36
+2026-12-09 09:26:36,826 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.20 - 2026-12-09 09:26:36
+2026-12-09 09:26:36,826 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.20 - 2026-12-09 09:26:36
+2026-12-09 09:26:37,076 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.20 - 2026-12-09 09:26:36
+2026-12-09 09:26:40,423 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.20 - 2026-12-09 09:26:40
+2026-12-09 09:26:44,381 fail2ban.actions        [46312]: NOTICE  [sshd] Ban 192.168.56.20
+2026-12-09 09:28:36,810 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.31 - 2026-12-09 09:28:36
+2026-12-09 09:28:36,810 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.31 - 2026-12-09 09:28:36
+2026-12-09 09:28:40,620 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.31 - 2026-12-09 09:28:40
+2026-12-09 09:28:40,620 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.31 - 2026-12-09 09:28:40
+2026-12-09 09:28:43,910 fail2ban.filter         [46312]: INFO    [sshd] Found 192.168.56.31 - 2026-12-09 09:28:43
+2026-12-09 09:28:44,498 fail2ban.actions        [46312]: NOTICE  [sshd] Ban 192.168.56.31
+2026-12-09 09:30:37,668 fail2ban.server         [46312]: INFO    Shutdown in progress...
+2026-12-09 09:30:37,669 fail2ban.observer       [46312]: INFO    Observer stop ... try to end queue 5 seconds
+2026-12-09 09:30:37,693 fail2ban.observer       [46312]: INFO    Observer stopped, 0 events remaining.
+2026-12-09 09:30:37,824 fail2ban.server         [46312]: INFO    Stopping all jails
+2026-12-09 09:30:38,091 fail2ban.actions        [46312]: NOTICE  [sshd] Flush ticket(s) with nftables
+2026-12-09 09:30:38,326 fail2ban.actions        [46312]: NOTICE  [sshd] Unban 192.168.56.20
+2026-12-09 09:30:38,326 fail2ban.actions        [46312]: NOTICE  [sshd] Unban 192.168.56.31
+2026-12-09 09:30:38,372 fail2ban.jail           [46312]: INFO    Jail 'sshd' stopped
+2026-12-09 09:30:38,373 fail2ban.database       [46312]: INFO    Connection to database closed.
+2026-12-09 09:30:38,373 fail2ban.server         [46312]: INFO    Exiting Fail2ban
