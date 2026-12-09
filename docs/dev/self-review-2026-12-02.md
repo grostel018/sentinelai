@@ -18,7 +18,7 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 3. **FIXED be33d47 (Block 5): conformal removed, calibrated threshold on out-of-fold predictions, bait as a plain rule (see I5).** **Statistics the data cannot carry.** Mondrian conformal with ~33 calibration sessions gave ai_agent
    qhat = 1.0 (in every set, uninformative). Bait likelihood ratios are judgement calls. Hard to defend
    in an exam; more rigor was added when less was needed.
-4. **DECIDED 7928157 (Block 2): writing timeline in `docs/story.md`; prose = student.** **The grade risk is the report, not the code.** Engineering is ahead of plan; the report prose (only the
+4. **DECIDED 7928157 (Block 2): writing timeline in `docs/story.md`; prose = student. Block 10 lowers the risk: a report section skeleton with data pointers, a numbers pack, and a humanized starter draft (`docs/dev/report-draft.md`) are ready; the prose stays the student's (Turnitin).** **The grade risk is the report, not the code.** Engineering is ahead of plan; the report prose (only the
    student can write it, Turnitin <= 40 %), literature review and discussion have not started. Presentation
    2026-12-17.
 
@@ -38,7 +38,7 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
 6. **FIXED 76fbe37 (Block 5): simplest model that ties with the best is deployed (gaussian_nb; random_forest ties).** **"Best model" is a coin toss**: RF 0.930 vs DT 0.914, 95 % CIs overlap almost completely. Say "tree
    models tie".
 7. **Block 5 part FIXED 3ceb575 (held-out, external and leave-one-typist-out scores in `docs/operator-results.md`).** **Targets restated c28ba2d (Block 3: script 40+, human 20+ typed on ≥ 3 days, ≥ 5 from deploy, ai_agent 30+); sample size MOVED to blocks 4, 5; FIXED d69a5b0, 1ae7807, 787f1cc (Block 4 part): 165 sessions, human 9 typed on 3 days from 2 typists (3 from deploy), ai_agent 75, all Block 4 targets met (`dataset_stats.py --strict`).** **Small sample**: 129 sessions, 94 independent groups, 3 of 4 classes.
-8. **DECIDED 7928157 (Block 2, claim DROPPED in `docs/story.md`); text removal MOVED to block 10.** **"57 % -> 100 % of attacks blocked"** (`docs/ai-impact.md`) is measured on synthetic data from `synth.py`,
+8. **FIXED (Block 10): the 57 % -> 100 % headline is gone from every report/defense doc; it survives only in `docs/ai-impact.md`, now titled "synthetic AI-impact study" with a Synthetic-data banner, and ADR-003 + `project-guide.md` mark it synthetic. DECIDED 7928157 (Block 2, claim DROPPED in `docs/story.md`).** **"57 % -> 100 % of attacks blocked"** (`docs/ai-impact.md`) is measured on synthetic data from `synth.py`,
    whose generators match the rules (the file itself says so). Must not be a headline.
 9. **FIXED 7928157, 4135517 (Block 2): operator study = main study, NSL-KDD = baseline.** **The course ML study (NSL-KDD) is unrelated to the system** (1999-era network flows vs SSH sessions).
    The operator study could carry course items 3–6 instead, NSL-KDD as a short baseline.
@@ -53,7 +53,7 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
     before the 2026-12-12 freeze.
 14. **FIXED 7928157, 6ff7463 (Block 2) + 1203b7a (Block 8 T7): demo driven by `deploy/demo-shots.sh`, rehearsed from a cold start (`docs/demo-rehearsal.md`, passed), recorded silently by the student; no laptop VM run.** Demo plan unclear: memory says "recorded video from the desktop", the plan still has laptop tasks (4b, 13).
 15. **FIXED 4a14c2b..9382049 (Block 7): the Skynet dashboard reads the operator tables (`dashboard_api.py`: sessions, per-IP windows, decisions, results) and the assistant answers session questions from them with checked citations.** The new work is invisible: `dashboard.py` and `assistant.py` contain no session/operator code.
-16. Docs stale and contradicting: `project-guide.md`, `report.md`, `presentation.md` last changed 2026-10-24,
+16. **FIXED (Block 10): `defense-prep.md` and `presentation.md` rebuilt on the 3-class results, `report.md` reduced to a section skeleton + pointers, `project-guide.md` refreshed to the operator story with Block 9/10 progress entries (weekly-guide rule met), ADR-004 added, consistency sweep done.** Docs stale and contradicting: `project-guide.md`, `report.md`, `presentation.md` last changed 2026-10-24,
     `defense-prep.md` 2026-11-17; none mentions operator classification (weekly project-guide rule broken).
 17. **FIXED a7e7931, 0db4866 (Block 9): `literature-sources.md` rebuilt, 30 review papers (22 on LLM-agent detection, AI honeypots, bot vs human, reverse Turing tests, defensive injection; 8 baseline), ours-vs-theirs table.** Literature review mismatched: 26 sources on IDS / NSL-KDD / SSH brute force; nothing on LLM-agent
     detection, AI honeypots or reverse Turing tests (only notebook snippets).
@@ -61,13 +61,13 @@ path with reproductions on the victim). Nothing here is fixed yet unless marked.
     Verify before they reach the report.
 
 ### C. Engineering and process
-19. Rigor where it earns no marks (mutation tests, 336 tests, Mondrian, 1e-16 parity) while the graded
+19. **FIXED (Block 10): the graded materials moved — a numbers pack mapping every headline to its source file + command, rebuilt slides and defense notes, a report skeleton with pointers, and a humanized starter draft for the student to rewrite.** Rigor where it earns no marks (mutation tests, 336 tests, Mondrian, 1e-16 parity) while the graded
     report and slides did not move.
 20. **FIXED 92d66e3..ef7723c (Block 1):** `requirements.txt` pinned, `test_requirements` checks every import. No `requirements.txt` / pinned versions; the model export depends on sklearn 1.9.1 behaviour. The
     submitted source code may not install for the grader.
 21. **FIXED 9a7191c, c1fd465 (Block 1):** `bash deploy/lab-check.sh` + snapshots `block1-known-good-2026-12-03`, cold start measured. The lab breaks on every start (Hyper-V/VBS, Kali SSH hang, 27 h clock drift, NTP off after snapshot
     restore). A known-good snapshot + one "lab check" script would save most of it.
-22. **DECIDED 7928157 (Block 2): Skynet; renames MOVED to blocks 7, 10. Dashboard rename FIXED 4a14c2b (Block 7): the page title and header read Skynet.** Three names: folder `automated_flag`, repo `sentinelai`, product Skynet / SentinelAI.
+22. **DECIDED 7928157 (Block 2): Skynet; renames MOVED to blocks 7, 10. Dashboard rename FIXED 4a14c2b (Block 7). FIXED (Block 10): README + slides + all report and foundation docs use Skynet and state the repo is `sentinelai`; only working notes under `docs/dev`/`docs/research` and an explicit naming-rationale line keep the old name.** Three names: folder `automated_flag`, repo `sentinelai`, product Skynet / SentinelAI.
 23. **FIXED 7057a72 (Block 6) + b59bc05, b479223 (Block 8 T5): `block_effects` records commands during and after each block; evidence across 6 runs (`benchmark.py block_effect_rows`, Block-effect table in `docs/benchmark.md`): before (drop only) 3/3 resumed with 17–21 commands after expiry, after (kill on) 3/3 closed with 0 commands after expiry.** 120 s blocks are unproven: never measured what an agent does after the block expires.
 24. **FIXED afc0f8d, dcbb36b (Block 3): the 38 sessions relabelled `script` (`label_source=ledger:owner_jobs`), `owner_jobs.py` deleted.** `owner_jobs.py` made 38 "owner" sessions out of scripts, teaching "one command = owner".
 25. **FIXED 57dd56f (Block 3): one rule, a class without training data is never ruled out of the set.** "Not modelled" special cases in model, conformal sets and policy exist only because `human` had no data.

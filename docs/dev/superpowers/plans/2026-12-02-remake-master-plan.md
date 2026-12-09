@@ -97,7 +97,7 @@ numbered 1–25 across A/B/C), **A1–A6** = section 3 confirmed defects, **U1**
 | 7 | Product | Dashboard and assistant | 6 | 12-08 → 12-10 | ☑ [plan](2026-12-08-block-7-dashboard-assistant.md) |
 | 8 | Evaluation | Benchmark, block effect and demo | 1, 6, 7 | 12-10 → 12-12 | ☑ [plan](2026-12-09-block-8-benchmark-demo.md) |
 | 9 | Academic | Literature rebuild and citation check | 2 | 12-03 → 12-08 | ☑ [plan](2026-12-07-block-9-literature.md) |
-| 10 | Academic | Docs refresh and report/slides support | 2, 5, 8, 9 | 12-11 → 12-16 | ☐ |
+| 10 | Academic | Docs refresh and report/slides support | 2, 5, 8, 9 | done 12-09 | ☑ [plan](2026-12-09-block-10-docs-refresh.md) |
 
 Blocks 1 and 2 can start now, in parallel sessions (no shared files); Block 9 can start in parallel too,
 reading Block 2's draft question. Block 3 starts once Block 2's class decision is made. The student's typed
