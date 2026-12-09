@@ -50,6 +50,16 @@ The live anomaly scorer uses an optional model file (`victim/model/sentinel_ifor
 python victim/ml_train.py
 ```
 
+## Course submission package
+
+Build a zip of a tagged commit (nothing untracked, no git history, no secrets):
+
+```
+bash deploy/make-submission.sh <tag>
+```
+
+Submit that zip with the report and the slides. The script refuses to build if a secret or model file ever slipped in.
+
 ## Full lab (optional)
 
 Running Skynet live needs the two lab VMs (an Ubuntu victim and a Kali attacker, host-only network). The lab passwords (`letmein` and the bait passwords) are deliberate decoys on a closed host-only network, not real secrets.
