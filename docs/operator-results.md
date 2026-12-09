@@ -38,6 +38,20 @@ Hyperparameters:
 
 **Deployed kind:** gaussian_nb has the best macro F1 and is the simplest; random_forest ties with it within the 95 % CI of the macro-F1 difference (random_forest: [-0.018, 0.073]); gaussian_nb is deployed. (KNN is reported, never deployed: it would ship the whole training set.)
 
+### Calibration of the probabilities
+
+Accuracy and F1 only check the arg-max. The live policy acts on the probability itself (it blocks when P(script) + P(ai_agent) passes the threshold), so it also matters whether a 0.9 means 90 %. Same out-of-fold probabilities as the table above; ECE with 10 equal-mass bins (Roelofs et al. 2022); lower is better for every column. Brier: 0 is perfect, 2 the worst (multiclass), 1 the worst (binary).
+
+| Model | Brier | ECE top-label | ECE classwise | Mean confidence | Accuracy | Brier P(auto) | ECE P(auto) |
+|---|---|---|---|---|---|---|---|
+| decision_tree | 0.137 | 0.035 | 0.041 | 0.935 | 0.903 | 0.000 | 0.000 |
+| gaussian_nb | 0.133 | 0.066 | 0.044 | 1.000 | 0.933 | 0.000 | 0.000 |
+| knn | 0.321 | 0.170 | 0.109 | 0.966 | 0.842 | 0.006 | 0.010 |
+| random_forest | 0.123 | 0.069 | 0.060 | 0.891 | 0.939 | 0.006 | 0.014 |
+| dummy_prior | 0.559 | 0.480 | 0.344 | 0.490 | 0.491 | 0.052 | 0.099 |
+
+The deployed gaussian_nb is over-confident on average: mean top-label confidence 1.000 against accuracy 0.933; 11 of its 11 errors were made with confidence 0.99 or more. The probability is used as a score with a threshold set on out-of-fold human sessions (section 5), not read as a literal chance, so a miscalibrated model can still block safely; the figure `operator_calibration.png` shows where it drifts. Classwise ECE averages over script, human, ai_agent; with only 9 human sessions the human column is a weak estimate.
+
 ## 2. Ablation (deployed kind, leave-one-group-out)
 
 | Features | Count | Macro F1 [95% CI] | Human F1 |
@@ -214,3 +228,5 @@ Merged window and unsplit session agree on 97 of 97.
 ![Confusion matrix of the deployed kind](figures/operator_confusion.png)
 
 ![Random Forest feature importance](figures/operator_importance.png)
+
+![Reliability diagram, out-of-fold](figures/operator_calibration.png)

@@ -306,13 +306,18 @@ def store_window(conn, window_id, src_ip, start_epoch, end_epoch, n_sessions, n_
     conn.commit()
 
 
+FAILED_BLOCK_RETRY_S = 10     # a block the helper refused is tried again this soon, not after the full block time
+
+
 def last_blocks(conn):
     """ip -> (at_epoch, ttl) of the newest operator-model block attempt on it (block, block_failed or kept),
-    so a restart knows which blocks still hold (Block 6 final review C1)."""
+    so a restart knows which blocks still hold (Block 6 final review C1). A failed attempt holds nothing: it counts
+    for FAILED_BLOCK_RETRY_S only (audit 2026-12-09 bug 56)."""
     out = {}
-    for r in conn.execute("SELECT ip, at_epoch, ttl FROM actions WHERE window_id IS NOT NULL AND decision != 'review'"
-                          " ORDER BY at_epoch"):
-        out[r["ip"]] = (r["at_epoch"], r["ttl"])
+    for r in conn.execute("SELECT ip, at_epoch, ttl, decision FROM actions WHERE window_id IS NOT NULL"
+                          " AND decision != 'review' ORDER BY at_epoch"):
+        ttl = min(r["ttl"] or 0, FAILED_BLOCK_RETRY_S) if r["decision"] == "block_failed" else r["ttl"]
+        out[r["ip"]] = (r["at_epoch"], ttl)
     return out
 
 

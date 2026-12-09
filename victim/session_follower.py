@@ -37,6 +37,7 @@ from response_policy import decide
 from sessions import RECORDING_PARTS, Session, load_recording
 
 SETTLE_S = 2.0
+MAX_ERRORS = 100            # newest unstorable recordings kept for diagnosis (the files are attacker-writable)
 
 
 def _signature(meta_path):
@@ -214,7 +215,9 @@ class SessionFollower:
             record["window_id"] = window_id
             action_id = db.insert_action(self.conn, None, record, now)
             done.add("block")
-            self._blocks[ip] = (now, decision.ttl)
+            # a failed attempt holds nothing: retry after a short back-off, not after the full block time (bug 56)
+            self._blocks[ip] = (now, db.FAILED_BLOCK_RETRY_S if record["decision"] == "block_failed"
+                                else decision.ttl)
             if record["decision"] == "block" and record["ok"] and not self.responder.cfg.get("dry_run"):
                 self._pending.append((action_id, ip, now))
                 self._expiry.append((action_id, ip, now, decision.ttl))
@@ -280,6 +283,12 @@ class SessionFollower:
                          window_id=self._wid.get(s.session_id))
         self._sessions[meta] = (s, v)
 
+    def _error(self, meta, e):
+        """Remember an unstorable recording; only the newest MAX_ERRORS are kept (bug 57)."""
+        self.conn.rollback()
+        self.errors.append((meta, f"{type(e).__name__}: {e}"))
+        del self.errors[:-MAX_ERRORS]
+
     def _verified(self, meta, s):
         return self.owner_ok(meta, s.user) and verified(self.conn, s)
 
@@ -310,18 +319,22 @@ class SessionFollower:
             except (ValueError, TypeError, OverflowError, sqlite3.Error) as e:
                 # the files are attacker-writable: one bad recording (a src_port too big for SQLite, ...) is
                 # skipped, it must not abort the poll and hide every recording after it (audit 2026-12-09)
-                self.conn.rollback()
-                self.errors.append((meta, f"{type(e).__name__}: {e}"))
+                self._error(meta, e)
                 continue
             if v:
                 ips.add(s.src_ip)
                 changed.add(s.session_id)
         # a login can be logged (or back-filled) after its recording was first read: look again
         for meta, (s, v) in list(self._sessions.items()):
-            if not v and self._verified(meta, s):
+            try:
+                if v or not self._verified(meta, s):
+                    continue
                 self._store(meta, s, True, now)
-                ips.add(s.src_ip)
-                changed.add(s.session_id)
+            except (ValueError, TypeError, OverflowError, sqlite3.Error) as e:   # same guard as above (bug 58)
+                self._error(meta, e)
+                continue
+            ips.add(s.src_ip)
+            changed.add(s.session_id)
         acted = []
         for ip in sorted(ips):
             acted += self._windows(ip, now, changed)

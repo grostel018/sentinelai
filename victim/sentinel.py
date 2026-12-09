@@ -34,7 +34,7 @@ from detector import Detector
 from envload import load_env
 from events import SSH_LOGIN_OK
 from ml_detector import MLDetector
-from parser import parse_line
+from parser import parse_line, parse_line_counted
 from responder import Responder
 from selfcheck import SelfCheck
 from session_follower import SessionFollower
@@ -83,8 +83,8 @@ class Pipeline:
             self.on_incident(inc, incident_id, ml_score)
 
     def feed_line(self, line):
-        event = parse_line(line)
-        if event is not None:
+        event, times = parse_line_counted(line)
+        for _ in range(times):            # a folded "message repeated N times" line is N guesses (bug 60)
             self.feed_event(event)
 
 
@@ -165,7 +165,7 @@ def replay(paths, pipeline):
     for path in paths:
         tailer = Tailer(path, from_start=True)
         try:
-            events += [e for e in map(parse_line, tailer.read_available()) if e]
+            events += [e for e, n in map(parse_line_counted, tailer.read_available()) for _ in range(n)]
         finally:
             tailer.close()
     for event in sorted(events, key=lambda e: e.ts):   # merge files in time order

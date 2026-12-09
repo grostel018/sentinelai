@@ -187,7 +187,10 @@ def decisions(conn, limit=MAX_LIST):
 # ---- Results tab (Task 3): every value copied from docs/operator-results.json, nothing computed here ----
 
 METRICS = ("accuracy", "precision_macro", "recall_macro", "f1_macro", "roc_auc_ovr_macro")
-FIGURES = ("operator_models.png", "operator_confusion.png", "operator_importance.png", "dataset_gaps.png")
+FIGURES = ("operator_models.png", "operator_confusion.png", "operator_importance.png", "operator_calibration.png",
+           "dataset_gaps.png")
+CALIBRATION = ("brier", "ece_top", "ece_classwise", "mean_confidence", "accuracy", "n_wrong", "n_wrong_confident",
+               "n_bins")
 
 
 def results_summary(path):
@@ -199,7 +202,9 @@ def results_summary(path):
         models[name] = {k: m[k] for k in METRICS if k in m}
         models[name]["ci95"] = m.get("ci95", {})
     kind = r["deployed"]["kind"]
-    return {"n": r["n"], "n_groups": r["n_groups"], "features": r["features"],
+    cal = (r.get("calibration") or {}).get(kind)       # older results files have none: the card is then hidden
+    return {"calibration": {k: cal.get(k) for k in CALIBRATION} if isinstance(cal, dict) else None,
+            "n": r["n"], "n_groups": r["n_groups"], "features": r["features"],
             "per_class": r["per_class"], "models": models,
             "deployed": {"kind": kind, "threshold": r["deployed"]["threshold"]},
             "pick_sentence": r["pick"]["sentence"],

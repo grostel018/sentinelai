@@ -13,6 +13,9 @@ nginx (access.log, combined format):
   -> http_request. A request line that is not "<method> <path> <proto>" (e.g. "garbage")
   still yields an event with method/path = None, because the status and IP are still a signal.
 
+Folded lines: "message repeated N times: [ <message>]" (rsyslog RepeatedMsgReduction) -> parse_line_counted gives
+the inner event and N.
+
 Not parsed (returns None): PAM "authentication failure" lines. Each failed attempt logs
 both a PAM line and a "Failed password" line, so counting both would double every attempt.
 
@@ -44,6 +47,9 @@ _ACCEPTED = re.compile(r"^Accepted (?:password|publickey|keyboard-interactive/pa
                        r"port (?P<port>\d+) ssh2(?:: .*)?$")
 
 _RULES = ((_FAILED, SSH_AUTH_FAIL), (_INVALID, SSH_INVALID_USER), (_ACCEPTED, SSH_LOGIN_OK))
+# rsyslog's RepeatedMsgReduction folds identical lines (same pid and port: several guesses on one connection)
+_REPEATED = re.compile(r"^message repeated (?P<n>\d{1,12}) times: \[ ?(?P<msg>.*)\]$")
+MAX_REPEAT = 1000          # a forged huge count must not turn one log line into a million events
 
 
 def _valid_ip(text: str) -> bool:
@@ -61,25 +67,34 @@ def _port(hit):
 
 
 def parse_ssh_line(line: str) -> Optional[Event]:
+    return _parse_ssh(line)[0]
+
+
+def _parse_ssh(line):
+    """(Event or None, how many times it happened)."""
     m = _SSH_PREFIX.match(line.rstrip("\r\n"))
     if not m:
-        return None
+        return None, 0
+    msg, times = m["msg"], 1
+    rep = _REPEATED.match(msg)
+    if rep:
+        msg, times = rep["msg"], min(int(rep["n"]), MAX_REPEAT)
     for pattern, event_type in _RULES:
-        hit = pattern.match(m["msg"])
+        hit = pattern.match(msg)
         if not hit:
             continue
         if not _valid_ip(hit["ip"]):
-            return None
+            return None, 0
         try:
             ts = datetime.fromisoformat(m["ts"])
         except ValueError:
-            return None
+            return None, 0
         if ts.tzinfo is None:
-            return None
+            return None, 0
         return Event(ts=ts, source=SSH, event_type=event_type, src_ip=hit["ip"],
                      user=hit["user"], host=m["host"], src_port=_port(hit),
-                     raw=line.rstrip("\r\n"))
-    return None
+                     raw=line.rstrip("\r\n")), times
+    return None, 0
 
 
 _NGINX = re.compile(
@@ -123,3 +138,13 @@ def parse_nginx_line(line: str) -> Optional[Event]:
 def parse_line(line: str) -> Optional[Event]:
     """Parse any supported log line; None if unrecognised."""
     return parse_ssh_line(line) or parse_nginx_line(line)
+
+
+def parse_line_counted(line: str):
+    """(Event, how many times it happened): more than 1 only for a folded "message repeated N times: [ ... ]"
+    line, so every folded guess still counts (audit 2026-12-09 bug 60). (None, 0) if unrecognised."""
+    event, times = _parse_ssh(line)
+    if event is not None:
+        return event, times
+    event = parse_nginx_line(line)
+    return (event, 1) if event is not None else (None, 0)

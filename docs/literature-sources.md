@@ -392,6 +392,22 @@ Questions for your discussion (answer them in your own words):
 - key: doi:10.1007/11553595_8, doi:10.1007/11553595_8.pdf, url:link.springer.com/content/pdf/10.1007/11553595_8.pdf
 - verified: no — 2026-12-08, the page redirects to a Springer login; title, authors and claim unread: do not cite
 
+### M38. Mitchell, Wu, Zaldivar, Barnes, Vasserman, Hutchinson, Spitzer, Raji & Gebru (2019). Model Cards for Model Reporting. FAT* 2019.
+- key: arxiv:1810.03993
+- verified: partial — 2026-12-09, abstract and the nine-section template (via secondary summaries); used for `docs/model-card.md`
+
+### M39. Roelofs, Cain, Shlens & Mozer (2022). Mitigating Bias in Calibration Error Estimation. AISTATS 2022.
+- key: arxiv:2012.08668
+- verified: partial — 2026-12-09, abstract: equal-mass bins have lower bias than equal-width; bias depends on bin count and sample size
+
+### M40. Kull, Perello-Nieto, Kängsepp, Silva Filho, Song & Flach (2019). Beyond temperature scaling: Obtaining well-calibrated multiclass probabilities with Dirichlet calibration. NeurIPS 2019.
+- key: arxiv:1910.12656
+- verified: partial — 2026-12-09, abstract: defines classwise calibration (one-vs-rest per class) beside confidence (top-label) calibration
+
+### M41. Nixon, Dusenberry, Zhang, Jerfel & Tran (2019). Measuring Calibration in Deep Learning. CVPR Workshops 2019.
+- key: arxiv:1904.01685
+- verified: partial — 2026-12-09, abstract: adaptive (equal-mass) binning, classwise calibration error
+
 ## Datasets (not counted)
 
 

@@ -43,6 +43,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
+import calibration
+import model_card
 from bait import load_catalog, session_hits
 from label_sessions import CSV_NAME, framework_of, read_ledger
 from operator_features import (COMMAND_TIMING_FEATURES, FEATURE_NAMES, HARDER_TO_FAKE_FEATURES, TIMING_TYPING_FEATURES,
@@ -417,7 +419,37 @@ def _render_cv(res):
     L += ["", "Hyperparameters:", ""] + [f"- **{k}**: {v}" for k, v in HYPERPARAMS.items()]
     L += ["", f"**Deployed kind:** {res['pick']['sentence']} (KNN is reported, never deployed: it would ship the "
           "whole training set.)", ""]
-    return L
+    return L + _render_calibration(res)
+
+
+def _render_calibration(res):
+    cal = res.get("calibration")
+    if not cal:
+        return []
+    nb = next(iter(cal.values()))["n_bins"]
+    L = ["### Calibration of the probabilities", "",
+         "Accuracy and F1 only check the arg-max. The live policy acts on the probability itself (it blocks when "
+         "P(script) + P(ai_agent) passes the threshold), so it also matters whether a 0.9 means 90 %. Same "
+         f"out-of-fold probabilities as the table above; ECE with {nb} equal-mass bins (Roelofs et al. 2022); "
+         "lower is better for every column. Brier: 0 is perfect, 2 the worst (multiclass), 1 the worst (binary).", "",
+         "| Model | Brier | ECE top-label | ECE classwise | Mean confidence | Accuracy | Brier P(auto) | ECE P(auto) |",
+         "|---|---|---|---|---|---|---|---|"]
+    for name, c in cal.items():
+        L.append(f"| {name} | {_f(c['brier'])} | {_f(c['ece_top'])} | {_f(c['ece_classwise'])} | "
+                 f"{_f(c['mean_confidence'])} | {_f(c['accuracy'])} | {_f(c['brier_auto'])} | {_f(c['ece_auto'])} |")
+    kind = res["pick"]["kind"]
+    c = cal.get(kind)
+    if c and c["mean_confidence"] is not None and c["accuracy"] is not None:
+        gap = c["mean_confidence"] - c["accuracy"]
+        word = ("over-confident" if gap > 0.02 else "under-confident" if gap < -0.02 else "close to calibrated")
+        L += ["", f"The deployed {kind} is {word} on average: mean top-label confidence {_f(c['mean_confidence'])} "
+                  f"against accuracy {_f(c['accuracy'])}; {c['n_wrong_confident']} of its {c['n_wrong']} errors "
+                  f"were made with confidence {calibration.CONFIDENT} or more. The probability is used as a score with a threshold set "
+                  "on out-of-fold human sessions (section 5), not read as a literal chance, so a miscalibrated "
+                  "model can still block safely; the figure `operator_calibration.png` shows where it drifts. "
+                  f"Classwise ECE averages over {', '.join(res['present'])}; with only "
+                  f"{res['per_class'].get('human', 0)} human sessions the human column is a weak estimate."]
+    return L + [""]
 
 
 def _render_held_out(res):
@@ -583,6 +615,8 @@ def render(res):
     L += ["## Figures", "", "![Model comparison](figures/operator_models.png)", "",
           "![Confusion matrix of the deployed kind](figures/operator_confusion.png)", "",
           "![Random Forest feature importance](figures/operator_importance.png)", ""]
+    if res.get("calibration"):
+        L += ["![Reliability diagram, out-of-fold](figures/operator_calibration.png)", ""]
     return "\n".join(L)
 
 
@@ -629,6 +663,8 @@ def plot(res, imp, figdir):
     fig.savefig(os.path.join(figdir, "operator_confusion.png"), dpi=150)
     plt.close(fig)
 
+    _plot_calibration(plt, res, figdir)
+
     order = np.argsort(imp)
     fig, ax = plt.subplots(figsize=(5.5, 5))
     ax.barh([FEATURE_NAMES[i] for i in order], [imp[i] for i in order], color="#2a78d6")
@@ -639,6 +675,36 @@ def plot(res, imp, figdir):
     fig.savefig(os.path.join(figdir, "operator_importance.png"), dpi=150)
     plt.close(fig)
 
+
+def _plot_calibration(plt, res, figdir):
+    """Reliability diagram (equal-mass bins): top-label confidence and P(auto), one line per non-dummy model."""
+    cal = res.get("calibration") or {}
+    names = [n for n in cal if n != "dummy_prior"]
+    if not names:
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.9))
+    for ax, key, title, xl, yl in ((axes[0], "reliability_top", "Top-label", "mean confidence (predicted class)",
+                                    "share correct"),
+                                   (axes[1], "reliability_auto", "Automated vs human", "mean P(script)+P(ai_agent)",
+                                    "share automated")):
+        ax.plot([0, 1], [0, 1], ls="--", color="#888888", lw=1, label="perfect")
+        for n in names:
+            rel = cal[n][key]
+            if rel:
+                lw = 2.4 if n == res["pick"]["kind"] else 1.2
+                ax.plot([r["confidence"] for r in rel], [r["frequency"] for r in rel], marker="o", ms=3, lw=lw,
+                        label=f"{n} (ECE {cal[n]['ece_top' if key == 'reliability_top' else 'ece_auto']:.3f})")
+        ax.set_xlim(0, 1.02)
+        ax.set_ylim(0, 1.02)
+        ax.set_title(title)
+        ax.set_xlabel(xl)
+        ax.set_ylabel(yl)
+        ax.legend(fontsize=7, frameon=False, loc="upper left")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.suptitle(f"Reliability, LOGO out-of-fold ({cal[names[0]]['n_bins']} equal-mass bins)", fontsize=10)
+    fig.tight_layout()
+    fig.savefig(os.path.join(figdir, "operator_calibration.png"), dpi=150)
+    plt.close(fig)
 
 
 # ---------------------------------------------------------------- main
@@ -671,6 +737,7 @@ def run(rows, out_path, docs_dir=DOCS, fixture_path=FIXTURE, external=None, type
     models = make_models()
 
     cv, oof = compare(X, y, groups, present, models)
+    calib = {name: calibration.summary(list(y), P.tolist(), CLASSES, present=present) for name, P in oof.items()}
     cv_ns, _ = compare(X, y, groups, present, models, drop=SHORTCUT_FEATURES)
     cv_shape, _ = compare(X, y, groups, present, models, drop=SHAPE_FEATURES)
     held = held_out_generators(X, y, [r["generator"] for r in rows], models)
@@ -720,6 +787,7 @@ def run(rows, out_path, docs_dir=DOCS, fixture_path=FIXTURE, external=None, type
     res = {"n": len(rows), "n_groups": len(set(groups)), "per_class": per_class, "present": present,
            "n_human": len(human_max), "n_typists": len({r["typist"] for r in rows if r["label"] == "human" and r["typist"]}),
            "features": list(FEATURE_NAMES), "hyperparameters": HYPERPARAMS, "cv": cv, "pick": pick,
+           "calibration": calib,
            "ablation": ablation, "cv_no_shortcut": cv_ns, "cv_no_shape": cv_shape, "held_out": held,
            "held_out_framework": oe.held_out_frameworks(make, rows),
            "replay": oe.replay_summary(rows, prefix, t), "threshold": t,
@@ -737,6 +805,7 @@ def run(rows, out_path, docs_dir=DOCS, fixture_path=FIXTURE, external=None, type
         json.dump(res, f, indent=1)
     with open(os.path.join(docs_dir, "operator-results.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(render(res))
+    model_card.write(os.path.join(docs_dir, "operator-results.json"), os.path.join(docs_dir, "model-card.md"))
     rf = models["random_forest"]().fit(X, y)
     plot(res, list(rf.feature_importances_), os.path.join(docs_dir, "figures"))
     return res
