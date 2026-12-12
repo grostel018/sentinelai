@@ -731,3 +731,10 @@ Why: the live policy acts on the deployed model's probabilities (it blocks when 
 - Model card: Mitchell et al., "Model Cards for Model Reporting" (FAT* 2019) list nine sections (model details, intended use, factors, metrics, evaluation data, training data, quantitative analyses, ethical considerations, caveats and recommendations). We generate a short one from `operator-results.json` so its numbers can never drift from the results. https://arxiv.org/abs/1810.03993
 
 Pitfalls taken into the code: probabilities are the out-of-fold ones (never in-sample); bins are equal-mass; ties in confidence keep a stable order so the result is deterministic; the human class has 9 sessions, so classwise numbers for it are said to be weak.
+
+## Laptop backup lab (2026-12-13)
+
+- The whole lab runs on the 8 GB laptop, also with Wi-Fi off; results table in `docs/demo-rehearsal.md` ("Laptop check").
+- **Seen live, not only in the limits list:** a slow local model (qwen2.5-coder:3b on a CPU, 12-16 tokens/s) paces its commands like a person. The full model said `ai_agent` 1.00, the timing key said 0.00, so the two-key rule kept human in the set and the session went to review. This is the limit written in `docs/operator-results.md` section 9.
+- **Page bug:** one unescaped apostrophe in `dashboard_page.html` stopped the whole script while all API tests passed. `test_dashboard.PageScriptTest` now runs `node --check` on the page script.
+- **Wording fix:** the Monitor page said a block always needs bait. It does not: the two keys agreeing is enough (the bot was blocked with no bait hit).

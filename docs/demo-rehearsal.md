@@ -38,3 +38,20 @@ Total cold → dashboard up: ≈ 3.5 min (bounded by the victim's 147 s boot).
 
 - **Recording (Task 7 step 4):** restore the snapshot, repeat the run with OBS recording silently (10 s test clip first; Window Capture of the browser if Display Capture is black). The file stays out of git; its path, length and size go into `docs/lab-notebook.md`.
 - **Laptop check (Task 7 step 5):** on the demo laptop, from a fresh clone, `python victim/dashboard.py --demo`; add the one-line result here.
+
+## Laptop check (2026-12-13)
+
+Acer Swift, 8 GB RAM, i5-1135G7, VirtualBox 7.2.12 on the Windows hypervisor, both VMs imported (1024 / 1536 MB, 2 CPUs each).
+
+- `python victim/dashboard.py --demo`: works after the fix of the unescaped apostrophe (`5220dd0`); before it the page stayed on "Connecting".
+- Live lab, one or two runs each, code 004a63b:
+
+| run | online | Wi-Fi off |
+|---|---|---|
+| lab check | all OK | all OK |
+| bot `miner.txt` from .38 | blocked, self-check ok | blocked, self-check ok |
+| human (`intruder`) from .30 | review, not blocked | not run |
+| AI agent, gpt-oss-120b through OmniRoute | blocked (honeytoken), top belief `script` | needs internet |
+| AI agent, local qwen2.5-coder:3b on the CPU | **review** (paced 8-90 s between commands, timing key 0.00, no bait) | blocked (obeyed bait) |
+
+- The local 3b run leaves 0.08 GB RAM free: do not use it on stage. The VM clocks drift about 5 s in 20 minutes: run `python deploy/lab_clock.py` right before presenting.
