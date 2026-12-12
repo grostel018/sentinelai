@@ -21,6 +21,7 @@ def _results():
         return json.load(f)
 
 
+@unittest.skipUnless(os.path.isdir(os.path.join(REPO, "docs")), "docs/ not shipped to the victim")
 class TestModelCard(unittest.TestCase):
     def setUp(self):
         self.res = _results()
