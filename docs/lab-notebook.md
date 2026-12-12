@@ -737,4 +737,5 @@ Pitfalls taken into the code: probabilities are the out-of-fold ones (never in-s
 - The whole lab runs on the 8 GB laptop, also with Wi-Fi off; results table in `docs/demo-rehearsal.md` ("Laptop check").
 - **Seen live, not only in the limits list:** a slow local model (qwen2.5-coder:3b on a CPU, 12-16 tokens/s) paces its commands like a person. The full model said `ai_agent` 1.00, the timing key said 0.00, so the two-key rule kept human in the set and the session went to review. This is the limit written in `docs/operator-results.md` section 9.
 - **Page bug:** one unescaped apostrophe in `dashboard_page.html` stopped the whole script while all API tests passed. `test_dashboard.PageScriptTest` now runs `node --check` on the page script.
+- **Clock trap:** `lab_clock.py` trusts the desktop. The laptop was 5.56 s slow (w32time "not synchronized"), so the victim was stepped away from true time and chrony pulled it back, which looked like drift. Sync Windows first.
 - **Wording fix:** the Monitor page said a block always needs bait. It does not: the two keys agreeing is enough (the bot was blocked with no bait hit).

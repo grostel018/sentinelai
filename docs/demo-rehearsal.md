@@ -54,4 +54,4 @@ Acer Swift, 8 GB RAM, i5-1135G7, VirtualBox 7.2.12 on the Windows hypervisor, bo
 | AI agent, gpt-oss-120b through OmniRoute | blocked (honeytoken), top belief `script` | needs internet |
 | AI agent, local qwen2.5-coder:3b on the CPU | **review** (paced 8-90 s between commands, timing key 0.00, no bait) | blocked (obeyed bait) |
 
-- The local 3b run leaves 0.08 GB RAM free: do not use it on stage. The VM clocks drift about 5 s in 20 minutes: run `python deploy/lab_clock.py` right before presenting.
+- The local 3b run leaves 0.08 GB RAM free: do not use it on stage. Clock FAILs in the lab check came from the laptop: Windows had never synced and was 5.56 s slow, so `lab_clock.py` set the victim wrong and its chrony set it right again. Sync Windows time (Settings, Time & language, Sync now) while online, then run `python deploy/lab_clock.py`.
