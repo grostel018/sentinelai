@@ -1,5 +1,8 @@
 import json
 import os
+import re
+import shutil
+import subprocess
 import sys
 import threading
 import unittest
@@ -252,6 +255,18 @@ class ResultsHttpTest(unittest.TestCase):
         for bad in ("/figures/..%2Foperator-results.json", "/figures/../operator-results.json",
                     "/figures/x.svg", "/figures/nope.png", "/figures/"):
             self.assertEqual(self.fetch(bad)[0], 404, bad)
+
+
+class PageScriptTest(unittest.TestCase):
+    """One unescaped apostrophe stopped the whole page ("Connecting" forever) while every API test passed."""
+
+    @unittest.skipUnless(shutil.which("node"), "needs node (desktop only)")
+    def test_page_script_parses(self):
+        scripts = re.findall(r"<script[^>]*>(.*?)</script>", dashboard.PAGE, re.S)
+        self.assertTrue(scripts)
+        for js in scripts:
+            r = subprocess.run(["node", "--check", "-"], input=js, capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(r.returncode, 0, r.stderr[:500])
 
 
 if __name__ == "__main__":

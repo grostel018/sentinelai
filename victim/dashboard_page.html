@@ -961,7 +961,7 @@ async function loadResults(){
 
   const cb=s.calibration;
   if(cb&&cb.mean_confidence!=null&&cb.accuracy!=null){
-    const [c7,b7]=card('How sure is it, and is it right to be?','The blocking rule acts on the model's probability, so we also check whether a "99 % sure" is really right 99 % of the time. Tested on sessions the model never trained on.');
+    const [c7,b7]=card('How sure is it, and is it right to be?','The blocking rule acts on the model\'s probability, so we also check whether a "99 % sure" is really right 99 % of the time. Tested on sessions the model never trained on.');
     b7.appendChild(table(['Measure','Value'],[
       {cells:['Average confidence in its answer',pct(cb.mean_confidence)]},
       {cells:['How often that answer is right',pct(cb.accuracy)]},
