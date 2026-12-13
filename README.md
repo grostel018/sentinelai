@@ -1,10 +1,10 @@
 # Skynet
 
-Skynet is a live "reverse Turing test" for SSH. When someone logs into the lab server, Skynet watches how they behave during the session and decides who is typing: a real human, a plain script, or an AI agent. It blocks automated attackers (and anyone who touches planted bait) on its own, and it is built so that it never blocks a person who is just typing. A small chat assistant answers questions about any session and says why it was blocked.
+Skynet is a live "reverse Turing test" for SSH. When someone logs into the lab server, Skynet watches how they behave during the session and decides who is typing: a real human, a plain script, or an AI agent. It blocks automated attackers (and anyone who acts on planted bait) on its own, and it sends anyone who might be a person to review instead of blocking them. A small chat assistant answers questions about any session and says why it was blocked.
 
 The repository is named `sentinelai` on GitHub and the working folder is `automated_flag`; the product itself is Skynet. All three names point at the same project.
 
-![Skynet dashboard, replaying an AI-agent session](docs/figures/block7_replay.png)
+![Skynet dashboard, replaying an AI-agent session](docs/figures/dashboard_session.png)
 
 ## Quick start (no setup, no VMs)
 
@@ -19,8 +19,8 @@ Then open http://127.0.0.1:8787/ . This serves a committed demo database, so you
 ## What you can do with it
 
 - **Watch a session being judged.** Open the Sessions tab, pick a recorded session, and step through it. Each command updates Skynet's belief about who is typing, and bait hits and the final decision are shown with the reasons behind them.
-- **Ask the assistant.** In the "Ask Skynet" tab, ask about a session ("why was session X blocked?") or about the log activity. Every answer cites the session, command, or action it used, and the page shows which backend answered (hosted model, local model, or the built-in template).
-- **See the results.** The Results tab shows the model's scores with confidence intervals, the confusion matrix, and the live-policy safety numbers, read straight from the generated results files.
+- **Ask the assistant.** Open Ask Skynet on the right edge (or press `/`) and ask about a session ("why was session X blocked?") or about the log activity. Every answer cites the session, command, or action it used, and the page shows which backend answered (hosted model, local model, or the built-in template).
+- **See the results.** The Model tab shows the model's scores with confidence intervals, the confusion matrix, and the live-policy safety numbers, read straight from the generated results files.
 - **Run it for real (lab).** With the two VMs up, Skynet reads the victim's auth log and sessions live and blocks automation at the firewall. See "Full lab" below.
 - **Reproduce every number.** Retrain the model and regenerate the results tables and figures with the commands under "Reproduce the results".
 
@@ -82,7 +82,7 @@ bash deploy/demo-shots.sh      # drives the live demo sequence
 - **The model-training tests are skipped:** that is expected without scikit-learn installed. Install the requirements to run them.
 - **Two tailer tests skip on Windows:** they need Linux rename/rotation semantics. Run them on Linux (or the victim) if you want them.
 - **The demo port is busy:** `python victim/dashboard.py --demo --port 8788` (then open that port).
-- **Live lab only:** if `deploy/lab-check.sh` reports a clock difference, the VMs drifted after a snapshot restore; re-sync with `bash deploy/lab-timesync.sh`. Kali's SSH console can hang on the host-only network; run attacks from the Kali console directly.
+- **Live lab only:** if `deploy/lab-check.sh` reports a clock difference, run `python deploy/lab_clock.py`. If it says the desktop clock is wrong, sync Windows time first. Kali's SSH console can hang on the host-only network; run attacks from the Kali console directly.
 
 ## Layout
 

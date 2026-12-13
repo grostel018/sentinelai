@@ -149,7 +149,7 @@ def _numbers(obj):
             yield from _numbers(v)
 
 
-@unittest.skipUnless(os.path.isdir(os.path.join(REPO, "docs")), "docs/ not shipped to the victim")
+@unittest.skipUnless(os.path.isfile(os.path.join(REPO, "docs", "README.md")), "docs/ not shipped to the victim")
 class ResultsSummaryTest(unittest.TestCase):
     def test_results_numbers_come_from_file(self):
         import json

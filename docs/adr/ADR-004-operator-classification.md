@@ -14,7 +14,7 @@ Two facts shaped the design:
 ## Decision
 
 - **Three classes:** `human`, `script`, `ai_agent`. The label is assigned by account, not by the model.
-- **Features per session** (standard library only): command timing and gaps, typing rhythm where a pty is present, reaction to planted bait, and session shape. Some are hard to fake (a script never types); timing alone is fakeable, so it is never used alone.
+- **Features per session** (standard library only): command timing and gaps, typing rhythm where a pty is present, command style, and session shape (bait is a separate rule, not a model input). Some are hard to fake (a script never types); timing alone is fakeable, so it is never used alone.
 - **Models compared:** decision tree, Gaussian Naive Bayes, KNN, random forest, scored by leave-one-group-out cross-validation so no session helps score its own group. Parameters and full tables are in `docs/operator-results.md`.
 - **Deployed model: Gaussian Naive Bayes** — the simplest of the models that tie at the top. Macro F1 0.952 [0.913–0.982]; random forest ties within the interval (difference CI [-0.018, 0.073]), so we ship the simplest rather than claim a single best.
 - **Two-key block policy.** The system blocks on the model alone only when two independent signals agree: the full classifier and a typing-free timing-only model. If `human` is in the prediction set, the session goes to review instead of a block. Only bait or a honeytoken blocks regardless. The block threshold is 0.500, set from our own typed human sessions plus a margin.

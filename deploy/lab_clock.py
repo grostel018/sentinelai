@@ -8,8 +8,14 @@ After a pause or snapshot restore the victim's clock can be hours off (2026-12-0
 `chronyc makestep` did not fix it: chrony reached its internet servers but marked them all unusable ('^?' in
 `chronyc sources`), so it had nothing to step to. This measures the victim's skew against the desktop on an open ssh connection (ssh_probe), steps the victim by that skew relative to its own clock (so ssh login time does not matter), then
 restarts Kali's timesyncd, which syncs from the victim.
+
+The desktop is the reference, so it is checked first (2026-12-13: a laptop was 5.6 s slow, the victim was stepped
+to the wrong time and chrony pulled it back). With internet, a desktop more than 1 s off stops the run; without
+internet the check is skipped. --force goes on anyway.
 """
 
+import socket
+import struct
 import subprocess
 import sys
 import time
@@ -18,6 +24,31 @@ VICTIM = "kali@192.168.56.10"
 KALI = "kali@192.168.56.20"
 TOLERANCE = 0.3       # seconds; smaller skews are left alone
 SSH = ["ssh", "-o", "ConnectTimeout=10", "-o", "BatchMode=yes"]
+
+
+HOST_LIMIT = 1.0      # seconds the desktop itself may be off
+NTP_SERVERS = ("time.windows.com", "pool.ntp.org")
+NTP_EPOCH = 2208988800   # 1900 -> 1970
+
+
+def host_offset(servers=NTP_SERVERS, clock=time.time, timeout=2.0):
+    """Internet time minus desktop time in seconds (SNTP), or None when no server answers (offline)."""
+    for server in servers:
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+                s.settimeout(timeout)
+                t_send = clock()
+                s.sendto(b"\x1b" + 47 * b"\0", (server, 123))
+                data = s.recv(512)
+                t_reply = clock()
+            if len(data) < 48 or data[1] == 0:      # stratum 0: the server refuses or is not synchronised
+                continue
+            sec, frac = struct.unpack("!II", data[40:48])
+            if sec:
+                return skew_from_exchange(t_send, sec - NTP_EPOCH + frac / 2**32, t_reply)
+        except OSError:
+            continue
+    return None
 
 
 def step_cmd(skew):
@@ -50,7 +81,15 @@ def ssh_probe(host=VICTIM, clock=time.time):
     return skew_from_exchange(t_send, remote, t_reply)
 
 
-def main(argv=None, run=subprocess.run, probe=ssh_probe, sleep=time.sleep):
+def main(argv=None, run=subprocess.run, probe=ssh_probe, sleep=time.sleep, host=host_offset):
+    off = host()
+    if off is None:
+        print("desktop clock not checked (no internet time)")
+    elif abs(off) > HOST_LIMIT:
+        print(f"desktop clock is {abs(off):.1f} s {'slow' if off > 0 else 'fast'}: sync it first (Windows: Settings > "
+              "Time & language > Date & time > Sync now)")
+        if "--force" not in (argv or []):
+            return 1
     skew = probe()
     print(f"victim skew {skew:+.2f} s")
     if abs(skew) > TOLERANCE:

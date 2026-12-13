@@ -3,7 +3,7 @@
 #     bash deploy/deploy-victim.sh            (env VICTIM, default kali@192.168.56.10)
 #
 # 1. ships `git ls-files -- victim deploy attacker requirements.txt` (attacker/ because the suite tests it;
-#    includes victim/model/operator.json) by tar over ssh into ~/sentinelai.new
+#    includes victim/model/operator.json) plus docs/operator-results.json and docs/figures (the Model page) by tar over ssh into ~/sentinelai.new
 # 2. compares SHA-256 manifests computed on both sides (deploy/manifest.py); any difference aborts
 # 3. runs the victim test suite there; a failure aborts and leaves ~/sentinelai untouched
 # 4. stops sentinel, carries victim-only files (victim/.env, victim/triage_cache.json*) over,
@@ -18,7 +18,7 @@ SSH=(ssh -o BatchMode=yes -o ConnectTimeout=5 -o ServerAliveInterval=5 -o Server
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-git ls-files -- victim deploy attacker requirements.txt > "$TMP/files"
+git ls-files -- victim deploy attacker requirements.txt docs/operator-results.json docs/figures > "$TMP/files"
 COMMIT="$(git rev-parse HEAD)"
 DIRTY=no; [ -n "$(git status --porcelain)" ] && DIRTY=yes
 NFILES="$(wc -l < "$TMP/files" | tr -d ' ')"

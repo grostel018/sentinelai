@@ -739,3 +739,10 @@ Pitfalls taken into the code: probabilities are the out-of-fold ones (never in-s
 - **Page bug:** one unescaped apostrophe in `dashboard_page.html` stopped the whole script while all API tests passed. `test_dashboard.PageScriptTest` now runs `node --check` on the page script.
 - **Clock trap:** `lab_clock.py` trusts the desktop. The laptop was 5.56 s slow (w32time "not synchronized"), so the victim was stepped away from true time and chrony pulled it back, which looked like drift. Sync Windows first.
 - **Wording fix:** the Monitor page said a block always needs bait. It does not: the two keys agreeing is enough (the bot was blocked with no bait hit).
+
+## Polish pass (2026-12-13)
+
+- **Live Model page was empty:** `deploy-victim.sh` never shipped `docs/operator-results.json` or the figures, so `/api/results` answered 503 on the victim. It ships them now; tests that need all of `docs/` look for `docs/README.md`.
+- **Clock tool:** `lab_clock.py` compares the desktop with internet time (SNTP) and stops if it is more than 1 s off; offline it skips the check.
+- **Flaky test was a real bug:** `/api/ask` refused a wrong content type without reading the body. On Windows that can reset the connection, so the client loses the 415. The body is read first now; a too-large request gets its 413 first, then up to 1 MB is discarded.
+- **Wording:** the model uses 18 signals (22 columns, 4 bait columns always 0); "135 attackers" on the dashboard is now "135 separate runs".

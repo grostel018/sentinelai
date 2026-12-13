@@ -148,7 +148,7 @@ class CitationParsing(unittest.TestCase):
                          {"arxiv:2611.12386": ["docs/x.md"]})
 
 
-@unittest.skipUnless(os.path.isdir(DOCS), "docs/ not shipped to the victim")
+@unittest.skipUnless(os.path.isfile(os.path.join(DOCS, "README.md")), "docs/ not shipped to the victim")
 class CitationRepo(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

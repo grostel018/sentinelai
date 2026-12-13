@@ -107,20 +107,24 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path.split("?")[0] != "/api/ask":
             return self._send(404, "not found", "text/plain")
-        # JSON only: a browser sends text/plain or form posts cross-site without a CORS preflight, so any page
-        # open in the same browser could spend the LLM key; a JSON post needs a preflight we never answer (bug 59)
-        if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
-            return self._send(415, json.dumps({"error": "send the question as application/json"}),
-                              "application/json")
         try:
             length = int(self.headers.get("Content-Length", 0))
         except (ValueError, TypeError):
             return self._send(400, json.dumps({"error": "bad request"}), "application/json")
         # a negative length used to read until the client hung up, a huge one to read it all (audit 2026-12-09)
         if not 0 <= length <= MAX_BODY:
-            return self._send(413, json.dumps({"error": "request too large"}), "application/json")
+            self._send(413, json.dumps({"error": "request too large"}), "application/json")
+            return self._discard(length)
+        # read the body before any refusal: closing with unread data resets the connection on Windows and the
+        # client loses the error reply (2026-12-13)
+        raw = self.rfile.read(length)
+        # JSON only: a browser sends text/plain or form posts cross-site without a CORS preflight, so any page
+        # open in the same browser could spend the LLM key; a JSON post needs a preflight we never answer (bug 59)
+        if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
+            return self._send(415, json.dumps({"error": "send the question as application/json"}),
+                              "application/json")
         try:
-            body = json.loads(self.rfile.read(length) or b"{}")
+            body = json.loads(raw or b"{}")
             question = body.get("question", "") if isinstance(body, dict) else None
         except (ValueError, TypeError):
             return self._send(400, json.dumps({"error": "bad request"}), "application/json")
@@ -137,6 +141,22 @@ class Handler(BaseHTTPRequestHandler):
             self._send(503, json.dumps({"error": str(e)}), "application/json")
         except Exception as e:             # noqa: BLE001  always answer: the page waits for a reply
             self._send(500, json.dumps({"error": f"assistant failed: {type(e).__name__}"}), "application/json")
+
+    def _discard(self, length, limit=1 << 20, wait=0.5):
+        """Throw away what an over-long request already sent (at most limit bytes, never waiting longer than wait
+        for more), so closing the connection does not reset it before the client has read the 413."""
+        left = min(max(length, 0), limit)
+        try:
+            self.wfile.flush()
+            self.connection.settimeout(wait)
+            while left > 0:
+                got = self.rfile.read1(min(left, 65536))
+                if not got:
+                    break
+                left -= len(got)
+        except OSError:
+            pass
+        self.close_connection = True
 
     def _json(self, fn, missing="not found"):
         """Run fn(conn) on a fresh read-only connection and send its result as JSON (503 if the DB is unusable)."""

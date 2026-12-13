@@ -8,7 +8,7 @@ Speaking notes for the presentation. Say them in your own words. Every number he
 - [ ] The demo runs: `python victim/dashboard.py --demo`, then open http://127.0.0.1:8787/ .
 - [ ] The demo video is recorded (desktop, driven by `bash deploy/demo-shots.sh`).
 - [ ] The laptop has been checked once with `--demo` on class Wi-Fi.
-- [ ] Figures ready as a fallback: `docs/figures/operator_models.png`, `operator_confusion.png`, and the dashboard screenshot `docs/figures/block7_replay.png`.
+- [ ] Figures ready as a fallback: `docs/figures/operator_models.png`, `operator_confusion.png`, and the dashboard screenshot `docs/figures/dashboard_session.png`.
 
 ## 2. The 90-second story
 

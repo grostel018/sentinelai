@@ -8,8 +8,8 @@ builds toward this file. Outline only: the report prose is written by the studen
 - **Question:** *Can an AI agent analysing SSH logs and sessions recognise who an intruder is (human, script or AI
   agent) and choose a response for each — blocking automated attackers and bait-touching humans automatically —
   without ever locking out the legitimate owner?*
-- **Aim 1:** classify each SSH session as `human`, `script` or `ai_agent` from command timing, command style and
-  reactions to planted bait (a reverse Turing test: Skynet is the interrogator).
+- **Aim 1:** classify each SSH session as `human`, `script` or `ai_agent` from command timing, typing and command
+  style; planted bait is a separate rule (a reverse Turing test: Skynet is the interrogator).
 - **Aim 2:** turn that belief into a safe response (block / review / allow) and show on real lab data that it blocks
   automation and bait-touching intruders while no owner or human session without bait evidence is blocked.
 - **Course frame:** free scope (student, 2026-12-02): the objective is to use AI in the project and make

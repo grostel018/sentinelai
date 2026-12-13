@@ -995,7 +995,7 @@ async function loadBand(){
   const dep=s.deployed.kind;
   $('mb-model').textContent=MODEL_NAME[dep]||dep;
   const f1=s.models[dep]?s.models[dep].f1_macro:null;
-  const stats=[['sessions',s.n],['attackers (groups)',s.n_groups],['signals',s.features.length],['F1 score',pct(f1)]];
+  const stats=[['sessions',s.n],['separate runs',s.n_groups],['signals',s.features.filter(f=>!/^bait_|^honey/.test(f)).length],['F1 score',pct(f1)]];
   const box=$('mb-stats');box.replaceChildren();
   for(const [k,v] of stats){const c=el('div','bstat');c.appendChild(el('div','sv',String(v)));c.appendChild(el('div','sk',k));box.appendChild(c)}
   $('mb-link').onclick=e=>{e.preventDefault();showTab('tab-results')};

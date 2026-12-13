@@ -32,7 +32,7 @@ A slide-by-slide outline for about 10 minutes. Each slide lists what goes on it;
 
 ## Slide 6 — What we measure (features)
 
-- Command timing and gaps, typing rhythm where a pty is used, how the session reacts to planted bait, session shape.
+- Command timing and gaps, typing rhythm where a pty is used, command style, session shape. Bait is a separate rule, not a model input.
 - The hard-to-fake idea: automation never types, so a "typed line" signal is hard for a script to forge. Timing alone can be faked, so we do not rely on it alone.
 
 ## Slide 7 — Results (the key slide)

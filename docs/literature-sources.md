@@ -56,7 +56,7 @@ ends with a "so what for us" line: that is where your own argument goes.
 - theme: llm-agent-detection
 - verified: yes — 2026-12-07, arXiv abstract: v1 2026-05-02; 7 agents vs humans on a honeysite; Cloudflare flagged 1 of 7
 - Browser fingerprints separate agents poorly; behaviour (typing, scrolling, mouse) separates them well.
-- For us: behaviour beats static fingerprints — our features are behaviour (timing, typing, reactions to bait).
+- For us: behaviour beats static fingerprints — our features are behaviour (timing, typing, command style).
 
 ### N6. Fayolle, Bouhenniche, Pélissier, Laperdrix, Maurice & Rudametkin (2026). On the Internet, Nobody Knows You're an LLM Bot: Unmasking Web Agents with Multi-Layer Fingerprinting. arXiv preprint.
 - key: arxiv:2606.30119
@@ -71,10 +71,10 @@ ends with a "so what for us" line: that is where your own argument goes.
 - verified: yes — 2026-12-07, arXiv abstract: v2 2026-12-01; DarkAgent 89 % bypass, +12 points over the best baseline; only browser + behaviour changes together evade all checks
 - For us: the evasion side — an agent that fakes human behaviour is possible. Our limit: a harness that types with human-like delays (see also N14).
 
-### N22. Happe, Kaplan & Cito. LLMs as Hackers: Autonomous Linux Privilege Escalation Attacks. arXiv preprint (v7 2026; related journal DOI on the page).
+### N22. Happe, Kaplan & Cito. LLMs as Hackers: Autonomous Linux Privilege Escalation Attacks. Empirical Software Engineering 31(3), 2026.
 - key: arxiv:2310.11409, doi:10.1007/s10664-025-10758-3
 - theme: llm-agent-detection
-- verified: partial — 2026-12-07, arXiv abstract: v1 2023-10-17, v7 2026-02-11; GPT-4-Turbo exploited 33–83 % of vulnerabilities vs 75 % for human pen-testers; journal of the related DOI not read
+- verified: partial — 2026-12-07, arXiv abstract: v1 2023-10-17, v7 2026-02-11; GPT-4-Turbo exploited 33–83 % of vulnerabilities vs 75 % for human pen-testers; journal confirmed on Crossref 2026-12-13, journal text not read
 - hackingBuddyGPT: the agent framework we run against our victim.
 - For us: the threat is real and runs on open tools; also the paper behind our first AI framework.
 

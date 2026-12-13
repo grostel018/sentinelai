@@ -234,7 +234,7 @@ class ResultsHttpTest(unittest.TestCase):
         except urllib.error.HTTPError as e:
             return e.code, e.headers.get("Content-Type"), e.read()
 
-    @unittest.skipUnless(os.path.isdir(os.path.join(REPO, "docs")), "docs/ not shipped to the victim")
+    @unittest.skipUnless(os.path.isfile(os.path.join(REPO, "docs", "README.md")), "docs/ not shipped to the victim")
     def test_results_endpoint(self):
         status, ctype, body = self.fetch("/api/results")
         self.assertEqual(status, 200)
@@ -247,7 +247,7 @@ class ResultsHttpTest(unittest.TestCase):
         self.assertEqual(json.loads(body)["error"],
                          "results not generated: run python victim/operator_train.py")
 
-    @unittest.skipUnless(os.path.isdir(os.path.join(REPO, "docs")), "docs/ not shipped to the victim")
+    @unittest.skipUnless(os.path.isfile(os.path.join(REPO, "docs", "README.md")), "docs/ not shipped to the victim")
     def test_figures_whitelist(self):
         status, ctype, body = self.fetch("/figures/operator_confusion.png")
         self.assertEqual((status, ctype), (200, "image/png"))

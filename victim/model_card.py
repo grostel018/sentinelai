@@ -46,6 +46,7 @@ def render(res):
     d = res["deployed"]
     kind = d["kind"]
     m = res["cv"][kind]
+    used = [f for f in res["features"] if not f.startswith(("bait_", "honey"))]
     pc = res["per_class"]
     t = d["threshold"]
     two = (res.get("policy_replay") or {}).get("lab", {}).get("two_key", {})
@@ -57,8 +58,10 @@ def render(res):
           f"- **Model:** {kind} (scikit-learn), exported to plain JSON (`victim/model/operator.json`) and scored on "
           "the victim with the standard library only.",
           f"- **Hyperparameters:** {res['hyperparameters'].get(kind, '–')}.",
-          f"- **Input:** {len(res['features'])} behaviour features of one SSH session, computed after each command "
-          "(timing between commands, typing rhythm, command content). Bait hits are not an input.",
+          f"- **Input:** {len(used)} behaviour features of one SSH session, computed after each command "
+          "(timing between commands, typing rhythm, command content). "
+          f"The vector has {len(res['features'])} columns; the {len(res['features']) - len(used)} bait columns are always 0, "
+          "because bait is a separate rule.",
           f"- **Output:** P(script), P(human), P(ai_agent).",
           "- **Second key:** a Gaussian NB on command timing only. The policy rules a human out only when both "
           "keys agree.",
